@@ -1,0 +1,12 @@
+{
+  "models":["mamba2-130m","mamba2-370m"],
+  "seed":1618033,
+  "probe_layers":"layer0 and layer with largest absolute A; chosen from weights, not quality data",
+  "gradient_tolerance":{"atol":0.0002,"rtol":0.001,"relative_l2":0.0002},
+  "forward_tolerance":{"atol":0.002,"rtol":0.0002,"relative_l2":0.00002},
+  "calibration_documents":8,
+  "calibration_source":"assets/data/calibration.jsonl",
+  "backward_scope":"production native backward VJP versus independent complete FP64 mixer, including projections, conv, recurrence, gated RMSNorm and readout; one real calibration document",
+  "negative":"permute input-gradient channels while leaving forward unchanged; oracle must reject",
+  "no_training_or_test_tuning":true
+}

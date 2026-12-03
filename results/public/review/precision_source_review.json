@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "upstream_commit": "a14b1dff0454a3bc27d9eb31355dc01e4b2490ec",
+  "source_sha256": {
+    "mamba_ssm/ops/triton/ssd_chunk_state.py": "6d82771b2f62a7bf84c381c8ef8e4b579a95e0352021d117507a1072e4d71dcd",
+    "mamba_ssm/ops/triton/ssd_chunk_scan.py": "055b5ce4cb0f30c84c3e031d775f218227fa0b793359254a2465777097b224f9"
+  },
+  "derived_sha256": "909ae12d64cc4e23a0da8fd2d68a6ef7bbf325393f0cea669fd600f0ddc1a15e",
+  "functions": [
+    {
+      "function": "_chunk_cumsum_fwd_kernel",
+      "only_approved_ast_changes": true
+    },
+    {
+      "function": "_chunk_state_fwd_kernel",
+      "only_approved_ast_changes": true
+    },
+    {
+      "function": "_chunk_cumsum_fwd",
+      "only_approved_ast_changes": true
+    },
+    {
+      "function": "_chunk_state_fwd",
+      "only_approved_ast_changes": true
+    },
+    {
+      "function": "_chunk_scan_fwd_kernel",
+      "only_approved_ast_changes": true
+    },
+    {
+      "function": "_chunk_scan_fwd",
+      "only_approved_ast_changes": true
+    }
+  ],
+  "approved_changes": [
+    {
+      "function": "_chunk_cumsum_fwd_kernel",
+      "rule": "cast FP32 dt*A result to FP64 before cumulative sum"
+    },
+    {
+      "function": "_chunk_state_fwd_kernel",
+      "rule": "load cumulative decay in FP64 for subtraction"
+    },
+    {
+      "function": "_chunk_state_fwd_kernel",
+      "rule": "load cumulative decay in FP64 for subtraction"
+    },
+    {
+      "function": "_chunk_state_fwd_kernel",
+      "rule": "cast exponential input to FP32 after FP64 subtraction"
+    },
+    {
+      "function": "_chunk_state_fwd_kernel",
+      "rule": "cast exponential input to FP32 after FP64 subtraction"
+    },
+    {
+      "function": "_chunk_cumsum_fwd",
+      "rule": "dA_cumsum output buffer FP64 only"
+    },
+    {
+      "function": "_chunk_scan_fwd_kernel",
+      "rule": "load cumulative decay in FP64 for subtraction"
+    },
+    {
+      "function": "_chunk_scan_fwd_kernel",
+      "rule": "cast exponential input to FP32 after FP64 subtraction"
+    },
+    {
+      "function": "_chunk_scan_fwd_kernel",
+      "rule": "cast exponential input to FP32 after FP64 subtraction"
+    },
+    {
+      "function": "_chunk_scan_fwd_kernel",
+      "rule": "load cumulative decay in FP64 for subtraction"
+    },
+    {
+      "function": "_chunk_scan_fwd_kernel",
+      "rule": "cast exponential input to FP32 after FP64 subtraction"
+    }
+  ],
+  "helper_and_imports_verified": true,
+  "actual_git_commit": "029b9367232ce9d17fe9c2ec5df61dd3c73d80a3",
+  "script_sha256": "683f54fedb5444f690270871fe626627b4976253cc32555c90768dbe70f826c5",
+  "scope": "AST equality after explicit minimal rewrites, complete generated-extract diff including helper/imports; not proof of arbitrary backward/packed/dtype paths. dt*A multiplication remains FP32; only its accumulation/subtraction is FP64."
+}

@@ -1,0 +1,107 @@
+--- generated-official-forward-extract
++++ src/ssd_precision_cuda.py
+@@ -1,5 +1,7 @@
+-# Generated official forward-function extract for derivation review, not an upstream file.
+-# Imports normalized; six functions retain upstream code and decorators.
++# Copyright (c) 2024, Tri Dao, Albert Gu. Apache-2.0.
++# Extracted forward kernels from Mamba a14b1dff0454a3bc27d9eb31355dc01e4b2490ec.
++# Numerical fix only: FP64 prefix accumulation/subtraction, FP32 exponential,
++# state, outputs and original CUDA/Triton recurrence. No State Debt method.
+ import math
+ import torch
+ import triton
+@@ -8,6 +10,9 @@
+ from mamba_ssm.ops.triton.softplus import softplus
+ from mamba_ssm.utils.determinism import autotune_configs
+ TRITON_22=version.parse(triton.__version__) >= version.parse('2.2.0')
++@triton.jit
++def _exp_fp32(x):
++    return tl.exp(x.to(tl.float32))
+ 
+ @triton.autotune(
+     configs=autotune_configs([
+@@ -66,7 +71,7 @@
+     dt = tl.where((offs_h[:, None] < nheads) & (offs_c[None, :] < chunk_size_limit), dt, 0.0)
+     tl.store(dt_out_ptrs, dt, mask=(offs_h[:, None] < nheads) & (offs_c[None, :] < chunk_size))
+     A = tl.load(A_ptrs, mask=offs_h < nheads, other=0.0).to(tl.float32)
+-    dA = dt * A[:, None]
++    dA = (dt * A[:, None]).to(tl.float64)
+     dA_cs = tl.cumsum(dA, axis=1)
+     tl.store(dA_cs_ptrs, dA_cs, mask=(offs_h[:, None] < nheads) & (offs_c[None, :] < chunk_size))
+ 
+@@ -122,7 +127,7 @@
+     x_ptrs = x_ptr + (offs_m[:, None] * stride_x_hdim + offs_k[None, :] * stride_x_seqlen)
+     b_ptrs = b_ptr + (offs_n[None, :] * stride_b_dstate + offs_k[:, None] * stride_b_seqlen)
+     dt_ptrs = dt_ptr + offs_k * stride_dt_csize
+-    dA_cs_last = tl.load(dA_cumsum_ptr + (chunk_size - 1) * stride_dA_cs_csize).to(tl.float32)
++    dA_cs_last = tl.load(dA_cumsum_ptr + (chunk_size - 1) * stride_dA_cs_csize).to(tl.float64)
+     dA_cumsum_ptrs = dA_cumsum_ptr + offs_k * stride_dA_cs_csize
+     if HAS_SEQ_IDX:
+         seq_idx_ptrs = seq_idx_ptr + offs_k * stride_seq_idx_seqlen
+@@ -135,16 +140,16 @@
+     for k in range(0, chunk_size_limit, BLOCK_SIZE_K):
+         x = tl.load(x_ptrs, mask=(offs_m[:, None] < hdim) & (offs_k[None, :] < chunk_size_limit - k), other=0.0)
+         b = tl.load(b_ptrs, mask=(offs_k[:, None] < chunk_size_limit - k) & (offs_n[None, :] < dstate), other=0.0).to(tl.float32)
+-        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size_limit - k, other=0.0).to(tl.float32)
++        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size_limit - k, other=0.0).to(tl.float64)
+         if HAS_SEQ_IDX:
+             seq_idx_k = tl.load(seq_idx_ptrs, mask=offs_k < chunk_size_limit - k, other=-1)
+         dt_k = tl.load(dt_ptrs, mask=offs_k < chunk_size_limit - k, other=0.0).to(tl.float32)
+         if not HAS_SEQ_IDX:
+-            # scale = tl.exp((dA_cs_last - dA_cs_k)) * dt_k
+-            scale = tl.exp(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k
++            # scale = _exp_fp32((dA_cs_last - dA_cs_k)) * dt_k
++            scale = _exp_fp32(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k
+         else:
+-            # scale = tl.where(seq_idx_k == seq_idx_last, tl.exp((dA_cs_last - dA_cs_k)) * dt_k, 0.0)
+-            scale = tl.where((seq_idx_last >= 0) & (seq_idx_k == seq_idx_last), tl.exp(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k, 0.0)
++            # scale = tl.where(seq_idx_k == seq_idx_last, _exp_fp32((dA_cs_last - dA_cs_k)) * dt_k, 0.0)
++            scale = tl.where((seq_idx_last >= 0) & (seq_idx_k == seq_idx_last), _exp_fp32(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k, 0.0)
+         b *= scale[:, None]
+         b = b.to(x_ptr.dtype.element_ty)
+         acc += tl.dot(x, b)
+@@ -170,7 +175,7 @@
+         assert dt_bias.shape == (nheads,)
+     nchunks = math.ceil(seqlen / chunk_size)
+     dt_out = torch.empty(batch, nheads, nchunks, chunk_size, device=dt.device, dtype=torch.float32)
+-    dA_cumsum = torch.empty(batch, nheads, nchunks, chunk_size, device=dt.device, dtype=torch.float32)
++    dA_cumsum = torch.empty(batch, nheads, nchunks, chunk_size, device=dt.device, dtype=torch.float64)
+     grid_chunk_cs = lambda META: (batch, nchunks, triton.cdiv(nheads, META['BLOCK_SIZE_H']))
+     with torch.cuda.device(dt.device.index):
+         _chunk_cumsum_fwd_kernel[grid_chunk_cs](
+@@ -282,7 +287,7 @@
+ 
+     offs_m = pid_m * BLOCK_SIZE_M + tl.arange(0, BLOCK_SIZE_M)
+     offs_n = pid_n * BLOCK_SIZE_N + tl.arange(0, BLOCK_SIZE_N)
+-    dA_cs_m = tl.load(dA_cumsum_ptr + offs_m * stride_dA_cs_csize, mask=offs_m < chunk_size, other=0.0).to(tl.float32)
++    dA_cs_m = tl.load(dA_cumsum_ptr + offs_m * stride_dA_cs_csize, mask=offs_m < chunk_size, other=0.0).to(tl.float64)
+ 
+     chunk_size_limit = min(chunk_size, seqlen - pid_c * chunk_size)
+     if HAS_SEQ_IDX:
+@@ -299,9 +304,9 @@
+         C_ptrs = C_ptr + (offs_m[:, None] * stride_C_seqlen + offs_k_dstate[None, :] * stride_C_dstate)
+         prev_states_ptrs = prev_states_ptr + (offs_n[None, :] * stride_states_hdim + offs_k_dstate[:, None] * stride_states_dstate)
+         if not HAS_SEQ_IDX:
+-            scale_m = tl.exp(dA_cs_m)
++            scale_m = _exp_fp32(dA_cs_m)
+         else:
+-            scale_m = tl.where(seq_idx_m == seq_idx_prev, tl.exp(dA_cs_m), 0.0)
++            scale_m = tl.where(seq_idx_m == seq_idx_prev, _exp_fp32(dA_cs_m), 0.0)
+         if BLOCK_SIZE_DSTATE <= 128:
+             C = tl.load(C_ptrs, mask=(offs_m[:, None] < chunk_size_limit) & (offs_k_dstate[None, :] < dstate), other=0.0)
+             prev_states = tl.load(prev_states_ptrs, mask=(offs_k_dstate[:, None] < dstate) & (offs_n[None, :] < hdim), other=0.0)
+@@ -326,11 +331,11 @@
+     K_MAX = chunk_size_limit if not IS_CAUSAL else min((pid_m + 1) * BLOCK_SIZE_M, chunk_size_limit)
+     for k in range(0, K_MAX, BLOCK_SIZE_K):
+         cb = tl.load(cb_ptrs, mask=(offs_m[:, None] < chunk_size) & (offs_k[None, :] < chunk_size - k), other=0.0).to(tl.float32)
+-        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float32)
++        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float64)
+         # If there's seq_idx, we already set cb[i, j] = 0 for seq_idx[i] != seq_idx[j].
+         # So we don't need masking wrt seq_idx here.
+-        # cb *= tl.exp((dA_cs_m[:, None] - dA_cs_k[None, :]))
+-        cb *= tl.exp(tl.minimum((dA_cs_m[:, None] - dA_cs_k[None, :]), 0.0))
++        # cb *= _exp_fp32((dA_cs_m[:, None] - dA_cs_k[None, :]))
++        cb *= _exp_fp32(tl.minimum((dA_cs_m[:, None] - dA_cs_k[None, :]), 0.0))
+         dt_k = tl.load(dt_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float32)
+         cb *= dt_k
+         if IS_CAUSAL:
