@@ -18,7 +18,7 @@ export STATE_DEBT_SCAN_PRECISION=fp64_cumsum
 
 这是经测试的**Mamba2路径**锁定配置，不是完整Mamba3依赖环境。mamba-ssm当前metadata要求triton>=3.5和tilelang0.1.8，当前只调用已验收Mamba2，完整package `pip check`不能作为通过宣称；必须保留该限制。若以后升级依赖，重新验收而非默认继承数值结论。PyTorch关闭TF32不等于关闭Triton TF32，IEEE环境变量是必要条件。
 
-下载与校验：先运行 `PYTHONPATH=src .venv/bin/python scripts/download_assets.py --matmamba-source`（需要联网；机器私有代理与SSH信息不写入仓库）。然后运行prepare_data生成固定输入。
+下载与校验：先运行 `PYTHONPATH=src .venv/bin/python scripts/download_assets.py --matmamba-source`（需要联网；机器私有代理与SSH信息不写入仓库）。然后运行prepare_data生成固定输入。离线复核已下载权重、tokenizer及所用官方/端口源码：`PYTHONPATH=src .venv/bin/python scripts/download_assets.py --verify-only`。
 
 官方代码、数据和模型位于被Git忽略的 `third_party/`、`assets/`。锁定的官方revision见结果manifest；下载后计算文件SHA256。MatMamba额外使用官方仓库commit `3233d4c7e7652ec13f203eb7b03f339c181660f6`，解包到 `third_party/MatMamba`，未经修改的模型源文件；入口绕过vision依赖，不安装timm。ReplaySSM kernel组件端口已带Apache-2.0版权及独立许可。
 
