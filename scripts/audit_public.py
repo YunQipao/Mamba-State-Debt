@@ -3,7 +3,7 @@ import argparse,hashlib,json,re,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def git(*args,**kw):return subprocess.check_output(['git','-C',str(ROOT),*args],**kw)
-parser=argparse.ArgumentParser();parser.add_argument('--private-literal',action='append',default=[]);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--private-literal',action='append',default=[]);parser.add_argument('--output',default='results/public/public_safety_audit.json');args=parser.parse_args()
 patterns={'private_key':r'BEGIN (?:OPENSSH|RSA|EC|DSA) PRIVATE KEY|/Users/[^\s`]+/\.ssh','access_token':r'(?<![A-Za-z0-9])(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|hf_[A-Za-z0-9]{20,})','private_network':r'(?<![0-9.])(?:10(?:[.]\d{1,3}){3}|192[.]168(?:[.]\d{1,3}){2}|172[.](?:1[6-9]|2\d|3[01])(?:[.]\d{1,3}){2})(?![0-9.])'}
 for i,value in enumerate(args.private_literal):patterns['private_literal_'+str(i)]=r'(?<![0-9A-Za-z])'+re.escape(value)+r'(?![0-9A-Za-z])'
 files=git('ls-files','-z').decode().split('\0');files=[p for p in files if p];issues=[]
@@ -30,4 +30,4 @@ if actual!=set(ignored):issues.append({'kind':'gitignore_gap','paths':sorted(set
 remote=git('remote','get-url','origin').decode().strip()
 if remote!='https://github.com/YunQipao/Mamba-State-Debt.git':issues.append({'kind':'unexpected_origin'})
 report={'status':'PASS' if not issues else 'FAIL','private_literal_rules':len(args.private_literal),'tracked_files_scanned':len(files),'reachable_objects_scanned':len(ids),'issues':issues,'gitignore_checks':'PASS' if actual==set(ignored) else 'FAIL','scope':'Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history. Not proof against every possible secret. No public push performed.'}
-p=ROOT/'results/public/public_safety_audit.json';p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));raise SystemExit(0 if not issues else 1)
+p=ROOT/args.output;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));raise SystemExit(0 if not issues else 1)

@@ -9,7 +9,7 @@ def sha(p):
  return h.hexdigest()
 p=argparse.ArgumentParser();p.add_argument('directories',nargs='+');p.add_argument('--output',required=True);a=p.parse_args();reports=[];cache={}
 for name in a.directories:
- directory=ROOT/name;errors=[]
+ directory=ROOT/name;errors=[];warnings=[]
  try:
   record=json.loads((directory/'provenance.json').read_text());assert record['schema']==2;head=record['git_commit'];assert len(head)==40
   assert hashlib.sha256(json.dumps(record['config'],sort_keys=True).encode()).hexdigest()==record['config_sha256']
@@ -30,8 +30,14 @@ for name in a.directories:
   if (directory/'summary.json').exists():
    summary=json.loads((directory/'summary.json').read_text())
    for file,h in summary.get('output_files',{}).items():assert sha(ROOT/file)==h,file
+  if 'execution_options' in record:
+   assert record['execution_options']['resume_requested']==('--resume' in record['command'])==record['config']['resume']
+   assert hashlib.sha256(json.dumps({k:v for k,v in record['config'].items() if k!='resume'},sort_keys=True).encode()).hexdigest()==record['protocol_sha256']
+  bindings=record.get('active_combined_forward_bindings',{})
+  effective='fp64_cumsum' if bindings and all(v['module']=='ssd_precision_cuda' for v in bindings.values()) else None
+  if effective and record.get('precision_profile')!=effective:warnings.append({'kind':'ORIGINAL_PROFILE_LABEL_MISMATCH','raw_field':record.get('precision_profile'),'effective_verified_from_original_bindings':effective,'handling':'Original retained; source/input/library/seal verified, not a claim that the original label was correct.'})
   assert record['critical_source_clean'] is True
   status='PASS'
  except Exception as exc:errors.append(repr(exc));status='FAIL'
- reports.append({'directory':str(directory.relative_to(ROOT)),'status':status,'errors':errors})
+ reports.append({'directory':str(directory.relative_to(ROOT)),'status':status,'errors':errors,'metadata_warnings':warnings})
 out=ROOT/a.output;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps({'status':'PASS' if all(r['status']=='PASS' for r in reports) else 'FAIL','runs':reports},indent=2)+'\n');print(out.read_text());raise SystemExit(0 if all(r['status']=='PASS' for r in reports) else 1)
