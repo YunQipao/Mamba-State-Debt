@@ -52,7 +52,7 @@ mamba_ssm2.3.2.post1官方tag commit `a14b1dff0454a3bc27d9eb31355dc01e4b2490ec`�
 
 失败保留：首次SSH沙箱网络受限后以已授权服务器连接重试；服务器DNS不可用，使用仅回环绑定的临时代理隧道；rsync不可用改tar增量文件同步；旧Triton3.2缺set_allocator；PyArrow26需NumPy2，改兼容PyArrow21；首次TF32严格门禁失败；IEEE复测期间其他项目启动GPU工作，终止自身进程并记录resource_contention，不修改其他任务。
 
-最终数值配置为IEEE FP32 + chunk16（独立FP64诊断后选择，原逐元素阈值恢复）；失败详情见CODE_AUDIT。
+最终数值配置为IEEE FP32 + chunk256 + 进程内 `fp64_cumsum` 原生Triton数值补丁。仅累计及差分FP64，状态/输出和native单步更新未改；不是完全未修改官方kernel。chunk16不足以修复短prefix失败；最终原逐元素阈值及相对L2保持，失败详情见CODE_AUDIT。
 
 测试矩阵：groups1/4、RMSNorm开/关、batch1/2、prefix1/2/3/4/16/128、full/连续/非连续heads、FP32/BF16；逐token4步。测试cache初始化、clone隔离、reset、batch隔离、offset、错误index、污染及固定宽度约束。预设阈值见configs/gate.json；未通过时禁止放宽阈值继续。
 
@@ -62,13 +62,13 @@ mamba_ssm2.3.2.post1官方tag commit `a14b1dff0454a3bc27d9eb31355dc01e4b2490ec`�
 
 Mamba2-130M先做4篇WikiText与16条LAMBADA smoke；只有全宽NLL<log(200)、LAMBADA至少1条正确且格式/指标检查通过才进入既定子集。该门槛只排除明显无能力，不代表完整任务高准确率。记忆召回先做短自然语言4选1能力与错误标签负例；接近随机则降低难度或拒绝作为正式任务，不训练新网络来掩盖模型能力。
 
-WikiText-2 raw按文章一级标题分文档：train校准8篇、validation16篇、test可用61篇，固定每篇前257tokens。文章规范化SHA256与token窗口SHA256跨split查重；不足64篇时用实际61篇并记录，不制造样本。LAMBADA官方OpenAI test前128条长度≤1024样例，仅一次预先固定子集，不称完整官方分数。原始dataset revision、tokenizer revision和样本指纹随结果保存。
+WikiText-2 raw按文章一级标题分文档：train校准8篇、validation16篇、初始test可用61篇，固定每篇前257tokens；能力smoke使用的前4篇在正式矩阵前隔离，最终独立test为57篇。文章规范化SHA256与token窗口SHA256跨split查重；不足64篇时保留真实数量，不制造样本。LAMBADA官方OpenAI test前144条长度≤1024样例中前16条隔离作能力smoke，后128条作独立正式子集，不称完整官方分数。原始dataset revision、tokenizer revision和样本指纹随结果保存。
 
 校准/验证/测试不交叠。静态anchor为历史固定先验，未使用test调参。精确文本/Token查重不代表已消除所有近重复，也不能证明预训练语料与benchmark无交叠。Calibration/validation不得因相同文本而被test重新使用。
 
 ## Phase 2C/2D：冻结实验矩阵与公平性
 
-configs/benchmark.json事先固定：Mamba2-130M和370M；WikiText61篇×256预测tokens、LAMBADA128条；Full/Static Prefix/Random3seed/Gradient/Anchor。130M 528 vs full576 heads，370M 1440 vs full1536，anchor预算精确匹配；训练权重均冻结。统计以文档/任务样例为单位，2000次配对bootstrap，mask seeds分别报告，均值方差不冒充独立训练seed。
+configs/benchmark.json事先固定：Mamba2-130M和370M；WikiText57篇×256预测tokens、LAMBADA128条；Full/Static Prefix/Random3seed/Gradient/Anchor。130M 528 vs full576 heads，370M 1440 vs full1536，anchor预算精确匹配；训练权重均冻结。统计以文档/任务样例为单位，2000次配对bootstrap，mask seeds分别报告，均值方差不冒充独立训练seed。
 
 计时batch1，prefill128+decode32，5次warmup、30次正式；CUDA同步wall-clock包含Python派发、cache更新和gather/scatter。记录tokens/s、prefill p50/p95、decode/token、peak allocated/reserved、cache tensor bytes与replay buffer bytes。分配数量/FLOPs单列，不换算为真实加速。候选计时前将参照Full权重移至CPU，避免将评估参照显存计入baseline；稠密cache不会因逻辑mask变小。输入buffer/checkpoint/restore的开销在接口实验另记。
 
@@ -78,4 +78,4 @@ configs/benchmark.json事先固定：Mamba2-130M和370M；WikiText61篇×256预�
 
 ## 实际结果与阶段判定
 
-待从已完成的原始运行汇总；未完成行一律标记NOT RUN/BLOCKED，禁止把代码就绪写成实验通过。状态判定同时考虑CUDA门禁、两尺度两任务、基线可比性、资源与复现完整性。第三阶段只给建议，等待用户审核。
+正式结果、资源、置信区间与阶段判定见下方自动生成记录及 `results/public/STAGE2_REPORT.md`。

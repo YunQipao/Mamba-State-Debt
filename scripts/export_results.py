@@ -21,7 +21,7 @@ for directory in sorted((ROOT/'results/private').iterdir()):
             picked.append(src.name)
         except Exception as exc:print('retained private only',src.name,str(exc))
     if picked:inventory.append({'run':directory.name,'files':picked})
-for name in ['data-check.json','full-competence-130.json','full-competence-370.json']:
+for name in ['data-check.json','data-check-final.json','data-check-frozen.json','formal-validation.json','full-competence-130.json','full-competence-370.json']:
     src=ROOT/'results/private'/name
     if src.exists():write_json(target/name,clean(json.loads(src.read_text())))
 revisions=ROOT/'results/private/model_revisions.jsonl'
@@ -34,3 +34,6 @@ for directory in target.glob('benchmark-*'):
     with (directory/'raw.csv').open('w') as f:
         w=csv.DictWriter(f,keys); w.writeheader(); w.writerows(rows)
 print('exported',len(inventory),'runs')
+
+telemetry=ROOT/'results/private/gpu_telemetry.jsonl'
+if telemetry.exists():shutil.copy2(telemetry,ROOT/'results/public/gpu_telemetry.jsonl')
