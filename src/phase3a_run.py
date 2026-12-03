@@ -155,7 +155,8 @@ def run_example(model, cfg, cell, row, full_plan, narrow, selected, guard):
     torch.cuda.reset_peak_memory_stats()
     event_first, event_last = (torch.cuda.Event(enable_timing=True) for _ in range(2))
     event_first.record()
-    checkpoint = Session(ids.shape[1], full_plan)
+    capacity = max(ids.shape[1], len(row.get("null_tokens", ())))
+    checkpoint = Session(capacity, full_plan)
     checkpoint.feed(model, ids[:, :prefix])
     gap_ids, post_ids = ids[:, prefix:boundary], ids[:, boundary:]
     full = checkpoint.branch()
