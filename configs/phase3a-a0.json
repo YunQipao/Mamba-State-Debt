@@ -1,0 +1,14 @@
+{
+  "models": ["mamba2-130m", "mamba2-370m"],
+  "config_reference": "configs/model-review.json",
+  "device": "cuda",
+  "dtype": "float32",
+  "seed": 372403,
+  "chunk_size": 256,
+  "prefix_tokens": 512,
+  "narrow_tokens": 4,
+  "post_tokens": 4,
+  "tolerance": {"atol": 0.002, "rtol": 0.0002, "relative_l2": 0.00002},
+  "data": "assets/data/validation.jsonl",
+  "precision_profile": "fp64_cumsum"
+}
