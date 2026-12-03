@@ -1,0 +1,35 @@
+{
+  "seed": 372403,
+  "device": "cuda",
+  "dtype": "float32",
+  "precision_profile": "fp64_cumsum",
+  "chunk_size": 256,
+  "prefix": 512,
+  "windows": [1, 8, 32, 128],
+  "gate_summary": "results/phase3a/a0-v1/summary.json",
+  "data_root": "results/phase3a/data-v1",
+  "model_calibration": {
+    "mamba2-130m": "results/private/calibration-review-130-v1/calibration.json",
+    "mamba2-370m": "results/private/calibration-review-370-v1/calibration.json"
+  },
+  "random_seed": 0,
+  "max_gpu_session_hours": 40,
+  "stages": {
+    "h1-pilot": [
+      {"name":"main-h1","task":"wiki","count":4,"fraction":0.83,"gap":32,"mask":"gradient","scope":"all","strategies":["full","static","freeze","zero","decay","shadow","recompute"]},
+      {"name":"severe-gap128-anchor","task":"wiki","count":1,"fraction":0.67,"gap":128,"mask":"anchor","scope":"all","strategies":["full","freeze","shadow"]},
+      {"name":"long-gap512","task":"wiki","count":1,"fraction":0.92,"gap":512,"mask":"gradient","scope":"all","strategies":["full","freeze"]},
+      {"name":"mild-random","task":"wiki","count":2,"fraction":0.92,"gap":32,"mask":"random","scope":"all","strategies":["full","freeze"]},
+      {"name":"width100","task":"wiki","count":1,"fraction":1.0,"gap":32,"mask":"gradient","scope":"all","strategies":["full","freeze"]},
+      {"name":"recall-h1","task":"recall","count":16,"fraction":0.83,"gap":32,"mask":"gradient","scope":"all","strategies":["full","freeze","shadow"]}
+    ],
+    "h2-pilot": [
+      {"name":"stack","task":"wiki","count":2,"fraction":0.83,"gap":32,"mask":"gradient","scope":"all","strategies":["full","freeze","shadow","local_missing","local_all","local_ssm","local_conv","state_oracle","recompute"]},
+      {"name":"head-of-stack","task":"wiki","count":1,"fraction":0.83,"gap":32,"mask":"gradient","scope":"first","strategies":["full","freeze","local_all"]},
+      {"name":"middle","task":"wiki","count":1,"fraction":0.83,"gap":32,"mask":"gradient","scope":"middle","strategies":["full","freeze","local_all"]},
+      {"name":"tail","task":"wiki","count":1,"fraction":0.83,"gap":32,"mask":"gradient","scope":"last","strategies":["full","freeze","local_all"]},
+      {"name":"anchor-layer","task":"wiki","count":1,"fraction":0.83,"gap":32,"mask":"gradient","scope":"anchor","strategies":["full","freeze","local_all"]},
+      {"name":"recall-h2","task":"recall","count":16,"fraction":0.83,"gap":32,"mask":"gradient","scope":"all","strategies":["full","freeze","local_all"]}
+    ]
+  }
+}

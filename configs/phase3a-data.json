@@ -1,0 +1,13 @@
+{
+  "wiki_train_arrow": "assets/data/hf/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+  "wiki_seed": 832026,
+  "recall_seed": 832027,
+  "discovery_documents": 6,
+  "confirmation_documents": 40,
+  "discovery_families": 8,
+  "confirmation_families": 48,
+  "document_tokens": 1153,
+  "recall_prefix": 512,
+  "recall_gap": 32,
+  "recall_terminal_context": 128
+}

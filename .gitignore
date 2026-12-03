@@ -25,3 +25,6 @@ credentials*
 
 ._*
 *.tgz
+
+# Phase 3A raw experiment data and private audit evidence
+results/phase3a/
