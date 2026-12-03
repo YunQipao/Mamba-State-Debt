@@ -173,7 +173,7 @@ def run_example(model, cfg, cell, row, full_plan, narrow, selected, guard):
     traces = None
     gap_parity = {}
     freeze_gap = None
-    for policy in sorted(narrow_paths, key=lambda value: value != "freeze"):
+    for policy in sorted(narrow_paths, key=lambda value: (value != "freeze", value)):
         run = checkpoint.branch()
         run.select(narrow, policy)
         traces = run.record() if policy == "freeze" and needed.intersection(ORACLES) else traces
@@ -237,6 +237,7 @@ def run_example(model, cfg, cell, row, full_plan, narrow, selected, guard):
     return {
         "id": row["id"], "family_id": row["family_id"], "task": row["task"], "input_sha256": row["input_sha256"],
         "case": cell["name"], "cell": cell, "selected_heads": selected, "strategies": results,
+        "null_input_sha256": row.get("null_sha256"),
         "trace_decomposition": decomposition, "replay_shadow_parity": shadow_parity,
         "missing_vs_all_parity": local_missing_parity,
         "gap_logit_error_vs_freeze": gap_parity, "physical_cache_bytes": state_bytes(full),

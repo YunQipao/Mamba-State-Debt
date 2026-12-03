@@ -51,6 +51,8 @@ def check_records(records, cohort, cfg, stage):
         assert row["family_id"] == source["family_id"] and row["input_sha256"] == source["input_sha256"]
         digest = hashlib.sha256(json.dumps(source["tokens"], separators=(",", ":")).encode()).hexdigest()
         assert digest == source["input_sha256"]
+        if source["task"] == "recall" and "null_input_sha256" in row:
+            assert row["null_input_sha256"] == source["null_sha256"]
         key = (row["id"], row["case"])
         assert key not in seen
         seen.add(key)
@@ -60,9 +62,7 @@ def check_records(records, cohort, cfg, stage):
         strategies = row["strategies"]
         base = strategies["full"]["scores"]
         for name, strategy in strategies.items():
-            if name == "full_null":
-                continue
-            scores = strategy["scores"]
+            scores = strategy if name == "full_null" else strategy["scores"]
             if row["task"] == "wiki":
                 nll = np.asarray(scores["token_nll"])
                 delta = nll - base["token_nll"]
@@ -126,6 +126,12 @@ def analyze(directory):
             contrasts.append(("freeze", "shadow"))
         for strategy, baseline in contrasts:
             if task == "wiki":
+                post_effect = paired(rows, lambda r: np.mean(
+                    np.array(r["strategies"][strategy]["scores"]["token_nll"][1:8])
+                    - np.array(r["strategies"][baseline]["scores"]["token_nll"][1:8])
+                ))
+                effects.append({"case":name, "task":task, "strategy":strategy, "reference":baseline,
+                                "metric":"delta_nll_positions_2_to_8", "window":None, **post_effect})
                 for w in cfg["windows"]:
                     def value(r, s, w=w):
                         return r["strategies"][s]["scores"]["windows"][str(w)]["nll"]
