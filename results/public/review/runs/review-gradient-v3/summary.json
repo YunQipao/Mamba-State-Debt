@@ -1,0 +1,9 @@
+{
+  "mode": "gradient",
+  "fp64_cumsum_passed": true,
+  "negative_detected": false,
+  "rows": 12,
+  "wall_seconds": 20.142773087136447,
+  "peak_allocated_bytes": 474285056,
+  "note": "Official/negative failures are diagnostic records, not hidden or converted to passes."
+}

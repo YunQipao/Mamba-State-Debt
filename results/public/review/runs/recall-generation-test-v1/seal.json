@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "files": {
+    "summary.json": {
+      "sha256": "67e36aff5b063100f731d01814862870a43f86e65c0aa07eec898085d46a2ca1",
+      "bytes": 350
+    },
+    "provenance.json": {
+      "sha256": "e0600f4540a09f7c746f22c425d9f901d883bf9eb07e4b86a5ef58d8f5c6150d",
+      "bytes": 12848
+    }
+  },
+  "sealed_unix": 1796284916.5957422
+}

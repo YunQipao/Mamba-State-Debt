@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 16,
+  "passed": 16,
+  "wall_seconds": 391.3480458362028,
+  "scope": "FP32 batch1 fixed widths only; default production autotuning; long Conv/SSM/cache/layer/logits parity, no width switching"
+}

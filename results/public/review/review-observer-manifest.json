@@ -1,0 +1,15 @@
+{
+  "scope": "Read-only whole-device one-second telemetry, includes other projects; not an exact per-model peak",
+  "git_commit": "3b8bb31e1b2db696d27155ae2ced009c57f3c377",
+  "script_sha256": "afeb492e35243cb648207062f32e8f8cf9ded175507206109fabb7d3d878b761",
+  "command": [
+    "scripts/monitor_gpu.py",
+    "--output",
+    "results/private/review_gpu_telemetry.jsonl",
+    "--stop-file",
+    "results/private/review-monitor.stop",
+    "--seconds",
+    "7200"
+  ],
+  "unix_time": 1796289347.5022528
+}

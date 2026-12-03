@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "split_counts": {
+    "calibration": {
+      "families": 32,
+      "rows": 64
+    },
+    "validation": {
+      "families": 512,
+      "rows": 1024
+    }
+  },
+  "exact_token_overlap": 0,
+  "entity_key_overlap": 0,
+  "family_overlap": 0,
+  "paired_variant_difference_positions": 2,
+  "label_balance": "exact",
+  "independent_text_oracle": "PASS; parse decoded facts/query independently, wrong metadata rejected",
+  "metric_fixture": "PASS; 16 independent families, not 32 independent variants",
+  "pretraining_overlap": "random synthetic facts; no claim that word/token vocabulary itself is unseen"
+}

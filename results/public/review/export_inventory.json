@@ -1,0 +1,186 @@
+[
+  {
+    "run": "review-forward-v1",
+    "files": [
+      "cases.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "review-gradient-v1",
+    "files": [
+      "interruption.json",
+      "provenance.json"
+    ],
+    "complete_seal": false,
+    "partial_evidence_must_not_be_counted_as_pass": true
+  },
+  {
+    "run": "review-gradient-v2",
+    "files": [
+      "operator-configs.json",
+      "provenance.json"
+    ],
+    "complete_seal": false,
+    "partial_evidence_must_not_be_counted_as_pass": true
+  },
+  {
+    "run": "review-gradient-v3",
+    "files": [
+      "cases.json",
+      "operator-configs.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "review-model-v1",
+    "files": [
+      "cases.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json",
+      "timing.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-generation-validation-v1",
+    "files": [
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-data-validation-v1",
+    "files": [
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-validation-130-v2",
+    "files": [
+      "partial-summary.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json",
+      "raw.jsonl.gz",
+      "raw-identity.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-validation-370-v2",
+    "files": [
+      "partial-summary.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json",
+      "raw.jsonl.gz",
+      "raw-identity.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-generation-test-v1",
+    "files": [
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-data-test-v1",
+    "files": [
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "calibration-review-130-v1",
+    "files": [
+      "calibration.json",
+      "cases.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "calibration-review-370-v1",
+    "files": [
+      "calibration.json",
+      "cases.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "calibration-historical16-v1",
+    "files": [
+      "cases.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-test-130-v1",
+    "files": [
+      "attempt-provenance-1.json",
+      "partial-summary.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json",
+      "raw.jsonl.gz",
+      "raw-identity.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  },
+  {
+    "run": "recall-test-370-v1",
+    "files": [
+      "attempt-provenance-1.json",
+      "attempt-provenance-2.json",
+      "attempt-provenance-3.json",
+      "partial-summary.json",
+      "provenance.json",
+      "seal.json",
+      "summary.json",
+      "raw.jsonl.gz",
+      "raw-identity.json"
+    ],
+    "complete_seal": true,
+    "partial_evidence_must_not_be_counted_as_pass": false
+  }
+]

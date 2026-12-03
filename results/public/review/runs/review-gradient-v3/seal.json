@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "files": {
+    "operator-configs.json": {
+      "sha256": "dc1720ba3cf220e1a335f7a8548096e8129048e8af5e780a6da31fe5a7fa6d64",
+      "bytes": 4939
+    },
+    "summary.json": {
+      "sha256": "a8dfc25645670ee95e9b7705f3485ea90deb3dfc5324de57bb6729e61dada501",
+      "bytes": 273
+    },
+    "provenance.json": {
+      "sha256": "a354ef25dd5487707184d67ea00e5b35f361472c1a47b6367b380863517d8d93",
+      "bytes": 12419
+    },
+    "cases.json": {
+      "sha256": "8de03ab5683c9bea7cb7bf05827f224b6fd8932ae9559c3ce27bfe94b4ee447d",
+      "bytes": 21872
+    }
+  },
+  "sealed_unix": 1796284326.0514655
+}

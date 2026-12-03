@@ -1,0 +1,133 @@
+{
+  "mode": "validation",
+  "model": "mamba2-370m",
+  "results": {
+    "full/facts2/context128": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.87109375,
+      "accuracy_ci95_family_bootstrap": [
+        0.82421875,
+        0.91796875
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.796875,
+      "unrestricted_next_token_accuracy": 0.87109375,
+      "answer_nll_full_vocabulary": 0.5112651186300354,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.5,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.5,
+      "wrong_label_control_accuracy": 0.05078125,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.46875,
+      "paired_gain_over_null_ci95": [
+        0.34375,
+        0.4609375
+      ]
+    },
+    "full/facts2/context256": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.890625,
+      "accuracy_ci95_family_bootstrap": [
+        0.84375,
+        0.9296875
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.8203125,
+      "unrestricted_next_token_accuracy": 0.890625,
+      "answer_nll_full_vocabulary": 0.45593270441804634,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.5,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.5,
+      "wrong_label_control_accuracy": 0.02734375,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.515625,
+      "paired_gain_over_null_ci95": [
+        0.3203125,
+        0.43359375
+      ]
+    },
+    "full/facts4/context128": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.65625,
+      "accuracy_ci95_family_bootstrap": [
+        0.578125,
+        0.7266601562499995
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.5625,
+      "unrestricted_next_token_accuracy": 0.65625,
+      "answer_nll_full_vocabulary": 1.0184091460032505,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.1484375,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.23828125,
+      "paired_gain_over_null_ci95": [
+        0.33984375,
+        0.5
+      ]
+    },
+    "full/facts4/context256": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.6328125,
+      "accuracy_ci95_family_bootstrap": [
+        0.5546875,
+        0.7109375
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.5390625,
+      "unrestricted_next_token_accuracy": 0.6328125,
+      "answer_nll_full_vocabulary": 0.9422742398783157,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.140625,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.23828125,
+      "paired_gain_over_null_ci95": [
+        0.3125,
+        0.4765625
+      ]
+    }
+  },
+  "wall_seconds_this_attempt": 149.14300767611712,
+  "resources": {
+    "full": {
+      "wall_seconds_this_attempt": 147.8410879196599,
+      "peak_allocated_bytes": 1803868672,
+      "examples_total": 1024,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    }
+  },
+  "raw_rows": 1024,
+  "strategies": [
+    "full"
+  ],
+  "test_selection_hash": null,
+  "no_dynamic_width_or_state_recovery": true
+}

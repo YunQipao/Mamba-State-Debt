@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "model": "mamba2-130m",
+      "status": "PASS",
+      "raw_rows": 14336,
+      "independent_families_per_strategy": 1024,
+      "persisted_primary_scores_recomputed": true,
+      "null_control_scope": "Boolean inference scores preserved; aggregation and family CIs recomputed. Null prediction vectors were not retained; same source-verified evaluator as primary.",
+      "all_pairings_and_head_budgets_verified": true,
+      "test_full_capability_pass": true,
+      "overall_secondary": {
+        "full": {
+          "families": 1024,
+          "accuracy": 0.54443359375,
+          "unrestricted_accuracy": 0.54443359375,
+          "pair_both_correct": 0.3740234375,
+          "delta_nll_answer_mean": 0.0,
+          "secondary_overall_stratified_ci95": [
+            0.52001953125,
+            0.5673828125
+          ]
+        },
+        "static_prefix": {
+          "families": 1024,
+          "accuracy": 0.390625,
+          "unrestricted_accuracy": 0.38623046875,
+          "pair_both_correct": 0.15234375,
+          "delta_nll_answer_mean": 0.26241655068620073,
+          "secondary_overall_stratified_ci95": [
+            0.37060546875,
+            0.41162109375
+          ]
+        },
+        "random-0": {
+          "families": 1024,
+          "accuracy": 0.2607421875,
+          "unrestricted_accuracy": 0.173828125,
+          "pair_both_correct": 0.015625,
+          "delta_nll_answer_mean": 6.0490885292398,
+          "secondary_overall_stratified_ci95": [
+            0.24462890625,
+            0.27685546875
+          ]
+        },
+        "random-1": {
+          "families": 1024,
+          "accuracy": 0.4189453125,
+          "unrestricted_accuracy": 0.41552734375,
+          "pair_both_correct": 0.1953125,
+          "delta_nll_answer_mean": 0.39125264359651707,
+          "secondary_overall_stratified_ci95": [
+            0.39599609375,
+            0.44093017578124993
+          ]
+        },
+        "random-2": {
+          "families": 1024,
+          "accuracy": 0.35693359375,
+          "unrestricted_accuracy": 0.3232421875,
+          "pair_both_correct": 0.166015625,
+          "delta_nll_answer_mean": 0.39937310256416403,
+          "secondary_overall_stratified_ci95": [
+            0.33544921875,
+            0.37939453125
+          ]
+        },
+        "gradient": {
+          "families": 1024,
+          "accuracy": 0.3720703125,
+          "unrestricted_accuracy": 0.3720703125,
+          "pair_both_correct": 0.1826171875,
+          "delta_nll_answer_mean": 0.27876619319243573,
+          "secondary_overall_stratified_ci95": [
+            0.34814453125,
+            0.3935546875
+          ]
+        },
+        "anchor": {
+          "families": 1024,
+          "accuracy": 0.34716796875,
+          "unrestricted_accuracy": 0.3447265625,
+          "pair_both_correct": 0.1337890625,
+          "delta_nll_answer_mean": 0.43566976101318583,
+          "secondary_overall_stratified_ci95": [
+            0.32568359375,
+            0.369140625
+          ]
+        }
+      }
+    },
+    {
+      "model": "mamba2-370m",
+      "status": "PASS",
+      "raw_rows": 14336,
+      "independent_families_per_strategy": 1024,
+      "persisted_primary_scores_recomputed": true,
+      "null_control_scope": "Boolean inference scores preserved; aggregation and family CIs recomputed. Null prediction vectors were not retained; same source-verified evaluator as primary.",
+      "all_pairings_and_head_budgets_verified": true,
+      "test_full_capability_pass": true,
+      "overall_secondary": {
+        "full": {
+          "families": 1024,
+          "accuracy": 0.67138671875,
+          "unrestricted_accuracy": 0.67138671875,
+          "pair_both_correct": 0.5859375,
+          "delta_nll_answer_mean": 0.0,
+          "secondary_overall_stratified_ci95": [
+            0.646484375,
+            0.6953125
+          ]
+        },
+        "static_prefix": {
+          "families": 1024,
+          "accuracy": 0.638671875,
+          "unrestricted_accuracy": 0.49560546875,
+          "pair_both_correct": 0.51171875,
+          "delta_nll_answer_mean": 0.6055238908399485,
+          "secondary_overall_stratified_ci95": [
+            0.61328125,
+            0.6626098632812499
+          ]
+        },
+        "random-0": {
+          "families": 1024,
+          "accuracy": 0.5751953125,
+          "unrestricted_accuracy": 0.56298828125,
+          "pair_both_correct": 0.4208984375,
+          "delta_nll_answer_mean": 0.4073669492519674,
+          "secondary_overall_stratified_ci95": [
+            0.55028076171875,
+            0.6001098632812499
+          ]
+        },
+        "random-1": {
+          "families": 1024,
+          "accuracy": 0.6181640625,
+          "unrestricted_accuracy": 0.60107421875,
+          "pair_both_correct": 0.490234375,
+          "delta_nll_answer_mean": 0.2065742691473325,
+          "secondary_overall_stratified_ci95": [
+            0.59228515625,
+            0.642578125
+          ]
+        },
+        "random-2": {
+          "families": 1024,
+          "accuracy": 0.55224609375,
+          "unrestricted_accuracy": 0.55126953125,
+          "pair_both_correct": 0.384765625,
+          "delta_nll_answer_mean": 0.29375074067724893,
+          "secondary_overall_stratified_ci95": [
+            0.52734375,
+            0.5766723632812499
+          ]
+        },
+        "gradient": {
+          "families": 1024,
+          "accuracy": 0.55712890625,
+          "unrestricted_accuracy": 0.55712890625,
+          "pair_both_correct": 0.40625,
+          "delta_nll_answer_mean": 0.3397782313892931,
+          "secondary_overall_stratified_ci95": [
+            0.53271484375,
+            0.5815551757812499
+          ]
+        },
+        "anchor": {
+          "families": 1024,
+          "accuracy": 0.43896484375,
+          "unrestricted_accuracy": 0.43896484375,
+          "pair_both_correct": 0.2353515625,
+          "delta_nll_answer_mean": 0.6910916967392069,
+          "secondary_overall_stratified_ci95": [
+            0.41650390625,
+            0.4619140625
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "audit_execution": {
+    "git_commit": "7884105a630b0eb34803717c1bdb9dae3c248a88",
+    "executed_audit_source_sha256": {
+      "scripts/audit_recall_results.py": "7ac0fd766a247fb5f382086cc021cf096ba9ce9a2f2959dde8b46fb89c0c1c3f",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "numpy_version": "1.26.4",
+    "numpy_entry_sha256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  }
+}

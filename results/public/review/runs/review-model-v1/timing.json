@@ -1,0 +1,170 @@
+[
+  {
+    "model": "mamba2-130m",
+    "length": 128,
+    "profile": "official",
+    "raw_wall_seconds": [
+      0.05623386800289154,
+      0.05633443687111139,
+      0.054728410206735134,
+      0.05464188288897276,
+      0.044825950637459755,
+      0.046469627879559994,
+      0.04363573808223009,
+      0.043664272874593735,
+      0.04387248866260052,
+      0.05615624785423279
+    ],
+    "peak_allocated_bytes": 782833152,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it"
+  },
+  {
+    "model": "mamba2-130m",
+    "length": 128,
+    "profile": "fp64_cumsum",
+    "raw_wall_seconds": [
+      0.05451450124382973,
+      0.04445070959627628,
+      0.055105121806263924,
+      0.05609396751970053,
+      0.054200596176087856,
+      0.04751381929963827,
+      0.042984181083738804,
+      0.05532934237271547,
+      0.048325381241738796,
+      0.0435883067548275
+    ],
+    "peak_allocated_bytes": 782857728,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it",
+    "logits_patch_vs_official": {
+      "relative_l2": 5.100695261717192e-07,
+      "max_abs": 7.2479248046875e-05
+    }
+  },
+  {
+    "model": "mamba2-130m",
+    "length": 512,
+    "profile": "official",
+    "raw_wall_seconds": [
+      0.0450633792206645,
+      0.04389750398695469,
+      0.043681398034095764,
+      0.05629935394972563,
+      0.045040545985102654,
+      0.05533519480377436,
+      0.04527399968355894,
+      0.044084567576646805,
+      0.05730735883116722,
+      0.05629421677440405
+    ],
+    "peak_allocated_bytes": 804620288,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it"
+  },
+  {
+    "model": "mamba2-130m",
+    "length": 512,
+    "profile": "fp64_cumsum",
+    "raw_wall_seconds": [
+      0.05585902277380228,
+      0.04311022814363241,
+      0.054006283171474934,
+      0.04426583647727966,
+      0.058041200041770935,
+      0.04359723534435034,
+      0.0433221198618412,
+      0.04314290266484022,
+      0.04381962679326534,
+      0.03319627419114113
+    ],
+    "peak_allocated_bytes": 804669440,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it",
+    "logits_patch_vs_official": {
+      "relative_l2": 2.5587036134311347e-07,
+      "max_abs": 0.0001068115234375
+    }
+  },
+  {
+    "model": "mamba2-370m",
+    "length": 128,
+    "profile": "official",
+    "raw_wall_seconds": [
+      0.08919881656765938,
+      0.07857966609299183,
+      0.0883202301338315,
+      0.09930675942450762,
+      0.08984035719186068,
+      0.07978661358356476,
+      0.0757037540897727,
+      0.07630049251019955,
+      0.0883727204054594,
+      0.0783909447491169
+    ],
+    "peak_allocated_bytes": 1846772224,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it"
+  },
+  {
+    "model": "mamba2-370m",
+    "length": 128,
+    "profile": "fp64_cumsum",
+    "raw_wall_seconds": [
+      0.088482023216784,
+      0.0866985758766532,
+      0.0740270921960473,
+      0.08570235036313534,
+      0.07519970647990704,
+      0.08798831235617399,
+      0.07500015571713448,
+      0.08806273993104696,
+      0.07482482027262449,
+      0.08715130668133497
+    ],
+    "peak_allocated_bytes": 1846804992,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it",
+    "logits_patch_vs_official": {
+      "relative_l2": 1.4498598375212168e-06,
+      "max_abs": 7.2479248046875e-05
+    }
+  },
+  {
+    "model": "mamba2-370m",
+    "length": 512,
+    "profile": "official",
+    "raw_wall_seconds": [
+      0.08775551524013281,
+      0.08660352975130081,
+      0.07425818592309952,
+      0.0743193831294775,
+      0.08788356650620699,
+      0.0758063429966569,
+      0.07776307221502066,
+      0.0896928096190095,
+      0.07700451463460922,
+      0.07578587252646685
+    ],
+    "peak_allocated_bytes": 1872190464,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it"
+  },
+  {
+    "model": "mamba2-370m",
+    "length": 512,
+    "profile": "fp64_cumsum",
+    "raw_wall_seconds": [
+      0.08891948312520981,
+      0.08866957295686007,
+      0.08668603654950857,
+      0.08799749240279198,
+      0.08767481241375208,
+      0.11341676395386457,
+      0.10898446384817362,
+      0.09025345742702484,
+      0.0895122354850173,
+      0.08740506786853075
+    ],
+    "peak_allocated_bytes": 1872256000,
+    "scope": "Full stateless prefill, same weights/inputs, no CUDA graphs, default production autotuning; compile only in excluded warmup, outer audit wall retains it",
+    "logits_patch_vs_official": {
+      "relative_l2": 1.914944505188032e-07,
+      "max_abs": 6.103515625e-05
+    }
+  }
+]

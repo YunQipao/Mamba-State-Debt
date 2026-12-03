@@ -1,0 +1,148 @@
+{
+  "status": "QUALIFIED",
+  "facts": 4,
+  "context_tokens": [
+    128,
+    256
+  ],
+  "selection_data": "Validation Full only; no Test predictions read",
+  "config_file_sha256": "be3779c077ee0b7e463d907bba8582d5f750aa5d79619fe916e3a8bebea89052",
+  "validation_summary_sha256": {
+    "results/private/recall-validation-130-v2/summary.json": "7b57ab9e4348f6331829b668d1d989e19f39967396db3a4d0297a805dd4f3959",
+    "results/private/recall-validation-370-v2/summary.json": "42012da47d71526b801a0710748b34007bf3129bc9ad93a42d70f3f0584cd177"
+  },
+  "details": [
+    {
+      "facts": 4,
+      "context_tokens": 128,
+      "models": {
+        "mamba2-130m": {
+          "accuracy": 0.5625,
+          "accuracy_ci95": [
+            0.4921875,
+            0.62890625
+          ],
+          "gain_over_null_ci95": [
+            0.24599609375,
+            0.3828125
+          ],
+          "visible_value_guess": 0.25,
+          "qualified": true
+        },
+        "mamba2-370m": {
+          "accuracy": 0.65625,
+          "accuracy_ci95": [
+            0.578125,
+            0.7266601562499995
+          ],
+          "gain_over_null_ci95": [
+            0.33984375,
+            0.5
+          ],
+          "visible_value_guess": 0.25,
+          "qualified": true
+        }
+      },
+      "both_models_qualified": true
+    },
+    {
+      "facts": 4,
+      "context_tokens": 256,
+      "models": {
+        "mamba2-130m": {
+          "accuracy": 0.515625,
+          "accuracy_ci95": [
+            0.4453125,
+            0.5859375
+          ],
+          "gain_over_null_ci95": [
+            0.19140625,
+            0.34765625
+          ],
+          "visible_value_guess": 0.25,
+          "qualified": true
+        },
+        "mamba2-370m": {
+          "accuracy": 0.6328125,
+          "accuracy_ci95": [
+            0.5546875,
+            0.7109375
+          ],
+          "gain_over_null_ci95": [
+            0.3125,
+            0.4765625
+          ],
+          "visible_value_guess": 0.25,
+          "qualified": true
+        }
+      },
+      "both_models_qualified": true
+    },
+    {
+      "facts": 2,
+      "context_tokens": 128,
+      "models": {
+        "mamba2-130m": {
+          "accuracy": 0.7421875,
+          "accuracy_ci95": [
+            0.6875,
+            0.796875
+          ],
+          "gain_over_null_ci95": [
+            0.20703125,
+            0.33203125
+          ],
+          "visible_value_guess": 0.5,
+          "qualified": true
+        },
+        "mamba2-370m": {
+          "accuracy": 0.87109375,
+          "accuracy_ci95": [
+            0.82421875,
+            0.91796875
+          ],
+          "gain_over_null_ci95": [
+            0.34375,
+            0.4609375
+          ],
+          "visible_value_guess": 0.5,
+          "qualified": true
+        }
+      },
+      "both_models_qualified": true
+    },
+    {
+      "facts": 2,
+      "context_tokens": 256,
+      "models": {
+        "mamba2-130m": {
+          "accuracy": 0.7109375,
+          "accuracy_ci95": [
+            0.65234375,
+            0.765625
+          ],
+          "gain_over_null_ci95": [
+            0.1171875,
+            0.234375
+          ],
+          "visible_value_guess": 0.5,
+          "qualified": true
+        },
+        "mamba2-370m": {
+          "accuracy": 0.890625,
+          "accuracy_ci95": [
+            0.84375,
+            0.9296875
+          ],
+          "gain_over_null_ci95": [
+            0.3203125,
+            0.43359375
+          ],
+          "visible_value_guess": 0.5,
+          "qualified": true
+        }
+      },
+      "both_models_qualified": true
+    }
+  ]
+}

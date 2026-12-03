@@ -1,0 +1,228 @@
+{
+  "schema": 2,
+  "git_commit": "7429247131d28ad90e6e8ec413ac28f93ee4d7c2",
+  "critical_source_clean": true,
+  "git_dirty": false,
+  "critical_file_sha256": {
+    "configs/README.md": "e7bfaa0f4a680404cbce9941b2b0fe43578757a4698a83a5d2ae48ebea77d959",
+    "configs/benchmark.json": "a86bef15e12cd5e17edd18feaf5a6ac9c3f1dcdaff8b45dbddbed0d47c220395",
+    "configs/data_revisions.json": "8a6c83cac86d04d7c00d81628dd00906ad737c84b14b11f615049ac93dfd1bd7",
+    "configs/execution_window.json": "60e6cf545d4b51847f44eb25b6d8f26a581907d4948111ad421edc482b2055ed",
+    "configs/gate-narrow-optimized.json": "0529e625b02dd4e4cf4c029688a554b66aa86f5d078f16882534d136b2244cde",
+    "configs/gate-precision.json": "4a3df3414dd5e40772216e570b210ee3b1817f39f90c6be427c00e9031d0239b",
+    "configs/gate-stable.json": "734f061c7c92a6e401c630ae9070588605b77b12de96378460228339f952ae47",
+    "configs/gate.json": "67cfc6228269d6ad1014a2ebbb57ec48880ed9d0fcebe0dd73b3e883fa983c44",
+    "configs/matmamba.json": "bb607986c3f6f63d09c47e60c818851c4725646c71ea79b90ee2d93a7076c6f4",
+    "configs/model-review.json": "813b800a80db2d39d3a56c8d932d9dab84250b3178735eda1e1bd4ace4f1fbf6",
+    "configs/precision-review.json": "24fe707055f82ede4a884785a2adde938570af749e410a6a95856383d2da0cd2",
+    "configs/recall-review.json": "be3779c077ee0b7e463d907bba8582d5f750aa5d79619fe916e3a8bebea89052",
+    "configs/requirements-mamba2-tested.txt": "65e76d5c5391b90ba5753cd10262c42207237e8df13a8929284e9a7967b33868",
+    "docs/CODE_AUDIT.md": "2cd7bfe51a02aa1b3551465591b8e47418d07b7ee83c3ee17122b603668d2f97",
+    "docs/Mamba-LICENSE": "760939b000194d04548ede6a857bbe735d1695d8422ec85955c8e2bd7f4b95c5",
+    "docs/MatMamba-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "docs/PHASE3_ENTRY_CRITERIA.md": "b23a2657c42acf02bf3c82d16e2a29762091fb655dca6df42bde2c86d109f544",
+    "docs/ReplaySSM-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "docs/inherited/M1_ACCEPTANCE_VALIDATION.md": "39a17d1916e2233518bfd8666ba20671f93473ae8b74650663627fdbe9664d5b",
+    "docs/inherited/M1_INCREMENTAL_DECODE.md": "ec054e8269ad84bbda0635129041f9c3f3d03c5d2f57f71274a0d8b2230d1ed8",
+    "docs/inherited/test_elastic_mamba2_head_block_m1.py": "267e6b8f5721df3e17d8de1f2f00eb4219474af6392083c314739329b0a78d15",
+    "docs/inherited_m1_uncommitted.patch": "262f8729b6ecee958db0af11edfdd9dcf8db726b8ad76ee63e9e1f1e0487e36b",
+    "docs/legacy_inventory.json": "acd254ba509366f6003a6768d3d358f123ab766e41283e85812f1388f7a67c0b",
+    "docs/official_source_manifest.json": "f12d350adca109bed8ae072b5147cc69217fb8ce42fa6d9dea33c968522ed8ef",
+    "docs/precision_source_manifest.json": "9006e8f2c11421aebb370b4cd165db522b1cd30b23966b9feb690c3b5f93dfe9",
+    "docs/reuse_manifest.json": "8f0acbc7754357845811a4a404ab1a980f5b08807345629d956033921a2da513",
+    "docs/scan_precision.patch": "61b4918c606dc405e0247432ace63b2be7883043351f36dba72aabf458c073c7",
+    "scripts/audit_provenance.py": "23afe156fef641ba53f15177a26b71177c8919148fe27765697b0f8579321047",
+    "scripts/audit_public.py": "7201ab37cf9244dd7e789147d9748c1c9661e44e840bbffe2494319b2b4da451",
+    "scripts/download_assets.py": "5f373d60ebe6ae2d1b93c0bfd6bb434bc6966659aecda3c123afe92423018bf1",
+    "scripts/export_results.py": "e759ad9aefb783efee84d92014dbd5f0097bb4b126bb3d0f4625e301d65b366e",
+    "scripts/finalize_splits.py": "d9f993c5c952c0c3e0049e054f60618057a772d038ae6f5b1a63d94b290822fc",
+    "scripts/monitor_gpu.py": "afeb492e35243cb648207062f32e8f8cf9ded175507206109fabb7d3d878b761",
+    "scripts/prepare_data.py": "229a4eb59607424bb0d1fe3bf9a358b538947baba47134a889086c5597711a1e",
+    "scripts/prepare_recall_review.py": "1f3a5ebe3cd270fca01a0437944f31b26c282d90389eb5a5b663ea1402ba07ec",
+    "scripts/review_historical_provenance.py": "ad06ddc50a9eddc879866555728495a0a98ec3546996bf36e1d052af65221712",
+    "scripts/select_recall_review.py": "25cd4c4611c4e1ceb49bc584aca6b628b3db15c0268308f6079e81fcd54fe9ab",
+    "scripts/summarize_results.py": "3b235ef4f2c550bcb21da69c261f7d3f0d09fbdb629e9688b2d9d70ab5e92950",
+    "scripts/validate_results.py": "faba147005226758d2457f6daaf8c4b2275ebf5f9d86c19579da3a0f8e7553e4",
+    "scripts/verify_review_run.py": "1182a863fb0e5687ffc0f42159917b4fbad64f67c7451ea5f6b8dc513adc3b37",
+    "src/README.md": "682c8617c37cfd182275ed7a7f5094c64d3a84de2ef31256e3687f029a21c55b",
+    "src/allocation.py": "3c21f7b5f243f999907eec69c394a210988048f07a937664480d2db7bd5ec83c",
+    "src/benchmark.py": "9c6f16d35e81c0eec72417706aa01f3c5884d39bf8cf7638347d828b904434fb",
+    "src/elastic_mamba2_head_block.py": "8616c19f8754f08d7fde74d7e7e3ec8c18f77ea4e37ec2a910dabc4945716578",
+    "src/known_state_mechanisms.py": "2e3ffc7cd82431c9dd6cd6f908391bcf158914ac9ca720f90e9a86cbfacb3133",
+    "src/mamba2_permutation_utils.py": "52d7634db80e06add1d6591b59a10a7ccbdb75ba644faa190ecb890b4434ef75",
+    "src/matmamba_eval.py": "7d4e81e8044e4786e43d716e0d2add047c239dbe3ee9f5021835cf0b3d889b55",
+    "src/recall_review.py": "8dcf16a811d5f57486fe68a3bd17d8cee17815ca71a371c7aff11a25dd5b2a28",
+    "src/recall_statistics.py": "6944b5605d6b0eaad8a6e962df958da7ed0f001769476943fb1efab7544f1d8a",
+    "src/replay_config.py": "d2096dea13ca76a3896777aa75c66091e19a4dd3a1cedb3ee372e0d3a063c690",
+    "src/replay_output_port.py": "4a6ad1a9d162e683a6789176fe170483e5ef18b66ba3ee787702c28a0c64ac63",
+    "src/replay_support.py": "ecc4c885d19dde79ec6dbe5872ddd18cdd888fb121eced36c1b2d2c0884f7032",
+    "src/review_provenance.py": "3c67e30fb486aea7b16334dd3fcd9253db85425ba575a863779f9dfed84dffc5",
+    "src/runtime.py": "1d7dab726a5e588f1a54779c3df1c72e625f4fd8237826e5a501d76256fc8850",
+    "src/scan_precision.py": "0b9ba7c476538508f1b4d63268d1b6826a7a36b4f02732af55028858cb3af59d",
+    "src/ssd_precision_cuda.py": "909ae12d64cc4e23a0da8fd2d68a6ef7bbf325393f0cea669fd600f0ddc1a15e",
+    "tests/cuda_gate.py": "406ba3e924564ff30d3614c10ce28011c5a4532bbb395e6639579f49f3cce549",
+    "tests/full_competence.py": "0b0e3de0c21b7665b267b2434524ed6aeaab02540a141720c2a1efd21cd976be",
+    "tests/known_mechanisms.py": "0c4e72a85102a636e37f048828471380e3389c29f78de185a57855f35f0d9b41",
+    "tests/matmamba_cache_gate.py": "73c3290117692534a436043567a9559064cbcf723f1bdbb3e53a0c7d7001f9b2",
+    "tests/metrics_data.py": "172c7af367d012052a1de01c4bd429d96c6987072ae52835cb53ea871a77c3d2",
+    "tests/model_gate.py": "f791524f754e5e6bb91317b3b8420da2c99681623f967c4b15b0298a56b4b60f",
+    "tests/model_precision_review.py": "8df6702374c0c98579b185f0c070acce959d81b6aafc58b5ba0a13656a3f1970",
+    "tests/native_roundoff_diagnostic.py": "f501c57bb011a739298225d7d3aed64768672aed70157f79aed83a0e9d5533f1",
+    "tests/precision_review.py": "2e08eacb51a78b557540bb72f2f975f5a2af1aed5b3261544b26c1e868d9bd1d",
+    "tests/provenance_gate.py": "dee78851e21419aac5c630280b6c3faafee9da05d048d119816ee7a8f5cb47cb",
+    "tests/recall_data_review.py": "6e307e7c41ebe8894122e79184a865cf2793124bbe59fec6650b3a54b880575b",
+    "tests/reference_gate.py": "508317079433d8ef2b19c7fc10b7459b6f008c67cb16b7cd5c45b86f5108c1c9",
+    "tests/replay_benchmark.py": "c30285d0c0cc2445991769adf3286c28fbbfa5bb67ce36013300207de0070415",
+    "tests/replay_gate.py": "e4ddde6729bf60590eb48c7a275733d75787422787bef83f989d1aac83eaa918",
+    "tests/static_model_gate.py": "386e076063ada31b3cfe19abd036a50191d04ee01bf00ac62afdd70b442e3fb5"
+  },
+  "config": {
+    "scope": "native CUDA numerical audit only, no State Debt schedule",
+    "seed": 271828,
+    "chunk_size": 256,
+    "forward_fp32": {
+      "atol": 0.0002,
+      "rtol": 0.0002,
+      "relative_l2": 2e-05
+    },
+    "forward_bf16": {
+      "atol": 0.05,
+      "rtol": 0.02,
+      "relative_l2": 0.02
+    },
+    "gradient_fp32": {
+      "atol": 0.0002,
+      "rtol": 0.001,
+      "relative_l2": 0.0002
+    },
+    "gradient_threshold_note": "New pre-run gate: 200ppm norm error and elementwise tolerance; larger than forward for accumulated backward reductions. No threshold changes after observation.",
+    "lengths": [
+      1,
+      3,
+      17,
+      255,
+      256,
+      257,
+      513
+    ],
+    "gradient_lengths": [
+      17,
+      257
+    ],
+    "gradient_regimes": [
+      "mild",
+      "stiff"
+    ],
+    "profiles": [
+      "official",
+      "fp64_cumsum",
+      "rounded_prefix_negative"
+    ],
+    "budget_gpu_hours": 3,
+    "operator_autotuning": "one official candidate per kernel, smallest tile product; audit only. Production model gates keep default autotuning.",
+    "config": "configs/precision-review.json",
+    "output": "results/private/review-gradient-v2",
+    "mode": "gradient"
+  },
+  "config_sha256": "5aaf3dcaee53d6cd48deb7f83b1a42d524bf04f39ff7b026fa65a9c67ab123e0",
+  "artifact_sha256": {
+    "configs/precision-review.json": {
+      "sha256": "24fe707055f82ede4a884785a2adde938570af749e410a6a95856383d2da0cd2",
+      "bytes": 1003
+    }
+  },
+  "distribution_versions": {
+    "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+    "mamba-ssm": "2.3.2.post1",
+    "causal-conv1d": "1.6.0",
+    "triton": "3.3.1",
+    "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+    "transformers": "4.57.3",
+    "datasets": "4.4.1",
+    "numpy": "1.26.4",
+    "einops": "0.8.1",
+    "huggingface-hub": "0.36.0"
+  },
+  "executing_modules": {
+    "torch": {
+      "file_name": "__init__.py",
+      "sha256": "7b96ecdde5debf92152ca008f3981d97bfe5bd5ae08160c96c81bf771c64d172",
+      "loaded_version": "2.7.0a0+7c8ec84dab.nv25.03"
+    },
+    "triton": {
+      "file_name": "__init__.py",
+      "sha256": "dd2410cadfa8cb04016107ee6dab2cdcdba3d3ca3c46a3ea9a58ba20f62d870c",
+      "loaded_version": "3.3.1"
+    },
+    "causal_conv1d_cuda": {
+      "file_name": "causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "544f0c66dd6dabde1760e1851f862ce4a04ad5d60c5313f16ff961cd57fdb3da",
+      "loaded_version": null
+    },
+    "causal_conv1d.causal_conv1d_interface": {
+      "file_name": "causal_conv1d_interface.py",
+      "sha256": "221f41aa963a8f84683d9c6b2b4bf448692feb963fefcd778fa1b4ed2688c859",
+      "loaded_version": null
+    },
+    "mamba_ssm.modules.mamba2": {
+      "file_name": "mamba2.py",
+      "sha256": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+      "loaded_version": null
+    },
+    "mamba_ssm.ops.triton.ssd_combined": {
+      "file_name": "ssd_combined.py",
+      "sha256": "39c19c1e4c8e36982847079bc12b4f07ed3af03ac68f6a6653200ef80df5515d",
+      "loaded_version": null
+    },
+    "mamba_ssm.ops.triton.ssd_chunk_state": {
+      "file_name": "ssd_chunk_state.py",
+      "sha256": "6d82771b2f62a7bf84c381c8ef8e4b579a95e0352021d117507a1072e4d71dcd",
+      "loaded_version": null
+    },
+    "mamba_ssm.ops.triton.ssd_chunk_scan": {
+      "file_name": "ssd_chunk_scan.py",
+      "sha256": "055b5ce4cb0f30c84c3e031d775f218227fa0b793359254a2465777097b224f9",
+      "loaded_version": null
+    },
+    "mamba_ssm.ops.triton.ssd_state_passing": {
+      "file_name": "ssd_state_passing.py",
+      "sha256": "ae1fab6c680cb5312ef746862a2cf8e74157033c80878490cc64fa1f24f88b70",
+      "loaded_version": null
+    },
+    "mamba_ssm.ops.triton.layernorm_gated": {
+      "file_name": "layernorm_gated.py",
+      "sha256": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f",
+      "loaded_version": null
+    }
+  },
+  "active_combined_forward_bindings": {
+    "_chunk_cumsum_fwd": {
+      "module": "mamba_ssm.ops.triton.ssd_chunk_state",
+      "name": "_chunk_cumsum_fwd"
+    },
+    "_chunk_state_fwd": {
+      "module": "mamba_ssm.ops.triton.ssd_chunk_state",
+      "name": "_chunk_state_fwd"
+    },
+    "_chunk_scan_fwd": {
+      "module": "mamba_ssm.ops.triton.ssd_chunk_scan",
+      "name": "_chunk_scan_fwd"
+    }
+  },
+  "cuda_metadata_queried": true,
+  "torch_loaded_version": "2.7.0a0+7c8ec84dab.nv25.03",
+  "triton_loaded_version": "3.3.1",
+  "cuda_runtime": "12.8",
+  "cuda_device": "NVIDIA A100-SXM4-40GB",
+  "triton_f32_default": "ieee",
+  "precision_profile": "official_fp32_cumsum",
+  "command": [
+    "tests/precision_review.py",
+    "--mode",
+    "gradient",
+    "--output",
+    "results/private/review-gradient-v2"
+  ],
+  "unix_time": 1796283810.1574411,
+  "scope": "Actual current Git and executing files, including scripts/configs/vendor binary. Historical records are not rewritten."
+}

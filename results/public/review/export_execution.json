@@ -1,0 +1,10 @@
+{
+  "git_commit": "62fd816deb2476fc2e8f62bc4876480e2a465bb6",
+  "executed_audit_source_sha256": {
+    "scripts/export_review_evidence.py": "c99ca52ed7f457e46d3a82bd3e7532ea54d95a1f69e4c31b7cd1d0a347b7a6f1",
+    "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+  },
+  "python_version": "3.9.6 (default, Apr 17 2026, 18:15:52) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "private_literal_rules": 3,
+  "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+}

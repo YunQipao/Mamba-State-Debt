@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "directory": "results/private/review-forward-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/review-gradient-v3",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/review-model-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": [
+        {
+          "kind": "ORIGINAL_PROFILE_LABEL_MISMATCH",
+          "raw_field": "official_fp32_cumsum",
+          "effective_verified_from_original_bindings": "fp64_cumsum",
+          "handling": "Original retained; source/input/library/seal verified, not a claim that the original label was correct."
+        }
+      ]
+    },
+    {
+      "directory": "results/private/recall-generation-validation-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-data-validation-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-validation-130-v2",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-validation-370-v2",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-generation-test-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-data-test-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/calibration-review-130-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/calibration-review-370-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/calibration-historical16-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-test-130-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/private/recall-test-370-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    }
+  ],
+  "audit_execution": {
+    "git_commit": "7884105a630b0eb34803717c1bdb9dae3c248a88",
+    "executed_audit_source_sha256": {
+      "scripts/verify_review_run.py": "bddbc1512515beb98c8fe756a7be1593f8c33494dc34bc45de62b9d218720551",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  }
+}

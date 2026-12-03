@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "cases": 1,
+  "passed": 1,
+  "native_gradient_qualified_for_fresh_calibration": true,
+  "fresh_calibration_performed": false,
+  "wall_seconds": 17.58453097846359,
+  "note": "Native production backward, real activation/adjoint, independent complete FP64 mixer. Wrong input-gradient permutation must fail. No state recovery experiment."
+}

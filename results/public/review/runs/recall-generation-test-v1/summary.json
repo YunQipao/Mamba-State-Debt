@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "output_files": {
+    "assets/recall_review_v1/test.jsonl": "bb26c23c2fd37e1aafc99b0709915349893e66c62eb3c0992080c3e6af3c60e0",
+    "assets/recall_review_v1/test-manifest.json": "906241d71a5ffdb13c56dab86b0039566a4e1621daf2d9d67a23cb4bc5b17644"
+  },
+  "scope": "CPU-only deterministic dataset creation; no model evaluation"
+}

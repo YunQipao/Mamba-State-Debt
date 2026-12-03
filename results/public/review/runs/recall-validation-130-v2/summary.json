@@ -1,0 +1,133 @@
+{
+  "mode": "validation",
+  "model": "mamba2-130m",
+  "results": {
+    "full/facts2/context128": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.7421875,
+      "accuracy_ci95_family_bootstrap": [
+        0.6875,
+        0.796875
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.5703125,
+      "unrestricted_next_token_accuracy": 0.7421875,
+      "answer_nll_full_vocabulary": 0.9251985163427889,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.5,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.5,
+      "wrong_label_control_accuracy": 0.109375,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.47265625,
+      "paired_gain_over_null_ci95": [
+        0.20703125,
+        0.33203125
+      ]
+    },
+    "full/facts2/context256": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.7109375,
+      "accuracy_ci95_family_bootstrap": [
+        0.65234375,
+        0.765625
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.5078125,
+      "unrestricted_next_token_accuracy": 0.7109375,
+      "answer_nll_full_vocabulary": 0.9581838670419529,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.5,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.5,
+      "wrong_label_control_accuracy": 0.1015625,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.53515625,
+      "paired_gain_over_null_ci95": [
+        0.1171875,
+        0.234375
+      ]
+    },
+    "full/facts4/context128": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.5625,
+      "accuracy_ci95_family_bootstrap": [
+        0.4921875,
+        0.62890625
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.3828125,
+      "unrestricted_next_token_accuracy": 0.5625,
+      "answer_nll_full_vocabulary": 1.32351139804814,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.11328125,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.25,
+      "paired_gain_over_null_ci95": [
+        0.24599609375,
+        0.3828125
+      ]
+    },
+    "full/facts4/context256": {
+      "families": 128,
+      "rows": 256,
+      "four_label_accuracy": 0.515625,
+      "accuracy_ci95_family_bootstrap": [
+        0.4453125,
+        0.5859375
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.3515625,
+      "unrestricted_next_token_accuracy": 0.515625,
+      "answer_nll_full_vocabulary": 1.3553139867144637,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.15625,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.24609375,
+      "paired_gain_over_null_ci95": [
+        0.19140625,
+        0.34765625
+      ]
+    }
+  },
+  "wall_seconds_this_attempt": 82.55244355928153,
+  "resources": {
+    "full": {
+      "wall_seconds_this_attempt": 81.76353995222598,
+      "peak_allocated_bytes": 802388992,
+      "examples_total": 1024,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    }
+  },
+  "raw_rows": 1024,
+  "strategies": [
+    "full"
+  ],
+  "test_selection_hash": null,
+  "no_dynamic_width_or_state_recovery": true
+}

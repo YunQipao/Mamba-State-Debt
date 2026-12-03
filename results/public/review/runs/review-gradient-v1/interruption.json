@@ -1,0 +1,5 @@
+{
+  "status": "RESOURCE_CONTENTION_INTERRUPTED",
+  "reason": "A second GPU process appeared with substantial memory use. Only own numerical audit and compiler descendants stopped; do not use incomplete gradient evidence or timings as passed.",
+  "unix_time": 1796283312.889428
+}

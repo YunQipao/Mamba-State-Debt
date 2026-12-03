@@ -1,0 +1,409 @@
+{
+  "mode": "test",
+  "model": "mamba2-130m",
+  "results": {
+    "anchor/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.33984375,
+      "accuracy_ci95_family_bootstrap": [
+        0.310546875,
+        0.3681640625
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.263671875,
+        -0.189453125
+      ],
+      "pair_both_correct": 0.119140625,
+      "unrestricted_next_token_accuracy": 0.33984375,
+      "answer_nll_full_vocabulary": 1.7566381516115848,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.1982421875,
+      "kl_four_label_full_to_candidate": 0.07803804922859559,
+      "top1_four_label_agreement": 0.43359375
+    },
+    "anchor/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.3544921875,
+      "accuracy_ci95_family_bootstrap": [
+        0.3241943359375,
+        0.384765625
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.203125,
+        -0.1337890625
+      ],
+      "pair_both_correct": 0.1484375,
+      "unrestricted_next_token_accuracy": 0.349609375,
+      "answer_nll_full_vocabulary": 1.800526777900401,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2119140625,
+      "kl_four_label_full_to_candidate": 0.08436574646873993,
+      "top1_four_label_agreement": 0.505859375
+    },
+    "full/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.5654296875,
+      "accuracy_ci95_family_bootstrap": [
+        0.53125,
+        0.6005859375
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.404296875,
+      "unrestricted_next_token_accuracy": 0.5654296875,
+      "answer_nll_full_vocabulary": 1.3444049319339426,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.158203125,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.240234375,
+      "paired_gain_over_null_ci95": [
+        0.2919677734375,
+        0.36135253906249987
+      ]
+    },
+    "full/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.5234375,
+      "accuracy_ci95_family_bootstrap": [
+        0.48828125,
+        0.5576171875
+      ],
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_both_correct": 0.34375,
+      "unrestricted_next_token_accuracy": 0.5234375,
+      "answer_nll_full_vocabulary": 1.3414204755516717,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.1630859375,
+      "kl_four_label_full_to_candidate": 0.0,
+      "top1_four_label_agreement": 1.0,
+      "unanswerable_query_accuracy": 0.2578125,
+      "paired_gain_over_null_ci95": [
+        0.2304443359375,
+        0.29982910156249987
+      ]
+    },
+    "gradient/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.369140625,
+      "accuracy_ci95_family_bootstrap": [
+        0.3349609375,
+        0.39846191406249987
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.232421875,
+        -0.16015625
+      ],
+      "pair_both_correct": 0.16015625,
+      "unrestricted_next_token_accuracy": 0.369140625,
+      "answer_nll_full_vocabulary": 1.6129046101624736,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2080078125,
+      "kl_four_label_full_to_candidate": 0.07043482080370632,
+      "top1_four_label_agreement": 0.4599609375
+    },
+    "gradient/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.375,
+      "accuracy_ci95_family_bootstrap": [
+        0.3407958984375,
+        0.40725097656249987
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.18359375,
+        -0.11328125
+      ],
+      "pair_both_correct": 0.205078125,
+      "unrestricted_next_token_accuracy": 0.375,
+      "answer_nll_full_vocabulary": 1.630453183708012,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2060546875,
+      "kl_four_label_full_to_candidate": 0.06866716842756337,
+      "top1_four_label_agreement": 0.53125
+    },
+    "random-0/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.2529296875,
+      "accuracy_ci95_family_bootstrap": [
+        0.2314453125,
+        0.27443847656249987
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.3505859375,
+        -0.2734375
+      ],
+      "pair_both_correct": 0.005859375,
+      "unrestricted_next_token_accuracy": 0.1640625,
+      "answer_nll_full_vocabulary": 7.423681474190472,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2470703125,
+      "kl_four_label_full_to_candidate": 0.58266712052786,
+      "top1_four_label_agreement": 0.359375
+    },
+    "random-0/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.2685546875,
+      "accuracy_ci95_family_bootstrap": [
+        0.244140625,
+        0.2919921875
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.29296875,
+        -0.21774902343750013
+      ],
+      "pair_both_correct": 0.025390625,
+      "unrestricted_next_token_accuracy": 0.18359375,
+      "answer_nll_full_vocabulary": 7.360320991774741,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2412109375,
+      "kl_four_label_full_to_candidate": 0.5615336129035351,
+      "top1_four_label_agreement": 0.4326171875
+    },
+    "random-1/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.4169921875,
+      "accuracy_ci95_family_bootstrap": [
+        0.38671875,
+        0.4482421875
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.1865234375,
+        -0.11032714843750013
+      ],
+      "pair_both_correct": 0.19140625,
+      "unrestricted_next_token_accuracy": 0.4140625,
+      "answer_nll_full_vocabulary": 1.7117879708551813,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2021484375,
+      "kl_four_label_full_to_candidate": 0.08788741705820935,
+      "top1_four_label_agreement": 0.48046875
+    },
+    "random-1/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.4208984375,
+      "accuracy_ci95_family_bootstrap": [
+        0.390625,
+        0.4521484375
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.1357421875,
+        -0.0673828125
+      ],
+      "pair_both_correct": 0.19921875,
+      "unrestricted_next_token_accuracy": 0.4169921875,
+      "answer_nll_full_vocabulary": 1.7565427238234672,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.201171875,
+      "kl_four_label_full_to_candidate": 0.08941779363918914,
+      "top1_four_label_agreement": 0.533203125
+    },
+    "random-2/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.3544921875,
+      "accuracy_ci95_family_bootstrap": [
+        0.32421875,
+        0.3837890625
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.2500244140625,
+        -0.173828125
+      ],
+      "pair_both_correct": 0.138671875,
+      "unrestricted_next_token_accuracy": 0.3232421875,
+      "answer_nll_full_vocabulary": 1.7180833326730984,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.212890625,
+      "kl_four_label_full_to_candidate": 0.2670888860554096,
+      "top1_four_label_agreement": 0.4384765625
+    },
+    "random-2/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.359375,
+      "accuracy_ci95_family_bootstrap": [
+        0.326171875,
+        0.3916015625
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.201171875,
+        -0.126953125
+      ],
+      "pair_both_correct": 0.193359375,
+      "unrestricted_next_token_accuracy": 0.3232421875,
+      "answer_nll_full_vocabulary": 1.7664882799408441,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.2158203125,
+      "kl_four_label_full_to_candidate": 0.2500935548580391,
+      "top1_four_label_agreement": 0.4619140625
+    },
+    "static_prefix/facts4/context128": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.3955078125,
+      "accuracy_ci95_family_bootstrap": [
+        0.3662109375,
+        0.4267578125
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.203125,
+        -0.1376953125
+      ],
+      "pair_both_correct": 0.15234375,
+      "unrestricted_next_token_accuracy": 0.390625,
+      "answer_nll_full_vocabulary": 1.5954956277385315,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.1953125,
+      "kl_four_label_full_to_candidate": 0.14952668379054246,
+      "top1_four_label_agreement": 0.5537109375
+    },
+    "static_prefix/facts4/context256": {
+      "families": 512,
+      "rows": 1024,
+      "four_label_accuracy": 0.3857421875,
+      "accuracy_ci95_family_bootstrap": [
+        0.357421875,
+        0.4150390625
+      ],
+      "paired_delta_accuracy_ci95": [
+        -0.1689453125,
+        -0.1064453125
+      ],
+      "pair_both_correct": 0.15234375,
+      "unrestricted_next_token_accuracy": 0.3818359375,
+      "answer_nll_full_vocabulary": 1.6151628811194845,
+      "continuation_nll_window": 1,
+      "visible_value_guess": 0.25,
+      "uniform_four_label_chance": 0.25,
+      "last_value_heuristic_accuracy": 0.25,
+      "wrong_label_control_accuracy": 0.1865234375,
+      "kl_four_label_full_to_candidate": 0.16654532746743217,
+      "top1_four_label_agreement": 0.611328125
+    }
+  },
+  "wall_seconds_this_attempt": 784.2546975603327,
+  "resources": {
+    "full": {
+      "wall_seconds_this_attempt": 158.77739284094423,
+      "peak_allocated_bytes": 802421760,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2016,
+      "reused_rows": 32,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    },
+    "static_prefix": {
+      "wall_seconds_this_attempt": 105.04945306200534,
+      "peak_allocated_bytes": 800860160,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2048,
+      "reused_rows": 0,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    },
+    "random-0": {
+      "wall_seconds_this_attempt": 100.64554647728801,
+      "peak_allocated_bytes": 546032128,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2048,
+      "reused_rows": 0,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    },
+    "random-1": {
+      "wall_seconds_this_attempt": 102.14674608595669,
+      "peak_allocated_bytes": 546032128,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2048,
+      "reused_rows": 0,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    },
+    "random-2": {
+      "wall_seconds_this_attempt": 100.70728886127472,
+      "peak_allocated_bytes": 546032128,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2048,
+      "reused_rows": 0,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    },
+    "gradient": {
+      "wall_seconds_this_attempt": 100.32072924077511,
+      "peak_allocated_bytes": 546032128,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2048,
+      "reused_rows": 0,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    },
+    "anchor": {
+      "wall_seconds_this_attempt": 99.0600549960509,
+      "peak_allocated_bytes": 801639424,
+      "examples_total": 2048,
+      "evaluated_this_attempt": 2048,
+      "reused_rows": 0,
+      "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+    }
+  },
+  "raw_rows": 14336,
+  "strategies": [
+    "full",
+    "static_prefix",
+    "random-0",
+    "random-1",
+    "random-2",
+    "gradient",
+    "anchor"
+  ],
+  "test_selection_hash": "26367be8c455f33522121f04253296cc04e4b3deb4f444e43f7183dc89520f62",
+  "no_dynamic_width_or_state_recovery": true
+}

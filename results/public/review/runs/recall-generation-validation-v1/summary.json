@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "output_files": {
+    "assets/recall_review_v1/calibration.jsonl": "f875efe5dc39c45b0e847fc8db85a7fa97ace1322a580f9075e7a57b1a019c14",
+    "assets/recall_review_v1/calibration-manifest.json": "87ea7e72e62772357fd383f210b22b6d5306ec96b8e33f13cba9185a38489826",
+    "assets/recall_review_v1/validation.jsonl": "bde772f77c097487839eb46d5a5030050d9b8be520047eaf188cb9780bab743d",
+    "assets/recall_review_v1/validation-manifest.json": "379465bf4b33750e136b360fff44ac0887b71d00108ab217a6bdd6a7757e5714"
+  },
+  "scope": "CPU-only deterministic dataset creation; no model evaluation"
+}
