@@ -48,13 +48,15 @@ def candidate(base,strategy,cfg,cal):
  return m
 
 def evaluate(m,row,null=False):
- tokens=row['null_tokens'] if null else row['tokens'];ids=torch.tensor(tokens,device='cuda')[None];y=m(ids,num_last_tokens=1).logits[0,-1].float();small=y[row['label_ids']];lp=y.log_softmax(-1);restricted=small.log_softmax(-1);target=row['target_index'];prediction=int(small.argmax());return {'prediction_index':prediction,'correct':int(prediction==target),'unrestricted_correct':int(int(y.argmax())==row['label_ids'][target]),'answer_nll':float(-lp[row['label_ids'][target]]),'four_label_logprobs':restricted.tolist(),'wrong_label_correct':int(prediction==(target+1)%4),'last_value_correct':int(row['last_value_index']==target),'input_tokens':len(tokens)}
+ tokens=row['null_tokens'] if null else row['tokens'];ids=torch.tensor(tokens,device='cuda')[None];y=m(ids,num_last_tokens=1).logits[0,-1].float();small=y[row['label_ids']];lp=y.log_softmax(-1);restricted=small.double().log_softmax(-1);target=row['target_index'];prediction=int(small.argmax());return {'prediction_index':prediction,'correct':int(prediction==target),'unrestricted_correct':int(int(y.argmax())==row['label_ids'][target]),'answer_nll':float(-lp[row['label_ids'][target]]),'four_label_logprobs':restricted.tolist(),'wrong_label_correct':int(prediction==(target+1)%4),'last_value_correct':int(row['last_value_index']==target),'input_tokens':len(tokens)}
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--config',default='configs/recall-review.json');p.add_argument('--mode',choices=['validation','test'],required=True);p.add_argument('--model',required=True);p.add_argument('--output',required=True);p.add_argument('--selection');p.add_argument('--strategies',nargs='+');a=p.parse_args();cfg=json.loads((ROOT/a.config).read_text());out=ROOT/a.output
  if out.exists():raise RuntimeError('Fresh output required; never overwrite existing results')
  out.mkdir(parents=True);rows,manifest=load(a.mode,cfg);torch.manual_seed(cfg['seed']);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.cuda.set_device(torch.device(cfg['device']).index or 0);torch.set_grad_enabled(False)
  if os.getenv('STATE_DEBT_SCAN_PRECISION')!=cfg['scan_precision_profile'] or os.getenv('TRITON_F32_DEFAULT')!='ieee':raise RuntimeError('Frozen precision environment mismatch')
+ from scan_precision import enable
+ enable()
  files=[a.config,cfg['data_root']+'/'+a.mode+'.jsonl',cfg['data_root']+'/'+a.mode+'-manifest.json',cfg['calibration_orders'][a.model]]
  if a.mode=='test':
   if not a.selection:raise ValueError('Test requires frozen validation-only selection')
