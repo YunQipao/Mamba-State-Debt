@@ -16,6 +16,9 @@ for name in a.directories:
   for file,h in record['critical_file_sha256'].items():
    blob=subprocess.check_output(['git','-C',str(ROOT),'show',head+':'+file]);assert hashlib.sha256(blob).hexdigest()==h,file
   for file,m in record['artifact_sha256'].items():
+   if file in record['critical_file_sha256']:
+    assert m['sha256']==record['critical_file_sha256'][file],file
+    continue # Reconstruct tracked config from the recorded commit, not a later checkout.
    if file not in cache:cache[file]=sha(ROOT/file)
    assert cache[file]==m['sha256'],file
   for name,m in record['executing_modules'].items():
