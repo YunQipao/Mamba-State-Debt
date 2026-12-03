@@ -27,6 +27,8 @@ for tier in [1,2,4,8]:
     except Exception as e: gate.update(status='fail',error=str(e),traceback=traceback.format_exc())
     gates.append(gate); print(a.model,tier,gate['status'],flush=True)
     if gate['status']!='pass': continue
+    del ids,expected,par,ys
+    torch.cuda.empty_cache()
     nllsum=0; ntokens=0; correct=0
     for sid,token_ids in inputs:
         ids=torch.tensor(token_ids,device='cuda')[None]

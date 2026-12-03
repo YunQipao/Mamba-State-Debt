@@ -10,7 +10,7 @@ import torch.nn.functional as F
 from einops import rearrange, repeat
 from causal_conv1d import causal_conv1d_fn, causal_conv1d_update
 from mamba_ssm.modules.mamba2 import Mamba2
-from mamba_ssm.ops.triton.layernorm_gated import rms_norm_ref
+from mamba_ssm.ops.triton.layernorm_gated import rms_norm_ref, rmsnorm_fn
 from mamba_ssm.ops.triton.ssd_combined import mamba_chunk_scan_combined
 from mamba_ssm.ops.triton.selective_state_update import selective_state_update
 from mamba2_permutation_utils import get_mamba2_layout, make_head_index
@@ -67,13 +67,15 @@ class ElasticMamba2HeadBlock(nn.Module):
         return vals['z'][...,f],vals['x'],vals['B'],vals['C'],vals['dt'][...,h],f
     def _bc(self,bc,h):
         # One B/C group per selected head preserves original group identity.
+        if self.ngroups==1:
+            return bc.reshape(*bc.shape[:-1],1,self.d_state)
         g=h//(self.nheads//self.ngroups)
         return bc.reshape(*bc.shape[:-1],self.ngroups,self.d_state).index_select(-2,g).contiguous()
     def _finish(self,y,z,f):
         y=y.to(z.dtype)
         if self.rmsnorm:
             if self.ngroups==1:
-                y=rms_norm_ref(y,self.norm.weight[f],None,z=z,eps=self.norm.eps,group_size=f.numel(),norm_before_gate=self.norm_before_gate,upcast=True)
+                y=rmsnorm_fn(y,self.norm.weight[f],None,z=z,eps=self.norm.eps,group_size=f.numel(),norm_before_gate=self.norm_before_gate)
             else:
                 # Normalize only within each original B/C group, never regroup
                 # non-contiguous selected heads by their new packed position.

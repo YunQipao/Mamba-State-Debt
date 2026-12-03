@@ -21,6 +21,7 @@ def timing(model,tokens,cfg):
         external_bytes=total-free-torch.cuda.memory_reserved()
         gpu_query=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],capture_output=True,text=True)
         process_count=sum(line.strip().isdigit() for line in gpu_query.stdout.splitlines())
+        if gpu_query.returncode!=0 or process_count==0: raise RuntimeError('Cannot establish GPU exclusivity; timing aborted')
         if process_count>1: raise RuntimeError('GPU contention: multiple GPU processes; timing aborted, quality rows retained')
         if process_count==0 and external_bytes>cfg.get('external_memory_limit_bytes',8*1024**3): raise RuntimeError('GPU contention or unaccounted memory; timing aborted')
         p=InferenceParams(max_seqlen=ids.shape[1]+len(decode),max_batch_size=1)
@@ -73,7 +74,7 @@ def main():
     test=load_rows('test')[:4 if a.smoke else cfg['wikitext_test_documents']]; task=load_rows('lambada')[:16 if a.smoke else cfg['lambada_test_examples']]; cal=load_rows('calibration')[:cfg['calibration_documents']]
     allhash=[{r['document_sha256'] for r in x} for x in [cal,load_rows('validation'),test]]; assert all(not(allhash[i]&allhash[j]) for i in range(3) for j in range(i))
     plans=[('full',None)] if a.smoke else [('full',None),('static_prefix',None)]+[('random',seed) for seed in cfg['mask_seeds']]+[('gradient',None),('anchor',None)]
-    rows=[]; orders=None; calibration_seconds=0
+    rows=[]; orders=None; calibration_seconds=0; overall_peak=0
     if (out/'raw.jsonl').exists():
         if not a.resume: raise RuntimeError('Existing raw results: use a fresh directory or --resume')
         rows=[json.loads(s) for s in (out/'raw.jsonl').read_text().splitlines()]
@@ -86,9 +87,9 @@ def main():
     for strategy,seed in plans:
         if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted; partial rows retained')
         if strategy in ['gradient','anchor'] and orders is None:
-            st=time.perf_counter(); samples=[torch.tensor(r['tokens']) for r in cal]
+            torch.cuda.reset_peak_memory_stats(); st=time.perf_counter(); samples=[torch.tensor(r['tokens']) for r in cal]
             orders=compute_grad_weight_head_orders(model,list(enumerate(l.mixer for l in model.backbone.layers)),samples,'cuda'); torch.cuda.synchronize(); calibration_seconds=time.perf_counter()-st
-            write_json(out/'calibration.json',{'seconds':calibration_seconds,'training_tokens':0,'gradient_calibration_tokens':sum(len(r['tokens'])-1 for r in cal),'document_ids':[r['id'] for r in cal],'orders':[x.tolist() for x in orders],'formula':'sum abs(weight * accumulated dNLL/dweight) per head on z/x/dt/conv/A/D/norm/out_proj; shared BC excluded; from legacy Phase13'})
+            write_json(out/'calibration.json',{'seconds':calibration_seconds,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'training_tokens':0,'gradient_calibration_tokens':sum(len(r['tokens'])-1 for r in cal),'document_ids':[r['id'] for r in cal],'orders':[x.tolist() for x in orders],'formula':'sum abs(weight * accumulated dNLL/dweight) per head on z/x/dt/conv/A/D/norm/out_proj; shared BC excluded; from legacy Phase13'})
         candidate=model
         counts=[]
         if strategy!='full':
@@ -101,6 +102,7 @@ def main():
                 order=orders[i] if strategy in ['gradient','anchor'] else (torch.randperm(h,generator=torch.Generator().manual_seed(seed*1000+i)) if strategy=='random' else torch.arange(h))
                 active=sorted(order[:k].tolist()); counts.append(k); l.mixer=ElasticMamba2HeadBlock(mix).eval(); l.mixer.set_active_head_indices(active)
             expected=sum(l.mixer.nheads-cfg['uniform_removed_heads'] for l in model.backbone.layers); assert sum(counts)==expected
+            del mix
         with torch.no_grad():
             for r in test:
                 if ('wikitext',r['id'],strategy,seed) in completed: continue
@@ -116,14 +118,17 @@ def main():
                 meta={'task':'lambada','id':r['id'],'strategy':strategy,'mask_seed':seed,'status':'ok'}
                 try: emit({**meta,**lambada(candidate,r)})
                 except Exception as e: emit({**meta,'status':'error','error':str(e),'traceback':traceback.format_exc()})
+            overall_peak=max(overall_peak,torch.cuda.max_memory_allocated())
             if not a.smoke and not (out/f'timing-{strategy}-{seed}.json').exists():
                 if candidate is not model: model.to('cpu')
                 torch.cuda.empty_cache()
-                write_json(out/f'timing-{strategy}-{seed}.json',timing(candidate,test[0]['tokens'],cfg))
+                timed=timing(candidate,test[0]['tokens'],cfg)
+                overall_peak=max(overall_peak,timed['peak_allocated_bytes'])
+                write_json(out/f'timing-{strategy}-{seed}.json',timed)
                 if candidate is not model: model.to('cuda')
         print(a.model,strategy,seed,len(rows),'rows',flush=True)
         if candidate is not model: del candidate
-    report=summary_ci(rows,cfg); write_json(out/'summary.json',{'mode':'smoke' if a.smoke else 'formal_subset','results':report,'wall_seconds':time.perf_counter()-begin,'calibration_seconds':calibration_seconds,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'errors':sum(r['status']!='ok' for r in rows),'gpu_hours_upper_bound':(time.perf_counter()-begin)/3600})
+    report=summary_ci(rows,cfg); write_json(out/'summary.json',{'mode':'smoke' if a.smoke else 'formal_subset','results':report,'wall_seconds':time.perf_counter()-begin,'calibration_seconds':calibration_seconds,'peak_allocated_bytes':max(overall_peak,torch.cuda.max_memory_allocated()),'peak_scope':'evaluation harness, reference model, calibration; per-method inference peaks in timing files','errors':sum(r['status']!='ok' for r in rows),'gpu_hours_upper_bound':(time.perf_counter()-begin)/3600})
     if a.smoke:
         full=[r for r in rows if r['task']=='wikitext' and r['status']=='ok']; la=[r for r in rows if r['task']=='lambada' and r['status']=='ok']; assert len(full)==len(test) and len(la)==len(task); assert np.mean([r['nll'] for r in full])<math.log(200); assert sum(r['correct'] for r in la)>0,'LAMBADA competence insufficient'
 if __name__=='__main__': main()
