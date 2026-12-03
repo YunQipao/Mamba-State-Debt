@@ -4,6 +4,7 @@ import torch
 ROOT=Path(__file__).resolve().parents[1]
 def digest(x): return hashlib.sha256(x).hexdigest()
 def provenance(config):
+    """Legacy schema1 for historical checks; primary future runs use review_provenance.capture with explicit consumed artifacts."""
     versions={}
     for x in ['torch','mamba_ssm','causal_conv1d','pytorch-triton','transformers','datasets','huggingface-hub']:
         try: versions[x]=md.version(x)
