@@ -1,0 +1,14 @@
+{
+  "config_sha256": "15f3f2576decdac2dfdc5e25d727f1f9d5073cccadd3c3a3de648ecb5b891d46",
+  "inputs": {
+    "wiki": "5ccf979e5a566a6b14d288c4f0e01e7a7f2b8f23713547f2f24abbcb13922fa8",
+    "recall": "dede2332509bd16de30757f093ec0695ccaf8380a096f41fade1acf2bd730f23"
+  },
+  "pilot_seals": {
+    "a0-v1": "681138e340a632089fe0dd4ad9ae5d2017850b7dcbf6c352c707f3f198910c10",
+    "h1-pilot-130-v1": "631f105367c6c501c923ede1bf476fe8a2cca167271744be2599800f8ff10ced",
+    "h2-pilot-130-v1": "d010e56e5ee55bc919e8695b44dc0b9c2761a2aad646ed64d8888c76bc12a64b",
+    "data-v1": "f15d2cc08acb037347626d98350d8a2cb47d835ed391c75a0c2eb5b724702bec"
+  },
+  "chronology": "Frozen after independent A0 and both pilots, before any confirmation predictions."
+}

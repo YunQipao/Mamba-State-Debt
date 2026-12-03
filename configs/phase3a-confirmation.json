@@ -1,0 +1,96 @@
+{
+  "seed": 372403,
+  "device": "cuda",
+  "dtype": "float32",
+  "precision_profile": "fp64_cumsum",
+  "chunk_size": 256,
+  "prefix": 512,
+  "windows": [
+    1,
+    8,
+    32,
+    128
+  ],
+  "gate_summary": "results/phase3a/a0-v1/summary.json",
+  "data_root": "results/phase3a/data-v1",
+  "model_calibration": {
+    "mamba2-130m": "results/private/calibration-review-130-v1/calibration.json",
+    "mamba2-370m": "results/private/calibration-review-370-v1/calibration.json"
+  },
+  "random_seed": 0,
+  "max_gpu_session_hours": 40,
+  "stages": {
+    "confirmation": [
+      {
+        "fraction": 0.83,
+        "gap": 32,
+        "scope": "all",
+        "strategies": [
+          "full",
+          "freeze",
+          "local_all"
+        ],
+        "verify_shadow": true,
+        "name": "wiki-primary",
+        "task": "wiki",
+        "count": 40,
+        "mask": "gradient"
+      },
+      {
+        "fraction": 0.83,
+        "gap": 32,
+        "scope": "all",
+        "strategies": [
+          "full",
+          "freeze",
+          "local_all"
+        ],
+        "verify_shadow": true,
+        "name": "recall-secondary",
+        "task": "recall",
+        "count": 96,
+        "mask": "gradient"
+      },
+      {
+        "fraction": 0.83,
+        "gap": 32,
+        "scope": "all",
+        "strategies": [
+          "full",
+          "freeze",
+          "local_all"
+        ],
+        "verify_shadow": true,
+        "name": "wiki-random-sensitivity",
+        "task": "wiki",
+        "count": 8,
+        "mask": "random"
+      },
+      {
+        "fraction": 0.83,
+        "gap": 32,
+        "scope": "all",
+        "strategies": [
+          "full",
+          "freeze",
+          "local_all"
+        ],
+        "verify_shadow": true,
+        "name": "wiki-anchor-sensitivity",
+        "task": "wiki",
+        "count": 8,
+        "mask": "anchor"
+      }
+    ]
+  },
+  "confirmation_lock": "configs/phase3a-confirmation-lock.json",
+  "primary": {
+    "metric": "delta_nll",
+    "window": 8,
+    "minimum_effect_nats_per_token": 0.02,
+    "resamples": 20000,
+    "seed": 832028,
+    "number_of_primary_tests": 4,
+    "family_level": 0.05
+  }
+}

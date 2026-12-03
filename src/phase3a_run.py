@@ -300,6 +300,8 @@ def main():
         lock = read_json(ROOT / cfg["confirmation_lock"])
         assert lock["config_sha256"] == sha(ROOT / args.config)
         assert lock["inputs"] == {task: sha(data / f"{task}-{split}.jsonl") for task in tasks}
+        for name, expected in lock["pilot_seals"].items():
+            assert expected == sha(data.parent / name / "seal.json"), name
     torch.manual_seed(cfg["seed"])
     torch.set_grad_enabled(False)
     torch.backends.cuda.matmul.allow_tf32 = False
