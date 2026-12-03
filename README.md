@@ -1,6 +1,6 @@
 # Mamba-State-Debt — Phase 2
 
-本阶段只建立基线和 benchmark，不实现 IDEAS.md 新方法，不执行 State Debt 核心假设实验。当前状态 **PARTIAL**：4,070条正式质量记录完成，原生门禁通过但使用已标注数值补丁，原始Git字段缺陷保留。完整基线、比较限制、失败与阶段状态见 BASELINES.md 和 `results/public/STAGE2_REPORT.md`；代码来源与修复见 docs/CODE_AUDIT.md。
+本阶段只建立基线和 benchmark，不实现 IDEAS.md 新方法，不执行 State Debt 核心假设实验。初次交付为 **PARTIAL**；本轮严格复核后的最新判定见 `results/public/review/phase3_entry_verdict.json` 及 `PHASE2_REVIEW_REPORT.md`。原4,070条正式质量记录保留；已补充28,672条独立记忆任务记录及数值/梯度/来源审计，旧Git字段缺陷仍保留。完整基线、比较限制、失败与阶段状态见 BASELINES.md 和 `results/public/STAGE2_REPORT.md`；代码来源与修复见 docs/CODE_AUDIT.md。
 
 ## 环境
 

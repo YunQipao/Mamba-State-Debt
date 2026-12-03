@@ -80,7 +80,7 @@ configs/benchmark.json事先固定：Mamba2-130M和370M；WikiText57篇×256预�
 
 正式结果、资源、置信区间与阶段判定见下方自动生成记录及 `results/public/STAGE2_REPORT.md`。
 
-## 第二阶段实际交付（最终）
+## 第二阶段初次交付（复核前历史记录）
 
 **状态：PARTIAL。** 原生CUDA验收通过；原生两规模两任务2,590条、MatMamba独立官方checkpoint推理1,480条，共4,070条质量结果，独立完整性/有限数值/配对审计通过。所有失败及中断保留。完整指标、30次计时分布、2,000次配对bootstrap区间与资源范围见 [阶段报告](results/public/STAGE2_REPORT.md)、`results/public/native_summary.csv` 与 `results/public/runs/`。
 
@@ -109,3 +109,16 @@ Random seed0/1/2均保留，130M PPL分别2969.108/57.424/70.241，370M为25.603
 原生正式wall1556.66秒、MatMamba789.52秒（含各自运行/JIT范围）；单GPU整个执行窗口保守上界及1668条NVML采样见resource_accounting.json，不把墙钟或采样峰值当精确GPU活跃时长/全阶段峰值。全部运行在50GPU小时试点预算内。
 
 第三阶段仅建议审核IDEAS.md既有H1–H5的预注册固定日程、同轨迹重放与跨层轨迹偏差区分、完整缓存/重放成本；本阶段未实现或执行。当前停止，等待审核，不public push，不进入第三阶段。
+
+## 严格复核与独立记忆基准（2026-12-03）
+
+本轮重新判定以 `results/public/review/PHASE2_REVIEW_REPORT.md` 与 `phase3_entry_verdict.json` 为准；前述PARTIAL保留为初次交付历史，不改写旧原始结果。
+
+- 补丁来源：锁定官方两文件，六函数AST白名单及helper/imports/完整derivation patch通过。原生CUDA独立FP64前向补丁10/10；生产长缓存16/16；算子梯度补丁4/4；真实完整mixer VJP5/5（包含历史层16）且错梯度索引拒绝。forward阈值未放宽；梯度负prefix未检出如实保留。新Wiki train8校准的完整排序和retained masks与历史完全一致。
+- 记忆基准：自建单查询自然语言关联召回，非官方MQAR模型/训练复现。Calibration32族、Validation512族、Test1024族，每族两个反事实变体；在Validation选定四事实128/256两个长度后冻结Test。两模型×七策略×2048变体，共28,672条质量记录。跨split实体、样本族与完整token交叠0；独立文本oracle和错误metadata负例通过。预训练污染及模板/基础词重用限制保留。
+- Test总体四标签准确率为Full130M54.44%、370M67.14%，分层族bootstrap95%CI分别[52.00%,56.74%]、[64.65%,69.53%]；两个长度均独立通过Full能力门槛。Static39.06%/63.87%，Gradient37.21%/55.71%，Anchor34.72%/43.90%；随机三mask全部报告。Anchor在此任务不优，不按Test改排序、难度或策略；不解释为新的State Debt发现。不受限next-token准确率另报，不能将四标签分数当自由生成分数。
+- 所有窄策略在各自模型内匹配head总预算；130M/370M保留比例91.67%/93.75%不同，不声称等裁剪比例规模泛化。主结果按长度保存，策略与Full按样本族配对；变体和mask seeds不冒充独立训练样本。
+- 新来源：prospective schema2绑定实际Git、关键源码/configs、实际库及conv二进制、全部消费数据、权重/tokenizer SHA、命令和seal。14项完整运行独立核验通过。旧28份HEAD/dirty不回填，29份只属源码归属；旧model-review环境profile误标保留，原始实际bindings证明补丁路径。CPU审计器来源独立记录。
+- 成本：召回七次尝试合计wall2,432.02s、资源等待4,114.07s；五次资源中断/启动失败全部保留。最后成功尝试的最大PyTorch allocated峰值130M802,421,760bytes、370M1,811,009,536bytes，非全阶段NVML峰值。其他任务出现只停止自身、等待同一GPU；无GPU加速或精确活跃计费主张。
+
+准入硬条件、条件性缺项及后续动态契约/训练/端到端性能验收见 `docs/PHASE3_ENTRY_CRITERIA.md`。本轮只完成第二阶段复核，未运行H1–H5、未实现State Debt新方法、未push；本机/服务器同步与最终安全状态以交付检查为准。
