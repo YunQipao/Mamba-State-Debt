@@ -79,7 +79,7 @@
     }
   ],
   "helper_and_imports_verified": true,
-  "actual_git_commit": "029b9367232ce9d17fe9c2ec5df61dd3c73d80a3",
-  "script_sha256": "683f54fedb5444f690270871fe626627b4976253cc32555c90768dbe70f826c5",
+  "actual_git_commit": "e24178334041817c33437b10d8ade1c591d2b9f3",
+  "script_sha256": "8f2c40c06c9d51c982ba86d9804be2ad6b523a8a5f0d43ac8c663b2b9d02422f",
   "scope": "AST equality after explicit minimal rewrites, complete generated-extract diff including helper/imports; not proof of arbitrary backward/packed/dtype paths. dt*A multiplication remains FP32; only its accumulation/subtraction is FP64."
 }
