@@ -1,5 +1,5 @@
 """Independent differentiable FP64 recurrence vs native Triton, forward and backward."""
-import argparse,json,math,os,time,traceback
+import argparse,json,math,os,time,traceback,subprocess
 from pathlib import Path
 import torch
 import torch.nn.functional as F
@@ -57,6 +57,8 @@ for t in lengths:
  for regime in (['mild','stiff'] if a.mode=='gradient' or t in [17,257,513] else ['stiff']):
   # Actual Mamba2-130M SSM dimensions; explicit grouped/batch case adds layout coverage.
   groups,batch=(4,2) if a.mode=='forward' and t==257 else (1,1)
+  query=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],capture_output=True,text=True)
+  if query.returncode or sum(line.strip().isdigit() for line in query.stdout.splitlines())!=1:raise RuntimeError('GPU contention; incomplete evidence preserved')
   base=inputs(t,regime,torch.float32,groups,batch);ref_inputs=[v.double().detach().requires_grad_(a.mode=='gradient') for v in base];ref_y,ref_s=reference(ref_inputs)
   if a.mode=='gradient':
    wy=torch.randn_like(ref_y)/math.sqrt(ref_y.numel());ws=torch.randn_like(ref_s)/math.sqrt(ref_s.numel());ref_grads=torch.autograd.grad((ref_y*wy).sum()+(ref_s*ws).sum(),ref_inputs)
