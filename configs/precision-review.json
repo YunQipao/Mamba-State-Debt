@@ -1,0 +1,14 @@
+{
+  "scope": "native CUDA numerical audit only, no State Debt schedule",
+  "seed": 271828,
+  "chunk_size": 256,
+  "forward_fp32": {"atol": 0.0002, "rtol": 0.0002, "relative_l2": 0.00002},
+  "forward_bf16": {"atol": 0.05, "rtol": 0.02, "relative_l2": 0.02},
+  "gradient_fp32": {"atol": 0.0002, "rtol": 0.001, "relative_l2": 0.0002},
+  "gradient_threshold_note": "New pre-run gate: 200ppm norm error and elementwise tolerance; larger than forward for accumulated backward reductions. No threshold changes after observation.",
+  "lengths": [1,3,17,255,256,257,513],
+  "gradient_lengths": [17,257],
+  "gradient_regimes": ["mild","stiff"],
+  "profiles": ["official","fp64_cumsum","rounded_prefix_negative"],
+  "budget_gpu_hours": 3
+}
