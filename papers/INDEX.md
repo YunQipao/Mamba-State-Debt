@@ -1,0 +1,28 @@
+# 论文及参考资料索引
+
+日期：2026-11-30。未能将论文 PDF 下载到容器（DNS 失败）。以下链接为原文入口，核验状态见上级 LITERATURE.md；下载后保存版本、日期、SHA256、许可，不改原始记录。
+
+- L01: [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)
+- L02: [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://proceedings.mlr.press/v235/dao24a.html)
+- L03: [Mamba-3: Improved Sequence Modeling using State Space Principles](https://arxiv.org/abs/2603.15569)
+- L04: [An Empirical Study of Mamba-based Language Models](https://arxiv.org/abs/2406.07887)
+- L05: [Elastic On-Device LLM Service](https://xumengwei.github.io/files/MobiCom25-ElastiLM.pdf)
+- L06: [MatMamba: A Matryoshka State Space Model](https://arxiv.org/abs/2410.06718)
+- L09: [Mamba-Shedder: Post-Transformer Compression for Efficient Selective Structured State Space Models](https://aclanthology.org/2025.naacl-long.195/)
+- L10: [SparseSSM: Efficient Selective Structured State Space Models Can Be Pruned in One-Shot](https://proceedings.mlr.press/v306/tuo26a.html)
+- L11: [Skip RNN: Learning to Skip State Updates in Recurrent Neural Networks](https://arxiv.org/abs/1708.06834)
+- L12: [Variable Computation in Recurrent Neural Networks](https://arxiv.org/abs/1611.06188)
+- L13: [Adaptive Computation Time for Recurrent Neural Networks](https://arxiv.org/abs/1603.08983)
+- L14: [GHOST: Unmasking Phantom States in Mamba2 via Grouped Hidden-state Output-aware Selection & Truncation](https://proceedings.mlr.press/v306/menezes26a.html)
+- L16: [Balanced State Subspaces with Spectral Rank Allocation for Mamba-2 State Compression](https://arxiv.org/html/2610.36617)
+- L19: [Quamba2: A Robust and Scalable Post-training Quantization Framework for Selective State Space Models](https://proceedings.mlr.press/v267/chiang25a.html)
+- L30: [Marconi: Prefix Caching for the Era of Hybrid LLMs](https://arxiv.org/abs/2411.19379)
+- L31: [ReplaySSM: Cache SSM Inputs, Not State](https://arxiv.org/abs/2610.13778)
+- CHASE: [CHASE: Cache-Hole-Adapted Skip Exit for Looped State-Space Language Models](https://arxiv.org/html/2607.10110v2)
+- ESSH: [Elastic Selective Spectral Hybrids for Train-Once, Export-Many Budgeted Inference](https://arxiv.org/html/2609.32486v2)
+- ESSSM: [Elastic Spectral State Space Models for Train-Once Budgeted Inference](https://arxiv.org/abs/2601.22488)
+- CLOCK: [A Clockwork RNN](https://proceedings.mlr.press/v32/koutnik14)
+- SNAKES: [Snakes and Ladders: Accelerating SSM Inference with Speculative Decoding](https://proceedings.mlr.press/v262/wu24a.html)
+- STREE: [STree: Speculative Tree Decoding for Hybrid State-Space Models](https://arxiv.org/abs/2505.14969)
+- UNIQL: [UniQL: Unified Quantization and Low-rank Compression for Adaptive Edge LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/370fa2e691f57eb319bc263a07dad4a5-Abstract-Conference.html)
+- MIGRATION: [An Exact Instrument for State Usage in Selective State-Space Models, and the Input-Driven Migration It Reveals](https://arxiv.org/html/2607.11796v2)

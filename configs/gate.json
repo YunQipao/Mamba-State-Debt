@@ -1,0 +1,19 @@
+{
+  "stage": "2A",
+  "device": "cuda",
+  "seed": 20261203,
+  "d_model": 256,
+  "d_state": 64,
+  "headdim": 32,
+  "groups": [1, 4],
+  "rmsnorm": [true, false],
+  "dtypes": ["float32", "bfloat16"],
+  "batch_sizes": [1, 2],
+  "prefix_lengths": [1, 2, 3, 4, 16, 128],
+  "decode_length": 4,
+  "head_sets": ["full", "contiguous", "noncontiguous"],
+  "fp32": {"atol": 0.0002, "rtol": 0.0002, "relative_l2": 0.00002},
+  "bf16": {"atol": 0.05, "rtol": 0.02, "relative_l2": 0.02},
+  "budget_gpu_hours": 50,
+  "note": "Thresholds frozen before running. BF16 native scan vs token step rounds recurrent cache each token; failure is retained, never silently relaxed."
+}

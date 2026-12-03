@@ -1,0 +1,169 @@
+diff --git a/elastic_mamba2_head_block.py b/elastic_mamba2_head_block.py
+index 42fddb6..a1551d7 100644
+--- a/elastic_mamba2_head_block.py
++++ b/elastic_mamba2_head_block.py
+@@ -178,6 +178,10 @@ class ElasticMamba2HeadBlock(nn.Module):
+                 norm_before_gate=self.norm_before_gate,
+                 upcast=True,
+             )
++        else:
++            # Mamba2 applies the SiLU gate inside selective_state_update when
++            # RMSNorm is disabled. The explicit recurrence must apply it here.
++            y = y * F.silu(z)
+         return F.linear(y, self.out_proj.weight[:, head_index], self.out_proj.bias)
+ 
+     def _cache_for(self, inference_params, batch_size, dtype, device):
+@@ -264,14 +268,22 @@ class ElasticMamba2HeadBlock(nn.Module):
+             self._validate_runtime_config(active_heads)
+             z, x_full, B_full, C_full, dt, head_index = self._project(u, active_heads)
+             conv_out, raw_xbc = self._causal_conv(torch.cat([x_full, B_full, C_full], dim=-1), active_heads)
+-            conv_state.copy_(raw_xbc[:, -conv_state.shape[-1] :, :].transpose(1, 2) if conv_state.shape[-1] else conv_state)
++            if conv_state.shape[-1]:
++                # Match the zero-padded causal-convolution history for prefixes
++                # shorter than d_conv - 1 (native Mamba2 uses F.pad here).
++                history = raw_xbc[:, -conv_state.shape[-1] :, :].transpose(1, 2)
++                if history.shape[-1] < conv_state.shape[-1]:
++                    history = F.pad(history, (conv_state.shape[-1] - history.shape[-1], 0))
++                conv_state.copy_(history)
+             selected = head_index.numel()
+             x = conv_out[..., : self.d_ssm][..., head_index]
+             B = conv_out[..., self.d_ssm : self.d_ssm + self.ngroups * self.d_state]
+             C = conv_out[..., self.d_ssm + self.ngroups * self.d_state :]
+             scan_result = self._scan(x, z, B, C, dt, active_heads, return_final_states=True)
+             y, final_state = scan_result
+-            ssm_state[:, active_heads].copy_(final_state)
++            # Advanced indexing returns a temporary; index_copy_ writes the
++            # selected final states back to the full-width cache.
++            ssm_state.index_copy_(1, active_heads, final_state)
+             return self._finish(rearrange(y, "b l h p -> b l (h p)"), z, head_index)
+         if seqlen is not None or seq_idx is not None or cu_seqlens is not None:
+             raise NotImplementedError("ElasticMamba2HeadBlock currently supports standard batched forward only")
+diff --git a/test_elastic_mamba2_head_block_m1.py b/test_elastic_mamba2_head_block_m1.py
+index ca82347..e60e195 100644
+--- a/test_elastic_mamba2_head_block_m1.py
++++ b/test_elastic_mamba2_head_block_m1.py
+@@ -7,6 +7,7 @@ are skipped on CPU rather than replaced by a history-replay approximation.
+ 
+ import pytest
+ import torch
++import torch.nn.functional as F
+ 
+ from elastic_mamba2_head_block import ElasticMamba2HeadBlock
+ 
+@@ -83,6 +84,116 @@ def test_unsupported_mlp_configuration_is_explicit():
+         block.step(torch.zeros(1, 1, block.d_model), conv, ssm)
+ 
+ 
++@pytest.mark.parametrize("rmsnorm", [True, False])
++@pytest.mark.parametrize("heads", [None, [0, 1, 2, 3], [0, 2, 4, 6]])
++def test_step_matches_independent_fp32_recurrence(rmsnorm, heads):
++    """Exercise actual token-wise state updates and compare values, not shapes."""
++    torch.manual_seed(41)
++    block = make_block(rmsnorm=rmsnorm)
++    x = torch.randn(2, 9, block.d_model)
++    conv, ssm = block.allocate_inference_cache(2, x.shape[1])
++    ref_conv = conv.clone()
++    ref_ssm = ssm.clone()
++    outputs, references = [], []
++    active = torch.arange(block.nheads) if heads is None else torch.tensor(heads)
++    feature = torch.cat(
++        [active[:, None] * block.headdim + torch.arange(block.headdim)[None, :]], dim=0
++    ).reshape(-1)
++    groups = block.nheads // block.ngroups
++    for token in x.split(1, dim=1):
++        # Independent eager reference: project, update depthwise convolution
++        # history, then apply the scalar SSM recurrence per active head.
++        z, x_full, b_full, c_full, dt, _ = block._project(token, active)
++        raw = torch.cat([x_full, b_full, c_full], dim=-1).transpose(1, 2)
++        window = torch.cat([ref_conv, raw], dim=-1)
++        conv_value = F.conv1d(window, block.conv1d.weight, block.conv1d.bias,
++                              groups=window.shape[1]).transpose(1, 2)
++        ref_conv.copy_(window[..., -ref_conv.shape[-1]:])
++        conv_value = F.silu(conv_value)
++        xh = conv_value[..., :block.d_ssm][..., feature].reshape(2, active.numel(), block.headdim)
++        b = conv_value[..., block.d_ssm:block.d_ssm + block.ngroups * block.d_state]
++        c = conv_value[..., block.d_ssm + block.ngroups * block.d_state:]
++        b = b.reshape(2, block.ngroups, block.d_state).repeat_interleave(groups, dim=1).index_select(1, active)
++        c = c.reshape(2, block.ngroups, block.d_state).repeat_interleave(groups, dim=1).index_select(1, active)
++        delta = F.softplus(dt[:, 0] + block.dt_bias[active])
++        transition = torch.exp(delta.float() * -torch.exp(block.A_log[active].float()))
++        old = ref_ssm.index_select(1, active)
++        new_state = old * transition[:, :, None, None] + (
++            xh.float()[..., None] * delta.float()[:, :, None, None] * b.float()[:, :, None, :]
++        )
++        ref_ssm.index_copy_(1, active, new_state)
++        y = (new_state * c.float()[:, :, None, :]).sum(-1)
++        y += xh.float() * block.D[active][None, :, None]
++        y = y.reshape(2, 1, -1).to(token.dtype)
++        if rmsnorm:
++            y = block._finish(y, z, feature)
++        else:
++            y = torch.nn.functional.linear(y * F.silu(z), block.out_proj.weight[:, feature], block.out_proj.bias)
++        references.append(y)
++        outputs.append(block.step(token, conv, ssm, active))
++    actual, expected = torch.cat(outputs, 1), torch.cat(references, 1)
++    max_abs = (actual - expected).abs().max().item()
++    mean_abs = (actual - expected).abs().mean().item()
++    state_abs = (ssm - ref_ssm).abs().max().item()
++    conv_abs = (conv - ref_conv).abs().max().item()
++    print(f"rmsnorm={rmsnorm} heads={heads} device=cpu dtype=float32 "
++          f"max_abs={max_abs:.8g} mean_abs={mean_abs:.8g} "
++          f"ssm_abs={state_abs:.8g} conv_abs={conv_abs:.8g} PASS")
++    assert torch.allclose(actual, expected, atol=2e-5, rtol=2e-5)
++    assert torch.allclose(ssm, ref_ssm, atol=2e-5, rtol=2e-5)
++    assert torch.allclose(conv, ref_conv, atol=2e-6, rtol=2e-6)
++
++
++@pytest.mark.parametrize("prefix_len", [1, 2, 3, 4, 16, 48, 128])
++def test_prefill_conv_cache_short_prefix_matches_zero_padded_history(prefix_len):
++    """Test the Conv cache initialization independently of CUDA scan support."""
++    block = make_block()
++    raw = torch.randn(2, prefix_len, block.d_ssm + 2 * block.ngroups * block.d_state)
++    state = torch.zeros(2, raw.shape[-1], block.d_conv - 1)
++    history = raw[:, -state.shape[-1]:].transpose(1, 2)
++    if history.shape[-1] < state.shape[-1]:
++        history = F.pad(history, (state.shape[-1] - history.shape[-1], 0))
++    state.copy_(history)
++    expected = F.pad(raw.transpose(1, 2), (max(block.d_conv - 1 - prefix_len, 0), 0))[:, :, -(block.d_conv - 1):]
++    assert torch.equal(state, expected)
++
++
++@pytest.mark.parametrize("prefix_len", [2, 3, 4])
++def test_cached_prefill_writes_selected_final_ssm_states(prefix_len, monkeypatch):
++    """Isolate the cache writeback from the CUDA-only fused scan kernel."""
++    import elastic_mamba2_head_block as implementation
++
++    block = make_block()
++    batch = 2
++    x = torch.randn(batch, prefix_len, block.d_model)
++    conv, ssm = block.allocate_inference_cache(batch, prefix_len)
++    _, x_full, b_full, c_full, _, _ = block._project(x, torch.tensor([0, 2, 4, 6]))
++    projected_history = torch.cat([x_full, b_full, c_full], dim=-1)
++    expected_conv = F.pad(
++        projected_history.transpose(1, 2),
++        (max(block.d_conv - 1 - prefix_len, 0), 0),
++    )[:, :, -(block.d_conv - 1):]
++    expected_final = torch.arange(batch * 4 * block.headdim * block.d_state, dtype=torch.float32)
++    expected_final = expected_final.reshape(batch, 4, block.headdim, block.d_state)
++
++    def scan_stub(x_heads, dt, A, B, C, **kwargs):
++        y = torch.zeros_like(x_heads)
++        return y, expected_final.to(x_heads.device)
++
++    monkeypatch.setattr(implementation, "mamba_chunk_scan_combined", scan_stub)
++
++    class Params:
++        seqlen_offset = 0
++        max_seqlen = prefix_len
++        key_value_memory_dict = {0: (conv, ssm)}
++
++    block(x, inference_params=Params(), active_head_indices=[0, 2, 4, 6])
++    assert torch.equal(ssm[:, [0, 2, 4, 6]], expected_final)
++    assert torch.count_nonzero(ssm[:, [1, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15]]) == 0
++    assert conv.shape[-1] == block.d_conv - 1
++    assert torch.equal(conv, expected_conv)
++
++
+ @pytest.mark.skipif(not torch.cuda.is_available(), reason="Mamba2 Triton reference path requires CUDA")
+ def test_cuda_native_prefill_and_step_alignment():
+     """Compare native Mamba2 full forward with real cached token stepping."""
