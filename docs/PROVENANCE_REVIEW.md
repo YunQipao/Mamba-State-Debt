@@ -16,7 +16,7 @@
 
 - 配置对象、配置文件、实际argv、执行resume选项；另设排除调度标志的固定protocol hash，避免以虚假resume=False掩盖实际重启。
 - 全部关键文件SHA；包分布版本与真正加载的Torch/Triton版本分别记录。
-- 实际Mamba/Triton源码、conv CUDA二进制及forward函数绑定；CPU数据审查明确不查询CUDA，不伪装模型实验。
+- 实际Mamba关键源码、Torch/Triton入口源码与版本、conv CUDA二进制及forward函数绑定；未逐一哈希libtorch/所有编译器与驱动so，不宣传为全容器或可信执行证明；CPU数据审查明确不查询CUDA，不伪装模型实验。
 - 消费的冻结token输入/manifest/selection、新校准及其证明、模型配置与权重、tokenizer文件的实际SHA。
 - 每条预测原子落盘，再生成完整JSONL、summary与seal；中断只补缺失样例，相同HEAD/源码/输入/协议才允许续跑。
 

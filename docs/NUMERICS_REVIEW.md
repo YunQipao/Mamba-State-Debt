@@ -37,7 +37,7 @@ Full stateless prefill、同权重/输入、2次warmup、10次同步wall重复�
 |370M|128|84.053|86.200|1.026|32,768|
 |370M|512|77.384|88.795|1.147|65,536|
 
-只10次且official先于patched，存在顺序、时钟及kernel选择噪声；小于1的比值不宣传加速。此为stateless prefill，不与旧cache-prefill+decode计时混为一表。原始10个样本及allocator峰值保留，不能把dtype字节推算当实测显存或把局部组件当端到端收益。
+精度成本测量在长缓存验收进程内，绝对allocator峰值还包含存活的验收输出/缓存；这里只解释相同进程条件下两profile的增量，不能称独立部署峰值。只10次且official先于patched，存在顺序、时钟及kernel选择噪声；小于1的比值不宣传加速。此为stateless prefill，不与旧cache-prefill+decode计时混为一表。原始10个样本及allocator峰值保留，不能把dtype字节推算当实测显存或把局部组件当端到端收益。
 
 ## 使用与失败记录
 

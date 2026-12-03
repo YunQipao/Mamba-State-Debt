@@ -36,6 +36,12 @@ for name in a.directories:
   bindings=record.get('active_combined_forward_bindings',{})
   effective='fp64_cumsum' if bindings and all(v['module']=='ssd_precision_cuda' for v in bindings.values()) else None
   if effective and record.get('precision_profile')!=effective:warnings.append({'kind':'ORIGINAL_PROFILE_LABEL_MISMATCH','raw_field':record.get('precision_profile'),'effective_verified_from_original_bindings':effective,'handling':'Original retained; source/input/library/seal verified, not a claim that the original label was correct.'})
+  for attempt_path in directory.glob('attempt-provenance-*.json'):
+   attempt=json.loads(attempt_path.read_text())
+   for field in ['git_commit','critical_file_sha256','artifact_sha256','executing_modules','distribution_versions','torch_loaded_version','triton_loaded_version','cuda_runtime','cuda_device','precision_profile','active_combined_forward_bindings','protocol_sha256']:assert attempt.get(field)==record.get(field),field+' changed across attempts'
+   assert attempt['execution_options']['resume_requested']==('--resume' in attempt['command'])==attempt['config']['resume']
+   assert hashlib.sha256(json.dumps(attempt['config'],sort_keys=True).encode()).hexdigest()==attempt['config_sha256']
+   assert hashlib.sha256(json.dumps({k:v for k,v in attempt['config'].items() if k!='resume'},sort_keys=True).encode()).hexdigest()==attempt['protocol_sha256']
   assert record['critical_source_clean'] is True
   status='PASS'
  except Exception as exc:errors.append(repr(exc));status='FAIL'
