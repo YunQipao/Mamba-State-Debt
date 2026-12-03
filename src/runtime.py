@@ -9,7 +9,9 @@ def provenance(config):
         try: versions[x]=md.version(x)
         except md.PackageNotFoundError: versions[x]=None
     def git(*args):
-        return subprocess.run(['git','-C',str(ROOT),*args],capture_output=True,text=True).stdout.strip()
+        result=subprocess.run(['git','-C',str(ROOT),*args],capture_output=True,text=True)
+        if result.returncode: raise RuntimeError('Git provenance unavailable; stop before model execution: '+result.stderr.strip())
+        return result.stdout.strip()
     return {'config':config,'config_sha256':digest(json.dumps(config,sort_keys=True).encode()),'git_commit':git('rev-parse','HEAD'),'git_dirty':bool(git('status','--porcelain')),'source_sha256':{str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in list((ROOT/'src').glob('*.py'))+list((ROOT/'tests').glob('*.py'))},'command':sys.argv,'python':platform.python_version(),'versions':versions,'scan_precision_profile':os.environ.get('STATE_DEBT_SCAN_PRECISION','official_fp32_cumsum'),'triton_f32_default':os.environ.get('TRITON_F32_DEFAULT'),'cuda_runtime':torch.version.cuda,'gpu':torch.cuda.get_device_name(torch.cuda.current_device()) if torch.cuda.is_available() else None,'unix_time':time.time()}
 def write_json(path,obj):
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')

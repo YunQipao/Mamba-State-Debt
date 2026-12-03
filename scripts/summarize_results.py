@@ -127,6 +127,15 @@ PyTorch峰值只覆盖allocator；独立NVML 1秒监控从原生130M中途开始
 
 本机与服务器仅同步新项目；公开Git禁止权重、数据、私钥、token及服务器连接信息。只制作新仓库commit，不执行public push或force push。用户审核通过并明确授权后才公开推送或进入第三阶段。
 '''
+audit=read(public/'provenance_addendum.json')
+invalid=sum(not r['original_git_fields_valid'] for r in audit['records'])
+section=f'''## 来源记录检查
+
+原始provenance有{invalid}份commit字段为空，dirty=False也无效：tar保留macOS UID导致服务器Git拒绝读取，旧记录器忽略错误。原件未修改。独立addendum对{audit['total_records']}份记录逐源文件SHA256核对，{audit['exact_source_matches']}份精确匹配历史已提交源码，全部config hash有效。canonical reproduction commit用于重现相同源码，不能证明当时实际HEAD或dirty状态；不得宣称原始Git记录完整。新项目根目录及.git所有权已修复，同步使用--no-same-owner，新记录器遇Git错误立即停止，metadata正负回归另存。该记录缺陷计入PARTIAL。
+
+'''
+text=text.replace('## 公平性及数据泄露检查',section+'## 公平性及数据泄露检查')
+text=text.replace('没有完整阶段功率积分。',f"没有完整阶段功率积分。NVML覆盖期最高观测{resource.get('max_observed_nvml_memory_mib','NA')} MiB；任务workspace起算的单GPU elapsed保守上界{resource.get('project_elapsed_gpu_hours_ceiling',0):.3f}小时，低于50小时预算。")
 (public/'STAGE2_REPORT.md').write_text(text)
 assert resource.get('project_elapsed_gpu_hours_ceiling',resource['elapsed_since_first_recorded_run_hours'])<50, 'Elapsed ceiling exceeds pilot budget; audit cost before proceeding'
 print(json.dumps({'native_rows':len(rows),'mat_tiers':len(matrows),'resource_hours_elapsed_ceiling':resource['elapsed_since_first_recorded_run_hours'],'all_mat_gates_pass':all(x['status']=='pass' for x in matgate)}))
