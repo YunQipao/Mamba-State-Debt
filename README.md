@@ -1,6 +1,6 @@
 # Mamba-State-Debt — Phase 2
 
-本阶段只建立基线和 benchmark，不实现 IDEAS.md 新方法，不执行 State Debt 核心假设实验。初次交付为 **PARTIAL**；本轮严格复核后的最新判定见 `results/public/review/phase3_entry_verdict.json` 及 `PHASE2_REVIEW_REPORT.md`。原4,070条正式质量记录保留；已补充28,672条独立记忆任务记录及数值/梯度/来源审计，旧Git字段缺陷仍保留。完整基线、比较限制、失败与阶段状态见 BASELINES.md 和 `results/public/STAGE2_REPORT.md`；代码来源与修复见 docs/CODE_AUDIT.md。
+本仓库发布 Mamba2 固定宽度基线、原生 CUDA 正确性测试和独立记忆召回基准。第二阶段复核在 A100、Mamba2-130M/370M、FP32、batch1 和已验收数值补丁范围内判定为 **READY**。实验范围、限制和核验结果见 [复核报告](results/public/review/PHASE2_REVIEW_REPORT.md)。基线登记和来源分别见 [BASELINES.md](BASELINES.md) 与 [源码审计](docs/CODE_AUDIT.md)。
 
 ## 环境
 
@@ -57,23 +57,21 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 - 两种tokenizer的PPL独立报告。Teacher forcing、任务准确率、自由生成分开。缓存字节是实际tensor numel×element_size；Python元数据、allocator、临时激活另外报告，不能将逻辑mask当显存节省。
 - MatMamba是官方checkpoint固定tier推理复现；ReplaySSM是官方kernel的独立API端口；Freeze等是机制适配；CHASE官方训练模型未复现。任何部分都不宣传为完整论文复现。
 
-## 同步与公开提交
+## 公开版本与复现记录
 
-本机指定项目与服务器项目仅同步本项目源文件、配置、文档和结果，历史文件保留；模型权重/下载缓存按manifest可重新取得，不提交Git。服务器无rsync时可将源代码打tar包，使用本地SSH配置上传，使用 `tar --no-same-owner --no-same-permissions -xzf` 解包到新项目，防止macOS UID导致Git拒绝读取；传输凭证、机器地址与私钥路径均不写入公开命令示例。禁止使用`--delete`覆盖历史，禁止旧仓库push或force push。
+公开版本包含实验代码、测试、配置、来源和分组结果。两份汇总表分别覆盖 [原生基线](results/public/native_summary.csv) 和 [独立记忆召回](results/public/review/recall_summary.csv)。逐样本结果、原始日志、权重、下载缓存和研究草案保存在项目的本地审核材料中。使用上面的下载与评估命令可以在自己的环境中生成新的输入和结果。
 
-公开前审查 `git diff --cached`、文件大小、敏感内容及.gitignore。当前只制作新仓库本地提交；公开push需用户审核和明确授权。阶段完成后停止，不自动进入第三阶段。
+公开 Git 历史经过文件范围筛选。原始运行记录中的提交哈希按采集值保存，可用 [提交映射](SOURCE_COMMITS.tsv) 找到对应的公开源码版本。映射后的版本保留了原始记录中受核验的源码和配置字节。公开摘要和 seal 描述的是原实验，完整 seal 复核需要具备对应的原始文件。
 
 最终验收与正式结果采用 `chunk_size=256`、`TRITON_F32_DEFAULT=ieee`、`STATE_DEBT_SCAN_PRECISION=fp64_cumsum`。这是项目进程内的原生Triton数值补丁，非完全未修改的官方kernel；官方单Token CUDA更新未改。chunk16仅是保留的失败诊断，不能作为充分修复。正式阈值保持原逐元素allclose、相对L2和补充max归一化上限，未放宽通过。详见BASELINES与docs/scan_precision.patch。
 
 `configs/benchmark.json`控制模型、CUDA设备、数据/manifest、dtype、任务、预算、种子和统计窗口；`--smoke`/`--resume`选择能力或续跑模式。`configs/matmamba.json`提供相同的官方checkpoint固定tier配置入口（`--config`）；CUDA组件回归测试使用固定fixture和CLI参数，不支持CPU替代。更改数据或precision必须重新门禁并冻结manifest，不能复用既有结果标签。
 
-来源记录限制：既有运行原始Git commit为空、dirty=False因Git所有权错误无效。原文件保留；`results/public/provenance_addendum.json`逐源码SHA256与历史commit核对，给出可复现的canonical commit，不能证明原运行HEAD/dirty状态。后续入口在Git查询失败时立即报错。该问题计入PARTIAL，不把原始记录追溯伪装为完整。
-
-公开历史安全审查对一处旧导出脚本的服务器项目路径做了未发布历史清理；原始全部提交保存在 `results/private/pre-public-history.bundle`，映射在同目录。canonical来源补充已对清理后的历史重新核验29/29。没有向任何远端推送或force push；私有证据不能提交公开Git。
+来源记录限制：既有运行原始Git commit为空、dirty=False因Git所有权错误无效。原文件保留；`results/public/provenance_addendum.json`逐源码SHA256与历史commit核对，给出可复现的canonical commit，不能证明原运行HEAD/dirty状态。后续入口在Git查询失败时立即报错。该问题计入初次交付的 PARTIAL 判定。
 
 ## 第二阶段严格复核与独立召回（2026-12-03）
 
-旧阶段的PARTIAL记录保留为历史结论；本轮补充证据与重新判定见 `results/public/review/PHASE2_REVIEW_REPORT.md`（只在最终独立审计完成后生成）。准入规则见 `docs/PHASE3_ENTRY_CRITERIA.md`，补丁、来源和任务细节分别见 `docs/NUMERICS_REVIEW.md`、`docs/PROVENANCE_REVIEW.md`、`docs/RECALL_REVIEW_PROTOCOL.md`。仍不进入第三阶段，不push。
+初次交付的 PARTIAL 记录保留作为历史结论。准入规则见 `docs/PHASE3_ENTRY_CRITERIA.md`，补丁、来源和任务细节分别见 `docs/NUMERICS_REVIEW.md`、`docs/PROVENANCE_REVIEW.md`、`docs/RECALL_REVIEW_PROTOCOL.md`。
 
 本轮使用 `review_provenance.capture` schema2；旧 `runtime.provenance` 只保留作历史兼容，不能将旧记录器的字段缺陷追溯修复。新实验应先提交干净关键源码，显式绑定消费数据、模型与tokenizer文件，完成后seal；源代码AST审计以 `docs/precision_source_manifest.json` 锁定的官方两文件为输入。
 
@@ -81,7 +79,7 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 
 `src/recall_review.py` 支持 `--config`、`--mode validation/test`、`--model`、`--selection`、`--calibration-file`、`--gradient-gate`、`--output` 和 `--resume`。原子journal逐行续跑要求相同实际Git、关键源码、协议和输入；resume命令选项如实保存，协议hash另排除调度标志。资源等待控制器 `scripts/run_review_queue.py` 要求GPU持续空闲30秒，其他任务出现时自己的子进程退出并保留已完成样例。不得同时启动两个相同输出目录的writer。
 
-最终CPU独立审计示例（不重新执行GPU实验）：
+在持有原始审核材料和原始实验 Git 历史的工作副本中，可执行以下独立 CPU 审计：
 
 ```bash
 .venv/bin/python scripts/audit_recall_results.py --runs results/private/recall-test-130-v1 results/private/recall-test-370-v1 --output results/private/recall-final-audit.json

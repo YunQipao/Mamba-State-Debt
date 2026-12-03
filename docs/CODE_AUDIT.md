@@ -23,7 +23,7 @@
 
 ## Phase13–24 的可用证据及限制
 
-逐阶段详细静态审查继承 `history/shared-existing-results-audit.md`，本阶段补读源码关键评分、分组、重排、cache、取样、codec、timing 路径，并重新清点原始 CSV，未重复可信旧实验。
+逐阶段详细静态审查继承 项目本地保存的历史结果审查记录，本阶段补读源码关键评分、分组、重排、cache、取样、codec、timing 路径，并重新清点原始 CSV，未重复可信旧实验。
 
 - Phase13–16：logical 质量对照；Phase16 `calibration_samples=eval_samples[:8]`，属于直接交叠。新 split 清单和运行断言修复；旧 PPL 不混入新主表。
 - Phase17–18：全模型浮点误差不可仅靠放宽 tolerance 解释。归档 Phase18 原始结果确含53条 fail；所有正负样本都保留。先做 IEEE FP32、同精度 no-op/native 对照、逐层 trace，再区分数学重排与数值路径。
