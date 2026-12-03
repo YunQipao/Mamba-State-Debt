@@ -70,3 +70,22 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 来源记录限制：既有运行原始Git commit为空、dirty=False因Git所有权错误无效。原文件保留；`results/public/provenance_addendum.json`逐源码SHA256与历史commit核对，给出可复现的canonical commit，不能证明原运行HEAD/dirty状态。后续入口在Git查询失败时立即报错。该问题计入PARTIAL，不把原始记录追溯伪装为完整。
 
 公开历史安全审查对一处旧导出脚本的服务器项目路径做了未发布历史清理；原始全部提交保存在 `results/private/pre-public-history.bundle`，映射在同目录。canonical来源补充已对清理后的历史重新核验29/29。没有向任何远端推送或force push；私有证据不能提交公开Git。
+
+## 第二阶段严格复核与独立召回（2026-12-03）
+
+旧阶段的PARTIAL记录保留为历史结论；本轮补充证据与重新判定见 `results/public/review/PHASE2_REVIEW_REPORT.md`（只在最终独立审计完成后生成）。准入规则见 `docs/PHASE3_ENTRY_CRITERIA.md`，补丁、来源和任务细节分别见 `docs/NUMERICS_REVIEW.md`、`docs/PROVENANCE_REVIEW.md`、`docs/RECALL_REVIEW_PROTOCOL.md`。仍不进入第三阶段，不push。
+
+本轮使用 `review_provenance.capture` schema2；旧 `runtime.provenance` 只保留作历史兼容，不能将旧记录器的字段缺陷追溯修复。新实验应先提交干净关键源码，显式绑定消费数据、模型与tokenizer文件，完成后seal；源代码AST审计以 `docs/precision_source_manifest.json` 锁定的官方两文件为输入。
+
+复核入口为 `tests/precision_review.py`（forward/gradient）、`tests/model_precision_review.py`（真实模型长cache/成本）、`tests/calibration_precision_review.py`（真实完整mixer FP64 VJP/新校准）。生成及数据审计依次使用 `scripts/prepare_recall_review.py`、`tests/recall_data_review.py`；只在Validation Full能力筛选后运行 `scripts/select_recall_review.py`，冻结selection再生成Test。已有数据/结果目录禁止覆盖，正式复验应采用独立版本目录；不要为重现报告重新选择Test难度。
+
+`src/recall_review.py` 支持 `--config`、`--mode validation/test`、`--model`、`--selection`、`--calibration-file`、`--gradient-gate`、`--output` 和 `--resume`。原子journal逐行续跑要求相同实际Git、关键源码、协议和输入；resume命令选项如实保存，协议hash另排除调度标志。资源等待控制器 `scripts/run_review_queue.py` 要求GPU持续空闲30秒，其他任务出现时自己的子进程退出并保留已完成样例。不得同时启动两个相同输出目录的writer。
+
+最终CPU独立审计示例（不重新执行GPU实验）：
+
+```bash
+.venv/bin/python scripts/audit_recall_results.py --runs results/private/recall-test-130-v1 results/private/recall-test-370-v1 --output results/private/recall-final-audit.json
+.venv/bin/python scripts/verify_review_run.py results/private/recall-test-130-v1 results/private/recall-test-370-v1 --output results/private/recall-test-provenance-verification.json
+```
+
+全部完整前置run也必须通过verifier。公开导出使用 `scripts/export_review_evidence.py`，保留原JSON与seal，raw仅gzip并记录未压缩SHA；未完成run明确不算PASS。原始journal、stderr和失败日志留在private审查包，权重与大型原始数据不进入公开Git。最终公开安全检查使用 `scripts/audit_public.py`；这不执行push。
