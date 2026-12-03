@@ -1,0 +1,640 @@
+{
+  "audit_status": "PASS_AS_ATTRIBUTION_AUDIT",
+  "historical_runtime_status": "INCOMPLETE_NOT_REPAIRED",
+  "original_runtime_git_missing": 28,
+  "attributed_records": 29,
+  "records": [
+    {
+      "record": "results/private/benchmark-130-final/provenance.json",
+      "record_sha256": "cfaffc64757710cf8f797bf37dc6e0effd88c84e948aa89e57c6bad3e7e6a65e",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4a3ec47b0c088cc6a41dc12c5350a1b855aa29eb",
+      "source_files_verified": 21,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/benchmark-370-final/provenance.json",
+      "record_sha256": "129e2c7b58b71f379e44144d0ae0795436fc513193d216ffeab830182fe098e1",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4a3ec47b0c088cc6a41dc12c5350a1b855aa29eb",
+      "source_files_verified": 21,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/full-competence-130.json",
+      "record_sha256": "a95244f1adb6b7f45da9ab6bc4b9d07acd59e9b5797e7e557487b5391324664a",
+      "config_hash_valid": true,
+      "canonical_source_commit": "862babaab015243407ef8fb0f68e6e645873a26e",
+      "source_files_verified": 22,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/full-competence-370.json",
+      "record_sha256": "0f807f5cc962cbec8114c1a406d1eec0cea06c266b7d37080521717b517b0a23",
+      "config_hash_valid": true,
+      "canonical_source_commit": "862babaab015243407ef8fb0f68e6e645873a26e",
+      "source_files_verified": 22,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-narrow-final/provenance.json",
+      "record_sha256": "846356ed387d992d08ab46df9f4e1c7adce83f1004f9f42e70ca10029a64b33e",
+      "config_hash_valid": true,
+      "canonical_source_commit": "0e5c3c6ea78ff9ee5df3384cc8d745b9d670798b",
+      "source_files_verified": 21,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-v3/provenance.json",
+      "record_sha256": "f47b53faa1b631672c2253029bbc44546435ec87d7ee6a2229bcf3f8a8dcbb73",
+      "config_hash_valid": true,
+      "canonical_source_commit": "f07f5b3d7d48240167667ccd1ce5a3a9ca0b894f",
+      "source_files_verified": 4,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-v4-ieee/provenance.json",
+      "record_sha256": "7efd65f8eb085b89f3666c43957f4ffb95f54d08b2dc3b05db05424580d3f60a",
+      "config_hash_valid": true,
+      "canonical_source_commit": "309664d18eed4de3e3684c5f5856355b245e6d39",
+      "source_files_verified": 11,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-v5-full-native/provenance.json",
+      "record_sha256": "26b3c2101dcb51f07cfaeda5c1d1f9282afa0941bab41370cf43dca7d19cf3ce",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4201d0d9b014aca90feb231043fb06a175fcc1b5",
+      "source_files_verified": 17,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-v6-chunk16/provenance.json",
+      "record_sha256": "d8029bf9baadd27410978d290cb5eee1c1b5f20d38b2bd6afbbf52bcf79a2b8d",
+      "config_hash_valid": true,
+      "canonical_source_commit": "9431d7c9660321852e978104303aa5f9f64e2c71",
+      "source_files_verified": 18,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-v7-fp64-cumsum/provenance.json",
+      "record_sha256": "e8bf14d5406a16444f0842ffdbec66e2be379b0e930f485363ea4d8c23a07ad5",
+      "config_hash_valid": true,
+      "canonical_source_commit": "abb80436e5279b8c9fda5522236d14792f5a020f",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/gate-v8-final/provenance.json",
+      "record_sha256": "858b2a81ddf4f7479b3bd1798141d94dee7b634e0d157ee6975b0109bbc196dc",
+      "config_hash_valid": true,
+      "canonical_source_commit": "80e63a3c781ff25d26dfb074d6849438280f05a9",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/known-mechanisms-v1/provenance.json",
+      "record_sha256": "400fb8910d8ef3a5c97cedf25d6c6ba169d653fadc46767bfa5db32848e0f43c",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4201d0d9b014aca90feb231043fb06a175fcc1b5",
+      "source_files_verified": 17,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/matmamba-130-final/provenance.json",
+      "record_sha256": "4f76d05a36a8c6293f1301911ba7feb5b7a107db501fb17dee0f729ff7e552c1",
+      "config_hash_valid": true,
+      "canonical_source_commit": "862babaab015243407ef8fb0f68e6e645873a26e",
+      "source_files_verified": 22,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/matmamba-370-final/provenance.json",
+      "record_sha256": "308becb7683d32e4569d77640320689fbcf7d6a8d74df88fad8809a03dcb4556",
+      "config_hash_valid": true,
+      "canonical_source_commit": "862babaab015243407ef8fb0f68e6e645873a26e",
+      "source_files_verified": 22,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/matmamba-cache-gate-final/provenance.json",
+      "record_sha256": "72723c9f9553c9f2c4d35dcea4a2831dc618786f586ffc1483ee7a8aa13357da",
+      "config_hash_valid": true,
+      "canonical_source_commit": "52d8742372908d6e78f5ee204c8bae755740d05f",
+      "source_files_verified": 23,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/model-gate-130-final/provenance.json",
+      "record_sha256": "b12503bdd16efb2ac87c202274bc791ab0829bdf2ea2bfe3c3b5b50324c26625",
+      "config_hash_valid": true,
+      "canonical_source_commit": "80e63a3c781ff25d26dfb074d6849438280f05a9",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/model-gate-130-v1/provenance.json",
+      "record_sha256": "78c6f1294641211d8294a6c3216969b49b2906117f5a4a474721855807992fac",
+      "config_hash_valid": true,
+      "canonical_source_commit": "e4158b321340c8d48ab122b6e5bbe3749469826e",
+      "source_files_verified": 14,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/model-gate-130-v2/provenance.json",
+      "record_sha256": "5c9abf8627e909a9b099b79c04d675712a9dd53c5e3b83051bfd68861a9a2632",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4201d0d9b014aca90feb231043fb06a175fcc1b5",
+      "source_files_verified": 17,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/model-gate-130-v3-chunk16/provenance.json",
+      "record_sha256": "5cb3a615347f6f14f81f51b230e816e31513f31a2a2f5ae9e0c4150e5e28b832",
+      "config_hash_valid": true,
+      "canonical_source_commit": "9431d7c9660321852e978104303aa5f9f64e2c71",
+      "source_files_verified": 18,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/model-gate-130-v4-fp64-cumsum/provenance.json",
+      "record_sha256": "b341b096da49d61990edb020b7ab808f181be5a12a2dba56b18fa1ad0538c67c",
+      "config_hash_valid": true,
+      "canonical_source_commit": "d7680b04513a36b2ab88f5a9687296c8af14cc00",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/model-gate-370-final/provenance.json",
+      "record_sha256": "4cdbf5c58a0e1d6072cfbcff418bc65cec59825d307a1ae662b5855e04805839",
+      "config_hash_valid": true,
+      "canonical_source_commit": "80e63a3c781ff25d26dfb074d6849438280f05a9",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/native-roundoff-v1/report.json",
+      "record_sha256": "38693ab87f03cf129f15d3fb11de06eaf2fb1194c71919b0c92e88a86fafa6a9",
+      "config_hash_valid": true,
+      "canonical_source_commit": "e9b5f51bd818be586735d22f6f981be33d9d300c",
+      "source_files_verified": 18,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/provenance-check.json",
+      "record_sha256": "19401ba78abd5c10c5e3f705f0d64b10726b29d5990b2868d285b6c545412cec",
+      "config_hash_valid": true,
+      "canonical_source_commit": "01c51f939a25520fe3399c7ece4a07964b4460d7",
+      "source_files_verified": 24,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": true,
+      "reported_original_git_commit": "0df3bd7d838175b93b52d5b559cf101b601e778e",
+      "historical_record_class": "METADATA_OR_ATTRIBUTION_ONLY",
+      "unattested": [],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/reference-gate-v1/provenance.json",
+      "record_sha256": "337478f4d18c134820cb26e8220047003a93a9b0f0473dfe5211546648b948da",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4201d0d9b014aca90feb231043fb06a175fcc1b5",
+      "source_files_verified": 17,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/replay-benchmark-final/provenance.json",
+      "record_sha256": "6722b8f0636912f14b3e86758cfc2cf90dce069e4cdfecbfcce6fb76eeabe510",
+      "config_hash_valid": true,
+      "canonical_source_commit": "862babaab015243407ef8fb0f68e6e645873a26e",
+      "source_files_verified": 22,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/replay-gate-v1/provenance.json",
+      "record_sha256": "159e75e4d2537de19341c8a250f8366106bdfc282598b3c0cc2589b48abc5ee7",
+      "config_hash_valid": true,
+      "canonical_source_commit": "4201d0d9b014aca90feb231043fb06a175fcc1b5",
+      "source_files_verified": 17,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/smoke-130-v1/provenance.json",
+      "record_sha256": "4a9e9ead7e9a46d2a82103164e817c452e3a99c9ad5f1cc0ce4d061cdee12942",
+      "config_hash_valid": true,
+      "canonical_source_commit": "80e63a3c781ff25d26dfb074d6849438280f05a9",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/smoke-370-v1/provenance.json",
+      "record_sha256": "2208e87ef13bde87ef89e345776718c8662a9878769e1780be2ac1afc38115aa",
+      "config_hash_valid": true,
+      "canonical_source_commit": "80e63a3c781ff25d26dfb074d6849438280f05a9",
+      "source_files_verified": 20,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    },
+    {
+      "record": "results/private/static-model-gate-final/provenance.json",
+      "record_sha256": "229970b075487731c57ec97da6ecf0b81c1bddd5b0f606f354144c8e4d4442f6",
+      "config_hash_valid": true,
+      "canonical_source_commit": "862babaab015243407ef8fb0f68e6e645873a26e",
+      "source_files_verified": 22,
+      "all_recorded_source_files_match": true,
+      "runtime_git_attested": false,
+      "reported_original_git_commit": "",
+      "historical_record_class": "ATTRIBUTABLE_WITH_LIMITS",
+      "unattested": [
+        "original HEAD and dirty state"
+      ],
+      "persistent_limitations": [
+        "scripts/config files were not all hashed by schema1",
+        "executing Triton version was not recorded correctly per run (pytorch-triton distribution differs from imported triton)",
+        "weight/tokenizer hash manifests exist but were not cryptographically bound to every runtime load",
+        "source attribution does not prove actual execution of every file or original environment"
+      ]
+    }
+  ],
+  "cohorts": {
+    "130": {
+      "rows": 1295,
+      "consumed_token_identity_verified": true
+    },
+    "370": {
+      "rows": 1295,
+      "consumed_token_identity_verified": true
+    },
+    "MatMamba-130": {
+      "rows": 740,
+      "lambada_per_row_consumed_token_hash": "NOT_RECORDED; source-level conversion only, not runtime-token attestation"
+    },
+    "MatMamba-370": {
+      "rows": 740,
+      "lambada_per_row_consumed_token_hash": "NOT_RECORDED; source-level conversion only, not runtime-token attestation"
+    }
+  },
+  "decision": "Historical primary numbers remain source-attributable evidence with explicit provenance limits. No blank HEAD is backfilled. New review runs require schema2 actual HEAD, clean critical files, executing-module hashes, all consumed artifacts and result seals.",
+  "evidence_hashes": {
+    "results/private/benchmark-130-final/provenance.json": "cfaffc64757710cf8f797bf37dc6e0effd88c84e948aa89e57c6bad3e7e6a65e",
+    "results/private/benchmark-370-final/provenance.json": "129e2c7b58b71f379e44144d0ae0795436fc513193d216ffeab830182fe098e1",
+    "results/private/full-competence-130.json": "a95244f1adb6b7f45da9ab6bc4b9d07acd59e9b5797e7e557487b5391324664a",
+    "results/private/full-competence-370.json": "0f807f5cc962cbec8114c1a406d1eec0cea06c266b7d37080521717b517b0a23",
+    "results/private/gate-narrow-final/provenance.json": "846356ed387d992d08ab46df9f4e1c7adce83f1004f9f42e70ca10029a64b33e",
+    "results/private/gate-v3/provenance.json": "f47b53faa1b631672c2253029bbc44546435ec87d7ee6a2229bcf3f8a8dcbb73",
+    "results/private/gate-v4-ieee/provenance.json": "7efd65f8eb085b89f3666c43957f4ffb95f54d08b2dc3b05db05424580d3f60a",
+    "results/private/gate-v5-full-native/provenance.json": "26b3c2101dcb51f07cfaeda5c1d1f9282afa0941bab41370cf43dca7d19cf3ce",
+    "results/private/gate-v6-chunk16/provenance.json": "d8029bf9baadd27410978d290cb5eee1c1b5f20d38b2bd6afbbf52bcf79a2b8d",
+    "results/private/gate-v7-fp64-cumsum/provenance.json": "e8bf14d5406a16444f0842ffdbec66e2be379b0e930f485363ea4d8c23a07ad5",
+    "results/private/gate-v8-final/provenance.json": "858b2a81ddf4f7479b3bd1798141d94dee7b634e0d157ee6975b0109bbc196dc",
+    "results/private/known-mechanisms-v1/provenance.json": "400fb8910d8ef3a5c97cedf25d6c6ba169d653fadc46767bfa5db32848e0f43c",
+    "results/private/matmamba-130-final/provenance.json": "4f76d05a36a8c6293f1301911ba7feb5b7a107db501fb17dee0f729ff7e552c1",
+    "results/private/matmamba-370-final/provenance.json": "308becb7683d32e4569d77640320689fbcf7d6a8d74df88fad8809a03dcb4556",
+    "results/private/matmamba-cache-gate-final/provenance.json": "72723c9f9553c9f2c4d35dcea4a2831dc618786f586ffc1483ee7a8aa13357da",
+    "results/private/model-gate-130-final/provenance.json": "b12503bdd16efb2ac87c202274bc791ab0829bdf2ea2bfe3c3b5b50324c26625",
+    "results/private/model-gate-130-v1/provenance.json": "78c6f1294641211d8294a6c3216969b49b2906117f5a4a474721855807992fac",
+    "results/private/model-gate-130-v2/provenance.json": "5c9abf8627e909a9b099b79c04d675712a9dd53c5e3b83051bfd68861a9a2632",
+    "results/private/model-gate-130-v3-chunk16/provenance.json": "5cb3a615347f6f14f81f51b230e816e31513f31a2a2f5ae9e0c4150e5e28b832",
+    "results/private/model-gate-130-v4-fp64-cumsum/provenance.json": "b341b096da49d61990edb020b7ab808f181be5a12a2dba56b18fa1ad0538c67c",
+    "results/private/model-gate-370-final/provenance.json": "4cdbf5c58a0e1d6072cfbcff418bc65cec59825d307a1ae662b5855e04805839",
+    "results/private/native-roundoff-v1/report.json": "38693ab87f03cf129f15d3fb11de06eaf2fb1194c71919b0c92e88a86fafa6a9",
+    "results/private/provenance-check.json": "19401ba78abd5c10c5e3f705f0d64b10726b29d5990b2868d285b6c545412cec",
+    "results/private/reference-gate-v1/provenance.json": "337478f4d18c134820cb26e8220047003a93a9b0f0473dfe5211546648b948da",
+    "results/private/replay-benchmark-final/provenance.json": "6722b8f0636912f14b3e86758cfc2cf90dce069e4cdfecbfcce6fb76eeabe510",
+    "results/private/replay-gate-v1/provenance.json": "159e75e4d2537de19341c8a250f8366106bdfc282598b3c0cc2589b48abc5ee7",
+    "results/private/smoke-130-v1/provenance.json": "4a9e9ead7e9a46d2a82103164e817c452e3a99c9ad5f1cc0ce4d061cdee12942",
+    "results/private/smoke-370-v1/provenance.json": "2208e87ef13bde87ef89e345776718c8662a9878769e1780be2ac1afc38115aa",
+    "results/private/static-model-gate-final/provenance.json": "229970b075487731c57ec97da6ecf0b81c1bddd5b0f606f354144c8e4d4442f6",
+    "results/private/benchmark-130-final/raw.jsonl": "8bcb8486d8eec0c2d01dc9fb5b4c8f0f51eb06839801d72f44e733b77351ec44",
+    "results/private/benchmark-370-final/raw.jsonl": "7e389251ef497d72958595fcbeeb594bcdf2e6473cc79d5c69c7e156044cb15f",
+    "results/private/matmamba-130-final/raw.jsonl": "b06434525e7954b648d47ffb2b9afe71b135a48cf3aacdbb922278e2cece5d9a",
+    "results/private/matmamba-370-final/raw.jsonl": "a7e1ce24ea8337dd83b09142bc0844d8878ead74a059e1e9fce965381fe5c551"
+  }
+}

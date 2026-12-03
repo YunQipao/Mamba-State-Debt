@@ -13,6 +13,17 @@ out.mkdir(parents=True);torch.manual_seed(cfg['seed']);torch.backends.cuda.matmu
 assert os.environ.get('TRITON_F32_DEFAULT')=='ieee'
 write(out/'provenance.json',capture({**cfg,**vars(a)},files=[a.config]))
 import ssd_precision_cuda as fixed
+# Numerical operator tests do not search performance configurations.
+from triton.runtime.autotuner import Autotuner
+import mamba_ssm.ops.triton.ssd_state_passing as passing
+import mamba_ssm.ops.triton.ssd_bmm as bmm
+tuning={};seen=set()
+for module in [combined,state,scan,fixed,passing,bmm]:
+ for name,value in vars(module).items():
+  if isinstance(value,Autotuner) and id(value) not in seen:
+   seen.add(id(value));chosen=min(value.configs,key=lambda c:math.prod(v for k,v in c.kwargs.items() if k.startswith('BLOCK_SIZE') and isinstance(v,int)))
+   value.configs=[chosen];tuning[module.__name__+'.'+name]={'kwargs':chosen.kwargs,'num_warps':chosen.num_warps,'num_stages':chosen.num_stages}
+write(out/'operator-configs.json',tuning)
 bindings=[(combined,n) for n in ['_chunk_cumsum_fwd','_chunk_state_fwd','_chunk_scan_fwd']]+[(state,n) for n in ['_chunk_cumsum_fwd','_chunk_state_fwd']]+[(scan,'_chunk_scan_fwd')]
 original={(m.__name__,n):getattr(m,n) for m,n in bindings}
 def rounded(*args,**kwargs):

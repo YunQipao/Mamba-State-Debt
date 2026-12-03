@@ -22,7 +22,7 @@ for name in a.directories:
    key='module:'+name
    if key not in cache:cache[key]=sha(Path(importlib.import_module(name).__file__))
    assert cache[key]==m['sha256'],key
-  seal=json.loads((directory/'seal.json').read_text());assert seal['files']
+  seal=json.loads((directory/'seal.json').read_text());assert seal['files'];assert {str(p.relative_to(directory)) for p in directory.rglob('*') if p.is_file() and p.name!='seal.json'}==set(seal['files'])
   for file,m in seal['files'].items():assert sha(directory/file)==m['sha256'],file
   assert record['critical_source_clean'] is True
   status='PASS'
