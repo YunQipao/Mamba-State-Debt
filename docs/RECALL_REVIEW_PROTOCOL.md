@@ -22,7 +22,7 @@
 
 ## 固定宽度矩阵与指标
 
-Mamba2-130M/370M、FP32、batch1，Full、Static Prefix、Random seeds0/1/2、Gradient、Anchor。所有序列从空状态独立执行，全程固定width；没有Full→Narrow→Full、状态冻结/恢复或新State Debt方法。130M窄预算528/576，370M1440/1536，Anchor整数总head预算相同。新校准与原mask一致，并绑定源run及seal。
+Mamba2-130M/370M、FP32、batch1，Full、Static Prefix、Random seeds0/1/2、Gradient、Anchor。所有序列从空状态独立执行，全程固定width；没有Full→Narrow→Full、状态冻结/恢复或新State Debt方法。130M窄预算528/576，370M1440/1536，Anchor整数总head预算相同。新校准与原mask一致，并绑定源run及seal。两尺度继承每层去2头，保留比例分别91.67%/93.75%；这是两尺度覆盖，不是固定相同比例的严格规模泛化实验，不将差异仅归因模型大小。
 
 预定质量记录2×7×2048=28,672，独立族仍1024/策略/模型。Full额外运行相同规模null控制，所以不能把各策略质量总wall直接当推理速度比较。每条记录包含四logits/logprobs、target/global logsumexp、全词表prediction token、预算、输入指纹，使独立auditor能重算accuracy、NLL、KL及配对CI。
 

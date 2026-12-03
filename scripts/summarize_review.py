@@ -41,7 +41,7 @@ if audit and audit['status']=='PASS':
  for run in audit['runs']:
   for strategy,r in run['overall_secondary'].items():
    ci=r['secondary_overall_stratified_ci95'];lines.append(f"|{run['model']}|{strategy}|{100*r['accuracy']:.2f}%|[{100*ci[0]:.2f}, {100*ci[1]:.2f}]%|{100*r['unrestricted_accuracy']:.2f}%|{100*r['pair_both_correct']:.2f}%|")
- lines += ['', '总体表为两个长度等权的次要汇总；主结果按长度分别保存。2,000次按族/长度分层bootstrap；各策略与Full按相同族配对。Random三个mask seed各自保留，不当独立训练seed。独立auditor重算logits→logprobs、accuracy、full-vocabulary NLL、四标签KL、配对CI、完整cohort和实际head总预算。两尺度共28,672条质量记录，独立族仍为1,024/策略/模型；Full null控制有额外模型调用。','']
+ lines += ['', '总体表为两个长度等权的次要汇总；主结果按长度分别保存。两模型继承每层去2头，保留比例91.67%/93.75%，不声称匹配相同比例的严格规模泛化。2,000次按族/长度分层bootstrap；各策略与Full按相同族配对。Random三个mask seed各自保留，不当独立训练seed。独立auditor重算logits→logprobs、accuracy、full-vocabulary NLL、四标签KL、配对CI、完整cohort和实际head总预算。两尺度共28,672条质量记录，独立族仍为1,024/策略/模型；Full null控制有额外模型调用。','']
 else:lines += ['**正式Test尚未完成或独立审计未通过；不填入预测成绩、不判READY。**','']
 lines += ['## 必要条件与缺项','', '|条件|必要性|当前状态|','|---|---|---|']
 for key,item in checks.items():lines.append(f"|{key}: {item['requirement']}|{'使用Gradient/Anchor时必要' if key=='N2' else '硬条件'}|{'PASS' if item['pass'] else 'PENDING/FAIL'}|")
