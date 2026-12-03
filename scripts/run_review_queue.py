@@ -38,6 +38,8 @@ if a.mode=='validation':
   directory='results/private/recall-validation-'+size+'-v2';execute(['src/recall_review.py','--mode','validation','--model','mamba2-'+size+'m','--output',directory],directory,'fp64_cumsum',retry=True)
 else:
  if not a.selection:raise ValueError('Test needs frozen selection')
+ for required in ['results/private/calibration-review-130-v1/summary.json','results/private/calibration-review-370-v1/summary.json','results/private/calibration-historical16-v1/summary.json','results/private/recall-data-test-v1/summary.json','results/private/review-pretest-verification.json']:
+  assert json.loads((ROOT/required).read_text())['status']=='PASS', required
  for size,cal in [('130',a.calibration_130),('370',a.calibration_370)]:
   directory='results/private/recall-test-'+size+'-v1';command=['src/recall_review.py','--mode','test','--model','mamba2-'+size+'m','--selection',a.selection,'--output',directory]
   if cal:command+=['--calibration-file',cal]

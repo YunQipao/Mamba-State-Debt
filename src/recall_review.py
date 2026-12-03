@@ -50,6 +50,9 @@ def main():
   if not a.selection:raise ValueError('Test requires frozen validation-only selection')
   selection=json.loads((ROOT/a.selection).read_text());assert selection['status']=='QUALIFIED';assert all(r['facts']==selection['facts'] and r['context_tokens'] in selection['context_tokens'] for r in rows);files.append(a.selection)
   if any(s in strategies for s in ['gradient','anchor']):
+   if cal.get('gradient_path_status')!='VERIFIED_NATIVE_PLUS_FP64_MIXER_VJP':raise RuntimeError('Fresh verified calibration required for this review')
+   cal_dir=(ROOT/cal_path).parent;cal_summary=cal_dir/'summary.json';assert json.loads(cal_summary.read_text())['status']=='PASS';cal_seal=json.loads((cal_dir/'seal.json').read_text());assert hashlib.sha256((ROOT/cal_path).read_bytes()).hexdigest()==cal_seal['files']['calibration.json']['sha256']
+   files += [str((cal_dir/f).relative_to(ROOT)) for f in ['summary.json','provenance.json','seal.json']]
    if a.gradient_gate:assert json.loads((ROOT/a.gradient_gate).read_text())['fp64_cumsum_passed'];files.append(a.gradient_gate)
    elif cal.get('gradient_path_status')!='VERIFIED_REFERENCE':raise RuntimeError('Gradient/Anchor blocked until native backward or reference calibration is verified')
  run_config={**cfg,**vars(a),'resume':False,'effective_calibration_file':cal_path,'effective_strategies':strategies,'metric_dtype':'float64 postprocess of FP32 model logits','model_gate_environment_note':'Actual recorded forward bindings prove fp64_cumsum; original environment field is preserved separately.'}
