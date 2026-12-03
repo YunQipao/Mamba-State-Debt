@@ -31,8 +31,10 @@ class Approved(ast.NodeTransformer):
 checks=[];baseline=[]
 for name in names:
  node,source=original[name];expected=copy.deepcopy(node);transform=Approved(name);transform.root=expected;expected=ast.fix_missing_locations(transform.visit(expected));equal=ast.dump(expected,include_attributes=False)==ast.dump(actual[name],include_attributes=False);checks.append({'function':name,'only_approved_ast_changes':equal});first=min([node.lineno]+[d.lineno for d in node.decorator_list]);baseline.append('\n'.join(source.splitlines()[first-1:node.end_lineno]))
-helper=ast.parse('def _exp_fp32(x):\n    return tl.exp(x.to(tl.float32))').body[0];helper.decorator_list=copy.deepcopy(actual['_exp_fp32'].decorator_list);assert ast.dump(helper,include_attributes=False)==ast.dump(actual['_exp_fp32'],include_attributes=False)
+helper=ast.parse('@triton.jit\ndef _exp_fp32(x):\n    return tl.exp(x.to(tl.float32))').body[0];assert ast.dump(helper,include_attributes=False)==ast.dump(actual['_exp_fp32'],include_attributes=False)
 imports=[ast.unparse(n) for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom))];expected_imports=['import math','import torch','import triton','import triton.language as tl','from packaging import version','from mamba_ssm.ops.triton.softplus import softplus','from mamba_ssm.utils.determinism import autotune_configs'];assert imports==expected_imports
+assignments=[n for n in tree.body if isinstance(n,ast.Assign)];assert len(tree.body)==15 and len(assignments)==1
+assert ast.dump(assignments[0],include_attributes=False)==ast.dump(ast.parse("TRITON_22=version.parse(triton.__version__) >= version.parse('2.2.0')").body[0],include_attributes=False)
 assert hashlib.sha256(derived.read_bytes()).hexdigest()==manifest['derived_sha256']
 assert all(c['only_approved_ast_changes'] for c in checks),checks
 header='''# Generated official forward-function extract for derivation review, not an upstream file.\n# Imports normalized; six functions retain upstream code and decorators.\nimport math\nimport torch\nimport triton\nimport triton.language as tl\nfrom packaging import version\nfrom mamba_ssm.ops.triton.softplus import softplus\nfrom mamba_ssm.utils.determinism import autotune_configs\nTRITON_22=version.parse(triton.__version__) >= version.parse('2.2.0')\n\n'''
