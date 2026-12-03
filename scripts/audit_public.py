@@ -1,6 +1,7 @@
 """Review tracked files and reachable Git blobs before public push (never pushes)."""
 import argparse,gzip,hashlib,json,re,subprocess
 from pathlib import Path
+from review_audit_metadata import execution_metadata
 ROOT=Path(__file__).resolve().parents[1]
 def git(*args,**kw):return subprocess.check_output(['git','-C',str(ROOT),*args],**kw)
 parser=argparse.ArgumentParser();parser.add_argument('--private-literal',action='append',default=[]);parser.add_argument('--output',default='results/public/public_safety_audit.json');args=parser.parse_args()
@@ -32,5 +33,5 @@ actual=set(subprocess.check_output(['git','-C',str(ROOT),'check-ignore','--stdin
 if actual!=set(ignored):issues.append({'kind':'gitignore_gap','paths':sorted(set(ignored)-actual)})
 remote=git('remote','get-url','origin').decode().strip()
 if remote!='https://github.com/YunQipao/Mamba-State-Debt.git':issues.append({'kind':'unexpected_origin'})
-report={'status':'PASS' if not issues else 'FAIL','private_literal_rules':len(args.private_literal),'tracked_files_scanned':len(files),'reachable_objects_scanned':len(ids),'issues':issues,'gitignore_checks':'PASS' if actual==set(ignored) else 'FAIL','scope':'Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history, including decompressed gzip metric records. Not proof against every possible secret. No public push performed.'}
+report={'audit_execution':execution_metadata(__file__),'status':'PASS' if not issues else 'FAIL','private_literal_rules':len(args.private_literal),'tracked_files_scanned':len(files),'reachable_objects_scanned':len(ids),'issues':issues,'gitignore_checks':'PASS' if actual==set(ignored) else 'FAIL','scope':'Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history, including decompressed gzip metric records. Not proof against every possible secret. No public push performed.'}
 p=ROOT/args.output;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));raise SystemExit(0 if not issues else 1)

@@ -1,6 +1,7 @@
 """Fail-closed verification of prospective schema2 Git/artifact/result evidence."""
 import argparse,hashlib,importlib,json,subprocess
 from pathlib import Path
+from review_audit_metadata import execution_metadata
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):
  h=hashlib.sha256()
@@ -46,4 +47,4 @@ for name in a.directories:
   status='PASS'
  except Exception as exc:errors.append(repr(exc));status='FAIL'
  reports.append({'directory':str(directory.relative_to(ROOT)),'status':status,'errors':errors,'metadata_warnings':warnings})
-out=ROOT/a.output;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps({'status':'PASS' if all(r['status']=='PASS' for r in reports) else 'FAIL','runs':reports},indent=2)+'\n');print(out.read_text());raise SystemExit(0 if all(r['status']=='PASS' for r in reports) else 1)
+out=ROOT/a.output;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps({'status':'PASS' if all(r['status']=='PASS' for r in reports) else 'FAIL','runs':reports,'audit_execution':execution_metadata(__file__)},indent=2)+'\n');print(out.read_text());raise SystemExit(0 if all(r['status']=='PASS' for r in reports) else 1)

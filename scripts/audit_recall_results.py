@@ -1,9 +1,10 @@
 """Independent raw-prediction/cohort/score auditor; no model or evaluator import."""
 import argparse,collections,hashlib,json,math
 from pathlib import Path
+from review_audit_metadata import execution_metadata
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--runs',nargs='+',required=True);p.add_argument('--output',required=True);a=p.parse_args();data=ROOT/'assets/recall_review_v1';test=[json.loads(s) for s in (data/'test.jsonl').read_text().splitlines()];expected={r['id']:r for r in test};selection=json.loads((data/'selection.json').read_text());cfg=json.loads((ROOT/'configs/recall-review.json').read_text());report={'status':'PASS','runs':[],'errors':[]}
+p=argparse.ArgumentParser();p.add_argument('--runs',nargs='+',required=True);p.add_argument('--output',required=True);a=p.parse_args();data=ROOT/'assets/recall_review_v1';test=[json.loads(s) for s in (data/'test.jsonl').read_text().splitlines()];expected={r['id']:r for r in test};selection=json.loads((data/'selection.json').read_text());cfg=json.loads((ROOT/'configs/recall-review.json').read_text());report={'status':'PASS','runs':[],'errors':[],'audit_execution':execution_metadata(__file__,numpy_version=np.__version__,numpy_entry_sha256=hashlib.sha256(Path(np.__file__).read_bytes()).hexdigest())}
 def ci(x,seed=20261203):
  x=np.array(x,float);rng=np.random.default_rng(seed);return np.quantile([x[rng.choice(len(x),len(x),replace=True)].mean() for _ in range(2000)],[.025,.975]).tolist()
 for name in a.runs:
