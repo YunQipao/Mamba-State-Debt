@@ -52,6 +52,12 @@ resource={'native_formal_wall_seconds':formal_seconds,'matmamba_wall_seconds':ma
 if telemetry:
  for k in ['memory_used_mib','gpu_memory_mib','memory_mib','used_memory_mib']:
   if k in telemetry[0]:resource['max_observed_nvml_memory_mib']=max(r[k] for r in telemetry if k in r)
+env=read(public/'environment_tested.json')
+birth=read(ROOT/'configs/execution_window.json')['project_initialization_unix']
+if birth>0:
+ resource['local_project_initialization_unix']=birth
+ resource['project_elapsed_gpu_hours_ceiling']=(time.time()-birth)/3600
+ resource['project_elapsed_ceiling_scope']='Desktop task workspace created before first tool action and any own CUDA tests. Includes all subsequent compile/failure/interrupted/idle time on a single GPU; upper bound, not measured kernel-active hours.'
 save(public/'resource_accounting.json',resource)
 seedstats={}
 for size in ['130','370']:
@@ -89,7 +95,7 @@ CI为2,000次文档配对bootstrap，不是训练seed不确定性；accuracy配�
 
 ## MatMamba官方checkpoint固定tier推理
 
-官方代码commit锁定，原模型模块及官方130M/370M权重，无训练复现；调用项目全局数值补丁，同样先native增量门禁。GPT-2 tokenizer、FineWeb预训练，与原生Mamba2的NeoX/Pile不同，**本表PPL独立解释**。同一源文本窗口经NeoX解码后GPT-2重新编码，token数不同，不混排排名；各tier同token比较，2,000次文档配对统计独立保存。
+官方代码commit锁定，原模型模块及官方130M/370M权重，无训练复现；调用项目全局数值补丁，同样先native增量门禁。补充cache审计另见matmamba-cache-gate-final，逐层Conv/SSM最终cache、克隆隔离与prefix1/128。GPT-2 tokenizer、FineWeb预训练，与原生Mamba2的NeoX/Pile不同，**本表PPL独立解释**。同一源文本窗口经NeoX解码后GPT-2重新编码，token数不同，不混排排名；各tier同token比较，2,000次文档配对统计独立保存。
 
 |模型|tier分母|Wiki PPL|LAMBADA|Decode tokens/s|Cache bytes|
 |---|---:|---:|---:|---:|---:|
@@ -107,7 +113,7 @@ Freeze、Zero、Decay-only、Shadow、固定hidden输入重放与完整模型重
 
 ## 资源与失败记录
 
-原生正式矩阵wall合计 '''+f'{formal_seconds:.2f}秒（{formal_seconds/3600:.3f}小时）'+'''，包含校准、评估和计时，不是纯kernel时间；MatMambawall '''+f'{mat_seconds:.2f}秒（{mat_seconds/3600:.3f}小时）'+'''。全部可计量run wall、初次JIT、失败/中断与监控覆盖见resource_accounting.json。未保存summary的中断不能当零成本。用最早provenance至审计的全部elapsed作保守上界，包含CPU/下载/空闲且不等于GPU active计费。
+原生正式矩阵wall合计 '''+f'{formal_seconds:.2f}秒（{formal_seconds/3600:.3f}小时）'+'''，包含校准、评估和计时，不是纯kernel时间；MatMambawall '''+f'{mat_seconds:.2f}秒（{mat_seconds/3600:.3f}小时）'+'''。全部可计量run wall、初次JIT、失败/中断与监控覆盖见resource_accounting.json。未保存summary的中断不能当零成本。单GPU桌面任务workspace创建至审计的全部elapsed作为包含失败、编译及等待的项目GPU占用保守上界，另列最早provenance观察窗口；两者都不等于实测GPU active计费。
 
 PyTorch峰值只覆盖allocator；独立NVML 1秒监控从原生130M中途开始，最高观测不是整个阶段精确峰值。没有完整阶段功率积分。其他项目占GPU时只停止自身运行，正式计时检查进程独占；不影响他人任务。
 
@@ -122,5 +128,5 @@ PyTorch峰值只覆盖allocator；独立NVML 1秒监控从原生130M中途开始
 本机与服务器仅同步新项目；公开Git禁止权重、数据、私钥、token及服务器连接信息。只制作新仓库commit，不执行public push或force push。用户审核通过并明确授权后才公开推送或进入第三阶段。
 '''
 (public/'STAGE2_REPORT.md').write_text(text)
-assert resource['elapsed_since_first_recorded_run_hours']<50, 'Elapsed ceiling exceeds pilot budget; audit cost before proceeding'
+assert resource.get('project_elapsed_gpu_hours_ceiling',resource['elapsed_since_first_recorded_run_hours'])<50, 'Elapsed ceiling exceeds pilot budget; audit cost before proceeding'
 print(json.dumps({'native_rows':len(rows),'mat_tiers':len(matrows),'resource_hours_elapsed_ceiling':resource['elapsed_since_first_recorded_run_hours'],'all_mat_gates_pass':all(x['status']=='pass' for x in matgate)}))

@@ -2,6 +2,8 @@
 
 2026-12-03。原始归档只读，解包审查副本不属于新项目。旧 GitHub HEAD 与归档 base 均为 `3f155f04a589db9466796167e7bbc5785f6477b6`；归档 head block、M1 test 含额外未提交修改。文件与归档 SHA256、路径见 `reuse_manifest.json`，补丁见 `inherited_m1_uncommitted.patch`。全文件清单见 `legacy_inventory.json`。未把归档整体复制到新仓库。
 
+**最终采用配置**：IEEE FP32、chunk256、`fp64_cumsum`原生Triton补丁；块级293/293、窄路径复验101/101，两尺度模型各7/7。以下“口径修正”和chunk16段落保留排查过程，均被后续结果否决，不能作为当前运行指令。原逐元素allclose在最终门禁中是强制条件。
+
 ## 复用范围
 
 - `src/elastic_mamba2_head_block.py`：继承 M1 的固定选头、完整 Conv/SSM cache 及 head identity 设计；重写执行路径，直接调用官方 CUDA conv 和 Triton scan/update。投影与 Conv 全宽；仅 SSM head 和输出投影列 gather。权重与稠密 cache 不缩小，不能声称节省常驻显存。
@@ -45,13 +47,13 @@
 
 该口径修订发生在任何正式benchmark之前，属于因原生对照揭示取消误差而进行的数值验收修订；首次失败不改写为PASS。它不证明跨任意分块bitwise不变，也不能宣称已解释Phase18所有失败。
 
-## Scan分块稳定性修复（正式基准前）
+## Scan分块阶段性诊断（chunk16方案最终否决）
 
 范数诊断并未使第二次模型门禁通过：prefix16、layer16 native自身state相对L2=1.944e-4，其他大多数层约1e-7至1e-6。没有放行正式实验。独立FP64局部方程捕获两种native输入路径后，进行有限chunk256/64/16诊断；失败层A绝对值最大2072.93、单步|dt*A|最大15444.14、累计最大213727.22，符合大累计量相减可能损失精度的情形。
 
-chunk16时该层full-scan对FP64相对L2=2.45e-7，mixed-prefill/step对FP64=2.82e-7，两种分块state差=7.12e-7；全部层native分块state相对L2约1e-7至1e-6。由此选择官方支持的chunk16，统一用于主实验与MatMamba固定tier，不修改权重或新增算法。该选择来自独立随机Token数值诊断，没有读取benchmark test质量选择超参数。
+chunk16时该层full-scan对FP64相对L2=2.45e-7，mixed-prefill/step对FP64=2.82e-7，两种分块state差=7.12e-7；全部层native分块state相对L2约1e-7至1e-6。当时据此暂定官方支持的chunk16用于主实验与MatMamba固定tier（后续短prefix门禁失败，实际正式矩阵未采用），不修改权重或新增算法。该选择来自独立随机Token数值诊断，没有读取benchmark test质量选择超参数。
 
-**最终验收恢复原逐元素allclose，同时保留2e-5相对L2与归一化max检查。** 早先近零分母诊断只是中间排查记录，不能作为放宽验收的理由。configs/gate.json保留原chunk256矩阵历史；configs/gate-stable.json登记最终chunk16矩阵。需要重新通过CUDA矩阵、模型级与Full smoke才进入基准。
+**最终验收恢复原逐元素allclose，同时保留2e-5相对L2与归一化max检查。** 早先近零分母诊断只是中间排查记录，不能作为放宽验收的理由。configs/gate.json保留原chunk256矩阵历史；configs/gate-stable.json登记当时的候选chunk16矩阵，最终已否决。需要重新通过CUDA矩阵、模型级与Full smoke才进入基准。
 
 ## Native CUDA precision patch after the incomplete chunk-size workaround
 

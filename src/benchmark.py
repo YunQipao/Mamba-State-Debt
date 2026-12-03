@@ -99,6 +99,9 @@ def main():
     cal=load_rows('calibration')[:cfg['calibration_documents']]
     allhash=[{r['document_sha256'] for r in x} for x in [cal,load_rows('validation'),test]]; assert all(not(allhash[i]&allhash[j]) for i in range(3) for j in range(i))
     plans=[('full',None)] if a.smoke else [('full',None),('static_prefix',None)]+[('random',seed) for seed in cfg['mask_seeds']]+[('gradient',None),('anchor',None)]
+    selected=set(cfg.get('strategies',['full','static_prefix','random','gradient','anchor']))
+    if not selected<= {'full','static_prefix','random','gradient','anchor'} or 'full' not in selected: raise ValueError('Unknown strategy or missing Full pairing reference')
+    plans=[plan for plan in plans if plan[0] in selected]
     rows=[]; orders=None; calibration_seconds=0; overall_peak=0
     if (out/'raw.jsonl').exists():
         if not a.resume: raise RuntimeError('Existing raw results: use a fresh directory or --resume')

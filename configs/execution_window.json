@@ -1,0 +1,7 @@
+{
+  "project_initialization_unix": 1796268335.8265564,
+  "evidence": "Desktop task workspace filesystem birthtime, before the first tool action; also records independent source-project directory birthtime. Remote filesystem does not expose directory birthtime.",
+  "scope": "One GPU project execution elapsed ceiling including all own subsequent tests, compilation, failure and idle time; not measured GPU-active billing.",
+  "workspace_created_unix": 1796268335.8265564,
+  "source_project_created_unix": 1796268498.7900486
+}
