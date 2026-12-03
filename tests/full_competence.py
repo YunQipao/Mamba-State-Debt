@@ -5,7 +5,9 @@ from mamba_ssm.models.mixer_seq_simple import MambaLMHeadModel
 from mamba_ssm.utils.generation import InferenceParams
 from runtime import ROOT,write_json,provenance
 p=argparse.ArgumentParser(); p.add_argument('--model',required=True); p.add_argument('--output',required=True); a=p.parse_args(); torch.set_grad_enabled(False); torch.manual_seed(77)
-m=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device='cuda',dtype=torch.float32).eval(); tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True); colors=['red','blue','green','yellow']; rows=[]
+m=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device='cuda',dtype=torch.float32).eval()
+for layer in m.backbone.layers: layer.mixer.chunk_size=16
+tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True); colors=['red','blue','green','yellow']; rows=[]
 for i in range(32):
     target=i%4; text=f'The secret password is {colors[target]}. Please remember it. The secret password is'
     ctx=tok.encode(text); scores=[]

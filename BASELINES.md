@@ -52,6 +52,8 @@ mamba_ssm2.3.2.post1官方tag commit `a14b1dff0454a3bc27d9eb31355dc01e4b2490ec`�
 
 失败保留：首次SSH沙箱网络受限后以已授权服务器连接重试；服务器DNS不可用，使用仅回环绑定的临时代理隧道；rsync不可用改tar增量文件同步；旧Triton3.2缺set_allocator；PyArrow26需NumPy2，改兼容PyArrow21；首次TF32严格门禁失败；IEEE复测期间其他项目启动GPU工作，终止自身进程并记录resource_contention，不修改其他任务。
 
+最终数值配置为IEEE FP32 + chunk16（独立FP64诊断后选择，原逐元素阈值恢复）；失败详情见CODE_AUDIT。
+
 测试矩阵：groups1/4、RMSNorm开/关、batch1/2、prefix1/2/3/4/16/128、full/连续/非连续heads、FP32/BF16；逐token4步。测试cache初始化、clone隔离、reset、batch隔离、offset、错误index、污染及固定宽度约束。预设阈值见configs/gate.json；未通过时禁止放宽阈值继续。
 
 模型级门禁独立检查24/48层输出、logits、Conv/SSM最终cache、同步权重+状态重排、权重独改/错cache索引负例，以及同tokens完整重算。Phase18历史53条fail完整保留，当前检查不能外推为历史全部修复。

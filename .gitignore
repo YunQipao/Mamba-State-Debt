@@ -16,3 +16,9 @@ results/private/
 id_rsa*
 *.log
 *.tar.gz
+
+.ssh/
+lt100
+.netrc
+credentials*
+*secret*

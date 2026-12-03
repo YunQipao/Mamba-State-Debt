@@ -44,3 +44,11 @@
 官方native的不同prefill切分存在浮点运算顺序差异。对这项**native-vs-native分块敏感性**，保留原2e-5相对L2上限，并增加同为2e-5的`max_abs / max_abs(reference)`上限；原逐元素allclose结果同时输出，不能隐藏近零坐标失败。这里修订的是把相对误差的分母从可接近零的逐元素值改为张量无穷范数，不增加任何容差系数。独立FP64方程参考与错误索引负例必须另外通过，防止把bug归为数值噪声。Adapter与native相同执行切分的layer/cache/logits仍沿用原逐元素标准；完整历史按同一规范切分重算则要求bitwise一致。
 
 该口径修订发生在任何正式benchmark之前，属于因原生对照揭示取消误差而进行的数值验收修订；首次失败不改写为PASS。它不证明跨任意分块bitwise不变，也不能宣称已解释Phase18所有失败。
+
+## Scan分块稳定性修复（正式基准前）
+
+范数诊断并未使第二次模型门禁通过：prefix16、layer16 native自身state相对L2=1.944e-4，其他大多数层约1e-7至1e-6。没有放行正式实验。独立FP64局部方程捕获两种native输入路径后，进行有限chunk256/64/16诊断；失败层A绝对值最大2072.93、单步|dt*A|最大15444.14、累计最大213727.22，符合大累计量相减可能损失精度的情形。
+
+chunk16时该层full-scan对FP64相对L2=2.45e-7，mixed-prefill/step对FP64=2.82e-7，两种分块state差=7.12e-7；全部层native分块state相对L2约1e-7至1e-6。由此选择官方支持的chunk16，统一用于主实验与MatMamba固定tier，不修改权重或新增算法。该选择来自独立随机Token数值诊断，没有读取benchmark test质量选择超参数。
+
+**最终验收恢复原逐元素allclose，同时保留2e-5相对L2与归一化max检查。** 早先近零分母诊断只是中间排查记录，不能作为放宽验收的理由。configs/gate.json保留原chunk256矩阵历史；configs/gate-stable.json登记最终chunk16矩阵。需要重新通过CUDA矩阵、模型级与Full smoke才进入基准。

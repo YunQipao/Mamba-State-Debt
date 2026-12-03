@@ -14,19 +14,25 @@ DATA_ROOT=ROOT/'assets/data'
 def load_rows(name): return [json.loads(x) for x in (DATA_ROOT/f'{name}.jsonl').read_text().splitlines()]
 def cache_bytes(p): return sum(x.numel()*x.element_size() for pair in p.key_value_memory_dict.values() for x in pair)
 def timing(model,tokens,cfg):
+    layout={}
     ids=torch.tensor(tokens[:128],device='cuda')[None]; decode=torch.tensor(tokens[128:128+cfg['decode_tokens']],device='cuda')
     def run():
+        free,total=torch.cuda.mem_get_info()
+        external_bytes=total-free-torch.cuda.memory_reserved()
+        if external_bytes>2*1024**3: raise RuntimeError('GPU contention: external/context allocation exceeds 2GiB; timing aborted, quality rows retained')
         p=InferenceParams(max_seqlen=ids.shape[1]+len(decode),max_batch_size=1)
         t=time.perf_counter(); model(ids,inference_params=p,num_last_tokens=1); torch.cuda.synchronize(); pre=time.perf_counter()-t; p.seqlen_offset=ids.shape[1]
         t=time.perf_counter()
         for token in decode:
             model(token.reshape(1,1),inference_params=p,num_last_tokens=1); p.seqlen_offset+=1
         torch.cuda.synchronize(); dec=time.perf_counter()-t
+        if not layout:
+            layout.update({str(i):[{'shape':list(t.shape),'stride':list(t.stride()),'dtype':str(t.dtype)} for t in pair] for i,pair in p.key_value_memory_dict.items()})
         return pre,dec,cache_bytes(p)
     with torch.no_grad():
         for _ in range(cfg['timing_warmup']): run()
         torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize(); samples=[run() for _ in range(cfg['timing_repeats'])]
-    pre=np.array([x[0] for x in samples]); dec=np.array([x[1] for x in samples]); return {'raw_seconds':samples,'prefill_mean_ms':float(pre.mean()*1000),'prefill_std_ms':float(pre.std(ddof=1)*1000),'decode_mean_ms_per_token':float(dec.mean()*1000/len(decode)),'decode_std_ms_per_token':float(dec.std(ddof=1)*1000/len(decode)),'prefill_p50_ms':float(np.median(pre)*1000),'prefill_p95_ms':float(np.quantile(pre,.95)*1000),'decode_ms_per_token':float(np.median(dec)*1000/len(decode)),'decode_tokens_per_second':float(len(decode)/np.median(dec)),'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved(),'cache_bytes':samples[0][2],'replay_buffer_bytes':0,'includes':'synchronized end-to-end Python dispatch, full projections/conv, gather/scatter, kernels, cache writes; no CUDA graphs'}
+    pre=np.array([x[0] for x in samples]); dec=np.array([x[1] for x in samples]); return {'raw_seconds':samples,'prefill_mean_ms':float(pre.mean()*1000),'prefill_std_ms':float(pre.std(ddof=1)*1000),'decode_mean_ms_per_token':float(dec.mean()*1000/len(decode)),'decode_std_ms_per_token':float(dec.std(ddof=1)*1000/len(decode)),'prefill_p50_ms':float(np.median(pre)*1000),'prefill_p95_ms':float(np.quantile(pre,.95)*1000),'decode_ms_per_token':float(np.median(dec)*1000/len(decode)),'decode_tokens_per_second':float(len(decode)/np.median(dec)),'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved(),'cache_layout':layout,'cache_bytes':samples[0][2],'replay_buffer_bytes':0,'includes':'synchronized end-to-end Python dispatch, full projections/conv, gather/scatter, kernels, cache writes; no CUDA graphs'}
 
 def wiki_metrics(y,full,ids,window):
     lp=y[:,:-1].float().log_softmax(-1); q=full[:,:-1].float().log_softmax(-1); targets=ids[:,1:]
@@ -52,7 +58,7 @@ def summary_ci(rows,cfg):
 
 def main():
     global DATA_ROOT
-    p=argparse.ArgumentParser(); p.add_argument('--config',default='configs/benchmark.json'); p.add_argument('--model',required=True); p.add_argument('--output',required=True); p.add_argument('--smoke',action='store_true'); a=p.parse_args(); cfg=json.loads(Path(a.config).read_text()); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser(); p.add_argument('--config',default='configs/benchmark.json'); p.add_argument('--model',required=True); p.add_argument('--output',required=True); p.add_argument('--smoke',action='store_true'); p.add_argument('--resume',action='store_true'); a=p.parse_args(); cfg=json.loads(Path(a.config).read_text()); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
     DATA_ROOT=ROOT/cfg.get('data_root','assets/data')
     if not cfg['device'].startswith('cuda'): raise ValueError('Native Mamba2 benchmark requires CUDA; CPU cannot substitute')
     torch.cuda.set_device(torch.device(cfg['device']).index or 0)
@@ -64,6 +70,12 @@ def main():
     allhash=[{r['document_sha256'] for r in x} for x in [cal,load_rows('validation'),test]]; assert all(not(allhash[i]&allhash[j]) for i in range(3) for j in range(i))
     plans=[('full',None)] if a.smoke else [('full',None),('static_prefix',None)]+[('random',seed) for seed in cfg['mask_seeds']]+[('gradient',None),('anchor',None)]
     rows=[]; orders=None; calibration_seconds=0
+    if (out/'raw.jsonl').exists():
+        if not a.resume: raise RuntimeError('Existing raw results: use a fresh directory or --resume')
+        rows=[json.loads(s) for s in (out/'raw.jsonl').read_text().splitlines()]
+    completed={(r['task'],r['id'],r['strategy'],r['mask_seed']) for r in rows if r['status']=='ok'}
+    if a.resume and (out/'calibration.json').exists():
+        saved=json.loads((out/'calibration.json').read_text()); orders=[torch.tensor(x,device='cuda') for x in saved['orders']]; calibration_seconds=saved['seconds']
     def emit(r):
         rows.append(r)
         with (out/'raw.jsonl').open('a') as f: f.write(json.dumps(r)+'\n')
@@ -87,6 +99,7 @@ def main():
             expected=sum(l.mixer.nheads-cfg['uniform_removed_heads'] for l in model.backbone.layers); assert sum(counts)==expected
         with torch.no_grad():
             for r in test:
+                if ('wikitext',r['id'],strategy,seed) in completed: continue
                 if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted')
                 meta={'task':'wikitext','id':r['id'],'strategy':strategy,'mask_seed':seed,'head_budget':sum(counts) if counts else sum(l.mixer.nheads for l in model.backbone.layers),'status':'ok'}
                 try:
@@ -94,11 +107,12 @@ def main():
                     emit({**meta,**wiki_metrics(y,full,ids,cfg['continuation_window'])}); del y,full,ids
                 except Exception as e: emit({**meta,'status':'error','error':str(e),'traceback':traceback.format_exc()})
             for r in task:
+                if ('lambada',r['id'],strategy,seed) in completed: continue
                 if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted')
                 meta={'task':'lambada','id':r['id'],'strategy':strategy,'mask_seed':seed,'status':'ok'}
                 try: emit({**meta,**lambada(candidate,r)})
                 except Exception as e: emit({**meta,'status':'error','error':str(e),'traceback':traceback.format_exc()})
-            if not a.smoke:
+            if not a.smoke and not (out/f'timing-{strategy}-{seed}.json').exists():
                 if candidate is not model: model.to('cpu')
                 torch.cuda.empty_cache()
                 write_json(out/f'timing-{strategy}-{seed}.json',timing(candidate,test[0]['tokens'],cfg))

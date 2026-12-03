@@ -24,9 +24,9 @@ export TRITON_F32_DEFAULT=ieee
 所有路径均相对项目根目录。首先核查GPU空闲及资源，不能与其他项目竞争跑正式计时。
 
 ```bash
-PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/cuda_gate.py --config configs/gate.json --output results/private/gate
-PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-130m --output results/private/model-gate-130
-PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-370m --output results/private/model-gate-370
+PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/cuda_gate.py --config configs/gate-stable.json --output results/private/gate
+PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-130m --chunk-size 16 --output results/private/model-gate-130
+PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-370m --chunk-size 16 --output results/private/model-gate-370
 PYTHONPATH=src .venv/bin/python scripts/prepare_data.py
 PYTHONPATH=src .venv/bin/python tests/metrics_data.py --output results/private/data-check.json
 PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/benchmark.py --model mamba2-130m --smoke --output results/private/smoke-130
@@ -44,7 +44,7 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --model MatMamba-LM-370M-FineWeb --output results/private/matmamba-370
 ```
 
-`cuda_gate.py`同一输出目录可续跑已记录用例，要求配置一致；其他实验使用新目录保留失败，不向已有JSONL重跑追加相同样例。不得把中断/报错/未完成当成已通过。命令会保存config哈希、Git commit、dirty状态、源码哈希、包版本；运行时应优先使用干净的已提交代码。数据/权重revision独立保存，模型/设备/数据/预算/统计窗口由配置或明确命令参数指定。
+`cuda_gate.py`同一输出目录可续跑已记录用例，要求配置一致；其他实验使用新目录保留失败。benchmark.py可用--resume跳过已完成样例与校准，只补未完成质量和计时；不能向已有JSONL重复追加相同样例。不得把中断/报错/未完成当成已通过。命令会保存config哈希、Git commit、dirty状态、源码哈希、包版本；运行时应优先使用干净的已提交代码。数据/权重revision独立保存，模型/设备/数据/预算/统计窗口由配置或明确命令参数指定。
 
 ## 输出与公平性
 
@@ -59,3 +59,5 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 本机指定项目与服务器项目仅同步本项目源文件、配置、文档和结果，历史文件保留；模型权重/下载缓存按manifest可重新取得，不提交Git。服务器无rsync时可将源代码打tar包，使用本地SSH配置上传，再解包到新项目；传输凭证、机器地址与私钥路径均不写入公开命令示例。禁止使用`--delete`覆盖历史，禁止旧仓库push或force push。
 
 公开前审查 `git diff --cached`、文件大小、敏感内容及.gitignore。当前只制作新仓库本地提交；公开push需用户审核和明确授权。阶段完成后停止，不自动进入第三阶段。
+
+数值稳定配置：正式Mamba2与MatMamba统一chunk_size=16。官方默认256在原生随机Token诊断中出现FP32 state误差超标；独立FP64参考和分块对照见docs/CODE_AUDIT.md，原始失败保留。最终门禁继续要求原逐元素allclose及相对L2，未放宽系数。

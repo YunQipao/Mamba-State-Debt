@@ -1,0 +1,128 @@
+--- official-extracted-forward-kernels
++++ fp64-prefix-forward-kernels
+@@ -55,10 +55,9 @@
+     dt = tl.where((offs_h[:, None] < nheads) & (offs_c[None, :] < chunk_size_limit), dt, 0.0)
+     tl.store(dt_out_ptrs, dt, mask=(offs_h[:, None] < nheads) & (offs_c[None, :] < chunk_size))
+     A = tl.load(A_ptrs, mask=offs_h < nheads, other=0.0).to(tl.float32)
+-    dA = dt * A[:, None]
++    dA = (dt * A[:, None]).to(tl.float64)
+     dA_cs = tl.cumsum(dA, axis=1)
+     tl.store(dA_cs_ptrs, dA_cs, mask=(offs_h[:, None] < nheads) & (offs_c[None, :] < chunk_size))
+-
+ 
+ @triton.autotune(
+     configs=autotune_configs([
+@@ -112,7 +111,7 @@
+     x_ptrs = x_ptr + (offs_m[:, None] * stride_x_hdim + offs_k[None, :] * stride_x_seqlen)
+     b_ptrs = b_ptr + (offs_n[None, :] * stride_b_dstate + offs_k[:, None] * stride_b_seqlen)
+     dt_ptrs = dt_ptr + offs_k * stride_dt_csize
+-    dA_cs_last = tl.load(dA_cumsum_ptr + (chunk_size - 1) * stride_dA_cs_csize).to(tl.float32)
++    dA_cs_last = tl.load(dA_cumsum_ptr + (chunk_size - 1) * stride_dA_cs_csize).to(tl.float64)
+     dA_cumsum_ptrs = dA_cumsum_ptr + offs_k * stride_dA_cs_csize
+     if HAS_SEQ_IDX:
+         seq_idx_ptrs = seq_idx_ptr + offs_k * stride_seq_idx_seqlen
+@@ -125,16 +124,16 @@
+     for k in range(0, chunk_size_limit, BLOCK_SIZE_K):
+         x = tl.load(x_ptrs, mask=(offs_m[:, None] < hdim) & (offs_k[None, :] < chunk_size_limit - k), other=0.0)
+         b = tl.load(b_ptrs, mask=(offs_k[:, None] < chunk_size_limit - k) & (offs_n[None, :] < dstate), other=0.0).to(tl.float32)
+-        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size_limit - k, other=0.0).to(tl.float32)
++        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size_limit - k, other=0.0).to(tl.float64)
+         if HAS_SEQ_IDX:
+             seq_idx_k = tl.load(seq_idx_ptrs, mask=offs_k < chunk_size_limit - k, other=-1)
+         dt_k = tl.load(dt_ptrs, mask=offs_k < chunk_size_limit - k, other=0.0).to(tl.float32)
+         if not HAS_SEQ_IDX:
+-            # scale = tl.exp((dA_cs_last - dA_cs_k)) * dt_k
+-            scale = tl.exp(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k
++            # scale = _exp_fp32((dA_cs_last - dA_cs_k)) * dt_k
++            scale = _exp_fp32(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k
+         else:
+-            # scale = tl.where(seq_idx_k == seq_idx_last, tl.exp((dA_cs_last - dA_cs_k)) * dt_k, 0.0)
+-            scale = tl.where((seq_idx_last >= 0) & (seq_idx_k == seq_idx_last), tl.exp(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k, 0.0)
++            # scale = tl.where(seq_idx_k == seq_idx_last, _exp_fp32((dA_cs_last - dA_cs_k)) * dt_k, 0.0)
++            scale = tl.where((seq_idx_last >= 0) & (seq_idx_k == seq_idx_last), _exp_fp32(tl.minimum((dA_cs_last - dA_cs_k), 0.0)) * dt_k, 0.0)
+         b *= scale[:, None]
+         b = b.to(x_ptr.dtype.element_ty)
+         acc += tl.dot(x, b)
+@@ -153,7 +152,6 @@
+     c_mask = (offs_m[:, None] < hdim) & (offs_n[None, :] < dstate)
+     tl.store(states_ptrs, states, mask=c_mask)
+ 
+-
+ def _chunk_cumsum_fwd(dt, A, chunk_size, dt_bias=None, dt_softplus=False, dt_limit=(0.0, float("inf"))):
+     batch, seqlen, nheads = dt.shape
+     assert A.shape == (nheads,)
+@@ -161,7 +159,7 @@
+         assert dt_bias.shape == (nheads,)
+     nchunks = math.ceil(seqlen / chunk_size)
+     dt_out = torch.empty(batch, nheads, nchunks, chunk_size, device=dt.device, dtype=torch.float32)
+-    dA_cumsum = torch.empty(batch, nheads, nchunks, chunk_size, device=dt.device, dtype=torch.float32)
++    dA_cumsum = torch.empty(batch, nheads, nchunks, chunk_size, device=dt.device, dtype=torch.float64)
+     grid_chunk_cs = lambda META: (batch, nchunks, triton.cdiv(nheads, META['BLOCK_SIZE_H']))
+     with torch.cuda.device(dt.device.index):
+         _chunk_cumsum_fwd_kernel[grid_chunk_cs](
+@@ -178,7 +176,6 @@
+             BLOCK_SIZE_CHUNK=triton.next_power_of_2(chunk_size),
+         )
+     return dA_cumsum, dt_out
+-
+ 
+ def _chunk_state_fwd(B, x, dt, dA_cumsum, seq_idx=None, states=None, states_in_fp32=True):
+     batch, seqlen, nheads, headdim = x.shape
+@@ -211,7 +208,6 @@
+             HAS_SEQ_IDX=seq_idx is not None,
+         )
+     return states
+-
+ 
+ @triton.autotune(
+     configs=autotune_configs([
+@@ -275,7 +271,7 @@
+ 
+     offs_m = pid_m * BLOCK_SIZE_M + tl.arange(0, BLOCK_SIZE_M)
+     offs_n = pid_n * BLOCK_SIZE_N + tl.arange(0, BLOCK_SIZE_N)
+-    dA_cs_m = tl.load(dA_cumsum_ptr + offs_m * stride_dA_cs_csize, mask=offs_m < chunk_size, other=0.0).to(tl.float32)
++    dA_cs_m = tl.load(dA_cumsum_ptr + offs_m * stride_dA_cs_csize, mask=offs_m < chunk_size, other=0.0).to(tl.float64)
+ 
+     chunk_size_limit = min(chunk_size, seqlen - pid_c * chunk_size)
+     if HAS_SEQ_IDX:
+@@ -292,9 +288,9 @@
+         C_ptrs = C_ptr + (offs_m[:, None] * stride_C_seqlen + offs_k_dstate[None, :] * stride_C_dstate)
+         prev_states_ptrs = prev_states_ptr + (offs_n[None, :] * stride_states_hdim + offs_k_dstate[:, None] * stride_states_dstate)
+         if not HAS_SEQ_IDX:
+-            scale_m = tl.exp(dA_cs_m)
++            scale_m = _exp_fp32(dA_cs_m)
+         else:
+-            scale_m = tl.where(seq_idx_m == seq_idx_prev, tl.exp(dA_cs_m), 0.0)
++            scale_m = tl.where(seq_idx_m == seq_idx_prev, _exp_fp32(dA_cs_m), 0.0)
+         if BLOCK_SIZE_DSTATE <= 128:
+             C = tl.load(C_ptrs, mask=(offs_m[:, None] < chunk_size_limit) & (offs_k_dstate[None, :] < dstate), other=0.0)
+             prev_states = tl.load(prev_states_ptrs, mask=(offs_k_dstate[:, None] < dstate) & (offs_n[None, :] < hdim), other=0.0)
+@@ -319,11 +315,11 @@
+     K_MAX = chunk_size_limit if not IS_CAUSAL else min((pid_m + 1) * BLOCK_SIZE_M, chunk_size_limit)
+     for k in range(0, K_MAX, BLOCK_SIZE_K):
+         cb = tl.load(cb_ptrs, mask=(offs_m[:, None] < chunk_size) & (offs_k[None, :] < chunk_size - k), other=0.0).to(tl.float32)
+-        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float32)
++        dA_cs_k = tl.load(dA_cumsum_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float64)
+         # If there's seq_idx, we already set cb[i, j] = 0 for seq_idx[i] != seq_idx[j].
+         # So we don't need masking wrt seq_idx here.
+-        # cb *= tl.exp((dA_cs_m[:, None] - dA_cs_k[None, :]))
+-        cb *= tl.exp(tl.minimum((dA_cs_m[:, None] - dA_cs_k[None, :]), 0.0))
++        # cb *= _exp_fp32((dA_cs_m[:, None] - dA_cs_k[None, :]))
++        cb *= _exp_fp32(tl.minimum((dA_cs_m[:, None] - dA_cs_k[None, :]), 0.0))
+         dt_k = tl.load(dt_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float32)
+         cb *= dt_k
+         if IS_CAUSAL:
+@@ -362,7 +358,6 @@
+     out_ptr += pid_b * stride_out_batch + pid_c * chunk_size * stride_out_seqlen + pid_h * stride_out_head
+     out_ptrs = out_ptr + (stride_out_seqlen * offs_out_m[:, None] + offs_out_n[None, :] * stride_out_hdim)
+     tl.store(out_ptrs, acc, mask=(offs_out_m[:, None] < chunk_size_limit) & (offs_out_n[None, :] < hdim))
+-
+ 
+ def _chunk_scan_fwd(cb, x, dt, dA_cumsum, C, states, D=None, z=None, seq_idx=None):
+     batch, seqlen, nheads, headdim = x.shape
+@@ -413,4 +408,4 @@
+         HAS_SEQ_IDX=seq_idx is not None,
+         IS_TRITON_22=TRITON_22,
+     )
+-    return out, out_x
++    return out, out_x

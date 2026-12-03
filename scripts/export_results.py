@@ -6,7 +6,7 @@ p=argparse.ArgumentParser(); p.add_argument('--output',default='results/public/r
 def clean(x):
     if isinstance(x,dict):return {k:clean(v) for k,v in x.items()}
     if isinstance(x,list):return [clean(v) for v in x]
-    if isinstance(x,str):return x.replace(str(ROOT),'[PROJECT]').replace('[PROJECT]','[PROJECT]')
+    if isinstance(x,str):return x.replace(str(ROOT),'[PROJECT]')
     return x
 inventory=[]
 for directory in sorted((ROOT/'results/private').iterdir()):
