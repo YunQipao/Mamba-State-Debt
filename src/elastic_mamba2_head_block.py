@@ -29,17 +29,28 @@ class ElasticMamba2HeadBlock(nn.Module):
         if self.layout['d_mlp'] != 0: raise ValueError('d_mlp=0 required')
         if tuple(mixer.dt_limit)!=(0.0,float('inf')): raise ValueError('nondefault dt_limit unsupported by official step')
         if self.D_has_hdim: raise ValueError('official step D_has_hdim unsupported in this adapter')
-        self.default_active_head_indices=None
+        self.register_buffer('default_active_head_indices',None,persistent=False)
+        self.register_buffer('_all_heads',torch.arange(self.nheads,device=self.in_proj.weight.device),persistent=False)
+        self._default_head_ids=tuple(range(self.nheads))
         self._bound_heads=None
         self.act=nn.SiLU()
         for name in ['use_mem_eff_path','dt_limit','process_group','sequence_parallel']:
             setattr(self,name,getattr(mixer,name))
     @classmethod
     def from_mamba2(cls,mixer): return cls(mixer)
-    def set_active_head_indices(self,heads): self.default_active_head_indices=heads
+    def set_active_head_indices(self,heads):
+        h=self._resolve_active_head_indices(heads,self.in_proj.weight.device) if heads is not None else self._all_heads
+        self.default_active_head_indices=h.detach().clone()
+        self._default_head_ids=tuple(h.tolist())
+    def _canonical_full(self,h):
+        if h is self._all_heads: return True
+        if h is self.default_active_head_indices: return self._default_head_ids==tuple(range(self.nheads))
+        return h.numel()==self.nheads and torch.equal(h,self._all_heads)
     def _resolve_active_head_indices(self,heads,device):
-        if heads is None: heads=self.default_active_head_indices
-        h=torch.arange(self.nheads,device=device) if heads is None else torch.as_tensor(heads,device=device,dtype=torch.long)
+        if heads is self._all_heads or (heads is not None and heads is self.default_active_head_indices): return heads
+        if heads is None:
+            return self._all_heads if self.default_active_head_indices is None else self.default_active_head_indices
+        h=torch.as_tensor(heads,device=device,dtype=torch.long)
         if h.ndim!=1 or not 1<=h.numel()<=self.nheads: raise ValueError('invalid head count')
         if h.min()<0 or h.max()>=self.nheads: raise ValueError('head out of range')
         if h.unique().numel()!=h.numel(): raise ValueError('head duplicates')
@@ -88,7 +99,7 @@ class ElasticMamba2HeadBlock(nn.Module):
         if u.ndim!=3 or u.shape[1]!=1: raise ValueError('step needs exactly one token')
         self._validate_cache(u,conv_state,ssm_state)
         h=self._resolve_active_head_indices(active_head_indices,u.device)
-        if h.numel()==self.nheads and torch.equal(h,torch.arange(self.nheads,device=h.device)):
+        if self._canonical_full(h):
             return Mamba2.step(self,u,conv_state,ssm_state)[0]
         z,x,b,c,dt,f=self._project(u,h)
         raw=torch.cat([x,b,c],-1)[:,0].contiguous()
@@ -113,13 +124,13 @@ class ElasticMamba2HeadBlock(nn.Module):
             self._validate_cache(u,*cache)
             # Fixed-width contract attached to the cache owner; no width switching.
             bindings=getattr(inference_params,'fixed_head_bindings',{})
-            ids=tuple(h.tolist())
+            ids=tuple(range(self.nheads)) if h is self._all_heads else (self._default_head_ids if h is self.default_active_head_indices else tuple(h.tolist()))
             if inference_params.seqlen_offset==0: bindings[self.layer_idx]=ids
             elif bindings.get(self.layer_idx)!=ids: raise ValueError('fixed active set changed')
             inference_params.fixed_head_bindings=bindings
             if inference_params.seqlen_offset>0: return self.step(u,*cache,h)
             for state in cache: state.zero_()
-        if h.numel()==self.nheads and torch.equal(h,torch.arange(self.nheads,device=h.device)):
+        if self._canonical_full(h):
             return Mamba2.forward(self,u,inference_params=inference_params)
         z,x,b,c,dt,f=self._project(u,h)
         raw=torch.cat([x,b,c],-1).transpose(1,2).contiguous()

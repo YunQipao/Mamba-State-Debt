@@ -1,5 +1,5 @@
 """Static pretrained baselines, paired teacher forcing and real GPU timing."""
-import argparse,copy,json,math,time,traceback,os
+import argparse,copy,json,math,time,traceback,os,subprocess
 from pathlib import Path
 import numpy as np
 import torch
@@ -19,7 +19,10 @@ def timing(model,tokens,cfg):
     def run():
         free,total=torch.cuda.mem_get_info()
         external_bytes=total-free-torch.cuda.memory_reserved()
-        if external_bytes>cfg.get('external_memory_limit_bytes',2*1024**3): raise RuntimeError('GPU contention: external/context allocation exceeds 2GiB; timing aborted, quality rows retained')
+        gpu_query=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],capture_output=True,text=True)
+        process_count=sum(line.strip().isdigit() for line in gpu_query.stdout.splitlines())
+        if process_count>1: raise RuntimeError('GPU contention: multiple GPU processes; timing aborted, quality rows retained')
+        if process_count==0 and external_bytes>cfg.get('external_memory_limit_bytes',8*1024**3): raise RuntimeError('GPU contention or unaccounted memory; timing aborted')
         p=InferenceParams(max_seqlen=ids.shape[1]+len(decode),max_batch_size=1)
         t=time.perf_counter(); model(ids,inference_params=p,num_last_tokens=1); torch.cuda.synchronize(); pre=time.perf_counter()-t; p.seqlen_offset=ids.shape[1]
         t=time.perf_counter()

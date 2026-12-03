@@ -23,6 +23,7 @@ def compute_grad_weight_head_orders(model, mixer_pairs, samples, device: str):
         logits = model(batch).logits[:, :-1, :]
         labels = batch[:, 1:]
         loss = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), labels.reshape(-1), reduction="mean")
+        if not torch.isfinite(loss): raise RuntimeError('Non-finite calibration NLL')
         loss.backward()
 
     orders = []
@@ -72,7 +73,8 @@ def compute_grad_weight_head_orders(model, mixer_pairs, samples, device: str):
             scores += _score_vec_by_head(mixer.norm.weight, mixer.norm.weight.grad, nheads, headdim)
         scores += (mixer.out_proj.weight.float() * mixer.out_proj.weight.grad.float()).abs().reshape(mixer.out_proj.weight.shape[0], nheads, headdim).sum(dim=(0, 2))
 
-        orders.append(torch.argsort(scores, descending=True))
+        if not torch.isfinite(scores).all() or not (scores.sum()>0): raise RuntimeError('Invalid calibration gradient score')
+        orders.append(torch.argsort(scores, descending=True, stable=True))
 
     model.zero_grad(set_to_none=True)
     return orders

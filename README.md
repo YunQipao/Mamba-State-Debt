@@ -13,6 +13,7 @@ python -m venv --system-site-packages .venv
 .venv/bin/pip install --no-deps triton==3.3.1 pyarrow==21.0.0
 export PYTHONPATH=src
 export TRITON_F32_DEFAULT=ieee
+export STATE_DEBT_SCAN_PRECISION=fp64_cumsum
 ```
 
 这是经测试的**Mamba2路径**锁定配置，不是完整Mamba3依赖环境。mamba-ssm当前metadata要求triton>=3.5和tilelang0.1.8，当前只调用已验收Mamba2，完整package `pip check`不能作为通过宣称；必须保留该限制。若以后升级依赖，重新验收而非默认继承数值结论。PyTorch关闭TF32不等于关闭Triton TF32，IEEE环境变量是必要条件。
@@ -24,9 +25,9 @@ export TRITON_F32_DEFAULT=ieee
 所有路径均相对项目根目录。首先核查GPU空闲及资源，不能与其他项目竞争跑正式计时。
 
 ```bash
-PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/cuda_gate.py --config configs/gate-stable.json --output results/private/gate
-PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-130m --chunk-size 16 --output results/private/model-gate-130
-PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-370m --chunk-size 16 --output results/private/model-gate-370
+PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/cuda_gate.py --config configs/gate-precision.json --output results/private/gate
+PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-130m --chunk-size 256 --output results/private/model-gate-130
+PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python tests/model_gate.py --model mamba2-370m --chunk-size 256 --output results/private/model-gate-370
 PYTHONPATH=src .venv/bin/python scripts/prepare_data.py
 PYTHONPATH=src .venv/bin/python tests/metrics_data.py --output results/private/data-check.json
 PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/benchmark.py --model mamba2-130m --smoke --output results/private/smoke-130
@@ -61,3 +62,5 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 公开前审查 `git diff --cached`、文件大小、敏感内容及.gitignore。当前只制作新仓库本地提交；公开push需用户审核和明确授权。阶段完成后停止，不自动进入第三阶段。
 
 数值稳定配置：正式Mamba2与MatMamba统一chunk_size=16。官方默认256在原生随机Token诊断中出现FP32 state误差超标；独立FP64参考和分块对照见docs/CODE_AUDIT.md，原始失败保留。最终门禁继续要求原逐元素allclose及相对L2，未放宽系数。
+
+最终推荐候选配置为chunk256 + fp64_cumsum原生Triton数值补丁，只有对应模型与块级门禁通过后才运行benchmark。chunk16仅保留为失败排查配置，不是充分修复；所有旧失败保留。
