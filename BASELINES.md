@@ -1,0 +1,79 @@
+# Phase 2 — Baselines and Benchmarks
+
+日期：2026-12-03（Asia/Shanghai）。执行范围：既有方法、固定宽度、增量正确性、统一 benchmark。IDEAS.md 的新方法、风险估计、控制器、F/L/A 轨迹分解及假设 H1–H5 均未实施。阶段状态以文末实际结果为准，计划不等于完成。
+
+## Baseline List
+
+|核心基线|论文/状态|官方代码与锁定版本|复现方式及预期行为|比较限制/当前状态|
+|---|---|---|---|---|
+|MatMamba|[2024预印本](https://arxiv.org/abs/2410.06718)，未将未核实 venue 写成正式发表|[GenRobo/MatMamba](https://github.com/GenRobo/MatMamba)，原 ScaledFoundations URL 重定向；`3233d4c7e7652ec13f203eb7b03f339c181660f6`|官方130M/370M权重及原始模型模块，固定 tier 1/2/4/8。先 native forward/prefill/step，再质量和实际计时|官方 checkpoint 推理复现，非从头训练复现。GPT-2 tokenizer、FineWeb训练、不同 head_dim；独立表，不与 Pile Mamba2 raw PPL 混排。无中途换宽恢复实验。|
+|CHASE|[v2预印本](https://arxiv.org/html/2607.10110v2)，2026；正文3.2/5.3/5.4核查|正文首页仍称代码将公开；未确认可用官方仓库/权重，commit留空而非捏造|只把缺失更新/冻结语义列为 Mamba2 机制对照；不训练 looped 模型、不冒充完整复现|loop-depth、参数共享、训练适配与冻结head宽度不同。官方复现暂受代码/权重可用性阻塞；训练成本不能记作零。|
+|ReplaySSM|[2026-10预印本](https://arxiv.org/abs/2610.13778)|[Johnny-Liou/ReplaySSM](https://github.com/Johnny-Liou/ReplaySSM)，`73a9592e9d8a2268620e8883a82f5cec7442ed36`|提取官方 output-only Triton kernel 与配置，数学核不改；独立导入/API端口，核对官方 selective_state_update，记录checkpoint及input buffer实占字节|这是官方kernel组件复现与接口适配，非完整 vLLM serving/论文吞吐复现。A100与作者更高batch硬件不同；不把kernel结果当端到端加速。|
+|Skip RNN / VCRNN 机制族|[Skip RNN](https://arxiv.org/abs/1708.06834)，ICLR2018；[VCRNN](https://arxiv.org/abs/1611.06188)，ICLR2017|[Skip RNN作者入口](https://imatge-upc.github.io/skiprnn-2017-telecombcn/)，原网络未checkout；VCRNN代码未核|统一Mamba2上的 Freeze/部分更新接口测试；固定外部mask，不训练原论文学习门控|明确属于机制级适配，不能声称重现原RNN网络/成绩。低成本必要对照，非当代同架构强模型。|
+
+这四组分别覆盖联合训练嵌套宽度、缺失历史训练适配、同轨迹精确重放、递归冻结。不会为数量加入无关模型。待核官方复现不进入同权重竞争主表。
+
+## 最近12个月检索与更新
+
+实际检索窗口：2025-12-03至2026-12-03；2024及更早条目因直接相关保留。检索时间2026-12-03。查询包括 SSM dynamic width/state recovery/cache-hole/elastic inference/replay checkpoint、MatMamba weights、CHASE code、spectral hybrids。原文与作者仓库优先；搜索摘要只作发现线索。
+
+- [ESSH v2](https://arxiv.org/html/2609.32486v2)：2026预印本，train-once/export-many selective spectral hybrid。附录Q说明supplement含实验代码，未核实公开训练权重及稳定仓库；作为最新静态tier参考，暂不伪造运行结果或训练替代架构。
+- [ESSSM](https://arxiv.org/abs/2601.22488)：同谱弹性路线，避免与ESSH算成两套独立强基线。
+- ReplaySSM官方repo及[作者博客](https://tridao.me/blog/2026/replayssm/)已确认checkpoint+输入日志、输出/写回分离；本项目不能把固定局部重放命名为新算法。
+- [RecoverSSM Ascend RFC](https://github.com/vllm-project/vllm-ascend/issues/19733)：2026-10工程提案，投机解码接受状态恢复；是实现线索，不当作同行评审方法或A100基线。
+- MatMamba仓库名称已变化；论文§4.2明确GPT-2 tokenizer，不能误用原Mamba2的NeoX token IDs。
+- CHASE v2正文明确cache-hole adaptation；本项目不把“漏更会退化”作为新发现。官方代码未确认，保留阻塞。
+
+该检索不证明不存在更接近工作。论文作者报告的数字未充当本项目实验结果。原LITERATURE.md保持历史文本，新增核查记录在本文件。
+
+## 必要统一对照及实现边界
+
+|对照|定义/实现|成本与允许用途|
+|---|---|---|
+|Full|官方预训练Mamba2始终完整计算|原生fused forward及prefill/step；质量、能力、资源参照|
+|Static Narrow|全序列固定head前缀|projection/conv仍完整，SSM gather、out_proj列裁剪；cache/权重常驻完整，非真实显存压缩|
+|Random|每层固定随机head集合，seeds0/1/2|mask采样seed并非独立模型训练；配对文档评价|
+|Gradient-based|Phase13 grad×weight排序，校准train8文档|校准时间/token数单列，不读取validation/test梯度|
+|Anchor-aware|历史anchor先验，其他层更窄，使用相同梯度head顺序|与uniform整数总head数完全匹配；不同层分布不等价相同延迟|
+|Freeze|未激活SSM保留旧值|已有机制的单更新接口测试；Conv单列，未开展full→narrow→full研究矩阵|
+|Zero|恢复接口显式将缺失SSM置零|只作独立接口测试，不能把持续清零说成优化恢复|
+|Decay-only|未激活SSM仅乘transition|alpha和投影等若需要计算必须计价，不能宣称免费|
+|Shadow Update|所有SSM继续更新，输出可只读active部分|接口测试。当前参考算完整更新不声称加速；无新选择策略|
+|Fixed Replay|完整checkpoint+记录局部hidden，固定重放native step|包括投影、Conv、readout和缓存克隆，实际输入buffer计字节；高成本参考非官方output-only核|
+|Full Recompute|从完整历史tokens构造完整模型状态|model_gate检验同输入完整重算；完整计算成本不是部署竞争策略|
+
+已知公式均为标准选择性SSM：`S_t=exp(-exp(A_log)*softplus(dt+dt_bias))*S_(t-1)+softplus(dt+dt_bias)*x*B^T`。x/B/C取官方Conv+SiLU后值，B/C按原group映射。门控、RMSNorm、残差和out_proj另行执行。具体参考文件与来源哈希见 `docs/reuse_manifest.json`、`docs/CODE_AUDIT.md`。`src/known_state_mechanisms.py`只实现已有规则，无风险预测/轨迹偏差算法。
+
+## Phase 2A：环境、正确性与失败记录
+
+硬件A100-SXM4-40GB。Python3.12、系统Torch2.7.0a0+nv25.3/CUDA runtime12.8，driver535.104.12通过容器兼容路径实际CUDA执行；nvidia-smi的CUDA12.2仅驱动标注，不代替运行验收。新项目专属venv，复用系统Torch，不修改原环境。
+
+mamba_ssm2.3.2.post1官方tag commit `a14b1dff0454a3bc27d9eb31355dc01e4b2490ec`；causal-conv1d1.6.0；实际版本/源码哈希由每次provenance和最终环境锁补充。官方Mamba包metadata要求triton>=3.5及tilelang；现有Mamba2路径在3.3.1启动测试，依赖完整性与最终可支持范围需记录，不能以导入成功宣称全包兼容。
+
+失败保留：首次SSH沙箱网络受限后以已授权服务器连接重试；服务器DNS不可用，使用仅回环绑定的临时代理隧道；rsync不可用改tar增量文件同步；旧Triton3.2缺set_allocator；PyArrow26需NumPy2，改兼容PyArrow21；首次TF32严格门禁失败；IEEE复测期间其他项目启动GPU工作，终止自身进程并记录resource_contention，不修改其他任务。
+
+测试矩阵：groups1/4、RMSNorm开/关、batch1/2、prefix1/2/3/4/16/128、full/连续/非连续heads、FP32/BF16；逐token4步。测试cache初始化、clone隔离、reset、batch隔离、offset、错误index、污染及固定宽度约束。预设阈值见configs/gate.json；未通过时禁止放宽阈值继续。
+
+模型级门禁独立检查24/48层输出、logits、Conv/SSM最终cache、同步权重+状态重排、权重独改/错cache索引负例，以及同tokens完整重算。Phase18历史53条fail完整保留，当前检查不能外推为历史全部修复。
+
+## Phase 2B：能力与数据协议
+
+Mamba2-130M先做4篇WikiText与16条LAMBADA smoke；只有全宽NLL<log(200)、LAMBADA至少1条正确且格式/指标检查通过才进入既定子集。该门槛只排除明显无能力，不代表完整任务高准确率。记忆召回先做短自然语言4选1能力与错误标签负例；接近随机则降低难度或拒绝作为正式任务，不训练新网络来掩盖模型能力。
+
+WikiText-2 raw按文章一级标题分文档：train校准8篇、validation16篇、test可用61篇，固定每篇前257tokens。文章规范化SHA256与token窗口SHA256跨split查重；不足64篇时用实际61篇并记录，不制造样本。LAMBADA官方OpenAI test前128条长度≤1024样例，仅一次预先固定子集，不称完整官方分数。原始dataset revision、tokenizer revision和样本指纹随结果保存。
+
+校准/验证/测试不交叠。静态anchor为历史固定先验，未使用test调参。精确文本/Token查重不代表已消除所有近重复，也不能证明预训练语料与benchmark无交叠。Calibration/validation不得因相同文本而被test重新使用。
+
+## Phase 2C/2D：冻结实验矩阵与公平性
+
+configs/benchmark.json事先固定：Mamba2-130M和370M；WikiText61篇×256预测tokens、LAMBADA128条；Full/Static Prefix/Random3seed/Gradient/Anchor。130M 528 vs full576 heads，370M 1440 vs full1536，anchor预算精确匹配；训练权重均冻结。统计以文档/任务样例为单位，2000次配对bootstrap，mask seeds分别报告，均值方差不冒充独立训练seed。
+
+计时batch1，prefill128+decode32，5次warmup、30次正式；CUDA同步wall-clock包含Python派发、cache更新和gather/scatter。记录tokens/s、prefill p50/p95、decode/token、peak allocated/reserved、cache tensor bytes与replay buffer bytes。分配数量/FLOPs单列，不换算为真实加速。候选计时前将参照Full权重移至CPU，避免将评估参照显存计入baseline；稠密cache不会因逻辑mask变小。输入buffer/checkpoint/restore的开销在接口实验另记。
+
+质量：token加权NLL与exp(NLL)、末32个实际预测位置Continuation NLL、KL(full||baseline)、Top1一致率。LAMBADA last-word贪心精确匹配，子词目标以teacher-forced历史计分，多Token词需所有位置正确；不把该指标与自由生成混同。自由生成能力smoke另外保存，不合并主NLL。
+
+正式计时必须无其他GPU任务争用；重编译、失败和中断保留但不纳入吞吐分布。首轮50 GPUh硬上限，实测后控制矩阵，不扩参数搜索。
+
+## 实际结果与阶段判定
+
+待从已完成的原始运行汇总；未完成行一律标记NOT RUN/BLOCKED，禁止把代码就绪写成实验通过。状态判定同时考虑CUDA门禁、两尺度两任务、基线可比性、资源与复现完整性。第三阶段只给建议，等待用户审核。
