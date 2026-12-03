@@ -6,22 +6,22 @@ p=argparse.ArgumentParser();p.add_argument('--mode',choices=['validation','test'
 def log(obj):
  events.append({**obj,'unix_time':time.time()});(out/'events.json').write_text(json.dumps(events,indent=2)+'\n');print(json.dumps(obj),flush=True)
 def wait_free():
- consecutive=0;waiting=time.time()
- while consecutive<2:
+ consecutive=0;waiting=time.time();log({'event':'wait_for_exclusive_gpu','minimum_idle_seconds':30})
+ while consecutive<7:
   q=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],capture_output=True,text=True)
   free=q.returncode==0 and not any(s.strip().isdigit() for s in q.stdout.splitlines());consecutive=consecutive+1 if free else 0
   if time.time()-start>8*3600:raise RuntimeError('Review controller wall budget exhausted')
-  if consecutive<2:time.sleep(5)
+  if consecutive<7:time.sleep(5)
  log({'event':'gpu_available','wait_seconds':time.time()-waiting})
 def execute(command,directory,profile,retry=False):
  target=ROOT/directory
  if (target/'summary.json').exists() and (target/'seal.json').exists():log({'event':'skip_complete','directory':directory});return
- for attempt in range(1,7):
+ for attempt in range(1,101):
   wait_free();env={**os.environ,'PYTHONPATH':'src','TRITON_F32_DEFAULT':'ieee'}
   if profile:env['STATE_DEBT_SCAN_PRECISION']=profile
   else:env.pop('STATE_DEBT_SCAN_PRECISION',None)
   cmd=['.venv/bin/python','-u',*command];
-  if retry and (target/'provenance.json').exists():cmd+=['--resume']
+  if retry and target.exists():cmd+=['--resume']
   logfile=out/(Path(directory).name+f'-attempt{attempt}.log');before=time.time();log({'event':'start','directory':directory,'command':cmd,'attempt':attempt})
   with logfile.open('w') as f:result=subprocess.run(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT)
   log({'event':'exit','directory':directory,'returncode':result.returncode,'wall_seconds':time.time()-before,'logfile':str(logfile.relative_to(ROOT))})

@@ -55,10 +55,10 @@ def main():
    files += [str((cal_dir/f).relative_to(ROOT)) for f in ['summary.json','provenance.json','seal.json']]
    if a.gradient_gate:assert json.loads((ROOT/a.gradient_gate).read_text())['fp64_cumsum_passed'];files.append(a.gradient_gate)
    elif cal.get('gradient_path_status')!='VERIFIED_REFERENCE':raise RuntimeError('Gradient/Anchor blocked until native backward or reference calibration is verified')
- run_config={**cfg,**vars(a),'resume':False,'effective_calibration_file':cal_path,'effective_strategies':strategies,'metric_dtype':'float64 postprocess of FP32 model logits','model_gate_environment_note':'Actual recorded forward bindings prove fp64_cumsum; original environment field is preserved separately.'}
- now=capture(run_config,files=files,models=[a.model,'gpt-neox-20b'])
+ run_config={**cfg,**vars(a),'effective_calibration_file':cal_path,'effective_strategies':strategies,'metric_dtype':'float64 postprocess of FP32 model logits','model_gate_environment_note':'Actual recorded forward bindings prove fp64_cumsum; original environment field is preserved separately.'}
+ now=capture(run_config,files=files,models=[a.model,'gpt-neox-20b']);now['execution_options']={'resume_requested':a.resume};now['protocol_sha256']=hashlib.sha256(json.dumps({k:v for k,v in run_config.items() if k!='resume'},sort_keys=True).encode()).hexdigest()
  if (out/'provenance.json').exists():
-  previous=json.loads((out/'provenance.json').read_text());assert now['git_commit']==previous['git_commit'] and now['config_sha256']==previous['config_sha256'] and now['critical_file_sha256']==previous['critical_file_sha256'] and now['artifact_sha256']==previous['artifact_sha256'],'Resume source/protocol drift'
+  previous=json.loads((out/'provenance.json').read_text());assert now['git_commit']==previous['git_commit'] and now['protocol_sha256']==previous['protocol_sha256'] and now['critical_file_sha256']==previous['critical_file_sha256'] and now['artifact_sha256']==previous['artifact_sha256'],'Resume source/protocol drift'
   attempt=len(list(out.glob('attempt-provenance-*.json')))+1;write(out/f'attempt-provenance-{attempt}.json',now)
  else:write(out/'provenance.json',now)
  m=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval()
