@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from review_audit_metadata import execution_metadata
+
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 832028
 RESAMPLES = 20000
@@ -171,7 +173,9 @@ def main():
     path = ROOT / args.output
     path.mkdir(parents=True, exist_ok=False)
     analyses = [analyze(ROOT / name) for name in args.runs]
-    result = {"status":"PASS", "bootstrap_seed":SEED, "resamples":RESAMPLES, "analyses":analyses}
+    result = {"status":"PASS", "bootstrap_seed":SEED, "resamples":RESAMPLES, "analyses":analyses,
+              "audit_execution":execution_metadata(__file__, numpy_version=np.__version__),
+              "run_seals":{name: sha(ROOT/name/"seal.json") for name in args.runs}}
     (path/"summary.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
     with (path/"effects.csv").open("w", newline="") as stream:
         fields = ["model","stage","case","task","strategy","reference","metric","window","units","mean","unit_sd","low95","high95","low98_75","high98_75"]
