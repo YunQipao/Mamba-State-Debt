@@ -11,6 +11,7 @@ p=argparse.ArgumentParser();p.add_argument('--config',default='configs/precision
 if out.exists():raise RuntimeError('Use a fresh directory; failures must be preserved')
 out.mkdir(parents=True);torch.manual_seed(cfg['seed']);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
 assert os.environ.get('TRITON_F32_DEFAULT')=='ieee'
+_ownership_probe=torch.empty(1,device='cuda');torch.cuda.synchronize()
 write(out/'provenance.json',capture({**cfg,**vars(a)},files=[a.config]))
 import ssd_precision_cuda as fixed
 # Numerical operator tests do not search performance configurations.

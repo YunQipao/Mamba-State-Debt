@@ -35,24 +35,39 @@ def evaluate(m,row,null=False):
  tokens=row['null_tokens'] if null else row['tokens'];ids=torch.tensor(tokens,device='cuda')[None];y=m(ids,num_last_tokens=1).logits[0,-1].float();small=y[row['label_ids']];lp=y.log_softmax(-1);restricted=small.double().log_softmax(-1);target=row['target_index'];prediction=int(small.argmax());return {'prediction_index':prediction,'correct':int(prediction==target),'unrestricted_correct':int(int(y.argmax())==row['label_ids'][target]),'answer_nll':float(-lp[row['label_ids'][target]]),'four_label_logprobs':restricted.tolist(),'wrong_label_correct':int(prediction==(target+1)%4),'last_value_correct':int(row['last_value_index']==target),'input_tokens':len(tokens)}
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--config',default='configs/recall-review.json');p.add_argument('--mode',choices=['validation','test'],required=True);p.add_argument('--model',required=True);p.add_argument('--output',required=True);p.add_argument('--selection');p.add_argument('--strategies',nargs='+');a=p.parse_args();cfg=json.loads((ROOT/a.config).read_text());out=ROOT/a.output
- if out.exists():raise RuntimeError('Fresh output required; never overwrite existing results')
- out.mkdir(parents=True);rows,manifest=load(a.mode,cfg);torch.manual_seed(cfg['seed']);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.cuda.set_device(torch.device(cfg['device']).index or 0);torch.set_grad_enabled(False)
+ p=argparse.ArgumentParser();p.add_argument('--config',default='configs/recall-review.json');p.add_argument('--mode',choices=['validation','test'],required=True);p.add_argument('--model',required=True);p.add_argument('--output',required=True);p.add_argument('--selection');p.add_argument('--strategies',nargs='+');p.add_argument('--resume',action='store_true');p.add_argument('--model-gate',default='results/private/review-model-v1/summary.json');p.add_argument('--gradient-gate');p.add_argument('--calibration-file');a=p.parse_args();cfg=json.loads((ROOT/a.config).read_text());out=ROOT/a.output
+ if out.exists() and not a.resume:raise RuntimeError('Fresh output required; use --resume only with identical source/protocol')
+ out.mkdir(parents=True,exist_ok=True);rows,manifest=load(a.mode,cfg);torch.manual_seed(cfg['seed']);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.cuda.set_device(torch.device(cfg['device']).index or 0);torch.set_grad_enabled(False)
  if os.getenv('STATE_DEBT_SCAN_PRECISION')!=cfg['scan_precision_profile'] or os.getenv('TRITON_F32_DEFAULT')!='ieee':raise RuntimeError('Frozen precision environment mismatch')
+ gate=ROOT/a.model_gate;g=json.loads(gate.read_text());assert g['status']=='PASS';gate_prov=json.loads((gate.parent/'provenance.json').read_text());assert all(v['module']=='ssd_precision_cuda' for v in gate_prov['active_combined_forward_bindings'].values())
+ gate_seal=json.loads((gate.parent/'seal.json').read_text());assert hashlib.sha256(gate.read_bytes()).hexdigest()==gate_seal['files']['summary.json']['sha256']
  from scan_precision import enable
- enable()
- files=[a.config,cfg['data_root']+'/'+a.mode+'.jsonl',cfg['data_root']+'/'+a.mode+'-manifest.json',cfg['calibration_orders'][a.model]]
+ enable();_ownership_probe=torch.empty(1,device='cuda');torch.cuda.synchronize();exclusivity()
+ cal_path=a.calibration_file or cfg['calibration_orders'][a.model];cal=json.loads((ROOT/cal_path).read_text());strategies=['full'] if a.mode=='validation' else (a.strategies or ['full','static_prefix']+['random-'+str(s) for s in cfg['mask_seeds']]+['gradient','anchor']);assert strategies[0]=='full'
+ files=[a.config,cfg['data_root']+'/'+a.mode+'.jsonl',cfg['data_root']+'/'+a.mode+'-manifest.json',cal_path,a.model_gate,str((gate.parent/'provenance.json').relative_to(ROOT))]
  if a.mode=='test':
   if not a.selection:raise ValueError('Test requires frozen validation-only selection')
   selection=json.loads((ROOT/a.selection).read_text());assert selection['status']=='QUALIFIED';assert all(r['facts']==selection['facts'] and r['context_tokens'] in selection['context_tokens'] for r in rows);files.append(a.selection)
- write(out/'provenance.json',capture({**cfg,**vars(a)},files=files,models=[a.model,'gpt-neox-20b']));m=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval()
+  if any(s in strategies for s in ['gradient','anchor']):
+   if a.gradient_gate:assert json.loads((ROOT/a.gradient_gate).read_text())['fp64_cumsum_passed'];files.append(a.gradient_gate)
+   elif cal.get('gradient_path_status')!='VERIFIED_REFERENCE':raise RuntimeError('Gradient/Anchor blocked until native backward or reference calibration is verified')
+ run_config={**cfg,**vars(a),'resume':False,'effective_calibration_file':cal_path,'effective_strategies':strategies,'model_gate_environment_note':'Actual recorded forward bindings prove fp64_cumsum; original environment field is preserved separately.'}
+ now=capture(run_config,files=files,models=[a.model,'gpt-neox-20b'])
+ if (out/'provenance.json').exists():
+  previous=json.loads((out/'provenance.json').read_text());assert now['git_commit']==previous['git_commit'] and now['config_sha256']==previous['config_sha256'] and now['critical_file_sha256']==previous['critical_file_sha256'] and now['artifact_sha256']==previous['artifact_sha256'],'Resume source/protocol drift'
+  attempt=len(list(out.glob('attempt-provenance-*.json')))+1;write(out/f'attempt-provenance-{attempt}.json',now)
+ else:write(out/'provenance.json',now)
+ m=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval()
  for layer in m.backbone.layers:layer.mixer.chunk_size=cfg['chunk_size']
- cal=json.loads((ROOT/cfg['calibration_orders'][a.model]).read_text());assert len(cal['orders'])==len(m.backbone.layers)
- strategies=['full'] if a.mode=='validation' else (a.strategies or ['full','static_prefix']+['random-'+str(s) for s in cfg['mask_seeds']]+['gradient','anchor'])
- assert strategies[0]=='full';recorded=[];base={};start=time.perf_counter();resources={}
+ assert len(cal['orders'])==len(m.backbone.layers);recorded=[];base={};start=time.perf_counter();resources={}
  for strategy in strategies:
-  current=candidate(m,strategy,cfg,cal);torch.cuda.reset_peak_memory_stats();wall=time.perf_counter()
+  current=candidate(m,strategy,cfg,cal);torch.cuda.reset_peak_memory_stats();wall=time.perf_counter();journal=out/'rows'/strategy;journal.mkdir(parents=True,exist_ok=True)
   for i,row in enumerate(rows):
+   destination=journal/(hashlib.sha256(row['id'].encode()).hexdigest()+'.json')
+   if destination.exists():
+    r=json.loads(destination.read_text());assert r['id']==row['id'] and r['strategy']==strategy and r['input_sha256']==row['input_sha256'];recorded.append(r)
+    if strategy=='full':base[row['id']]=r
+    continue
    if i%32==0:
     exclusivity()
     if time.perf_counter()-start>cfg['budget_gpu_hours']*3600:raise RuntimeError('Budget exhausted; partial evidence retained')
@@ -61,12 +76,11 @@ def main():
    else:
     ref=np.array(base[row['id']]['four_label_logprobs']);lp=np.array(r['four_label_logprobs']);r['kl_four_label']=float((np.exp(ref)*(ref-lp)).sum())
    assert all(math.isfinite(v) for v in [r['answer_nll'],*r['four_label_logprobs'],r.get('kl_four_label',0)])
-   recorded.append(r)
-   with (out/'raw.jsonl').open('a') as f:f.write(json.dumps(r)+'\n')
+   temporary=destination.with_suffix('.tmp');write(temporary,r);os.replace(temporary,destination);recorded.append(r)
    if i%128==0:print(a.model,a.mode,strategy,i+1,'/',len(rows),flush=True)
-  torch.cuda.synchronize();resources[strategy]={'wall_seconds':time.perf_counter()-wall,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'examples':len(rows),'note':'Quality evaluation plus Full unanswerable-query control; not optimized decode timing. Parameter weights only for the currently evaluated model are resident; no persistent decode state cache.'}
+  torch.cuda.synchronize();resources[strategy]={'wall_seconds_this_attempt':time.perf_counter()-wall,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'examples_total':len(rows),'note':'Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall.'}
   if current is m:m.to('cpu')
   else:del current
   torch.cuda.empty_cache();write(out/'partial-summary.json',summarize(recorded,cfg))
- write(out/'summary.json',{'mode':a.mode,'model':a.model,'results':summarize(recorded,cfg),'wall_seconds':time.perf_counter()-start,'resources':resources,'raw_rows':len(recorded),'strategies':strategies,'test_selection_hash':hashlib.sha256((ROOT/a.selection).read_bytes()).hexdigest() if a.selection else None,'no_dynamic_width_or_state_recovery':True});seal(out)
+ (out/'raw.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in recorded));write(out/'summary.json',{'mode':a.mode,'model':a.model,'results':summarize(recorded,cfg),'wall_seconds_this_attempt':time.perf_counter()-start,'resources':resources,'raw_rows':len(recorded),'strategies':strategies,'test_selection_hash':hashlib.sha256((ROOT/a.selection).read_bytes()).hexdigest() if a.selection else None,'no_dynamic_width_or_state_recovery':True});seal(out)
 if __name__=='__main__':main()
