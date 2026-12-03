@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Evidence-driven Phase 2 review summary; absent prerequisites never become READY."""
 import argparse,csv,gzip,hashlib,json,math,statistics,time
 from pathlib import Path
