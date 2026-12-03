@@ -1,0 +1,87 @@
+[
+  {
+    "path": "assets/models/MatMamba-LM-130M-FineWeb/README.md",
+    "bytes": 31,
+    "sha256": "4bcf87ecfbbb8e07a01b21415a970c8b53a5283bf6872b657040d3f45c9241f7"
+  },
+  {
+    "path": "assets/models/MatMamba-LM-130M-FineWeb/config.json",
+    "bytes": 298,
+    "sha256": "28441528151c7a6607a606386b1677ddd8e0201526ffc45de3f9a8cc13e59efc"
+  },
+  {
+    "path": "assets/models/MatMamba-LM-130M-FineWeb/pytorch_model.bin",
+    "bytes": 518979122,
+    "sha256": "49e24922f724e7290c1f2592567adc5626e4257dbffe59fe0114eeee21509038"
+  },
+  {
+    "path": "assets/models/MatMamba-LM-370M-FineWeb/config.json",
+    "bytes": 299,
+    "sha256": "ca843542207fe8a10740f2d9358f2d8e583035d9c11130bc00331b4d30364e91"
+  },
+  {
+    "path": "assets/models/MatMamba-LM-370M-FineWeb/pytorch_model.bin",
+    "bytes": 1479831890,
+    "sha256": "dcd74e301479c8a5a098e34568d31b220364555c2ec60d6275795e09ffae5116"
+  },
+  {
+    "path": "assets/models/gpt-neox-20b/special_tokens_map.json",
+    "bytes": 90,
+    "sha256": "c0b3c279b6ecdb71996a86ffb4d4ab94dfdb5df95f00bac9515688faef2ff5dd"
+  },
+  {
+    "path": "assets/models/gpt-neox-20b/tokenizer.json",
+    "bytes": 2113710,
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+  },
+  {
+    "path": "assets/models/gpt-neox-20b/tokenizer_config.json",
+    "bytes": 156,
+    "sha256": "6c50f7b37042a059c71a347be27bc53cc4fcb0f6c8166b00712f3937c91e6bc7"
+  },
+  {
+    "path": "assets/models/gpt2/config.json",
+    "bytes": 665,
+    "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4"
+  },
+  {
+    "path": "assets/models/gpt2/merges.txt",
+    "bytes": 456318,
+    "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+  },
+  {
+    "path": "assets/models/gpt2/tokenizer.json",
+    "bytes": 1355256,
+    "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+  },
+  {
+    "path": "assets/models/gpt2/tokenizer_config.json",
+    "bytes": 26,
+    "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+  },
+  {
+    "path": "assets/models/gpt2/vocab.json",
+    "bytes": 1042301,
+    "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+  },
+  {
+    "path": "assets/models/mamba2-130m/config.json",
+    "bytes": 330,
+    "sha256": "b4ff95783684446fdaa9633244f7d2f8f9b3809a29f70f24ddb0803f344bc561"
+  },
+  {
+    "path": "assets/models/mamba2-130m/pytorch_model.bin",
+    "bytes": 258059314,
+    "sha256": "f786aff903d8b6f2cef67ff2b1db06a9f44e7780340e6ea6d3dead16b52fc501"
+  },
+  {
+    "path": "assets/models/mamba2-370m/config.json",
+    "bytes": 331,
+    "sha256": "8578c7e2641ad9917128bb1a2d8d894cce9ff25eff345a681e2989be3b81af1f"
+  },
+  {
+    "path": "assets/models/mamba2-370m/pytorch_model.bin",
+    "bytes": 736859474,
+    "sha256": "a8b7f4790e02abc88301118b8559014a2d47222582289c93eeeab034ee8ca15d"
+  }
+]
