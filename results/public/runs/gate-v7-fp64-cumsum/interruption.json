@@ -1,0 +1,6 @@
+{
+  "status": "interrupted_resource_contention",
+  "completed": 36,
+  "reason": "Other GPU project active; only own process terminated",
+  "time": 1796271835.5164804
+}

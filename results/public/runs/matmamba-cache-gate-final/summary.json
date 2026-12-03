@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 16,
+  "passed": 16,
+  "wall_seconds": 31.395775565877557,
+  "scope": "official fixed tiers, FP32 batch1, validation input, final full Conv/SSM cache and clone isolation; no dynamic width switches"
+}

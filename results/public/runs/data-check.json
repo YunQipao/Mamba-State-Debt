@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "split_counts": [
+    8,
+    16,
+    61
+  ],
+  "exact_document_overlap": 0,
+  "token_window_overlap": 0,
+  "lambada_document_overlap": 0,
+  "metric_prediction_alignment": "PASS",
+  "near_duplicate_or_pretraining_overlap": "not established"
+}

@@ -1,0 +1,158 @@
+{
+  "mode": "formal_subset",
+  "results": {
+    "lambada/anchor/None": {
+      "examples": 128,
+      "accuracy": 0.40625,
+      "paired_delta_accuracy_ci95": [
+        -0.1796875,
+        -0.031054687500001066
+      ]
+    },
+    "lambada/full/None": {
+      "examples": 128,
+      "accuracy": 0.5078125,
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "lambada/gradient/None": {
+      "examples": 128,
+      "accuracy": 0.2265625,
+      "paired_delta_accuracy_ci95": [
+        -0.3671875,
+        -0.1953125
+      ]
+    },
+    "lambada/random/0": {
+      "examples": 128,
+      "accuracy": 0.2734375,
+      "paired_delta_accuracy_ci95": [
+        -0.3125,
+        -0.15625
+      ]
+    },
+    "lambada/random/1": {
+      "examples": 128,
+      "accuracy": 0.1953125,
+      "paired_delta_accuracy_ci95": [
+        -0.3986328125,
+        -0.21875
+      ]
+    },
+    "lambada/random/2": {
+      "examples": 128,
+      "accuracy": 0.1171875,
+      "paired_delta_accuracy_ci95": [
+        -0.4765625,
+        -0.296875
+      ]
+    },
+    "lambada/static_prefix/None": {
+      "examples": 128,
+      "accuracy": 0.2265625,
+      "paired_delta_accuracy_ci95": [
+        -0.375,
+        -0.1953125
+      ]
+    },
+    "wikitext/anchor/None": {
+      "documents": 57,
+      "nll": 3.3644327029847263,
+      "delta_nll_mean": 0.15350384042974105,
+      "delta_nll_std": 0.05098608456121213,
+      "paired_document_delta_nll_ci95": [
+        0.14091555225221736,
+        0.1670867047811809
+      ],
+      "kl": 0.1706152875956736,
+      "top1": 0.7726151315789473,
+      "ppl": 28.917088067285157
+    },
+    "wikitext/full/None": {
+      "documents": 57,
+      "nll": 3.210928862554985,
+      "delta_nll_mean": 0.0,
+      "delta_nll_std": 0.0,
+      "paired_document_delta_nll_ci95": [
+        0.0,
+        0.0
+      ],
+      "kl": 0.0,
+      "top1": 1.0,
+      "ppl": 24.802113282758892
+    },
+    "wikitext/gradient/None": {
+      "documents": 57,
+      "nll": 3.415902899022688,
+      "delta_nll_mean": 0.20497403646770276,
+      "delta_nll_std": 0.06005392696826368,
+      "paired_document_delta_nll_ci95": [
+        0.19014669750866137,
+        0.2202126563641063
+      ],
+      "kl": 0.2217622344431124,
+      "top1": 0.7338952850877193,
+      "ppl": 30.444425263562636
+    },
+    "wikitext/random/0": {
+      "documents": 57,
+      "nll": 7.99601692065858,
+      "delta_nll_mean": 4.785088058103595,
+      "delta_nll_std": 1.705291471320245,
+      "paired_document_delta_nll_ci95": [
+        4.3768872272550015,
+        5.224423654769596
+      ],
+      "kl": 4.90020297493851,
+      "top1": 0.4206414473684211,
+      "ppl": 2969.10820983361
+    },
+    "wikitext/random/1": {
+      "documents": 57,
+      "nll": 4.05046372246324,
+      "delta_nll_mean": 0.8395348599082545,
+      "delta_nll_std": 0.15571465685575978,
+      "paired_document_delta_nll_ci95": [
+        0.8014328648123825,
+        0.881267647785053
+      ],
+      "kl": 0.7006691945226569,
+      "top1": 0.5926535087719298,
+      "ppl": 57.424079707897256
+    },
+    "wikitext/random/2": {
+      "documents": 57,
+      "nll": 4.251938857530293,
+      "delta_nll_mean": 1.0410099949753076,
+      "delta_nll_std": 0.13523089503636573,
+      "paired_document_delta_nll_ci95": [
+        1.0069635451885692,
+        1.0748977178021482
+      ],
+      "kl": 0.9886557459831238,
+      "top1": 0.506921600877193,
+      "ppl": 70.24146860756197
+    },
+    "wikitext/static_prefix/None": {
+      "documents": 57,
+      "nll": 3.636914525115699,
+      "delta_nll_mean": 0.4259856625607139,
+      "delta_nll_std": 0.09177199125263591,
+      "paired_document_delta_nll_ci95": [
+        0.40183972883642766,
+        0.4494124864277087
+      ],
+      "kl": 0.4514141819979015,
+      "top1": 0.6413788377192983,
+      "ppl": 37.974486453643365
+    }
+  },
+  "wall_seconds": 662.8992470186204,
+  "calibration_seconds": 348.70475294906646,
+  "peak_allocated_bytes": 1593867264,
+  "peak_scope": "evaluation harness, reference model, calibration; per-method inference peaks in timing files",
+  "errors": 0,
+  "gpu_hours_upper_bound": 0.18413875424768775
+}

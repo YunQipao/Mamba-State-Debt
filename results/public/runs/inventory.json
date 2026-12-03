@@ -1,0 +1,233 @@
+[
+  {
+    "run": "benchmark-130-final",
+    "files": [
+      "timing-random-2.json",
+      "summary.json",
+      "timing-anchor-None.json",
+      "provenance.json",
+      "timing-gradient-None.json",
+      "calibration.json",
+      "timing-full-None.json",
+      "architecture.json",
+      "timing-random-0.json",
+      "timing-static_prefix-None.json",
+      "raw.jsonl",
+      "timing-random-1.json"
+    ]
+  },
+  {
+    "run": "benchmark-370-final",
+    "files": [
+      "timing-random-2.json",
+      "summary.json",
+      "timing-anchor-None.json",
+      "provenance.json",
+      "timing-gradient-None.json",
+      "calibration.json",
+      "timing-full-None.json",
+      "architecture.json",
+      "timing-random-0.json",
+      "timing-static_prefix-None.json",
+      "raw.jsonl",
+      "timing-random-1.json"
+    ]
+  },
+  {
+    "run": "gate-narrow-final",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "gate-v3",
+    "files": [
+      "provenance.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "gate-v4-ieee",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "interruption.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "gate-v5-full-native",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "gate-v6-chunk16",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "gate-v7-fp64-cumsum",
+    "files": [
+      "provenance.json",
+      "interruption.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "gate-v8-final",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.jsonl"
+    ]
+  },
+  {
+    "run": "known-mechanisms-v1",
+    "files": [
+      "summary.json",
+      "provenance.json"
+    ]
+  },
+  {
+    "run": "matmamba-130-final",
+    "files": [
+      "tier-2.json",
+      "summary.json",
+      "provenance.json",
+      "tier-8.json",
+      "tier-4.json",
+      "architecture.json",
+      "raw.jsonl",
+      "tier-1.json"
+    ]
+  },
+  {
+    "run": "matmamba-370-final",
+    "files": [
+      "tier-2.json",
+      "summary.json",
+      "provenance.json",
+      "tier-8.json",
+      "tier-4.json",
+      "architecture.json",
+      "raw.jsonl",
+      "tier-1.json"
+    ]
+  },
+  {
+    "run": "matmamba-cache-gate-final",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "model-gate-130-final",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "model-gate-130-v1",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "model-gate-130-v2",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "model-gate-130-v3-chunk16",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "model-gate-130-v4-fp64-cumsum",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "model-gate-370-final",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "native-roundoff-v1",
+    "files": [
+      "report.json"
+    ]
+  },
+  {
+    "run": "reference-gate-v1",
+    "files": [
+      "summary.json",
+      "provenance.json"
+    ]
+  },
+  {
+    "run": "replay-benchmark-final",
+    "files": [
+      "summary.json",
+      "provenance.json"
+    ]
+  },
+  {
+    "run": "replay-gate-v1",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  },
+  {
+    "run": "smoke-130-v1",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "raw.jsonl"
+    ]
+  },
+  {
+    "run": "smoke-370-v1",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "raw.jsonl"
+    ]
+  },
+  {
+    "run": "static-model-gate-final",
+    "files": [
+      "summary.json",
+      "provenance.json",
+      "cases.json"
+    ]
+  }
+]

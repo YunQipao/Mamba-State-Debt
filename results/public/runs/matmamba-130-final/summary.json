@@ -1,0 +1,124 @@
+{
+  "paired_statistics": {
+    "lambada/full/None": {
+      "examples": 128,
+      "accuracy": 0.2890625,
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "lambada/tier-2/None": {
+      "examples": 128,
+      "accuracy": 0.3125,
+      "paired_delta_accuracy_ci95": [
+        -0.03125,
+        0.078125
+      ]
+    },
+    "lambada/tier-4/None": {
+      "examples": 128,
+      "accuracy": 0.234375,
+      "paired_delta_accuracy_ci95": [
+        -0.1171875,
+        0.0078125
+      ]
+    },
+    "lambada/tier-8/None": {
+      "examples": 128,
+      "accuracy": 0.1875,
+      "paired_delta_accuracy_ci95": [
+        -0.1640625,
+        -0.038867187500001066
+      ]
+    },
+    "wikitext/full/None": {
+      "documents": 57,
+      "nll": 3.5713104953351373,
+      "delta_nll_mean": 0.0,
+      "delta_nll_std": 0.0,
+      "paired_document_delta_nll_ci95": [
+        0.0,
+        0.0
+      ],
+      "kl": 0.0,
+      "top1": 0.9999999937258268,
+      "ppl": 35.563167992663985
+    },
+    "wikitext/tier-2/None": {
+      "documents": 57,
+      "nll": 3.7104495429795294,
+      "delta_nll_mean": 0.1391324244047466,
+      "delta_nll_std": 0.03950716064161013,
+      "paired_document_delta_nll_ci95": [
+        0.12974483297582257,
+        0.14912664032818979
+      ],
+      "kl": 0.12151557337819484,
+      "top1": 0.7885740012453314,
+      "ppl": 40.8721761975704
+    },
+    "wikitext/tier-4/None": {
+      "documents": 57,
+      "nll": 3.8654674539240363,
+      "delta_nll_mean": 0.2942869997861093,
+      "delta_nll_std": 0.06110592645142567,
+      "paired_document_delta_nll_ci95": [
+        0.278011740613402,
+        0.3103822180053644
+      ],
+      "kl": 0.2745410081064492,
+      "top1": 0.7028612170303077,
+      "ppl": 47.725576727285606
+    },
+    "wikitext/tier-8/None": {
+      "documents": 57,
+      "nll": 4.061828731182898,
+      "delta_nll_mean": 0.49072107515837016,
+      "delta_nll_std": 0.093021839912275,
+      "paired_document_delta_nll_ci95": [
+        0.4669773801376945,
+        0.5156541318224187
+      ],
+      "kl": 0.4616239097034722,
+      "top1": 0.6286073065640634,
+      "ppl": 58.080427509075385
+    }
+  },
+  "gates": [
+    {
+      "tier": 1,
+      "logits_error": {
+        "relative_l2": 5.136137133376906e-07,
+        "max_abs": 2.193450927734375e-05
+      },
+      "status": "pass"
+    },
+    {
+      "tier": 2,
+      "logits_error": {
+        "relative_l2": 5.093259005661821e-07,
+        "max_abs": 1.811981201171875e-05
+      },
+      "status": "pass"
+    },
+    {
+      "tier": 4,
+      "logits_error": {
+        "relative_l2": 4.972836791239388e-07,
+        "max_abs": 1.9550323486328125e-05
+      },
+      "status": "pass"
+    },
+    {
+      "tier": 8,
+      "logits_error": {
+        "relative_l2": 4.3404423877291265e-07,
+        "max_abs": 1.811981201171875e-05
+      },
+      "status": "pass"
+    }
+  ],
+  "wall_seconds": 476.2891600113362,
+  "comparability": "GPT2 tokenizer, FineWeb trained nested checkpoints, different training tokens and checkpoints; raw PPL not compared directly with NeoX-tokenized Pile Mamba2; official pretraining results not reproduced"
+}

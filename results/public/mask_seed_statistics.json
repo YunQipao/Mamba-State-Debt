@@ -1,0 +1,16 @@
+{
+  "130": {
+    "mask_seed_nll_mean": 5.432806500217371,
+    "mask_seed_nll_sample_std": 2.2220899626492105,
+    "lambada_accuracy_mean": 0.1953125,
+    "lambada_accuracy_sample_std": 0.078125,
+    "pooled_ppl_exp_mean_nll": 228.79044567433567
+  },
+  "370": {
+    "mask_seed_nll_mean": 3.4442655426716944,
+    "mask_seed_nll_sample_std": 0.20982966287490082,
+    "lambada_accuracy_mean": 0.4192708333333333,
+    "lambada_accuracy_sample_std": 0.1624423976432364,
+    "pooled_ppl_exp_mean_nll": 31.320271594095132
+  }
+}

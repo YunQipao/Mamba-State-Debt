@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "cases": 101,
+  "passed": 101,
+  "failed": 0,
+  "wall_seconds": 85.29885782208294,
+  "peak_allocated_bytes": 283355136,
+  "stage": "2A block gate; model-level gate separately required"
+}

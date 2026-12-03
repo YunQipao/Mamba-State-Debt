@@ -1,0 +1,338 @@
+{
+  "provenance": {
+    "config": {
+      "model": "mamba2-130m",
+      "output": "results/private/full-competence-130.json"
+    },
+    "config_sha256": "b37704402d21b14a60a852a98acc0532545bb331136dbfe93f82b5c1cdb44326",
+    "git_commit": "",
+    "git_dirty": false,
+    "source_sha256": {
+      "src/allocation.py": "3c21f7b5f243f999907eec69c394a210988048f07a937664480d2db7bd5ec83c",
+      "src/replay_support.py": "ecc4c885d19dde79ec6dbe5872ddd18cdd888fb121eced36c1b2d2c0884f7032",
+      "src/._replay_support.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/._matmamba_eval.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/matmamba_eval.py": "5cd1dd237317a5b80445d786b07ee555ed13b2e86ca11fbe28cb095341e78aee",
+      "src/._scan_precision.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/runtime.py": "a7f528e632a832d9ac665ffa129220782c6833f379038c804033186e2a3986ea",
+      "src/._known_state_mechanisms.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/scan_precision.py": "0b9ba7c476538508f1b4d63268d1b6826a7a36b4f02732af55028858cb3af59d",
+      "src/._replay_output_port.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/._benchmark.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/._mamba2_permutation_utils.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/mamba2_permutation_utils.py": "52d7634db80e06add1d6591b59a10a7ccbdb75ba644faa190ecb890b4434ef75",
+      "src/._runtime.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/replay_output_port.py": "4a6ad1a9d162e683a6789176fe170483e5ef18b66ba3ee787702c28a0c64ac63",
+      "src/._replay_config.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/replay_config.py": "d2096dea13ca76a3896777aa75c66091e19a4dd3a1cedb3ee372e0d3a063c690",
+      "src/._ssd_precision_cuda.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/._elastic_mamba2_head_block.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/elastic_mamba2_head_block.py": "8616c19f8754f08d7fde74d7e7e3ec8c18f77ea4e37ec2a910dabc4945716578",
+      "src/._allocation.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "src/benchmark.py": "8c63c1cb2cba260db0742af9ed624a787d9603661f9ffffa9eafbbc28bb016a3",
+      "src/known_state_mechanisms.py": "2e3ffc7cd82431c9dd6cd6f908391bcf158914ac9ca720f90e9a86cbfacb3133",
+      "src/ssd_precision_cuda.py": "909ae12d64cc4e23a0da8fd2d68a6ef7bbf325393f0cea669fd600f0ddc1a15e",
+      "tests/static_model_gate.py": "386e076063ada31b3cfe19abd036a50191d04ee01bf00ac62afdd70b442e3fb5",
+      "tests/._cuda_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/model_gate.py": "f791524f754e5e6bb91317b3b8420da2c99681623f967c4b15b0298a56b4b60f",
+      "tests/replay_gate.py": "e4ddde6729bf60590eb48c7a275733d75787422787bef83f989d1aac83eaa918",
+      "tests/._full_competence.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/replay_benchmark.py": "c30285d0c0cc2445991769adf3286c28fbbfa5bb67ce36013300207de0070415",
+      "tests/cuda_gate.py": "406ba3e924564ff30d3614c10ce28011c5a4532bbb395e6639579f49f3cce549",
+      "tests/._replay_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/metrics_data.py": "172c7af367d012052a1de01c4bd429d96c6987072ae52835cb53ea871a77c3d2",
+      "tests/native_roundoff_diagnostic.py": "f501c57bb011a739298225d7d3aed64768672aed70157f79aed83a0e9d5533f1",
+      "tests/._known_mechanisms.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/known_mechanisms.py": "0c4e72a85102a636e37f048828471380e3389c29f78de185a57855f35f0d9b41",
+      "tests/._native_roundoff_diagnostic.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/._model_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/full_competence.py": "0b0e3de0c21b7665b267b2434524ed6aeaab02540a141720c2a1efd21cd976be",
+      "tests/reference_gate.py": "508317079433d8ef2b19c7fc10b7459b6f008c67cb16b7cd5c45b86f5108c1c9",
+      "tests/._metrics_data.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+      "tests/._reference_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a"
+    },
+    "command": [
+      "tests/full_competence.py",
+      "--model",
+      "mamba2-130m",
+      "--output",
+      "results/private/full-competence-130.json"
+    ],
+    "python": "3.12.3",
+    "versions": {
+      "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+      "mamba_ssm": "2.3.2.post1",
+      "causal_conv1d": "1.6.0",
+      "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+      "transformers": "4.57.3",
+      "datasets": "4.4.1",
+      "huggingface-hub": "0.36.0"
+    },
+    "scan_precision_profile": "fp64_cumsum",
+    "triton_f32_default": "ieee",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "unix_time": 1796275603.4051242
+  },
+  "task": "short natural-language four-choice password recall, full only",
+  "rows": [
+    {
+      "id": 0,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 1,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 2,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 3,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 4,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 5,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 6,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 7,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 8,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 9,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 10,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 11,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 12,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 13,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 14,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 15,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 16,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 17,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 18,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 19,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 20,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 21,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 22,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 23,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 24,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 25,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 26,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 27,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 28,
+      "target": "red",
+      "prediction": "red",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 29,
+      "target": "blue",
+      "prediction": "blue",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 30,
+      "target": "green",
+      "prediction": "green",
+      "correct": true,
+      "wrong_label_control_correct": false
+    },
+    {
+      "id": 31,
+      "target": "yellow",
+      "prediction": "yellow",
+      "correct": true,
+      "wrong_label_control_correct": false
+    }
+  ],
+  "accuracy": 1.0,
+  "chance": 0.25,
+  "wrong_label_control_accuracy": 0.0,
+  "decision": "smoke-only; only 4 unique templates, not independent 32-example research benchmark; no formal recall claim",
+  "free_generation": [
+    {
+      "prompt": "The capital of France is",
+      "generated_ids": [
+        247,
+        2846,
+        273,
+        253,
+        5112,
+        952,
+        13,
+        285
+      ],
+      "text": " a city of the French people, and"
+    },
+    {
+      "prompt": "The secret password is red. The secret password is",
+      "generated_ids": [
+        2502,
+        15,
+        380,
+        4279,
+        9868,
+        310,
+        2502,
+        15
+      ],
+      "text": " red. The secret password is red."
+    }
+  ]
+}

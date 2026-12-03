@@ -79,3 +79,33 @@ configs/benchmark.json事先固定：Mamba2-130M和370M；WikiText57篇×256预�
 ## 实际结果与阶段判定
 
 正式结果、资源、置信区间与阶段判定见下方自动生成记录及 `results/public/STAGE2_REPORT.md`。
+
+## 第二阶段实际交付（最终）
+
+**状态：PARTIAL。** 原生CUDA验收通过；原生两规模两任务2,590条、MatMamba独立官方checkpoint推理1,480条，共4,070条质量结果，独立完整性/有限数值/配对审计通过。所有失败及中断保留。完整指标、30次计时分布、2,000次配对bootstrap区间与资源范围见 [阶段报告](results/public/STAGE2_REPORT.md)、`results/public/native_summary.csv` 与 `results/public/runs/`。
+
+|原生Mamba2固定宽度|130M Wiki PPL / LAMBADA|370M Wiki PPL / LAMBADA|
+|---|---|---|
+|Full|24.802 / 50.78%|16.808 / 62.50%|
+|Static Prefix|37.974 / 22.66%|25.211 / 53.91%|
+|Gradient|30.444 / 22.66%|19.642 / 52.34%|
+|Anchor|28.917 / 40.62%|19.286 / 47.66%|
+
+Random seed0/1/2均保留，130M PPL分别2969.108/57.424/70.241，370M为25.603/30.834/38.919。极端结果未剔除；精确相同random0 mask的独立dense-state/selected-readout参考与物理裁剪一致，不能据此解释新的State Debt机制。各seed统计和每样例指标见报告，不把PPL算术平均作为汇总质量。
+
+真实decode中所有窄路径均慢于各自Full，完整稠密cache未缩小。130M Full54.18 vs Anchor39.87 tokens/s；370M Full27.47 vs Anchor20.67。计入实际Python派发、gather/scatter及状态更新，未声称GPU加速。
+
+- MatMamba：官方130M/370M、tier1/2/4/8全部通过增量logits门禁；补充逐层Conv/SSM cache及clone隔离16/16。分别740条质量记录，官方checkpoint推理完成，训练未复现；GPT2/FineWeb与NeoX/Pile主表分开。
+- ReplaySSM：官方kernel端口4/4正确性通过，warm-cache组件30重复计时完成；batch1该端口慢于native，并有额外54,052/70,692字节输入ring。非vLLM、非原论文端到端性能复现。
+- SkipRNN/VCRNN：仅统一Mamba2既有机制接口通过；Freeze/Zero/Decay/Shadow/FixedReplay与FullRecompute无系统性新假设实验。
+- CHASE：官方代码/权重未确认，官方训练复现BLOCKED；ESSH/ESSSM仅文献参考。
+
+正确性最终为块级293/293、窄优化复验101/101、原生130M/370M模型门禁各7/7、实际固定窄模型16/16、MatMamba cache16/16、独立FP64参考及Replay4/4。正式使用IEEE+chunk256+fp64_cumsum原生Triton数值补丁；原始官方kernel的严格state验收仍失败，原失败保留，未以放宽阈值放行。具体矩阵及限制见CODE_AUDIT与原始cases。
+
+来源记录有实质缺陷：28份原provenance commit为空且dirty=False无效，因tar所有权导致Git拒绝、旧记录器忽略返回码。原件不改写；独立逐文件SHA256与历史commit精确匹配28份原记录，新增metadata正负回归通过后合计29/29；全部config hash有效。canonical复现commit不证明原HEAD/dirty状态。修复仅新项目所有权、同步--no-same-owner及Git失败立即中止，详见 `results/public/provenance_addendum.json`。该问题计入PARTIAL。
+
+校准/验证/测试及smoke隔离的精确文本/token交叠0；不宣称已消除近重复或预训练污染。记忆选择题只有4个独立模板，不能当32例正式科研基准；尚缺独立大样本记忆召回任务。两尺度BF16正式质量矩阵、跨机器复验、完整训练/serving复现未完成。
+
+原生正式wall1556.66秒、MatMamba789.52秒（含各自运行/JIT范围）；单GPU整个执行窗口保守上界及1668条NVML采样见resource_accounting.json，不把墙钟或采样峰值当精确GPU活跃时长/全阶段峰值。全部运行在50GPU小时试点预算内。
+
+第三阶段仅建议审核IDEAS.md既有H1–H5的预注册固定日程、同轨迹重放与跨层轨迹偏差区分、完整缓存/重放成本；本阶段未实现或执行。当前停止，等待审核，不public push，不进入第三阶段。

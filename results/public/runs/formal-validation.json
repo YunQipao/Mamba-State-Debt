@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "models": {
+    "130": {
+      "status": "PASS",
+      "raw_rows": 1295,
+      "unique_pairs": 1295,
+      "task_counts": {
+        "wikitext": 57,
+        "lambada": 128
+      },
+      "strategies": 7,
+      "timing_repetitions_per_strategy": 30,
+      "all_inputs_match_frozen_manifests": true,
+      "all_quality_metrics_finite": true,
+      "calibration_ids_train_only": true
+    },
+    "370": {
+      "status": "PASS",
+      "raw_rows": 1295,
+      "unique_pairs": 1295,
+      "task_counts": {
+        "wikitext": 57,
+        "lambada": 128
+      },
+      "strategies": 7,
+      "timing_repetitions_per_strategy": 30,
+      "all_inputs_match_frozen_manifests": true,
+      "all_quality_metrics_finite": true,
+      "calibration_ids_train_only": true
+    },
+    "MatMamba-130": {
+      "status": "PASS",
+      "raw_rows": 740,
+      "tiers": 4,
+      "all_gates_passed": true,
+      "same_source_cohort": true,
+      "wiki_retokenized_input_hashes_match": true,
+      "lambada_token_identity": "source ID plus frozen NeoX/GPT2 revisions and conversion source hash; no per-row target hash in original Mat run"
+    },
+    "MatMamba-370": {
+      "status": "PASS",
+      "raw_rows": 740,
+      "tiers": 4,
+      "all_gates_passed": true,
+      "same_source_cohort": true,
+      "wiki_retokenized_input_hashes_match": true,
+      "lambada_token_identity": "source ID plus frozen NeoX/GPT2 revisions and conversion source hash; no per-row target hash in original Mat run"
+    }
+  },
+  "errors": []
+}

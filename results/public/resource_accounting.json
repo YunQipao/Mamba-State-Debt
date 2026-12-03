@@ -1,0 +1,121 @@
+{
+  "native_formal_wall_seconds": 1556.6624219752848,
+  "matmamba_wall_seconds": 789.5160171370953,
+  "recorded_run_wall_seconds_sum": 4690.814773445018,
+  "recorded_run_wall_note": "May include resumed overlapping fixture cases and excludes interrupted runs without summary; not exact GPU kernel-active time.",
+  "per_run_wall": [
+    {
+      "run": "benchmark-130-final",
+      "wall_seconds": 662.8992470186204
+    },
+    {
+      "run": "benchmark-370-final",
+      "wall_seconds": 893.7631749566644
+    },
+    {
+      "run": "gate-narrow-final",
+      "wall_seconds": 85.29885782208294
+    },
+    {
+      "run": "gate-v4-ieee",
+      "wall_seconds": 187.3262421200052
+    },
+    {
+      "run": "gate-v5-full-native",
+      "wall_seconds": 146.37677173223346
+    },
+    {
+      "run": "gate-v6-chunk16",
+      "wall_seconds": 157.77349698077887
+    },
+    {
+      "run": "gate-v8-final",
+      "wall_seconds": 177.33090005628765
+    },
+    {
+      "run": "matmamba-130-final",
+      "wall_seconds": 476.2891600113362
+    },
+    {
+      "run": "matmamba-370-final",
+      "wall_seconds": 313.2268571257591
+    },
+    {
+      "run": "matmamba-cache-gate-final",
+      "wall_seconds": 31.395775565877557
+    },
+    {
+      "run": "model-gate-130-final",
+      "wall_seconds": 11.539117836393416
+    },
+    {
+      "run": "model-gate-130-v1",
+      "wall_seconds": 336.05799555405974
+    },
+    {
+      "run": "model-gate-130-v2",
+      "wall_seconds": 12.304983098991215
+    },
+    {
+      "run": "model-gate-130-v3-chunk16",
+      "wall_seconds": 14.439144995994866
+    },
+    {
+      "run": "model-gate-130-v4-fp64-cumsum",
+      "wall_seconds": 306.06968862283975
+    },
+    {
+      "run": "model-gate-370-final",
+      "wall_seconds": 303.0750882755965
+    },
+    {
+      "run": "replay-gate-v1",
+      "wall_seconds": 9.590993934310973
+    },
+    {
+      "run": "smoke-130-v1",
+      "wall_seconds": 280.4888881975785
+    },
+    {
+      "run": "smoke-370-v1",
+      "wall_seconds": 255.55648594349623
+    },
+    {
+      "run": "static-model-gate-final",
+      "wall_seconds": 30.011903596110642
+    }
+  ],
+  "earliest_provenance_unix": 1796268939.5389535,
+  "audit_unix": 1796277165.571213,
+  "elapsed_since_first_recorded_run_hours": 2.2850089609622954,
+  "budget_gpu_hours": 50,
+  "elapsed_ceiling_scope": "Wall elapsed since first saved model-run provenance; includes CPU/JIT/idle/downloads, not billed GPU time.",
+  "maximum_recorded_gpu_process_count": 1,
+  "telemetry_samples": 1668,
+  "telemetry_first": {
+    "unix_time": 1796274598.3032422,
+    "memory_used_mib": 12051.0,
+    "memory_total_mib": 40960.0,
+    "utilization_percent": 21.0,
+    "sm_clock_mhz": 1095.0,
+    "temperature_c": 29.0,
+    "power_w": 68.18,
+    "gpu_process_count": 1,
+    "status": "ok"
+  },
+  "telemetry_last": {
+    "unix_time": 1796276532.850281,
+    "memory_used_mib": 7.0,
+    "memory_total_mib": 40960.0,
+    "utilization_percent": 0.0,
+    "sm_clock_mhz": 210.0,
+    "temperature_c": 28.0,
+    "power_w": 51.52,
+    "gpu_process_count": 0,
+    "status": "ok"
+  },
+  "max_observed_nvml_memory_mib": 15507.0,
+  "local_project_initialization_unix": 1796268335.8265564,
+  "project_elapsed_gpu_hours_ceiling": 2.452706966797511,
+  "project_elapsed_ceiling_scope": "Desktop task workspace created before first tool action and any own CUDA tests. Includes all subsequent compile/failure/interrupted/idle time on a single GPU; upper bound, not measured kernel-active hours."
+}

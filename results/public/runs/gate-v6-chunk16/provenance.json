@@ -1,0 +1,116 @@
+{
+  "config": {
+    "stage": "2A",
+    "device": "cuda",
+    "seed": 20261203,
+    "d_model": 256,
+    "d_state": 64,
+    "headdim": 32,
+    "groups": [
+      1,
+      4
+    ],
+    "rmsnorm": [
+      true,
+      false
+    ],
+    "dtypes": [
+      "float32",
+      "bfloat16"
+    ],
+    "batch_sizes": [
+      1,
+      2
+    ],
+    "prefix_lengths": [
+      1,
+      2,
+      3,
+      4,
+      16,
+      128
+    ],
+    "decode_length": 4,
+    "head_sets": [
+      "full",
+      "contiguous",
+      "noncontiguous"
+    ],
+    "fp32": {
+      "atol": 0.0002,
+      "rtol": 0.0002,
+      "relative_l2": 2e-05
+    },
+    "bf16": {
+      "atol": 0.05,
+      "rtol": 0.02,
+      "relative_l2": 0.02
+    },
+    "budget_gpu_hours": 50,
+    "note": "Thresholds frozen before running. BF16 native scan vs token step rounds recurrent cache each token; failure is retained, never silently relaxed.",
+    "triton_f32_default": "ieee",
+    "chunk_size": 16
+  },
+  "config_sha256": "ed91199f5d2b17bb4a502932a566d0c1110062c2b00ae6dc73c35d3a77176c09",
+  "git_commit": "",
+  "git_dirty": false,
+  "source_sha256": {
+    "src/allocation.py": "8a6ab37cfe664592a5527a30b938f038659a65c39fdec690e319b1ef0c38f9b2",
+    "src/replay_support.py": "ecc4c885d19dde79ec6dbe5872ddd18cdd888fb121eced36c1b2d2c0884f7032",
+    "src/._replay_support.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/._matmamba_eval.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/matmamba_eval.py": "6b8b16ed30e4964e557b26b38e7c8fdc23c893880cb1f0f620f67daca581587e",
+    "src/runtime.py": "e1488666dc13905783d4f1f45cfbf4c8a8fbc5aa20103a116550ca5e34f23a69",
+    "src/._known_state_mechanisms.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/._replay_output_port.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/._benchmark.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/._mamba2_permutation_utils.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/mamba2_permutation_utils.py": "52d7634db80e06add1d6591b59a10a7ccbdb75ba644faa190ecb890b4434ef75",
+    "src/._runtime.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/replay_output_port.py": "4a6ad1a9d162e683a6789176fe170483e5ef18b66ba3ee787702c28a0c64ac63",
+    "src/._replay_config.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/replay_config.py": "d2096dea13ca76a3896777aa75c66091e19a4dd3a1cedb3ee372e0d3a063c690",
+    "src/._elastic_mamba2_head_block.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/elastic_mamba2_head_block.py": "e13a30739f6d5111fa8488e01663471a496e334297878f40410214967c949078",
+    "src/._allocation.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "src/benchmark.py": "2f5361cebc76b72628771e8a6e85b770a891c81cfbc53f5511aa023dd0fefbe0",
+    "src/known_state_mechanisms.py": "2e3ffc7cd82431c9dd6cd6f908391bcf158914ac9ca720f90e9a86cbfacb3133",
+    "tests/._cuda_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/model_gate.py": "f791524f754e5e6bb91317b3b8420da2c99681623f967c4b15b0298a56b4b60f",
+    "tests/replay_gate.py": "e4ddde6729bf60590eb48c7a275733d75787422787bef83f989d1aac83eaa918",
+    "tests/._full_competence.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/cuda_gate.py": "2457d0722f8d57080f1edf2d35b86d870e1877a6a99714c33d7f96c2b732b8de",
+    "tests/._replay_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/metrics_data.py": "d1fd07564e7ff91fb6a93e88400f2cc6f2e3caadcac1fd16edaa74d1550f7019",
+    "tests/native_roundoff_diagnostic.py": "f501c57bb011a739298225d7d3aed64768672aed70157f79aed83a0e9d5533f1",
+    "tests/._known_mechanisms.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/known_mechanisms.py": "0c4e72a85102a636e37f048828471380e3389c29f78de185a57855f35f0d9b41",
+    "tests/._native_roundoff_diagnostic.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/._model_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/full_competence.py": "790e7b314b11d27da5f6747693be36cbaa8e6f9fae5ea3636f8830fb6b94f761",
+    "tests/reference_gate.py": "508317079433d8ef2b19c7fc10b7459b6f008c67cb16b7cd5c45b86f5108c1c9",
+    "tests/._metrics_data.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a",
+    "tests/._reference_gate.py": "cb1e97fb4f045a606c945d43683d053036fa83580c29e79b7a6cef4876501d4a"
+  },
+  "command": [
+    "tests/cuda_gate.py",
+    "--config",
+    "configs/gate-stable.json",
+    "--output",
+    "results/private/gate-v6-chunk16"
+  ],
+  "python": "3.12.3",
+  "versions": {
+    "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+    "mamba_ssm": "2.3.2.post1",
+    "causal_conv1d": "1.6.0",
+    "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+    "transformers": "4.57.3",
+    "datasets": "4.4.1",
+    "huggingface-hub": "0.36.0"
+  },
+  "triton_f32_default": "ieee",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "unix_time": 1796270823.0733469
+}

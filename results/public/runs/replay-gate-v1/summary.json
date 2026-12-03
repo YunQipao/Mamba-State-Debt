@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 4,
+  "passed": 4,
+  "wall_seconds": 9.590993934310973,
+  "scope": "official kernels with standalone import/API port; neither vLLM serving reproduction nor width recovery algorithm"
+}

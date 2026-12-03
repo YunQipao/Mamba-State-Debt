@@ -1,0 +1,31 @@
+{
+  "mode": "smoke",
+  "results": {
+    "lambada/full/None": {
+      "examples": 16,
+      "accuracy": 0.4375,
+      "paired_delta_accuracy_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wikitext/full/None": {
+      "documents": 4,
+      "nll": 3.388283431529999,
+      "delta_nll_mean": 0.0,
+      "delta_nll_std": 0.0,
+      "paired_document_delta_nll_ci95": [
+        0.0,
+        0.0
+      ],
+      "kl": 0.0,
+      "top1": 1.0,
+      "ppl": 29.615072314026985
+    }
+  },
+  "wall_seconds": 280.4888881975785,
+  "calibration_seconds": 0,
+  "peak_allocated_bytes": 837151232,
+  "errors": 0,
+  "gpu_hours_upper_bound": 0.07791362947577404
+}

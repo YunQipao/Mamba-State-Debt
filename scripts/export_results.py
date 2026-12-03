@@ -1,12 +1,16 @@
 """Create sanitized public evidence without weights, text corpora or host IDs."""
 import argparse,json,csv,re,shutil
 from pathlib import Path
-from runtime import ROOT,write_json
-p=argparse.ArgumentParser(); p.add_argument('--output',default='results/public/runs'); a=p.parse_args(); target=ROOT/a.output; target.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1]
+def write_json(path,obj):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+p=argparse.ArgumentParser(); p.add_argument('--output',default='results/public/runs'); p.add_argument('--redact-root',action='append',default=[]); a=p.parse_args(); target=ROOT/a.output; target.mkdir(parents=True,exist_ok=True)
 def clean(x):
     if isinstance(x,dict):return {k:clean(v) for k,v in x.items()}
     if isinstance(x,list):return [clean(v) for v in x]
-    if isinstance(x,str):return x.replace(str(ROOT),'[PROJECT]')
+    if isinstance(x,str):
+        for root in [str(ROOT),*a.redact_root]:x=x.replace(root,'[PROJECT]')
+        return x
     return x
 inventory=[]
 for directory in sorted((ROOT/'results/private').iterdir()):
@@ -21,7 +25,7 @@ for directory in sorted((ROOT/'results/private').iterdir()):
             picked.append(src.name)
         except Exception as exc:print('retained private only',src.name,str(exc))
     if picked:inventory.append({'run':directory.name,'files':picked})
-for name in ['data-check.json','data-check-final.json','data-check-frozen.json','formal-validation.json','full-competence-130.json','full-competence-370.json']:
+for name in ['data-check.json','data-check-final.json','data-check-frozen.json','formal-validation.json','provenance-check.json','asset-verification.json','full-competence-130.json','full-competence-370.json']:
     src=ROOT/'results/private'/name
     if src.exists():write_json(target/name,clean(json.loads(src.read_text())))
 revisions=ROOT/'results/private/model_revisions.jsonl'
@@ -32,7 +36,7 @@ for directory in target.glob('benchmark-*'):
     if not src.exists():continue
     rows=[json.loads(s) for s in src.read_text().splitlines()]; keys=sorted(set().union(*(r.keys() for r in rows)))
     with (directory/'raw.csv').open('w') as f:
-        w=csv.DictWriter(f,keys); w.writeheader(); w.writerows(rows)
+        w=csv.DictWriter(f,keys,lineterminator="\n"); w.writeheader(); w.writerows(rows)
 print('exported',len(inventory),'runs')
 
 telemetry=ROOT/'results/private/gpu_telemetry.jsonl'

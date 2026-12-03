@@ -16,7 +16,7 @@ for size in ['130','370']:
   quality.append(f"|{size}M|{strategy}{'' if seed is None else ' seed '+str(seed)}|{row['continuation_nll']:.4f}|{w['kl']:.4f}|{w['top1']:.4f}|[{w['paired_document_delta_nll_ci95'][0]:.4f}, {w['paired_document_delta_nll_ci95'][1]:.4f}]|")
 save(public/'native_summary.json',rows)
 with (public/'native_summary.csv').open('w') as f:
- w=csv.DictWriter(f,list(rows[0]));w.writeheader();w.writerows(rows)
+ w=csv.DictWriter(f,list(rows[0]),lineterminator="\n");w.writeheader();w.writerows(rows)
 mat=[];matrows=[];mat_seconds=0;matgate=[]
 for size in ['130','370']:
  d=private/f'matmamba-{size}-final';s=read(d/'summary.json');mat_seconds+=s['wall_seconds'];matgate.extend({'model':size,**g} for g in s['gates'])
@@ -131,7 +131,7 @@ audit=read(public/'provenance_addendum.json')
 invalid=sum(not r['original_git_fields_valid'] for r in audit['records'])
 section=f'''## 来源记录检查
 
-原始provenance有{invalid}份commit字段为空，dirty=False也无效：tar保留macOS UID导致服务器Git拒绝读取，旧记录器忽略错误。原件未修改。独立addendum对{audit['total_records']}份记录逐源文件SHA256核对，{audit['exact_source_matches']}份精确匹配历史已提交源码，全部config hash有效。canonical reproduction commit用于重现相同源码，不能证明当时实际HEAD或dirty状态；不得宣称原始Git记录完整。新项目根目录及.git所有权已修复，同步使用--no-same-owner，新记录器遇Git错误立即停止，metadata正负回归另存。该记录缺陷计入PARTIAL。
+原始provenance有{invalid}份commit字段为空，dirty=False也无效：tar保留macOS UID导致服务器Git拒绝读取，旧记录器忽略错误。原件未修改。独立addendum对{audit['total_records']}份记录逐源文件SHA256核对，{audit['exact_source_matches']}份精确匹配历史已提交源码，全部config hash有效。canonical reproduction commit用于重现相同源码，不能证明当时实际HEAD或dirty状态；不得宣称原始Git记录完整。未公开新仓库的一处旧导出脚本服务器路径已从可公开历史清理，原始提交历史及映射另存private Git bundle。新项目根目录及.git所有权已修复，同步使用--no-same-owner，新记录器遇Git错误立即停止，metadata正负回归另存。该记录缺陷计入PARTIAL。
 
 '''
 text=text.replace('## 公平性及数据泄露检查',section+'## 公平性及数据泄露检查')

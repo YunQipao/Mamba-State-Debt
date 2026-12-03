@@ -1,6 +1,6 @@
 # Mamba-State-Debt — Phase 2
 
-本阶段只建立基线和 benchmark，不实现 IDEAS.md 新方法，不执行 State Debt 核心假设实验。完整基线、比较限制、失败与阶段状态见 BASELINES.md；代码来源与修复见 docs/CODE_AUDIT.md。
+本阶段只建立基线和 benchmark，不实现 IDEAS.md 新方法，不执行 State Debt 核心假设实验。当前状态 **PARTIAL**：4,070条正式质量记录完成，原生门禁通过但使用已标注数值补丁，原始Git字段缺陷保留。完整基线、比较限制、失败与阶段状态见 BASELINES.md 和 `results/public/STAGE2_REPORT.md`；代码来源与修复见 docs/CODE_AUDIT.md。
 
 ## 环境
 
@@ -68,3 +68,5 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 `configs/benchmark.json`控制模型、CUDA设备、数据/manifest、dtype、任务、预算、种子和统计窗口；`--smoke`/`--resume`选择能力或续跑模式。`configs/matmamba.json`提供相同的官方checkpoint固定tier配置入口（`--config`）；CUDA组件回归测试使用固定fixture和CLI参数，不支持CPU替代。更改数据或precision必须重新门禁并冻结manifest，不能复用既有结果标签。
 
 来源记录限制：既有运行原始Git commit为空、dirty=False因Git所有权错误无效。原文件保留；`results/public/provenance_addendum.json`逐源码SHA256与历史commit核对，给出可复现的canonical commit，不能证明原运行HEAD/dirty状态。后续入口在Git查询失败时立即报错。该问题计入PARTIAL，不把原始记录追溯伪装为完整。
+
+公开历史安全审查对一处旧导出脚本的服务器项目路径做了未发布历史清理；原始全部提交保存在 `results/private/pre-public-history.bundle`，映射在同目录。canonical来源补充已对清理后的历史重新核验29/29。没有向任何远端推送或force push；私有证据不能提交公开Git。

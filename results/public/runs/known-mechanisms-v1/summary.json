@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "mode": "freeze",
+      "status": "pass",
+      "scope": "analytic single update, no research schedule"
+    },
+    {
+      "mode": "zero",
+      "status": "pass",
+      "scope": "analytic single update, no research schedule"
+    },
+    {
+      "mode": "decay_only",
+      "status": "pass",
+      "scope": "analytic single update, no research schedule"
+    },
+    {
+      "mode": "shadow",
+      "status": "pass",
+      "scope": "analytic single update, no research schedule"
+    },
+    {
+      "mode": "fixed_replay",
+      "status": "pass",
+      "state_error": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "checkpoint_and_input_buffer_bytes": 290816,
+      "wall_seconds_update_buffer_and_restore": 0.5673171719536185,
+      "scope": "same local input; full native step, including output compute; not official output-only ReplaySSM"
+    }
+  ],
+  "full_recompute": "model_gate.py checks full model historical recomputation separately"
+}

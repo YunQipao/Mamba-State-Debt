@@ -1,0 +1,114 @@
+[
+  {
+    "run": "gate-narrow-final",
+    "recorded_cases": 101,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "gate-v3",
+    "recorded_cases": 163,
+    "failed_cases": 144,
+    "resource_interrupted": false,
+    "has_summary": false
+  },
+  {
+    "run": "gate-v4-ieee",
+    "recorded_cases": 293,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "gate-v5-full-native",
+    "recorded_cases": 293,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "gate-v6-chunk16",
+    "recorded_cases": 293,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "gate-v7-fp64-cumsum",
+    "recorded_cases": 36,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": false
+  },
+  {
+    "run": "gate-v8-final",
+    "recorded_cases": 293,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "matmamba-cache-gate-final",
+    "recorded_cases": 16,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "model-gate-130-final",
+    "recorded_cases": 7,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "model-gate-130-v1",
+    "recorded_cases": 7,
+    "failed_cases": 2,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "model-gate-130-v2",
+    "recorded_cases": 7,
+    "failed_cases": 1,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "model-gate-130-v3-chunk16",
+    "recorded_cases": 7,
+    "failed_cases": 2,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "model-gate-130-v4-fp64-cumsum",
+    "recorded_cases": 7,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "model-gate-370-final",
+    "recorded_cases": 7,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "replay-gate-v1",
+    "recorded_cases": 4,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  },
+  {
+    "run": "static-model-gate-final",
+    "recorded_cases": 16,
+    "failed_cases": 0,
+    "resource_interrupted": false,
+    "has_summary": true
+  }
+]

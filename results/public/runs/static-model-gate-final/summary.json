@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 16,
+  "passed": 16,
+  "wall_seconds": 30.011903596110642,
+  "scope": "fixed widths only, independent validation input, no State Debt schedule"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "private_literal_rules": 3,
+  "tracked_files_scanned": 199,
+  "reachable_objects_scanned": 238,
+  "issues": [],
+  "gitignore_checks": "PASS",
+  "scope": "Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history. Not proof against every possible secret. No public push performed."
+}
