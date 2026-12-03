@@ -1,0 +1,50 @@
+[
+  {
+    "repository": "https://github.com/GenRobo/MatMamba",
+    "commit": "3233d4c7e7652ec13f203eb7b03f339c181660f6",
+    "path": "matmamba/mamba2.py",
+    "sha256": "bf5434cd42dcc97334f8fa4ed7cb8b268b1035c2707476d20f6bca5210d242c5",
+    "changes": "none; import package created at runtime to avoid unrelated vision dependency"
+  },
+  {
+    "repository": "https://github.com/GenRobo/MatMamba",
+    "commit": "3233d4c7e7652ec13f203eb7b03f339c181660f6",
+    "path": "matmamba/mixer_seq_simple.py",
+    "sha256": "ead3d122b6a16380ebe77ba36881d2e0932f51fdfabf1720d89005b20ef7f53e",
+    "changes": "none; import package created at runtime to avoid unrelated vision dependency"
+  },
+  {
+    "repository": "https://github.com/GenRobo/MatMamba",
+    "commit": "3233d4c7e7652ec13f203eb7b03f339c181660f6",
+    "path": "matmamba/tensor_parallel.py",
+    "sha256": "edd4cbceceee0da62d64b85ca8948c08871040912cccd41a8a01c9bdd6239792",
+    "changes": "none; import package created at runtime to avoid unrelated vision dependency"
+  },
+  {
+    "repository": "https://github.com/Johnny-Liou/ReplaySSM",
+    "commit": "73a9592e9d8a2268620e8883a82f5cec7442ed36",
+    "source_local_reference": "replay_output.py",
+    "source_sha256": "4608a9f54cd66c8b72efc8ad1ae97ac2900a206d032a062fdcac19aa3768fe3e",
+    "port_path": "src/replay_output_port.py",
+    "port_sha256": "4a6ad1a9d162e683a6789176fe170483e5ef18b66ba3ee787702c28a0c64ac63",
+    "changes": "output kernel import paths, null sentinel, torch.cuda.device context; config CUDA family probe; extracted softplus/stochastic helper only; kernel arithmetic unchanged"
+  },
+  {
+    "repository": "https://github.com/Johnny-Liou/ReplaySSM",
+    "commit": "73a9592e9d8a2268620e8883a82f5cec7442ed36",
+    "source_local_reference": "replayssm_config.py",
+    "source_sha256": "e6e0799895c55a1bd91d007e5789bf5d2714a62cee47fe6fe3597509bd144097",
+    "port_path": "src/replay_config.py",
+    "port_sha256": "d2096dea13ca76a3896777aa75c66091e19a4dd3a1cedb3ee372e0d3a063c690",
+    "changes": "output kernel import paths, null sentinel, torch.cuda.device context; config CUDA family probe; extracted softplus/stochastic helper only; kernel arithmetic unchanged"
+  },
+  {
+    "repository": "https://github.com/Johnny-Liou/ReplaySSM",
+    "commit": "73a9592e9d8a2268620e8883a82f5cec7442ed36",
+    "source_local_reference": "replay_mamba_ssm.py",
+    "source_sha256": "a4515ec7895b40ed878cf380445034b25faa61fbaa799d96c49217bbdfd7e400",
+    "port_path": "src/replay_support.py",
+    "port_sha256": "ecc4c885d19dde79ec6dbe5872ddd18cdd888fb121eced36c1b2d2c0884f7032",
+    "changes": "output kernel import paths, null sentinel, torch.cuda.device context; config CUDA family probe; extracted softplus/stochastic helper only; kernel arithmetic unchanged"
+  }
+]

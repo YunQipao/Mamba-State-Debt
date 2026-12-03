@@ -6,7 +6,7 @@
 
 |核心基线|论文/状态|官方代码与锁定版本|复现方式及预期行为|比较限制/当前状态|
 |---|---|---|---|---|
-|MatMamba|[2024预印本](https://arxiv.org/abs/2410.06718)，未将未核实 venue 写成正式发表|[GenRobo/MatMamba](https://github.com/GenRobo/MatMamba)，原 ScaledFoundations URL 重定向；`3233d4c7e7652ec13f203eb7b03f339c181660f6`|官方130M/370M权重及原始模型模块，固定 tier 1/2/4/8。先 native forward/prefill/step，再质量和实际计时|官方 checkpoint 推理复现，非从头训练复现。GPT-2 tokenizer、FineWeb训练、不同 head_dim；独立表，不与 Pile Mamba2 raw PPL 混排。无中途换宽恢复实验。|
+|MatMamba|[2024预印本](https://arxiv.org/abs/2410.06718)，未将未核实 venue 写成正式发表|[GenRobo/MatMamba](https://github.com/GenRobo/MatMamba)，原 ScaledFoundations URL 重定向；`3233d4c7e7652ec13f203eb7b03f339c181660f6`|官方130M/370M权重及原始模型模块，固定 tier 1/2/4/8。先 native forward/prefill/step，再质量和实际计时|官方 checkpoint 推理复现，非从头训练复现。GPT-2 tokenizer、FineWeb训练、实际架构参数需实例核对；独立表，不与 Pile Mamba2 raw PPL 混排。无中途换宽恢复实验。|
 |CHASE|[v2预印本](https://arxiv.org/html/2607.10110v2)，2026；正文3.2/5.3/5.4核查|正文首页仍称代码将公开；未确认可用官方仓库/权重，commit留空而非捏造|只把缺失更新/冻结语义列为 Mamba2 机制对照；不训练 looped 模型、不冒充完整复现|loop-depth、参数共享、训练适配与冻结head宽度不同。官方复现暂受代码/权重可用性阻塞；训练成本不能记作零。|
 |ReplaySSM|[2026-10预印本](https://arxiv.org/abs/2610.13778)|[Johnny-Liou/ReplaySSM](https://github.com/Johnny-Liou/ReplaySSM)，`73a9592e9d8a2268620e8883a82f5cec7442ed36`|提取官方 output-only Triton kernel 与配置，数学核不改；独立导入/API端口，核对官方 selective_state_update，记录checkpoint及input buffer实占字节|这是官方kernel组件复现与接口适配，非完整 vLLM serving/论文吞吐复现。A100与作者更高batch硬件不同；不把kernel结果当端到端加速。|
 |Skip RNN / VCRNN 机制族|[Skip RNN](https://arxiv.org/abs/1708.06834)，ICLR2018；[VCRNN](https://arxiv.org/abs/1611.06188)，ICLR2017|[Skip RNN作者入口](https://imatge-upc.github.io/skiprnn-2017-telecombcn/)，原网络未checkout；VCRNN代码未核|统一Mamba2上的 Freeze/部分更新接口测试；固定外部mask，不训练原论文学习门控|明确属于机制级适配，不能声称重现原RNN网络/成绩。低成本必要对照，非当代同架构强模型。|

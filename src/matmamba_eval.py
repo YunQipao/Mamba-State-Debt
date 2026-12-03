@@ -31,4 +31,4 @@ for tier in [1,2,4,8]:
         for r in rows:
             if r['tier']==tier: f.write(json.dumps(r)+'\n')
     write_json(out/f'tier-{tier}.json',{'nll':nllsum/ntokens,'ppl':math.exp(nllsum/ntokens),'tokens':ntokens,'lambada_accuracy':correct/len(task),'examples':len(task),'timing':timing(m,inputs[0][1],{'decode_tokens':32,'timing_warmup':5,'timing_repeats':30})})
-write_json(out/'summary.json',{'gates':gates,'wall_seconds':time.perf_counter()-begin,'comparability':'GPT2 tokenizer, FineWeb trained nested checkpoints, different head dimension and training tokens; raw PPL not compared directly with NeoX-tokenized Pile Mamba2; official pretraining results not reproduced'})
+write_json(out/'summary.json',{'gates':gates,'wall_seconds':time.perf_counter()-begin,'comparability':'GPT2 tokenizer, FineWeb trained nested checkpoints, different training tokens and checkpoints; raw PPL not compared directly with NeoX-tokenized Pile Mamba2; official pretraining results not reproduced'})

@@ -34,7 +34,8 @@ for prefix in [1,3,16,128]:
         row['states']={str(i):{'conv':assert_close(ep.key_value_memory_dict[i][0],par.key_value_memory_dict[i][0],tol),'ssm':assert_close(ep.key_value_memory_dict[i][1],par.key_value_memory_dict[i][1],tol)} for i in par.key_value_memory_dict}
         row['top1']=float((ey.argmax(-1)==actual.argmax(-1)).float().mean())
         # Full recomputation and checkpoint+same-token replay interface check.
-        _,recomputed,_=run(m,ids,ids.shape[1]); row['recompute_states']={}
+        torch.cuda.synchronize(); recompute_start=time.perf_counter()
+        _,recomputed,_=run(m,ids,ids.shape[1]); torch.cuda.synchronize(); row['full_recompute_wall_ms']=(time.perf_counter()-recompute_start)*1000; row['token_history_bytes']=ids.numel()*ids.element_size(); row['recompute_states']={}
         for i in par.key_value_memory_dict:
             original=par.key_value_memory_dict[i][1]; rerun=recomputed.key_value_memory_dict[i][1]; e=errors(original,rerun)
             e['max_abs_over_reference_max']=e['max_abs']/max(float(rerun.abs().max()),1e-12)
