@@ -44,6 +44,17 @@ lines=['# 第二阶段复核与准入判定','',f'判定：**{verdict}**。仍�
 for r in resources['patch_timing']:lines.append(f"|{r['model']}|{r['context_tokens']}|{r['official_p50_ms']:.3f}|{r['patched_p50_ms']:.3f}|{r['patched_over_official_ratio']:.3f}|{r['extra_peak_allocated_bytes']:,}|")
 lines += ['', '测量进程仍有验收缓存/输出存活，绝对allocator峰值不代表孤立部署峰值；表中仅比较共同条件的差量。计时仅10次、固定顺序、无CUDA graphs，保留分布；小于1的比值不作为加速发现。补丁成本计入所用profile。前向861.79s和生产门禁391.35s的总墙钟包含首次JIT，不是纯GPU活跃计费。','', '## 来源记录复核','', '原始28份缺失HEAD/dirty绝不回填。历史29份只能归属到兼容源码，不证明原HEAD、所有脚本、执行环境或逐次权重加载；MatMamba旧LAMBADA逐行消费token hash也未记录。历史记录保留并降级说明。','', '新增prospective schema2逐次记录实际Git、全部关键src/tests/scripts/configs/docs、真实执行库版本、Torch/Triton入口及关键SSM源码、conv二进制、实际forward绑定、全部消费输入和模型/tokenizer SHA、真实命令/执行参数，以及结果seal。12项前置运行已独立核对。model-review-v1原环境profile误标保留，原始绑定证明其实际为fp64_cumsum；新记录从绑定派生实际profile，不能用环境字符串代替执行事实。','', '正式记忆评价使用原子样例journal；续跑只补缺失样例，要求相同Git/源码/输入与固定协议。actual resume选项与排除调度标志的protocol hash分别记录。所有中断日志保留；旧源标签错误和guard误判不伪装为数值通过。','', '## 独立大样本记忆基准','', '这是自建自然语言单查询键值检索，参考[Zoology](https://github.com/HazyResearch/zoology)关联召回任务范式，**不是官方MQAR网络/训练/原论文分数复现**。128/256 context tokens不含末尾query，四个候选答案词。主准确率为四标签分类，另报不受限next-token生成准确率；KL只对四标签归一化，answer NLL取完整词表。','', '校准32族/64变体（保留不用来训练），Validation512族/1024变体，Test1024族/2048变体。实体键、样本族、完整token跨split交叠0；独立文本解析所有事实与query并核对答案，错误metadata负例拒绝。变体仅交换两个答案token，每族是一个统计单位；策略/模型/变体不增加独立样本数。生成新事实不等于证明基础词/模板未在预训练出现。','', '只用Validation Full按预注册规则选择四事实128/256两条件，然后冻结Test。两事实候选的可见值猜测为50%，没有误用25%；最终未采用该fallback。Test不用于选难度、改mask或筛除样例。','']
 if audit and audit['status']=='PASS':
+ rows_csv=[]
+ for size in ['130','370']:
+  for key,item in read(private/f'recall-test-{size}-v1/summary.json')['results'].items():
+   strategy,_,context=key.split('/');r={'model':'mamba2-'+size+'m','strategy':strategy,'context_tokens':int(context.removeprefix('context'))}
+   for metric,value in item.items():
+    if isinstance(value,list):r[metric+'_lower'],r[metric+'_upper']=value
+    else:r[metric]=value
+   rows_csv.append(r)
+ columns=sorted({k for r in rows_csv for k in r})
+ with (public/'recall_summary.csv').open('w',newline='') as stream:
+  writer=csv.DictWriter(stream,fieldnames=columns);writer.writeheader();writer.writerows(rows_csv)
  lines += ['主结果能力复核（固定两个长度，不按Test筛选）：','','|模型|context tokens|Full准确率|family CI95|Null准确率|Full−Null配对CI95|完整词表答案NLL|','|---|---:|---:|---|---:|---|---:|']
  for size in ['130','370']:
   result=read(private/f'recall-test-{size}-v1/summary.json')['results']
