@@ -8,14 +8,29 @@ from mamba_ssm.models.mixer_seq_simple import MambaLMHeadModel
 from mamba_ssm.utils.generation import InferenceParams
 from elastic_mamba2_head_block import ElasticMamba2HeadBlock
 from allocation import compute_grad_weight_head_orders
-from runtime import ROOT,provenance,write_json,digest
+from runtime import ROOT,provenance,write_json,digest,model_architecture
 
 DATA_ROOT=ROOT/'assets/data'
-def load_rows(name): return [json.loads(x) for x in (DATA_ROOT/f'{name}.jsonl').read_text().splitlines()]
+WIKI_MANIFEST_PATH=ROOT/'results/public/data_manifest.json'
+LAMBADA_MANIFEST_PATH=ROOT/'results/public/lambada_manifest.json'
+def load_rows(name):
+    rows=[json.loads(x) for x in (DATA_ROOT/f'{name}.jsonl').read_text().splitlines()]
+    if name in ['calibration','validation','test','smoke_wikitext']:
+        meta=json.loads(WIKI_MANIFEST_PATH.read_text()); role='capability_smoke' if name=='smoke_wikitext' else name; expected={r['id']:r['token_sha256'] for r in meta['splits'][role]}
+    else:
+        meta=json.loads(LAMBADA_MANIFEST_PATH.read_text()); expected={r['id']:r['token_sha256'] for r in meta['capability_samples' if name=='smoke_lambada' else 'samples']}
+    assert {r['id'] for r in rows}==set(expected),'Sample cohort/manifest mismatch'
+    for row in rows:
+        assert row['token_sha256']==expected[row['id']],'Manifest input fingerprint mismatch'
+        payload=row['tokens'] if 'tokens' in row else [row['context'],row['target']]
+        assert digest(json.dumps(payload,separators=(',',':')).encode())==row['token_sha256'],'Token payload fingerprint mismatch'
+    return rows
 def cache_bytes(p): return sum(x.numel()*x.element_size() for pair in p.key_value_memory_dict.values() for x in pair)
 def timing(model,tokens,cfg):
     layout={}
-    ids=torch.tensor(tokens[:128],device='cuda')[None]; decode=torch.tensor(tokens[128:128+cfg['decode_tokens']],device='cuda')
+    prefix=cfg.get('prefill_tokens',128)
+    if len(tokens)<prefix+cfg['decode_tokens']: raise ValueError('Timing input shorter than configured prefill+decode')
+    ids=torch.tensor(tokens[:prefix],device='cuda')[None]; decode=torch.tensor(tokens[prefix:prefix+cfg['decode_tokens']],device='cuda')
     def run():
         free,total=torch.cuda.mem_get_info()
         external_bytes=total-free-torch.cuda.memory_reserved()
@@ -36,7 +51,7 @@ def timing(model,tokens,cfg):
     with torch.no_grad():
         for _ in range(cfg['timing_warmup']): run()
         torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize(); samples=[run() for _ in range(cfg['timing_repeats'])]
-    pre=np.array([x[0] for x in samples]); dec=np.array([x[1] for x in samples]); return {'raw_seconds':samples,'prefill_mean_ms':float(pre.mean()*1000),'prefill_std_ms':float(pre.std(ddof=1)*1000),'decode_mean_ms_per_token':float(dec.mean()*1000/len(decode)),'decode_std_ms_per_token':float(dec.std(ddof=1)*1000/len(decode)),'prefill_p50_ms':float(np.median(pre)*1000),'prefill_p95_ms':float(np.quantile(pre,.95)*1000),'decode_ms_per_token':float(np.median(dec)*1000/len(decode)),'decode_tokens_per_second':float(len(decode)/np.median(dec)),'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved(),'cache_layout':layout,'cache_bytes':samples[0][2],'replay_buffer_bytes':0,'includes':'synchronized end-to-end Python dispatch, full projections/conv, gather/scatter, kernels, cache writes; no CUDA graphs'}
+    pre=np.array([x[0] for x in samples]); dec=np.array([x[1] for x in samples]); return {'prefill_tokens':prefix,'decode_tokens':len(decode),'input_sha256':digest(json.dumps(tokens[:prefix+len(decode)],separators=(',',':')).encode()),'raw_seconds':samples,'prefill_mean_ms':float(pre.mean()*1000),'prefill_std_ms':float(pre.std(ddof=1)*1000),'decode_mean_ms_per_token':float(dec.mean()*1000/len(decode)),'decode_std_ms_per_token':float(dec.std(ddof=1)*1000/len(decode)),'prefill_p50_ms':float(np.median(pre)*1000),'prefill_p95_ms':float(np.quantile(pre,.95)*1000),'decode_ms_per_token':float(np.median(dec)*1000/len(decode)),'decode_tokens_per_second':float(len(decode)/np.median(dec)),'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved(),'cache_layout':layout,'cache_bytes':samples[0][2],'replay_buffer_bytes':0,'includes':'synchronized end-to-end Python dispatch, full projections/conv, gather/scatter, kernels, cache writes; no CUDA graphs'}
 
 def wiki_metrics(y,full,ids,window):
     lp=y[:,:-1].float().log_softmax(-1); q=full[:,:-1].float().log_softmax(-1); targets=ids[:,1:]
@@ -53,7 +68,7 @@ def summary_ci(rows,cfg):
     for task in sorted({r['task'] for r in rows if r['status']=='ok'}):
         for key in sorted({(r['strategy'],r['mask_seed']) for r in rows if r.get('task')==task and r['status']=='ok'}):
             rs=[r for r in rows if r.get('task')==task and (r['strategy'],r['mask_seed'])==key and r['status']=='ok']; base={r['id']:r for r in rows if r.get('task')==task and r['strategy']=='full' and r['status']=='ok'}
-            if task=='wikitext':
+            if rs and 'nll' in rs[0]:
                 vals=np.array([r['nll'] for r in rs]); delta=np.array([r['nll']-base[r['id']]['nll'] for r in rs]); boots=np.array([delta[rng.integers(0,len(delta),len(delta))].mean() for _ in range(cfg['bootstrap_resamples'])]); result={'documents':len(rs),'nll':sum(r['nll_sum'] for r in rs)/sum(r['tokens'] for r in rs),'delta_nll_mean':float(delta.mean()),'delta_nll_std':float(delta.std(ddof=1)),'paired_document_delta_nll_ci95':np.quantile(boots,[.025,.975]).tolist(),'kl':float(np.mean([r['kl_full_to_baseline'] for r in rs])),'top1':float(np.mean([r['top1_agreement'] for r in rs]))}; result['ppl']=math.exp(result['nll'])
             else:
                 vals=np.array([r['correct'] for r in rs]); delta=vals-np.array([base[r['id']]['correct'] for r in rs]); boots=np.array([delta[rng.integers(0,len(delta),len(delta))].mean() for _ in range(cfg['bootstrap_resamples'])]); result={'examples':len(rs),'accuracy':float(vals.mean()),'paired_delta_accuracy_ci95':np.quantile(boots,[.025,.975]).tolist()}
@@ -61,17 +76,27 @@ def summary_ci(rows,cfg):
     return out
 
 def main():
-    global DATA_ROOT
+    global DATA_ROOT,WIKI_MANIFEST_PATH,LAMBADA_MANIFEST_PATH
     p=argparse.ArgumentParser(); p.add_argument('--config',default='configs/benchmark.json'); p.add_argument('--model',required=True); p.add_argument('--output',required=True); p.add_argument('--smoke',action='store_true'); p.add_argument('--resume',action='store_true'); a=p.parse_args(); cfg=json.loads(Path(a.config).read_text()); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
     if cfg.get('scan_precision_profile','official_fp32_cumsum')!=os.environ.get('STATE_DEBT_SCAN_PRECISION','official_fp32_cumsum'): raise ValueError('Precision profile/config mismatch')
     DATA_ROOT=ROOT/cfg.get('data_root','assets/data')
+    WIKI_MANIFEST_PATH=ROOT/cfg.get('data_manifest','results/public/data_manifest.json')
+    LAMBADA_MANIFEST_PATH=ROOT/cfg.get('lambada_manifest','results/public/lambada_manifest.json')
+    for path,key in [(WIKI_MANIFEST_PATH,'data_manifest_sha256'),(LAMBADA_MANIFEST_PATH,'lambada_manifest_sha256')]:
+        if key in cfg: assert digest(path.read_bytes())==cfg[key],'Frozen data manifest hash mismatch'
     if not cfg['device'].startswith('cuda'): raise ValueError('Native Mamba2 benchmark requires CUDA; CPU cannot substitute')
     torch.cuda.set_device(torch.device(cfg['device']).index or 0)
     torch.manual_seed(cfg['seed']); torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False
     model=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval()
     for layer in model.backbone.layers: layer.mixer.chunk_size=cfg.get('chunk_size',256)
-    write_json(out/'provenance.json',provenance({**cfg,**vars(a)})); begin=time.perf_counter()
-    test=load_rows('test')[:4 if a.smoke else cfg['wikitext_test_documents']]; task=load_rows('lambada')[:16 if a.smoke else cfg['lambada_test_examples']]; cal=load_rows('calibration')[:cfg['calibration_documents']]
+    write_json(out/'architecture.json',model_architecture(model)); write_json(out/'provenance.json',provenance({**cfg,**vars(a)})); begin=time.perf_counter()
+    task_names=cfg.get('tasks',['wikitext','lambada']); lm_names=[x for x in task_names if x!='lambada']
+    if not task_names or len(lm_names)>1 or any(x not in ['wikitext','c4','fineweb','language_modeling','lambada'] for x in task_names): raise ValueError('Unsupported task protocol; one LM corpus plus optional LAMBADA per run')
+    lm_label=lm_names[0] if lm_names else None
+    test=(load_rows('smoke_wikitext') if a.smoke else load_rows('test')[:cfg['wikitext_test_documents']]) if lm_names else []
+    task=(load_rows('smoke_lambada') if a.smoke else load_rows('lambada')[:cfg['lambada_test_examples']]) if 'lambada' in task_names else []
+    timing_tokens=(test or load_rows('validation'))[0]['tokens']
+    cal=load_rows('calibration')[:cfg['calibration_documents']]
     allhash=[{r['document_sha256'] for r in x} for x in [cal,load_rows('validation'),test]]; assert all(not(allhash[i]&allhash[j]) for i in range(3) for j in range(i))
     plans=[('full',None)] if a.smoke else [('full',None),('static_prefix',None)]+[('random',seed) for seed in cfg['mask_seeds']]+[('gradient',None),('anchor',None)]
     rows=[]; orders=None; calibration_seconds=0; overall_peak=0
@@ -105,9 +130,9 @@ def main():
             del mix
         with torch.no_grad():
             for r in test:
-                if ('wikitext',r['id'],strategy,seed) in completed: continue
+                if (lm_label,r['id'],strategy,seed) in completed: continue
                 if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted')
-                meta={'task':'wikitext','id':r['id'],'strategy':strategy,'mask_seed':seed,'head_budget':sum(counts) if counts else sum(l.mixer.nheads for l in model.backbone.layers),'status':'ok'}
+                meta={'task':lm_label,'id':r['id'],'input_sha256':r['token_sha256'],'strategy':strategy,'mask_seed':seed,'head_budget':sum(counts) if counts else sum(l.mixer.nheads for l in model.backbone.layers),'status':'ok'}
                 try:
                     ids=torch.tensor(r['tokens'],device='cuda')[None]; full=model(ids).logits; y=full if strategy=='full' else candidate(ids).logits
                     emit({**meta,**wiki_metrics(y,full,ids,cfg['continuation_window'])}); del y,full,ids
@@ -115,14 +140,14 @@ def main():
             for r in task:
                 if ('lambada',r['id'],strategy,seed) in completed: continue
                 if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted')
-                meta={'task':'lambada','id':r['id'],'strategy':strategy,'mask_seed':seed,'status':'ok'}
+                meta={'task':'lambada','id':r['id'],'input_sha256':r['token_sha256'],'strategy':strategy,'mask_seed':seed,'status':'ok'}
                 try: emit({**meta,**lambada(candidate,r)})
                 except Exception as e: emit({**meta,'status':'error','error':str(e),'traceback':traceback.format_exc()})
             overall_peak=max(overall_peak,torch.cuda.max_memory_allocated())
             if not a.smoke and not (out/f'timing-{strategy}-{seed}.json').exists():
                 if candidate is not model: model.to('cpu')
                 torch.cuda.empty_cache()
-                timed=timing(candidate,test[0]['tokens'],cfg)
+                timed=timing(candidate,timing_tokens,cfg)
                 overall_peak=max(overall_peak,timed['peak_allocated_bytes'])
                 write_json(out/f'timing-{strategy}-{seed}.json',timed)
                 if candidate is not model: model.to('cuda')
@@ -130,5 +155,7 @@ def main():
         if candidate is not model: del candidate
     report=summary_ci(rows,cfg); write_json(out/'summary.json',{'mode':'smoke' if a.smoke else 'formal_subset','results':report,'wall_seconds':time.perf_counter()-begin,'calibration_seconds':calibration_seconds,'peak_allocated_bytes':max(overall_peak,torch.cuda.max_memory_allocated()),'peak_scope':'evaluation harness, reference model, calibration; per-method inference peaks in timing files','errors':sum(r['status']!='ok' for r in rows),'gpu_hours_upper_bound':(time.perf_counter()-begin)/3600})
     if a.smoke:
-        full=[r for r in rows if r['task']=='wikitext' and r['status']=='ok']; la=[r for r in rows if r['task']=='lambada' and r['status']=='ok']; assert len(full)==len(test) and len(la)==len(task); assert np.mean([r['nll'] for r in full])<math.log(200); assert sum(r['correct'] for r in la)>0,'LAMBADA competence insufficient'
+        full=[r for r in rows if r['task']==lm_label and r['status']=='ok']; la=[r for r in rows if r['task']=='lambada' and r['status']=='ok']; assert len(full)==len(test) and len(la)==len(task); 
+        if test: assert np.mean([r['nll'] for r in full])<math.log(200)
+        if task: assert sum(r['correct'] for r in la)>0,'LAMBADA competence insufficient'
 if __name__=='__main__': main()

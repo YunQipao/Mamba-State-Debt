@@ -155,30 +155,6 @@
     ],
     "test": [
       {
-        "id": "test:article:1",
-        "document_sha256": "2936924d2b456db8aa2da1e64d0044044ea74996d63f502b807deace0061d4dc",
-        "token_sha256": "c46c51364681aa631d6f6a87087e543c71beab75fc641e2d6120d62bcaabe681",
-        "split": "test"
-      },
-      {
-        "id": "test:article:2",
-        "document_sha256": "bd19ae613b176b973a0166604961c8345b1c2682fd3dafa947acacea883c7226",
-        "token_sha256": "2078f623d0de06d602a747342b41cdea670d827f8a98f598fe17770a39a19981",
-        "split": "test"
-      },
-      {
-        "id": "test:article:3",
-        "document_sha256": "e68ea5afe809f07d6cd4cb78a627a1c505b145c24b203203e306585c1ae8b50b",
-        "token_sha256": "012cf05ce4ef63d07e73583c15eb3dc78f0704159fac094bf2d7c27866558a03",
-        "split": "test"
-      },
-      {
-        "id": "test:article:4",
-        "document_sha256": "0e26abfbb17de228fa2e36cdf9ba5b64872b6cf1eb0745ce1bf45bfb13da6338",
-        "token_sha256": "f4af469b8c5a54840b70af325feaec2f9ac9ab2ac3c164a31a5a69e45f3a97f9",
-        "split": "test"
-      },
-      {
         "id": "test:article:5",
         "document_sha256": "b239d2d1f55ddb80d9250f1dd2aeef807bc7d5cc8fe60af10c2b8be3c88ae9c2",
         "token_sha256": "038fe6793ff69d3bf7e95c5e9b8dcce363370619da940a6b32ea4070608b49c3",
@@ -520,6 +496,32 @@
         "token_sha256": "3759c66e297dc5a1bdc3699c578c68d5efd2c8d42851dbb5e95eba41a073e00f",
         "split": "test"
       }
+    ],
+    "capability_smoke": [
+      {
+        "id": "test:article:1",
+        "document_sha256": "2936924d2b456db8aa2da1e64d0044044ea74996d63f502b807deace0061d4dc",
+        "token_sha256": "c46c51364681aa631d6f6a87087e543c71beab75fc641e2d6120d62bcaabe681",
+        "split": "capability_smoke"
+      },
+      {
+        "id": "test:article:2",
+        "document_sha256": "bd19ae613b176b973a0166604961c8345b1c2682fd3dafa947acacea883c7226",
+        "token_sha256": "2078f623d0de06d602a747342b41cdea670d827f8a98f598fe17770a39a19981",
+        "split": "capability_smoke"
+      },
+      {
+        "id": "test:article:3",
+        "document_sha256": "e68ea5afe809f07d6cd4cb78a627a1c505b145c24b203203e306585c1ae8b50b",
+        "token_sha256": "012cf05ce4ef63d07e73583c15eb3dc78f0704159fac094bf2d7c27866558a03",
+        "split": "capability_smoke"
+      },
+      {
+        "id": "test:article:4",
+        "document_sha256": "0e26abfbb17de228fa2e36cdf9ba5b64872b6cf1eb0745ce1bf45bfb13da6338",
+        "token_sha256": "f4af469b8c5a54840b70af325feaec2f9ac9ab2ac3c164a31a5a69e45f3a97f9",
+        "split": "capability_smoke"
+      }
     ]
   },
   "excluded_duplicates": {
@@ -527,5 +529,7 @@
     "validation": 0,
     "test": 0
   },
-  "near_duplicate_check": "not performed; exact normalized document and token window checks only"
+  "near_duplicate_check": "not performed; exact normalized document and token window checks only",
+  "smoke_quarantine_applied": true,
+  "revision_reason": "Full capability smoke initially viewed first4 test articles; all4 permanently excluded from formal test before any baseline matrix. No quality-based selection."
 }

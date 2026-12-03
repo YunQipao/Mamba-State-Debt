@@ -35,7 +35,7 @@
     "wikitext",
     "lambada"
   ],
-  "wikitext_test_documents": 61,
+  "wikitext_test_documents": 57,
   "lambada_test_examples": 128,
   "max_sequence_length": 1024,
   "continuation_window": 32,
@@ -52,5 +52,11 @@
   "data_root": "assets/data",
   "chunk_size": 256,
   "scan_precision_profile": "fp64_cumsum",
-  "external_memory_limit_bytes": 2147483648
+  "external_memory_limit_bytes": 2147483648,
+  "smoke_role": "separate quarantined capability samples, excluded from formal test",
+  "prefill_tokens": 128,
+  "data_manifest": "results/public/data_manifest.json",
+  "data_manifest_sha256": "58b337e15dcff2dc0d87f5484940bc91c84606d36cec6ca7bde3752887cf6565",
+  "lambada_manifest": "results/public/lambada_manifest.json",
+  "lambada_manifest_sha256": "15e5548d51aa17468ca95617927a538e56ee2c40987f6551167e8fa692d5fd85"
 }
