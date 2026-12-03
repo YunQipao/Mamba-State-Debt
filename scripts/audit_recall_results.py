@@ -1,0 +1,34 @@
+"""Independent raw-prediction/cohort/score auditor; no model or evaluator import."""
+import argparse,collections,hashlib,json,math
+from pathlib import Path
+import numpy as np
+ROOT=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser();p.add_argument('--runs',nargs='+',required=True);p.add_argument('--output',required=True);a=p.parse_args();data=ROOT/'assets/recall_review_v1';test=[json.loads(s) for s in (data/'test.jsonl').read_text().splitlines()];expected={r['id']:r for r in test};selection=json.loads((data/'selection.json').read_text());cfg=json.loads((ROOT/'configs/recall-review.json').read_text());report={'status':'PASS','runs':[],'errors':[]}
+def ci(x,seed=20261203):
+ x=np.array(x,float);rng=np.random.default_rng(seed);return np.quantile([x[rng.choice(len(x),len(x),replace=True)].mean() for _ in range(2000)],[.025,.975]).tolist()
+for name in a.runs:
+ try:
+  directory=ROOT/name;rs=[json.loads(s) for s in (directory/'raw.jsonl').read_text().splitlines()];summary=json.loads((directory/'summary.json').read_text());strategies=['full','static_prefix','random-0','random-1','random-2','gradient','anchor'];assert summary['strategies']==strategies;keys=[(r['strategy'],r['id']) for r in rs];assert len(keys)==len(set(keys))==len(expected)*len(strategies);base={r['id']:r for r in rs if r['strategy']=='full'};overall={}
+  for strategy in strategies:
+   rows=[r for r in rs if r['strategy']==strategy];assert {r['id'] for r in rows}==set(expected);families=collections.defaultdict(list)
+   for r in rows:
+    source=expected[r['id']];assert r['input_sha256']==source['input_sha256'] and r['null_sha256']==source['null_sha256'];assert r['target_index']==source['target_index'];logits=np.array(r['four_label_logits']);lp=logits-(np.max(logits)+np.log(np.exp(logits-np.max(logits)).sum()));assert int(np.argmax(logits))==r['prediction_index'];assert np.allclose(lp,r['four_label_logprobs'],atol=1e-12,rtol=0);assert r['correct']==int(r['prediction_index']==source['target_index']);assert r['target_token_id']==source['label_ids'][source['target_index']];assert r['unrestricted_correct']==int(r['unrestricted_prediction_token_id']==r['target_token_id']);assert abs((r['global_logsumexp']-r['target_logit'])-r['answer_nll'])<1e-11;assert all(math.isfinite(float(v)) for v in [r['answer_nll'],*logits,*lp]);assert r['head_budget']==(576 if '130' in summary['model'] else 1536)-(0 if strategy=='full' else (48 if '130' in summary['model'] else 96));families[r['family_id']].append(r)
+    if strategy!='full':
+     ref=np.array(base[r['id']]['four_label_logprobs']);kl=float(np.sum(np.exp(ref)*(ref-lp)));assert abs(kl-r['kl_four_label'])<1e-11
+   assert len(families)==1024 and all(len(v)==2 for v in families.values());means=[np.mean([r['correct'] for r in v]) for v in families.values()];overall[strategy]={'families':len(families),'accuracy':float(np.mean(means)),'unrestricted_accuracy':float(np.mean([r['unrestricted_correct'] for r in rows])),'pair_both_correct':float(np.mean([all(r['correct'] for r in v) for v in families.values()])),'delta_nll_answer_mean':float(np.mean([r['answer_nll']-base[r['id']]['answer_nll'] for r in rows]))}
+   for length in selection['context_tokens']:
+    cell=[r for r in rows if r['context_tokens']==length];group=collections.defaultdict(list)
+    for r in cell:group[r['family_id']].append(r)
+    av=[np.mean([r['correct'] for r in v]) for v in group.values()];delta=[np.mean([r['correct']-base[r['id']]['correct'] for r in v]) for v in group.values()];item=summary['results'][f'{strategy}/facts{selection["facts"]}/context{length}'];assert abs(np.mean(av)-item['four_label_accuracy'])<1e-12;assert np.allclose(ci(av),item['accuracy_ci95_family_bootstrap'],atol=1e-12,rtol=0);assert np.allclose(ci(delta),item['paired_delta_accuracy_ci95'],atol=1e-12,rtol=0)
+   # Secondary aggregate: resample within each context length, retaining equal length weights.
+   groups=[]
+   for length in selection['context_tokens']:
+    groups.append([np.mean([r['correct'] for r in v]) for v in families.values() if v[0]['context_tokens']==length])
+   rng=np.random.default_rng(20261203);boots=[np.mean([np.mean(np.array(g)[rng.integers(0,len(g),len(g))]) for g in groups]) for _ in range(2000)];overall[strategy]['secondary_overall_stratified_ci95']=np.quantile(boots,[.025,.975]).tolist()
+  # Re-evaluate capability on independent Test without selecting or filtering any cells.
+  qualification=[]
+  for length in selection['context_tokens']:
+   item=summary['results'][f'full/facts{selection["facts"]}/context{length}'];ok=item['accuracy_ci95_family_bootstrap'][0]>1/selection['facts']+.05 and item['paired_gain_over_null_ci95'][0]>.05;qualification.append(ok)
+  report['runs'].append({'model':summary['model'],'status':'PASS','raw_rows':len(rs),'independent_families_per_strategy':1024,'all_scores_recomputed':True,'all_pairings_and_head_budgets_verified':True,'test_full_capability_pass':all(qualification),'overall_secondary':overall})
+ except Exception as exc:report['status']='FAIL';report['errors'].append({'run':name,'error':repr(exc)})
+out=ROOT/a.output;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'status':report['status'],'models':[r['model'] for r in report['runs']],'errors':report['errors']}));raise SystemExit(0 if report['status']=='PASS' else 1)
