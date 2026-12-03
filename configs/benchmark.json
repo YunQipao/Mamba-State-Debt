@@ -49,5 +49,6 @@
   "triton_f32_default": "ieee",
   "generation": "teacher_forced; free generation competence smoke reported separately",
   "notes": "Freeze/Zero/Decay/Shadow/FixedReplay/FullRecompute are interface-only tests this phase; no systematic full-narrow-full experiments. MatMamba official checkpoints reported separately.",
-  "data_root": "assets/data"
+  "data_root": "assets/data",
+  "chunk_size": 16
 }

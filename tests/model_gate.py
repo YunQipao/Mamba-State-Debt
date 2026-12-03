@@ -6,9 +6,10 @@ from mamba_ssm.utils.generation import InferenceParams
 from elastic_mamba2_head_block import ElasticMamba2HeadBlock
 from mamba2_permutation_utils import permute_mamba2_heads_,make_head_index
 from runtime import ROOT,provenance,write_json,assert_close,errors
-p=argparse.ArgumentParser(); p.add_argument('--model',default='mamba2-130m'); p.add_argument('--output',required=True); args=p.parse_args(); out=Path(args.output); out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(); p.add_argument('--model',default='mamba2-130m'); p.add_argument('--chunk-size',type=int,default=256); p.add_argument('--output',required=True); args=p.parse_args(); out=Path(args.output); out.mkdir(parents=True,exist_ok=True)
 torch.set_grad_enabled(False); torch.manual_seed(1337); torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False
 m=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/args.model),device='cuda',dtype=torch.float32).eval()
+for layer in m.backbone.layers: layer.mixer.chunk_size=args.chunk_size
 write_json(out/'provenance.json',provenance(vars(args))); rows=[]; begin=time.perf_counter()
 tol={'atol':0.002,'rtol':0.0002,'relative_l2':0.00002}
 def run(model,ids,prefix,layer_trace=False):
@@ -45,7 +46,7 @@ for prefix in [1,3,16,128]:
         # Keep the original normwise ceiling, plus an equally strict infinity
         # norm ceiling; elementwise near-zero failures stay in the record.
         # Adapter-vs-native output/layer/cache checks above stay unchanged.
-        assert all(e['relative_l2']<=tol['relative_l2'] and e['max_abs_over_reference_max']<=tol['relative_l2'] for e in row['recompute_states'].values()),row['recompute_states']
+        assert all(e['relative_l2']<=tol['relative_l2'] and e['max_abs_over_reference_max']<=tol['relative_l2'] and e['original_elementwise_allclose'] for e in row['recompute_states'].values()),row['recompute_states']
         _,canonical,_=run(m,ids,prefix)
         assert all(torch.equal(canonical.key_value_memory_dict[i][j],par.key_value_memory_dict[i][j]) for i in par.key_value_memory_dict for j in [0,1])
         row['canonical_recompute']='bitwise exact; same native prefill/decode partition'

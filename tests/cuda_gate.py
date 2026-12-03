@@ -30,7 +30,7 @@ for dtype_name,g,norm,b,prefix,headset in itertools.product(cfg['dtypes'],cfg['g
     if tuple(row.get(k) for k in keys) in completed: continue
     try:
         dtype=getattr(torch,dtype_name); tol=cfg['fp32' if dtype==torch.float32 else 'bf16']
-        native=Mamba2(d_model=cfg['d_model'],d_state=cfg['d_state'],headdim=cfg['headdim'],ngroups=g,rmsnorm=norm,layer_idx=0,device='cuda',dtype=dtype).eval()
+        native=Mamba2(d_model=cfg['d_model'],d_state=cfg['d_state'],headdim=cfg['headdim'],ngroups=g,rmsnorm=norm,layer_idx=0,chunk_size=cfg.get('chunk_size',256),device='cuda',dtype=dtype).eval()
         block=ElasticMamba2HeadBlock(native).eval()
         hs=None if headset=='full' else (list(range(8)) if headset=='contiguous' else [0,2,5,7,8,10,13,15])
         block.set_active_head_indices(hs)

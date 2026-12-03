@@ -57,7 +57,9 @@ def main():
     if not cfg['device'].startswith('cuda'): raise ValueError('Native Mamba2 benchmark requires CUDA; CPU cannot substitute')
     torch.cuda.set_device(torch.device(cfg['device']).index or 0)
     torch.manual_seed(cfg['seed']); torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False
-    model=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval(); write_json(out/'provenance.json',provenance({**cfg,**vars(a)})); begin=time.perf_counter()
+    model=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval()
+    for layer in model.backbone.layers: layer.mixer.chunk_size=cfg.get('chunk_size',256)
+    write_json(out/'provenance.json',provenance({**cfg,**vars(a)})); begin=time.perf_counter()
     test=load_rows('test')[:4 if a.smoke else cfg['wikitext_test_documents']]; task=load_rows('lambada')[:16 if a.smoke else cfg['lambada_test_examples']]; cal=load_rows('calibration')[:cfg['calibration_documents']]
     allhash=[{r['document_sha256'] for r in x} for x in [cal,load_rows('validation'),test]]; assert all(not(allhash[i]&allhash[j]) for i in range(3) for j in range(i))
     plans=[('full',None)] if a.smoke else [('full',None),('static_prefix',None)]+[('random',seed) for seed in cfg['mask_seeds']]+[('gradient',None),('anchor',None)]
