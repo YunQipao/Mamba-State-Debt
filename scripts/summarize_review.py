@@ -68,9 +68,9 @@ if audit and audit['status']=='PASS':
    ci=r['secondary_overall_stratified_ci95'];lines.append(f"|{run['model']}|{strategy}|{100*r['accuracy']:.2f}%|[{100*ci[0]:.2f}, {100*ci[1]:.2f}]%|{100*r['unrestricted_accuracy']:.2f}%|{100*r['pair_both_correct']:.2f}%|")
  lines += ['', 'Null仅保存逐条正确性标志，其聚合与配对CI由独立auditor重算；未保存完整Null预测向量，不能声称每条Null logit都可重新评分。主体预测完整保留四标签logits、目标logit与完整词表logsumexp，均独立重算。总体表为两个长度等权的次要汇总；主结果按长度分别保存。两模型继承每层去2头，保留比例91.67%/93.75%，不声称匹配相同比例的严格规模泛化。2,000次按族/长度分层bootstrap；各策略与Full按相同族配对。Random三个mask seed各自保留，不当独立训练seed。独立auditor重算logits→logprobs、accuracy、full-vocabulary NLL、四标签KL、配对CI、完整cohort和实际head总预算。两尺度共28,672条质量记录，独立族仍为1,024/策略/模型；Full null控制有额外模型调用。','']
 else:lines += ['**正式Test尚未完成或独立审计未通过；不填入预测成绩、不判READY。**','']
-controller=resources['controllers'].get('recall-test-controller-v2',{})
+controller={key:sum(resources['controllers'].get(name,{}).get(key,0) for name in ['recall-test-controller-v1','recall-test-controller-v2']) for key in ['child_wall_seconds_sum','observed_wait_seconds_sum','attempts','failed_attempts']}
 if controller:
- lines += [f"正式召回所有子进程尝试墙钟合计{controller['child_wall_seconds_sum']:.2f}s；控制器观察的资源等待{controller['observed_wait_seconds_sum']:.2f}s，{controller['attempts']}次尝试中{controller['failed_attempts']}次资源中断/启动失败，均保留。此为墙钟记账，不是GPU活跃计费。",'']
+ lines += [f"正式召回v1/v2控制器所有已记录子进程尝试墙钟合计{controller['child_wall_seconds_sum']:.2f}s；控制器记录的已结束资源等待间隔合计{controller['observed_wait_seconds_sum']:.2f}s，{controller['attempts']}次尝试中{controller['failed_attempts']}次资源中断/启动失败，均保留。未完整计时的等待不补估算，阶段窗口上界覆盖全部；此为墙钟记账，不是GPU活跃计费。",'']
 for size,r in resources['recall_final_attempt_resources'].items():
  peak=max(v['peak_allocated_bytes'] for v in r['per_strategy'].values());lines += [f"{size}M最后成功尝试的策略最大PyTorch allocated峰值{peak:,} bytes；该范围含所执行的质量评价临时量，不是全阶段NVML峰值。",'']
 lines += ['## 必要条件与缺项','', '|条件|必要性|当前状态|','|---|---|---|']
