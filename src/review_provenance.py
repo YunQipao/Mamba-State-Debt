@@ -27,7 +27,7 @@ def capture(config,files=(),models=(),cuda=True):
   try:packages[name]=md.version(name)
   except md.PackageNotFoundError:packages[name]=None
  modules={}
- for name in (['torch','triton','causal_conv1d_cuda','causal_conv1d.causal_conv1d_interface','mamba_ssm.modules.mamba2','mamba_ssm.ops.triton.ssd_combined','mamba_ssm.ops.triton.ssd_chunk_state','mamba_ssm.ops.triton.ssd_chunk_scan','mamba_ssm.ops.triton.ssd_state_passing','mamba_ssm.ops.triton.layernorm_gated'] if cuda else ['numpy','transformers','tokenizers']):
+ for name in (['torch','triton','causal_conv1d_cuda','causal_conv1d.causal_conv1d_interface','mamba_ssm.modules.mamba2','mamba_ssm.ops.triton.ssd_combined','mamba_ssm.ops.triton.ssd_chunk_state','mamba_ssm.ops.triton.ssd_chunk_scan','mamba_ssm.ops.triton.ssd_state_passing','mamba_ssm.ops.triton.layernorm_gated'] if cuda else ['numpy','transformers','tokenizers','tokenizers.tokenizers']):
   m=importlib.import_module(name);p=Path(m.__file__);modules[name]={'file_name':p.name,'sha256':sha(p),'loaded_version':getattr(m,'__version__',None)}
  artifacts={}
  paths=[ROOT/p for p in files]

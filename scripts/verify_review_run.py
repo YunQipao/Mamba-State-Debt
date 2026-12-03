@@ -24,6 +24,9 @@ for name in a.directories:
    assert cache[key]==m['sha256'],key
   seal=json.loads((directory/'seal.json').read_text());assert seal['files'];assert {str(p.relative_to(directory)) for p in directory.rglob('*') if p.is_file() and p.name!='seal.json'}==set(seal['files'])
   for file,m in seal['files'].items():assert sha(directory/file)==m['sha256'],file
+  if (directory/'summary.json').exists():
+   summary=json.loads((directory/'summary.json').read_text())
+   for file,h in summary.get('output_files',{}).items():assert sha(ROOT/file)==h,file
   assert record['critical_source_clean'] is True
   status='PASS'
  except Exception as exc:errors.append(repr(exc));status='FAIL'
