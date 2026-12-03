@@ -7,7 +7,7 @@ Initial worktree: clean. Existing experiment CSV files were not changed.
 
 ## Environment
 
-- Python: `/media/sda1/iic_data/anaconda3/envs/elasticmamba126/bin/python` (3.10)
+- Python: `/path/to/conda/envs/elasticmamba126/bin/python` (3.10)
 - PyTorch: `2.11.0+cu126`; CUDA build `12.6`
 - `mamba_ssm`: `2.3.2.post1`
 - Triton and `causal_conv1d` are importable.
@@ -43,19 +43,19 @@ The manual tests were invoked via a small in-memory pytest compatibility shim be
 Environment inspection:
 
 ```bash
-/media/sda1/iic_data/anaconda3/envs/elasticmamba126/bin/python -c 'import torch,mamba_ssm; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.device_count(), mamba_ssm.__version__)'
+/path/to/conda/envs/elasticmamba126/bin/python -c 'import torch,mamba_ssm; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.device_count(), mamba_ssm.__version__)'
 ```
 
 Requested suite command (currently blocked because pytest is not installed):
 
 ```bash
-/media/sda1/iic_data/anaconda3/envs/elasticmamba126/bin/python -m pytest -q test_elastic_mamba2_head_block_m1.py
+/path/to/conda/envs/elasticmamba126/bin/python -m pytest -q test_elastic_mamba2_head_block_m1.py
 ```
 
 Syntax and whitespace checks:
 
 ```bash
-/media/sda1/iic_data/anaconda3/envs/elasticmamba126/bin/python -m py_compile elastic_mamba2_head_block.py test_elastic_mamba2_head_block_m1.py
+/path/to/conda/envs/elasticmamba126/bin/python -m py_compile elastic_mamba2_head_block.py test_elastic_mamba2_head_block_m1.py
 git diff --check
 ```
 

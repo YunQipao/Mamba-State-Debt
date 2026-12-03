@@ -24,7 +24,7 @@ reference configuration is `d_mlp=0`, SiLU activation, and `nheads % ngroups ==
 ## Verification
 
 ```bash
-ENV=/media/sda1/iic_data/anaconda3/envs/elasticmamba126
+ENV=/path/to/conda/envs/elasticmamba126
 PYTHONPATH="$PWD" "$ENV/bin/python" -m pytest -q test_elastic_mamba2_head_block_m1.py
 ```
 
