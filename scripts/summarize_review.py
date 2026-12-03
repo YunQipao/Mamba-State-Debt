@@ -65,8 +65,13 @@ if audit and audit['status']=='PASS':
  for run in audit['runs']:
   for strategy,r in run['overall_secondary'].items():
    ci=r['secondary_overall_stratified_ci95'];lines.append(f"|{run['model']}|{strategy}|{100*r['accuracy']:.2f}%|[{100*ci[0]:.2f}, {100*ci[1]:.2f}]%|{100*r['unrestricted_accuracy']:.2f}%|{100*r['pair_both_correct']:.2f}%|")
- lines += ['', '总体表为两个长度等权的次要汇总；主结果按长度分别保存。两模型继承每层去2头，保留比例91.67%/93.75%，不声称匹配相同比例的严格规模泛化。2,000次按族/长度分层bootstrap；各策略与Full按相同族配对。Random三个mask seed各自保留，不当独立训练seed。独立auditor重算logits→logprobs、accuracy、full-vocabulary NLL、四标签KL、配对CI、完整cohort和实际head总预算。两尺度共28,672条质量记录，独立族仍为1,024/策略/模型；Full null控制有额外模型调用。','']
+ lines += ['', 'Null仅保存逐条正确性标志，其聚合与配对CI由独立auditor重算；未保存完整Null预测向量，不能声称每条Null logit都可重新评分。主体预测完整保留四标签logits、目标logit与完整词表logsumexp，均独立重算。总体表为两个长度等权的次要汇总；主结果按长度分别保存。两模型继承每层去2头，保留比例91.67%/93.75%，不声称匹配相同比例的严格规模泛化。2,000次按族/长度分层bootstrap；各策略与Full按相同族配对。Random三个mask seed各自保留，不当独立训练seed。独立auditor重算logits→logprobs、accuracy、full-vocabulary NLL、四标签KL、配对CI、完整cohort和实际head总预算。两尺度共28,672条质量记录，独立族仍为1,024/策略/模型；Full null控制有额外模型调用。','']
 else:lines += ['**正式Test尚未完成或独立审计未通过；不填入预测成绩、不判READY。**','']
+controller=resources['controllers'].get('recall-test-controller-v2',{})
+if controller:
+ lines += [f"正式召回所有子进程尝试墙钟合计{controller['child_wall_seconds_sum']:.2f}s；控制器观察的资源等待{controller['observed_wait_seconds_sum']:.2f}s，{controller['attempts']}次尝试中{controller['failed_attempts']}次资源中断/启动失败，均保留。此为墙钟记账，不是GPU活跃计费。",'']
+for size,r in resources['recall_final_attempt_resources'].items():
+ peak=max(v['peak_allocated_bytes'] for v in r['per_strategy'].values());lines += [f"{size}M最后成功尝试的策略最大PyTorch allocated峰值{peak:,} bytes；该范围含所执行的质量评价临时量，不是全阶段NVML峰值。",'']
 lines += ['## 必要条件与缺项','', '|条件|必要性|当前状态|','|---|---|---|']
 for key,item in checks.items():lines.append(f"|{key}: {item['requirement']}|{'使用Gradient/Anchor时必要' if key=='N2' else '硬条件'}|{'PASS' if item['pass'] else 'PENDING/FAIL'}|")
 lines += ['', '具体规则见`docs/PHASE3_ENTRY_CRITERIA.md`。CHASE官方训练、完整ReplaySSM serving、MatMamba从头训练、额外模型/机器以及低精度矩阵不是上述FP32限定范围的硬条件，仍按未完成披露。未修改官方scan的严格失败也不隐藏；只接受经过独立数学/CUDA/梯度/成本验证且明确命名的补丁profile。','', '旧28份来源缺陷不可追溯修复，仍限制旧证据；不是无限重复全部可信实验的理由。新阶段必须使用完整prospective记录，不把旧源码归属升级成原执行证明。','', f"任务窗口GPU占用保守上界为{ceiling:.3f}小时（包括CPU、JIT、等待和早期阶段），低于50h；不是实测GPU活跃计费。资源争用时只退出自己的GPU子进程、等待原GPU，不触碰其他任务。新memory质量wall含Full null额外调用，不能直接拿各策略总wall当decode速度比较。",'', '最终交付需source/raw hash同步与公开安全审查。即使READY也只表示可交用户审核；未实现State Debt新方法，未执行H1–H5，未push。第三阶段建议仍先审核原H1与H2的固定日程、噪声基线和信息可用性边界。实际动态宽切换前还需整模型策略/缓存契约验收；当前适配器的固定宽度PASS不代表动态路径通过。H3新增训练路径及H4竞争性整模型恢复成本仍需对应验收，当前组件计时不能替代。以上仅列条件，没有执行。']
