@@ -1,0 +1,164 @@
+[
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "elastic_mamba2_head_block.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "4b2ed2de3adaca59de48af0d250c44aad80ea8ceb1b8ced3341a571824ae02f7",
+    "worktree_note": "uncommitted supplement",
+    "reuse": "adapted adapter / layout utility / gradient score"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "elastic_mamba2_subhead_block.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "bf407f2e379d56fff8d92f51e077297debfb82be416d98e182550bc1e376c8ab",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "mamba2_permutation_utils.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "52d7634db80e06add1d6591b59a10a7ccbdb75ba644faa190ecb890b4434ef75",
+    "worktree_note": "tracked in base commit",
+    "reuse": "adapted adapter / layout utility / gradient score"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "test_elastic_mamba2_head_block_m1.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "267e6b8f5721df3e17d8de1f2f00eb4219474af6392083c314739329b0a78d15",
+    "worktree_note": "uncommitted supplement",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "M1_INCREMENTAL_DECODE.md",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "ec054e8269ad84bbda0635129041f9c3f3d03c5d2f57f71274a0d8b2230d1ed8",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "M1_ACCEPTANCE_VALIDATION.md",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "39a17d1916e2233518bfd8666ba20671f93473ae8b74650663627fdbe9664d5b",
+    "worktree_note": "uncommitted supplement",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase16_mamba2_multiseed_anchor_eval.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "70d33e958f515a71a2611844b75aacd443526ffc7f2ea7e81ec570637c02b24e",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase17_mamba2_intra_head_channel_permutation_probe.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "17fff4988a75dbeafcf4b922e015934e77e8ae8fc04f991657ad98351a6f469c",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase15_mamba2_anchor_head_prefix_eval.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "4828a7219b7c01ae6256327f01d4802aefabd2f25d9288cffcd37f367d4fcaee",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase20_mamba2_subhead_channel_prefix_quality.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "f3f7fbe2422d848e2be1b4e73a333fe4738ea869871e2308dca19bb250a18251",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase24_mamba2_state_reconstruction_eval.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "78898e1cd801748ec10cc1dc8893b9647433a15a279b952b521f9453671d10a8",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase21_mamba2_state_cache_permutation_equivalence.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "a3bc644e8cc890d6f427d26cee1df9db6753b7e5fe35e02f2b006815f9f8a2b9",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase14_mamba2_layer_sensitivity.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "4852fe8f01e2d4324c0adb49564c7cba50dc77528404f03ca1c120517c3c77c1",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase23_mamba2_state_cache_compression_eval.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "58f78e0c192d6fc534ff31e4a8df6b1a6dbcab06fe30c0922608ebaa876a5488",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase22_mamba2_state_channel_importance_probe.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "6f290606f0755e22b8285851dbb9b4cec844b755da4ff2b1d76f20739f781d00",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase19_mamba2_intra_head_channel_importance.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "777d2c043c79376050b7aebef012ee9af319d073cb539edbaf39bf80ad6f4ed7",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase18_mamba2_full_model_intra_head_reordering.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "04eb7b822d12f73e8f5232a45bf2f2c75ac299993dc0b0618fbbc7eebbd735d8",
+    "worktree_note": "tracked in base commit",
+    "reuse": "review only"
+  },
+  {
+    "source_repository": "https://github.com/YunQipao/elasticMamba",
+    "base_commit": "3f155f04a589db9466796167e7bbc5785f6477b6",
+    "source_path": "phase13_mamba2_logical_head_prefix_quality.py",
+    "archive_sha256": "45f639949a023b68b17a0f5ebb9aeb013e515160735a2626157503919ff86065",
+    "file_sha256": "0ab91a53551cbdf6775adcfffbc635249c1f6d09ade2c6ef3ae92b5af04469e9",
+    "worktree_note": "tracked in base commit",
+    "reuse": "adapted adapter / layout utility / gradient score"
+  }
+]

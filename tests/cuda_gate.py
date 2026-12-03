@@ -12,6 +12,9 @@ assert torch.cuda.is_available(),'Native CUDA is mandatory'
 torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False
 torch.manual_seed(cfg['seed']); torch.set_grad_enabled(False)
 write_json(out/'provenance.json',provenance(cfg)); started=time.perf_counter(); rows=[]
+if (out/'cases.jsonl').exists(): rows=[json.loads(x) for x in (out/'cases.jsonl').read_text().splitlines()]
+keys=('dtype','groups','rmsnorm','batch','prefix','heads')
+completed={tuple(r.get(k) for k in keys) for r in rows if 'negative' not in r}
 def record(row):
     rows.append(row)
     with (out/'cases.jsonl').open('a') as f: f.write(json.dumps(row)+'\n')
@@ -24,6 +27,7 @@ def run(m,x,prefix):
     return torch.cat(ys,1),par
 for dtype_name,g,norm,b,prefix,headset in itertools.product(cfg['dtypes'],cfg['groups'],cfg['rmsnorm'],cfg['batch_sizes'],cfg['prefix_lengths'],cfg['head_sets']):
     row=dict(dtype=dtype_name,groups=g,rmsnorm=norm,batch=b,prefix=prefix,heads=headset)
+    if tuple(row.get(k) for k in keys) in completed: continue
     try:
         dtype=getattr(torch,dtype_name); tol=cfg['fp32' if dtype==torch.float32 else 'bf16']
         native=Mamba2(d_model=cfg['d_model'],d_state=cfg['d_state'],headdim=cfg['headdim'],ngroups=g,rmsnorm=norm,layer_idx=0,device='cuda',dtype=dtype).eval()
@@ -65,6 +69,7 @@ for dtype_name,g,norm,b,prefix,headset in itertools.product(cfg['dtypes'],cfg['g
 # Deliberately broken cache indices and contamination must be detected.
 for mode in ['wrong_head_cache','contamination','wrong_offset','width_change','batch_mismatch']:
     row={'negative':mode}
+    if any(r.get('negative')==mode for r in rows): continue
     try:
         m=Mamba2(d_model=256,d_state=64,headdim=32,ngroups=1,layer_idx=0,device='cuda',dtype=torch.float32).eval(); block=ElasticMamba2HeadBlock(m).eval()
         x=torch.randn(2,17,256,device='cuda'); _,par=run(block,x[:,:16],8); good=copy.deepcopy(par); bad=copy.deepcopy(par)
