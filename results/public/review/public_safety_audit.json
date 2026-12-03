@@ -1,6 +1,6 @@
 {
   "audit_execution": {
-    "git_commit": "62fd816deb2476fc2e8f62bc4876480e2a465bb6",
+    "git_commit": "bbb4c7fd2d0e3d907d0c8ea4148070e75b24c332",
     "executed_audit_source_sha256": {
       "scripts/audit_public.py": "982fd79b5a7fc41d1f487374975f8c5c027e5b4b9a3a6dcec36cc309054c31a1",
       "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
@@ -10,8 +10,8 @@
   },
   "status": "PASS",
   "private_literal_rules": 3,
-  "tracked_files_scanned": 314,
-  "reachable_objects_scanned": 615,
+  "tracked_files_scanned": 319,
+  "reachable_objects_scanned": 736,
   "issues": [],
   "gitignore_checks": "PASS",
   "scope": "Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history, including decompressed gzip metric records. Not proof against every possible secret. No public push performed."

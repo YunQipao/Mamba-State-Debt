@@ -1,0 +1,187 @@
+{
+  "project_window_hours_upper_bound": 6.913101636237569,
+  "window_scope": "Task workspace creation through this audit, one GPU; includes CPU/JIT/idle/waits and earlier phase. Not measured GPU-active billing.",
+  "budget_gpu_hours": 50,
+  "controllers": {
+    "review-validation-controller-v1": {
+      "child_wall_seconds_sum": 288.0598974227905,
+      "observed_wait_seconds_sum": 15.607123851776123,
+      "attempts": 3,
+      "failed_attempts": 0
+    },
+    "recall-test-controller-v1": {
+      "child_wall_seconds_sum": 12.874563932418823,
+      "observed_wait_seconds_sum": 65.85423278808594,
+      "attempts": 1,
+      "failed_attempts": 1
+    },
+    "recall-test-controller-v2": {
+      "child_wall_seconds_sum": 2432.0187730789185,
+      "observed_wait_seconds_sum": 4114.065830230713,
+      "attempts": 7,
+      "failed_attempts": 5
+    }
+  },
+  "patch_timing": [
+    {
+      "model": "mamba2-130m",
+      "context_tokens": 128,
+      "official_p50_ms": 50.55575538426638,
+      "patched_p50_ms": 51.262988708913326,
+      "patched_over_official_ratio": 1.013989175303017,
+      "extra_peak_allocated_bytes": 24576,
+      "scope": "10 synchronized Full stateless-prefill repeats, 2 warmups; official then patched ordering. Not a universal latency or optimized serving claim."
+    },
+    {
+      "model": "mamba2-130m",
+      "context_tokens": 512,
+      "official_p50_ms": 45.16868945211172,
+      "patched_p50_ms": 43.70843106880784,
+      "patched_over_official_ratio": 0.9676710039406377,
+      "extra_peak_allocated_bytes": 49152,
+      "scope": "10 synchronized Full stateless-prefill repeats, 2 warmups; official then patched ordering. Not a universal latency or optimized serving claim."
+    },
+    {
+      "model": "mamba2-370m",
+      "context_tokens": 128,
+      "official_p50_ms": 84.05342185869813,
+      "patched_p50_ms": 86.20046311989427,
+      "patched_over_official_ratio": 1.0255437698277832,
+      "extra_peak_allocated_bytes": 32768,
+      "scope": "10 synchronized Full stateless-prefill repeats, 2 warmups; official then patched ordering. Not a universal latency or optimized serving claim."
+    },
+    {
+      "model": "mamba2-370m",
+      "context_tokens": 512,
+      "official_p50_ms": 77.38379342481494,
+      "patched_p50_ms": 88.79452804103494,
+      "patched_over_official_ratio": 1.1474563873287824,
+      "extra_peak_allocated_bytes": 65536,
+      "scope": "10 synchronized Full stateless-prefill repeats, 2 warmups; official then patched ordering. Not a universal latency or optimized serving claim."
+    }
+  ],
+  "recall_final_attempt_resources": {
+    "130": {
+      "per_strategy": {
+        "full": {
+          "wall_seconds_this_attempt": 158.77739284094423,
+          "peak_allocated_bytes": 802421760,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2016,
+          "reused_rows": 32,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "static_prefix": {
+          "wall_seconds_this_attempt": 105.04945306200534,
+          "peak_allocated_bytes": 800860160,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "random-0": {
+          "wall_seconds_this_attempt": 100.64554647728801,
+          "peak_allocated_bytes": 546032128,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "random-1": {
+          "wall_seconds_this_attempt": 102.14674608595669,
+          "peak_allocated_bytes": 546032128,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "random-2": {
+          "wall_seconds_this_attempt": 100.70728886127472,
+          "peak_allocated_bytes": 546032128,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "gradient": {
+          "wall_seconds_this_attempt": 100.32072924077511,
+          "peak_allocated_bytes": 546032128,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "anchor": {
+          "wall_seconds_this_attempt": 99.0600549960509,
+          "peak_allocated_bytes": 801639424,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        }
+      },
+      "scope": "Last successful attempt allocator peaks and quality wall only; earlier interrupted attempts remain in controllers, Full includes additional null calls. Not isolated decode throughput or global NVML peak."
+    },
+    "370": {
+      "per_strategy": {
+        "full": {
+          "wall_seconds_this_attempt": 46.24926617462188,
+          "peak_allocated_bytes": 1811009536,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 256,
+          "reused_rows": 1792,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "static_prefix": {
+          "wall_seconds_this_attempt": 184.03069734666497,
+          "peak_allocated_bytes": 1801638912,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "random-0": {
+          "wall_seconds_this_attempt": 184.86162910051644,
+          "peak_allocated_bytes": 1553726976,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "random-1": {
+          "wall_seconds_this_attempt": 183.5888486187905,
+          "peak_allocated_bytes": 1553726976,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "random-2": {
+          "wall_seconds_this_attempt": 185.6711461637169,
+          "peak_allocated_bytes": 1553726976,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "gradient": {
+          "wall_seconds_this_attempt": 186.23874854296446,
+          "peak_allocated_bytes": 1553726976,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        },
+        "anchor": {
+          "wall_seconds_this_attempt": 181.55239248648286,
+          "peak_allocated_bytes": 1802489344,
+          "examples_total": 2048,
+          "evaluated_this_attempt": 2048,
+          "reused_rows": 0,
+          "note": "Quality plus Full null control, not decode latency. Resumed rows skipped; controller records every failed/restarted attempt wall."
+        }
+      },
+      "scope": "Last successful attempt allocator peaks and quality wall only; earlier interrupted attempts remain in controllers, Full includes additional null calls. Not isolated decode throughput or global NVML peak."
+    }
+  }
+}
