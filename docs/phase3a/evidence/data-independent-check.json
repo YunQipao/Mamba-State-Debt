@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "data_seal_sha256": "f15d2cc08acb037347626d98350d8a2cb47d835ed391c75a0c2eb5b724702bec",
+  "old_wiki_rows_checked": 85,
+  "old_recall_rows_checked": 3136,
+  "exact_overlap_old_vs_new_wiki_document": 0,
+  "exact_overlap_old_vs_new_wiki_prefix257": 0,
+  "recall_entity_overlap_old_vs_new": 0,
+  "recall_entity_overlap_discovery_confirmation": 0,
+  "wiki_documents": {
+    "discovery": 6,
+    "confirmation": 40
+  },
+  "recall_families": {
+    "discovery": 8,
+    "confirmation": 48
+  },
+  "confirmation_null_longer_than_main_rows": 10,
+  "scope": "Independent check on the copied, sealed inputs and the original Phase 2 files. No checks on near duplicates or pretraining."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "model": "mamba2-130m",
+  "stage": "confirmation",
+  "rows": 152,
+  "raw_sha256": "8ea836d4715c41e50819fae00028b7353cc5e0f5653578f9318836c27ae1cd7b",
+  "child_wall_last_attempt": 1058.84902430512,
+  "completed_examples_wall_seconds": 1038.1367247160524,
+  "gpu_stream_elapsed_seconds": 1038.1199790039063,
+  "peak_allocated_bytes": 901049856,
+  "peak_reserved_bytes": 1335885824,
+  "peak_trace_bytes": 2359296
+}

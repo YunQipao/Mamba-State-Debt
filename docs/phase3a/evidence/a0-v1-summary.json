@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 20,
+  "passed": 20,
+  "wall_seconds": 314.6807725885883,
+  "peak_allocated_bytes": 3408930816
+}

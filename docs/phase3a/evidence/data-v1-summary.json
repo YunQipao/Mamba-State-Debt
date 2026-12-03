@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "seed": [
+    832026,
+    832027
+  ],
+  "manifest": {
+    "wiki-discovery": {
+      "sha256": "75a01c649bfaeb6bbbcd28ad6727740670ceb82a04ac7c56fa9ebbb7b6ecff2d",
+      "rows": 6,
+      "units": 6
+    },
+    "wiki-confirmation": {
+      "sha256": "5ccf979e5a566a6b14d288c4f0e01e7a7f2b8f23713547f2f24abbcb13922fa8",
+      "rows": 40,
+      "units": 40
+    },
+    "recall-discovery": {
+      "sha256": "1abef2b6f54bab30809c6ee3997056bfdc011dbbc72475d649ba22031234753f",
+      "rows": 16,
+      "units": 8
+    },
+    "recall-confirmation": {
+      "sha256": "dede2332509bd16de30757f093ec0695ccaf8380a096f41fade1acf2bd730f23",
+      "rows": 96,
+      "units": 48
+    }
+  },
+  "phase2_overlap": {
+    "wiki_document_and_257_prefix": 0,
+    "recall_entity_key": 0
+  },
+  "limitation": "Exact article/prefix and entity isolation. Pretraining contamination and near-duplicate text are not ruled out."
+}

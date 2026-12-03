@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "directory": "results/phase3a/a0-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    },
+    {
+      "directory": "results/phase3a/data-v1",
+      "status": "PASS",
+      "errors": [],
+      "metadata_warnings": []
+    }
+  ],
+  "audit_execution": {
+    "git_commit": "04db9fa54c2c745313c4ad05da3e99cc2e552cd2",
+    "executed_audit_source_sha256": {
+      "scripts/verify_review_run.py": "bddbc1512515beb98c8fe756a7be1593f8c33494dc34bc45de62b9d218720551",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  }
+}

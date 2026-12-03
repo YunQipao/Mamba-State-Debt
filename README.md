@@ -1,6 +1,17 @@
-# Mamba-State-Debt — Phase 2
+# Mamba-State-Debt
 
 本仓库发布 Mamba2 固定宽度基线、原生 CUDA 正确性测试和独立记忆召回基准。第二阶段复核在 A100、Mamba2-130M/370M、FP32、batch1 和已验收数值补丁范围内判定为 **READY**。实验范围、限制和核验结果见 [复核报告](results/public/review/PHASE2_REVIEW_REPORT.md)。基线登记和来源分别见 [BASELINES.md](BASELINES.md) 与 [源码审计](docs/CODE_AUDIT.md)。
+
+## Phase 3A：动态宽度与状态恢复
+
+动态宽度的原生 CUDA 验收通过 20/20。对 130M 和 370M 的冻结确认中，恢复后的独立停更效应为 **H1 PARTIAL**，局部精确重放与 Full 轨迹的质量差异为 **H2 SUPPORTED**。结论限于确认协议中的模型、宽度与恢复窗口。
+
+- [Phase 3A 完整结果](PHASE3A_RESULTS.md)
+- [实验协议和确认配置](PHASE3A_PROTOCOL.md)
+- [主次效应和配对区间](docs/phase3a/effects.csv)
+- [验收和来源核验摘要](docs/phase3a/evidence/)
+
+运行入口包括 `tests/phase3a_a0.py`、`scripts/prepare_phase3a_data.py`、`scripts/run_phase3a_queue.py`、`scripts/analyze_phase3a.py`。原实验的输入、缓存与逐样本记录见本地证据包。公开配置中的数据、A0 门禁和校准路径对应原工作目录。按公开源码复验时，应在自己的运行目录生成并验证这些前置材料，再登记新运行的哈希和封存记录。精确复核原运行使用原始证据。
 
 ## 环境
 
@@ -61,7 +72,7 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 
 公开版本包含实验代码、测试、配置、来源和分组结果。两份汇总表分别覆盖 [原生基线](results/public/native_summary.csv) 和 [独立记忆召回](results/public/review/recall_summary.csv)。逐样本结果、原始日志、权重、下载缓存和研究草案保存在项目的本地审核材料中。使用上面的下载与评估命令可以在自己的环境中生成新的输入和结果。
 
-公开 Git 历史经过文件范围筛选。原始运行记录中的提交哈希按采集值保存，可用 [提交映射](SOURCE_COMMITS.tsv) 找到对应的公开源码版本。映射后的版本保留了原始记录中受核验的源码和配置字节。公开摘要和 seal 描述的是原实验，完整 seal 复核需要具备对应的原始文件。
+公开 Git 历史经过文件范围筛选。原始运行记录中的提交哈希按采集值保存，可用 [提交映射](SOURCE_COMMITS.tsv) 找到对应的公开源码版本。映射保留受核验的执行源码和配置字节。发布版调整过部分说明文字。公开摘要和 seal 描述的是原实验，完整 seal 复核需要具备对应的原始文件。
 
 最终验收与正式结果采用 `chunk_size=256`、`TRITON_F32_DEFAULT=ieee`、`STATE_DEBT_SCAN_PRECISION=fp64_cumsum`。这是项目进程内的原生Triton数值补丁，非完全未修改的官方kernel；官方单Token CUDA更新未改。chunk16仅是保留的失败诊断，不能作为充分修复。正式阈值保持原逐元素allclose、相对L2和补充max归一化上限，未放宽通过。详见BASELINES与docs/scan_precision.patch。
 

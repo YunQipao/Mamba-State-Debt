@@ -80,6 +80,6 @@ A0 墙钟 314.68 s，含首次编译。GPU 队列全部子进程墙钟 3880.60 s
 
 单份物理 Conv+SSM 缓存实占为 130M 19,562,496 bytes，370M 52,101,120 bytes。GPU 复用相同设备，未观测到 GPU 争用中断。130M 完成至 370M 实际启动间隔约 163.36 s，包含进程交接修复和 370M 的空闲判定，其中约 10.20 s 已计入上表等待。资源统计时阶段原始与审计文件共 45,821,724 bytes，含持久化逐条 journal 与汇集 JSONL。CUDA event 区间包括提交间隙，完整指标包含真实状态复制与诊断工作。
 
-第二阶段参考 5dc5691，A0 实际 58e4285，两 pilot 实际 04db9fa，确认实际 4954851。服务器对 A0、数据生成、两轮 pilot 和两模型确认共 6 项来源核验均通过。出处、模型/输入/模块字节、环境、随机种子、实际命令、失败和 seal 保存在 results/phase3a/。CPU 审计读取已封存记录。实验交付为本地提交。
+第二阶段参考 5dc5691，A0 实际 58e4285，两 pilot 实际 04db9fa，确认实际 4954851。服务器对 A0、数据生成、两轮 pilot 和两模型确认共 6 项来源核验均通过。公开的运行和核验摘要见 [Phase 3A 证据索引](docs/phase3a/evidence/)。原工作目录的 results/phase3a/ 保存逐样本记录、环境、随机种子、实际命令和 seal。原实验提交号可通过 [提交映射](SOURCE_COMMITS.tsv) 定位公开源码。
 
 复现入口为 tests/phase3a_a0.py、scripts/prepare_phase3a_data.py、scripts/run_phase3a_queue.py 和 scripts/analyze_phase3a.py。完整命令可从各原始 provenance 与控制器日志获取。主配置和样本哈希详见 [确认锁](configs/phase3a-confirmation-lock.json)。
