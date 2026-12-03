@@ -1,5 +1,5 @@
 """Static pretrained baselines, paired teacher forcing and real GPU timing."""
-import argparse,copy,json,math,time,traceback
+import argparse,copy,json,math,time,traceback,os
 from pathlib import Path
 import numpy as np
 import torch
@@ -19,7 +19,7 @@ def timing(model,tokens,cfg):
     def run():
         free,total=torch.cuda.mem_get_info()
         external_bytes=total-free-torch.cuda.memory_reserved()
-        if external_bytes>2*1024**3: raise RuntimeError('GPU contention: external/context allocation exceeds 2GiB; timing aborted, quality rows retained')
+        if external_bytes>cfg.get('external_memory_limit_bytes',2*1024**3): raise RuntimeError('GPU contention: external/context allocation exceeds 2GiB; timing aborted, quality rows retained')
         p=InferenceParams(max_seqlen=ids.shape[1]+len(decode),max_batch_size=1)
         t=time.perf_counter(); model(ids,inference_params=p,num_last_tokens=1); torch.cuda.synchronize(); pre=time.perf_counter()-t; p.seqlen_offset=ids.shape[1]
         t=time.perf_counter()
@@ -59,6 +59,7 @@ def summary_ci(rows,cfg):
 def main():
     global DATA_ROOT
     p=argparse.ArgumentParser(); p.add_argument('--config',default='configs/benchmark.json'); p.add_argument('--model',required=True); p.add_argument('--output',required=True); p.add_argument('--smoke',action='store_true'); p.add_argument('--resume',action='store_true'); a=p.parse_args(); cfg=json.loads(Path(a.config).read_text()); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
+    if cfg.get('scan_precision_profile','official_fp32_cumsum')!=os.environ.get('STATE_DEBT_SCAN_PRECISION','official_fp32_cumsum'): raise ValueError('Precision profile/config mismatch')
     DATA_ROOT=ROOT/cfg.get('data_root','assets/data')
     if not cfg['device'].startswith('cuda'): raise ValueError('Native Mamba2 benchmark requires CUDA; CPU cannot substitute')
     torch.cuda.set_device(torch.device(cfg['device']).index or 0)

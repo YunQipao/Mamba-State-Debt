@@ -22,3 +22,6 @@ lt100
 .netrc
 credentials*
 *secret*
+
+._*
+*.tgz

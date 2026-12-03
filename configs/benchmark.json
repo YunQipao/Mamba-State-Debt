@@ -50,5 +50,7 @@
   "generation": "teacher_forced; free generation competence smoke reported separately",
   "notes": "Freeze/Zero/Decay/Shadow/FixedReplay/FullRecompute are interface-only tests this phase; no systematic full-narrow-full experiments. MatMamba official checkpoints reported separately.",
   "data_root": "assets/data",
-  "chunk_size": 16
+  "chunk_size": 256,
+  "scan_precision_profile": "fp64_cumsum",
+  "external_memory_limit_bytes": 2147483648
 }

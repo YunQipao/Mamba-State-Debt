@@ -52,3 +52,11 @@
 chunk16时该层full-scan对FP64相对L2=2.45e-7，mixed-prefill/step对FP64=2.82e-7，两种分块state差=7.12e-7；全部层native分块state相对L2约1e-7至1e-6。由此选择官方支持的chunk16，统一用于主实验与MatMamba固定tier，不修改权重或新增算法。该选择来自独立随机Token数值诊断，没有读取benchmark test质量选择超参数。
 
 **最终验收恢复原逐元素allclose，同时保留2e-5相对L2与归一化max检查。** 早先近零分母诊断只是中间排查记录，不能作为放宽验收的理由。configs/gate.json保留原chunk256矩阵历史；configs/gate-stable.json登记最终chunk16矩阵。需要重新通过CUDA矩阵、模型级与Full smoke才进入基准。
+
+## Native CUDA precision patch after the incomplete chunk-size workaround
+
+The chunk16 model rerun still failed at prefix1/3: layer16 state relative L2 was about 6.18e-4/7.61e-4. Formal benchmarks remained unstarted. The earlier chunk16 diagnostic was a local improvement, not a general fix.
+
+The official chunk-state and chunk-scan kernels accumulate dt*A in FP32 and subtract cumulative values. The opt-in STATE_DEBT_SCAN_PRECISION=fp64_cumsum profile keeps prefix accumulation and subtraction in FP64, then casts the exponential input to FP32. State, readout, output and native one-token kernels retain their original precision and algorithm. Six official forward functions/kernels were extracted with an auditable diff in scan_precision.patch and the original license.
+
+This is a numerical compatibility patch, not a State Debt method. It uses native Triton CUDA kernels, no CPU state update or Python history recomputation. Process-local bindings leave site-packages and other projects unchanged. Patched results must be labeled separately from completely unmodified official kernels, with their measured costs. All original failures remain available.

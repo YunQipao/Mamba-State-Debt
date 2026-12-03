@@ -1,5 +1,5 @@
 """Native CUDA acceptance, standalone JSONL retains every failure."""
-import argparse,copy,itertools,json,time,traceback
+import argparse,copy,itertools,json,time,traceback,os
 from pathlib import Path
 import torch
 from mamba_ssm.modules.mamba2 import Mamba2
@@ -9,6 +9,7 @@ from runtime import ROOT,provenance,write_json,errors,assert_close
 p=argparse.ArgumentParser(); p.add_argument('--config',default='configs/gate.json'); p.add_argument('--output',required=True); a=p.parse_args()
 cfg=json.loads(Path(a.config).read_text()); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
 assert torch.cuda.is_available(),'Native CUDA is mandatory'
+assert cfg.get('scan_precision_profile','official_fp32_cumsum')==os.environ.get('STATE_DEBT_SCAN_PRECISION','official_fp32_cumsum'),'precision profile/config mismatch'
 torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False
 torch.manual_seed(cfg['seed']); torch.set_grad_enabled(False)
 write_json(out/'provenance.json',provenance(cfg)); started=time.perf_counter(); rows=[]
