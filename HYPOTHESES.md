@@ -24,3 +24,9 @@ L 使用存储的逐层 mixer 输入及额外完整投影、卷积、SSM 与读�
 双模型同方向的配对校正区间必须越过 0.02 nats/token 最小效应，且满足各自的持续性或几何门禁，才能判 SUPPORTED。若两校正区间都落入实际等效区间，判当前质量命题 UNSUPPORTED。区间不能鉴别、尺度不同或只有结构效应时判 PARTIAL。必要数据、门禁或有效完成样本缺失时判 BLOCKED。完整细节和锁定文件见 [实验协议](PHASE3A_PROTOCOL.md)。最终证据与判定见 [实验结果](PHASE3A_RESULTS.md)。
 
 CHASE 已展示循环深度的跳过导致状态缺失及训练适配。ReplaySSM 已展示 checkpoint 加已知输入可精确恢复同一递归轨迹。这里检验冻结 Mamba2 的 head 宽度干预，并区分已知局部轨迹恢复与始终全宽反事实，既有状态缺失和重放数学是实验前提。[CHASE v2](https://arxiv.org/abs/2607.10110v2) · [ReplaySSM](https://arxiv.org/abs/2610.13778)
+
+## 阶段判定
+
+H1 为 **PARTIAL**。Freeze−Full 总影响明确，Freeze−L 的主校正区间在两模型均跨零，位置 2–8 未通过持续性条件。370M 的次要召回准确率有局部停更信号，尚不能外推为两模型的自然文档结论。
+
+H2 为 **SUPPORTED**。两模型在所有层约 83% 宽度、32-token gap 的确认中，局部精确恢复后的 W8 ΔNLL 分别为 +0.0868 和 +0.0878 nats/token，两个 98.75% CI 的下界均高于 +0.02。首层跨层误差为零，下游半栈层中位跨层 SSM 相对 L2 分别为 .250 和 .255。到 W128 损失衰减。小样本 Random、Anchor 敏感性区间跨零，适用范围保留在主条件。 [完整结果](PHASE3A_RESULTS.md)

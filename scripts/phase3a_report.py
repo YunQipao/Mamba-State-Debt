@@ -1,11 +1,12 @@
 """Build scientific figures and the evidence-based Phase 3A decision from audited runs."""
 import argparse
-import csv
 import json
-import math
 import statistics
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 

@@ -1,0 +1,475 @@
+{
+  "hypotheses": {
+    "H1": "PARTIAL",
+    "H2": "SUPPORTED"
+  },
+  "models": {
+    "mamba2-130m": {
+      "H1": {
+        "primary": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "delta_nll",
+          "window": 8,
+          "units": 40,
+          "mean": 0.011181198060512543,
+          "unit_sd": 0.11949674403363109,
+          "ci95": [
+            -0.02474734108895063,
+            0.048850615918636306
+          ],
+          "ci98_75": [
+            -0.033302529789507394,
+            0.05956533625721939
+          ]
+        },
+        "positions_2_to_8": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "delta_nll_positions_2_to_8",
+          "window": null,
+          "units": 40,
+          "mean": 0.019446997850536718,
+          "unit_sd": 0.11559621557119842,
+          "ci95": [
+            -0.016277001574534808,
+            0.05465727554056031
+          ],
+          "ci98_75": [
+            -0.025491069224537054,
+            0.06459027161521419
+          ]
+        },
+        "total": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "freeze",
+          "reference": "full",
+          "metric": "delta_nll",
+          "window": 8,
+          "units": 40,
+          "mean": 0.09801320061087608,
+          "unit_sd": 0.1829617202910629,
+          "ci95": [
+            0.04553580813109875,
+            0.1574520265497266
+          ],
+          "ci98_75": [
+            0.03173475304618478,
+            0.17707910755649214
+          ]
+        }
+      },
+      "H2": {
+        "primary": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "local_all",
+          "reference": "full",
+          "metric": "delta_nll",
+          "window": 8,
+          "units": 40,
+          "mean": 0.08683200255036354,
+          "unit_sd": 0.17593472496975168,
+          "ci95": [
+            0.036079996433109045,
+            0.14333651833236213
+          ],
+          "ci98_75": [
+            0.022861928828060627,
+            0.15967265193816305
+          ]
+        },
+        "lower_half_layer_median_cross_relative_l2": 0.2501359169514086,
+        "geometric_gate": true,
+        "first_layer_cross_relative_l2": 0.0
+      },
+      "recall": {
+        "full": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "full",
+          "reference": "none",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": 0.7604166666666666,
+          "unit_sd": 0.38577889342203403,
+          "ci95": [
+            0.6458333333333334,
+            0.8645833333333334
+          ],
+          "ci98_75": [
+            0.6145833333333334,
+            0.8854166666666666
+          ]
+        },
+        "full_minus_null": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "full",
+          "reference": "full_null",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": 0.4895833333333333,
+          "unit_sd": 0.4435061386671677,
+          "ci95": [
+            0.3645833333333333,
+            0.6145833333333334
+          ],
+          "ci98_75": [
+            0.3229166666666667,
+            0.6458333333333334
+          ]
+        },
+        "competence_gate": true,
+        "H1_accuracy": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": -0.03125,
+          "unit_sd": 0.4048410510258868,
+          "ci95": [
+            -0.14583333333333334,
+            0.08333333333333333
+          ],
+          "ci98_75": [
+            -0.17708333333333334,
+            0.10416666666666667
+          ]
+        },
+        "H2_accuracy": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "local_all",
+          "reference": "full",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": -0.125,
+          "unit_sd": 0.282466341433016,
+          "ci95": [
+            -0.20833333333333334,
+            -0.052083333333333336
+          ],
+          "ci98_75": [
+            -0.22916666666666666,
+            -0.03125
+          ]
+        },
+        "H1_probability": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "answer_probability",
+          "window": null,
+          "units": 48,
+          "mean": 0.004199362670381864,
+          "unit_sd": 0.14398213779170252,
+          "ci95": [
+            -0.036311821148653195,
+            0.04315527087698368
+          ],
+          "ci98_75": [
+            -0.04909782144871618,
+            0.052821209281683025
+          ]
+        },
+        "H2_probability": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "local_all",
+          "reference": "full",
+          "metric": "answer_probability",
+          "window": null,
+          "units": 48,
+          "mean": -0.033785695753370724,
+          "unit_sd": 0.0669157209979131,
+          "ci95": [
+            -0.05323883045154314,
+            -0.015430230715234455
+          ],
+          "ci98_75": [
+            -0.058670151273933394,
+            -0.010738465811300387
+          ]
+        }
+      },
+      "resources": {
+        "status": "PASS",
+        "model": "mamba2-130m",
+        "stage": "confirmation",
+        "rows": 152,
+        "raw_sha256": "8ea836d4715c41e50819fae00028b7353cc5e0f5653578f9318836c27ae1cd7b",
+        "child_wall_last_attempt": 1058.84902430512,
+        "completed_examples_wall_seconds": 1038.1367247160524,
+        "gpu_stream_elapsed_seconds": 1038.1199790039063,
+        "peak_allocated_bytes": 901049856,
+        "peak_reserved_bytes": 1335885824,
+        "peak_trace_bytes": 2359296
+      }
+    },
+    "mamba2-370m": {
+      "H1": {
+        "primary": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "delta_nll",
+          "window": 8,
+          "units": 40,
+          "mean": 0.013193361461162567,
+          "unit_sd": 0.1330940203010751,
+          "ci95": [
+            -0.02488728538155556,
+            0.05642696287482966
+          ],
+          "ci98_75": [
+            -0.0351036590244621,
+            0.07131411413662174
+          ]
+        },
+        "positions_2_to_8": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "delta_nll_positions_2_to_8",
+          "window": null,
+          "units": 40,
+          "mean": -0.001051047571244064,
+          "unit_sd": 0.12459522827470274,
+          "ci95": [
+            -0.03947430185790089,
+            0.03709553841755026
+          ],
+          "ci98_75": [
+            -0.04985491018673778,
+            0.04716320248115177
+          ]
+        },
+        "total": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "freeze",
+          "reference": "full",
+          "metric": "delta_nll",
+          "window": 8,
+          "units": 40,
+          "mean": 0.10096330270171165,
+          "unit_sd": 0.1724890035918663,
+          "ci95": [
+            0.04802328713238239,
+            0.15512378830462695
+          ],
+          "ci98_75": [
+            0.035020862808451056,
+            0.17085084907710568
+          ]
+        }
+      },
+      "H2": {
+        "primary": {
+          "case": "wiki-primary",
+          "task": "wiki",
+          "strategy": "local_all",
+          "reference": "full",
+          "metric": "delta_nll",
+          "window": 8,
+          "units": 40,
+          "mean": 0.08776994124054908,
+          "unit_sd": 0.15291394113215218,
+          "ci95": [
+            0.041673666480928656,
+            0.13651038242504
+          ],
+          "ci98_75": [
+            0.02967988877557218,
+            0.15013001652434482
+          ]
+        },
+        "lower_half_layer_median_cross_relative_l2": 0.25502285636574473,
+        "geometric_gate": true,
+        "first_layer_cross_relative_l2": 0.0
+      },
+      "recall": {
+        "full": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "full",
+          "reference": "none",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": 0.96875,
+          "unit_sd": 0.12231151369752041,
+          "ci95": [
+            0.9270833333333334,
+            1.0
+          ],
+          "ci98_75": [
+            0.9166666666666666,
+            1.0
+          ]
+        },
+        "full_minus_null": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "full",
+          "reference": "full_null",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": 0.6875,
+          "unit_sd": 0.3664812555074241,
+          "ci95": [
+            0.5833333333333334,
+            0.78125
+          ],
+          "ci98_75": [
+            0.5520833333333334,
+            0.8125
+          ]
+        },
+        "competence_gate": true,
+        "H1_accuracy": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": -0.125,
+          "unit_sd": 0.30070838351282064,
+          "ci95": [
+            -0.21875,
+            -0.052083333333333336
+          ],
+          "ci98_75": [
+            -0.23958333333333334,
+            -0.03125
+          ]
+        },
+        "H2_accuracy": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "local_all",
+          "reference": "full",
+          "metric": "correct",
+          "window": null,
+          "units": 48,
+          "mean": -0.03125,
+          "unit_sd": 0.19035940251970632,
+          "ci95": [
+            -0.09375,
+            0.010416666666666666
+          ],
+          "ci98_75": [
+            -0.10416666666666667,
+            0.020833333333333332
+          ]
+        },
+        "H1_probability": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "freeze",
+          "reference": "local_all",
+          "metric": "answer_probability",
+          "window": null,
+          "units": 48,
+          "mean": -0.021398290836562712,
+          "unit_sd": 0.16704935870721932,
+          "ci95": [
+            -0.06887662782877063,
+            0.023371820761045842
+          ],
+          "ci98_75": [
+            -0.08339879225629072,
+            0.0346148813502321
+          ]
+        },
+        "H2_probability": {
+          "case": "recall-secondary",
+          "task": "recall",
+          "strategy": "local_all",
+          "reference": "full",
+          "metric": "answer_probability",
+          "window": null,
+          "units": 48,
+          "mean": -0.07442256901413202,
+          "unit_sd": 0.12930951696345175,
+          "ci95": [
+            -0.11143339136227344,
+            -0.04027231121823814
+          ],
+          "ci98_75": [
+            -0.12273597346502356,
+            -0.03122483437764424
+          ]
+        }
+      },
+      "resources": {
+        "status": "PASS",
+        "model": "mamba2-370m",
+        "stage": "confirmation",
+        "rows": 152,
+        "raw_sha256": "8ac6d3cea0843d946109bf95b7086c943cc1fab6d4bd2d803605cc3a7127c7b6",
+        "child_wall_last_attempt": 2355.014251427725,
+        "completed_examples_wall_seconds": 2327.9179863110185,
+        "gpu_stream_elapsed_seconds": 2327.891423828125,
+        "peak_allocated_bytes": 2193476096,
+        "peak_reserved_bytes": 3152019456,
+        "peak_trace_bytes": 6291456
+      }
+    }
+  },
+  "resources": {
+    "controllers": {
+      "queue-confirmation-130-v1": {
+        "attempts": 1,
+        "failures": 0,
+        "child_wall_seconds": 1077.9727125363424,
+        "completed_idle_wait_seconds": 10.2044130936265
+      },
+      "queue-confirmation-370-v1": {
+        "attempts": 1,
+        "failures": 0,
+        "child_wall_seconds": 2378.7782309735194,
+        "completed_idle_wait_seconds": 10.195844587869942
+      },
+      "queue-h1-130-v1": {
+        "attempts": 1,
+        "failures": 0,
+        "child_wall_seconds": 257.3639282658696,
+        "completed_idle_wait_seconds": 10.28328422922641
+      },
+      "queue-h2-130-v1": {
+        "attempts": 1,
+        "failures": 0,
+        "child_wall_seconds": 166.4805660545826,
+        "completed_idle_wait_seconds": 10.197851659730077
+      }
+    },
+    "total_child_wall_seconds": 3880.595437830314,
+    "total_complete_wait_seconds": 40.88139357045293,
+    "a0_wall_seconds_including_jit": 314.6807725885883,
+    "telemetry_samples": 3528,
+    "single_process_gpu_sample_coverage_seconds": 3744.59747672081,
+    "gpu_active_equivalent_from_nvml_seconds": 398.93079136490894,
+    "single_process_windows_observed_max_gpu_mib": 13481.0,
+    "telemetry_scope": "Trapezoidal NVML utilization integral during covered queue-child intervals with exactly one compute process in adjacent samples, after A0 and part of H1. This is a sampled estimate, not exact per-kernel busy time or time for unobserved intervals.",
+    "evidence_file_bytes": 45821724
+  }
+}
