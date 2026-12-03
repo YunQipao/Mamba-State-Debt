@@ -10,7 +10,8 @@ from elastic_mamba2_head_block import ElasticMamba2HeadBlock
 from allocation import compute_grad_weight_head_orders
 from runtime import ROOT,provenance,write_json,digest
 
-def load_rows(name): return [json.loads(x) for x in (ROOT/'assets/data'/f'{name}.jsonl').read_text().splitlines()]
+DATA_ROOT=ROOT/'assets/data'
+def load_rows(name): return [json.loads(x) for x in (DATA_ROOT/f'{name}.jsonl').read_text().splitlines()]
 def cache_bytes(p): return sum(x.numel()*x.element_size() for pair in p.key_value_memory_dict.values() for x in pair)
 def timing(model,tokens,cfg):
     ids=torch.tensor(tokens[:128],device='cuda')[None]; decode=torch.tensor(tokens[128:128+cfg['decode_tokens']],device='cuda')
@@ -50,7 +51,11 @@ def summary_ci(rows,cfg):
     return out
 
 def main():
+    global DATA_ROOT
     p=argparse.ArgumentParser(); p.add_argument('--config',default='configs/benchmark.json'); p.add_argument('--model',required=True); p.add_argument('--output',required=True); p.add_argument('--smoke',action='store_true'); a=p.parse_args(); cfg=json.loads(Path(a.config).read_text()); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
+    DATA_ROOT=ROOT/cfg.get('data_root','assets/data')
+    if not cfg['device'].startswith('cuda'): raise ValueError('Native Mamba2 benchmark requires CUDA; CPU cannot substitute')
+    torch.cuda.set_device(torch.device(cfg['device']).index or 0)
     torch.manual_seed(cfg['seed']); torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False
     model=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/a.model),device=cfg['device'],dtype=getattr(torch,cfg['dtype'])).eval(); write_json(out/'provenance.json',provenance({**cfg,**vars(a)})); begin=time.perf_counter()
     test=load_rows('test')[:4 if a.smoke else cfg['wikitext_test_documents']]; task=load_rows('lambada')[:16 if a.smoke else cfg['lambada_test_examples']]; cal=load_rows('calibration')[:cfg['calibration_documents']]
@@ -61,6 +66,7 @@ def main():
         rows.append(r)
         with (out/'raw.jsonl').open('a') as f: f.write(json.dumps(r)+'\n')
     for strategy,seed in plans:
+        if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted; partial rows retained')
         if strategy in ['gradient','anchor'] and orders is None:
             st=time.perf_counter(); samples=[torch.tensor(r['tokens']) for r in cal]
             orders=compute_grad_weight_head_orders(model,list(enumerate(l.mixer for l in model.backbone.layers)),samples,'cuda'); torch.cuda.synchronize(); calibration_seconds=time.perf_counter()-st
@@ -79,12 +85,14 @@ def main():
             expected=sum(l.mixer.nheads-cfg['uniform_removed_heads'] for l in model.backbone.layers); assert sum(counts)==expected
         with torch.no_grad():
             for r in test:
+                if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted')
                 meta={'task':'wikitext','id':r['id'],'strategy':strategy,'mask_seed':seed,'head_budget':sum(counts) if counts else sum(l.mixer.nheads for l in model.backbone.layers),'status':'ok'}
                 try:
                     ids=torch.tensor(r['tokens'],device='cuda')[None]; full=model(ids).logits; y=full if strategy=='full' else candidate(ids).logits
                     emit({**meta,**wiki_metrics(y,full,ids,cfg['continuation_window'])}); del y,full,ids
                 except Exception as e: emit({**meta,'status':'error','error':str(e),'traceback':traceback.format_exc()})
             for r in task:
+                if time.perf_counter()-begin>cfg['budget_gpu_hours']*3600: raise RuntimeError('GPU wall-time budget exhausted')
                 meta={'task':'lambada','id':r['id'],'strategy':strategy,'mask_seed':seed,'status':'ok'}
                 try: emit({**meta,**lambada(candidate,r)})
                 except Exception as e: emit({**meta,'status':'error','error':str(e),'traceback':traceback.format_exc()})

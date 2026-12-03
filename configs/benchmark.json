@@ -1,15 +1,40 @@
 {
   "stage": "2D",
-  "models": ["mamba2-130m", "mamba2-370m"],
+  "models": [
+    "mamba2-130m",
+    "mamba2-370m"
+  ],
   "dtype": "float32",
   "device": "cuda",
   "seed": 20261203,
-  "mask_seeds": [0, 1, 2],
-  "strategies": ["full", "static_prefix", "random", "gradient", "anchor"],
+  "mask_seeds": [
+    0,
+    1,
+    2
+  ],
+  "strategies": [
+    "full",
+    "static_prefix",
+    "random",
+    "gradient",
+    "anchor"
+  ],
   "uniform_removed_heads": 2,
   "anchor_removed_nonanchor": 3,
-  "anchors_24": [0, 1, 5, 15, 20, 21, 22, 23],
-  "tasks": ["wikitext", "lambada"],
+  "anchors_24": [
+    0,
+    1,
+    5,
+    15,
+    20,
+    21,
+    22,
+    23
+  ],
+  "tasks": [
+    "wikitext",
+    "lambada"
+  ],
   "wikitext_test_documents": 61,
   "lambada_test_examples": 128,
   "max_sequence_length": 1024,
@@ -23,5 +48,6 @@
   "required_gate_dtype": "float32",
   "triton_f32_default": "ieee",
   "generation": "teacher_forced; free generation competence smoke reported separately",
-  "notes": "Freeze/Zero/Decay/Shadow/FixedReplay/FullRecompute are interface-only tests this phase; no systematic full-narrow-full experiments. MatMamba official checkpoints reported separately."
+  "notes": "Freeze/Zero/Decay/Shadow/FixedReplay/FullRecompute are interface-only tests this phase; no systematic full-narrow-full experiments. MatMamba official checkpoints reported separately.",
+  "data_root": "assets/data"
 }

@@ -9,6 +9,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from einops import rearrange, repeat
 from causal_conv1d import causal_conv1d_fn, causal_conv1d_update
+from mamba_ssm.modules.mamba2 import Mamba2
 from mamba_ssm.ops.triton.layernorm_gated import rms_norm_ref
 from mamba_ssm.ops.triton.ssd_combined import mamba_chunk_scan_combined
 from mamba_ssm.ops.triton.selective_state_update import selective_state_update
@@ -30,6 +31,9 @@ class ElasticMamba2HeadBlock(nn.Module):
         if self.D_has_hdim: raise ValueError('official step D_has_hdim unsupported in this adapter')
         self.default_active_head_indices=None
         self._bound_heads=None
+        self.act=nn.SiLU()
+        for name in ['use_mem_eff_path','dt_limit','process_group','sequence_parallel']:
+            setattr(self,name,getattr(mixer,name))
     @classmethod
     def from_mamba2(cls,mixer): return cls(mixer)
     def set_active_head_indices(self,heads): self.default_active_head_indices=heads
@@ -73,12 +77,19 @@ class ElasticMamba2HeadBlock(nn.Module):
         shapes=((u.shape[0],self.d_ssm+2*self.ngroups*self.d_state,self.d_conv),(u.shape[0],self.nheads,self.headdim,self.d_state))
         if tuple(conv.shape)!=shapes[0] or tuple(ssm.shape)!=shapes[1]: raise ValueError('cache layout/batch mismatch')
         if conv.device!=u.device or ssm.device!=u.device or conv.dtype!=u.dtype or ssm.dtype!=u.dtype: raise ValueError('cache device/dtype mismatch')
+    def _get_states_from_cache(self,inference_params,batch_size,initialize_states=False):
+        cache=inference_params.key_value_memory_dict[self.layer_idx]
+        if initialize_states:
+            for state in cache: state.zero_()
+        return cache
     @torch.no_grad()
     def step(self,u,conv_state,ssm_state,active_head_indices=None):
         if u.ndim==2: u=u[:,None]
         if u.ndim!=3 or u.shape[1]!=1: raise ValueError('step needs exactly one token')
         self._validate_cache(u,conv_state,ssm_state)
         h=self._resolve_active_head_indices(active_head_indices,u.device)
+        if h.numel()==self.nheads and torch.equal(h,torch.arange(self.nheads,device=h.device)):
+            return Mamba2.step(self,u,conv_state,ssm_state)[0]
         z,x,b,c,dt,f=self._project(u,h)
         raw=torch.cat([x,b,c],-1)[:,0].contiguous()
         bc=causal_conv1d_update(raw,conv_state,self.conv1d.weight[:,0].contiguous(),self.conv1d.bias,self.activation)
@@ -108,6 +119,8 @@ class ElasticMamba2HeadBlock(nn.Module):
             inference_params.fixed_head_bindings=bindings
             if inference_params.seqlen_offset>0: return self.step(u,*cache,h)
             for state in cache: state.zero_()
+        if h.numel()==self.nheads and torch.equal(h,torch.arange(self.nheads,device=h.device)):
+            return Mamba2.forward(self,u,inference_params=inference_params)
         z,x,b,c,dt,f=self._project(u,h)
         raw=torch.cat([x,b,c],-1).transpose(1,2).contiguous()
         if cache is not None: cache[0].copy_(F.pad(raw,(self.d_conv-raw.shape[-1],0)))

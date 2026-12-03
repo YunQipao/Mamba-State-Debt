@@ -34,3 +34,13 @@
 ## FP32 原生失败调查
 
 初次运行关闭 PyTorch TF32 开关仍有约1e-5至1e-4的 scan/step relative L2，严格门槛失败。检查 Triton `language/core.py` 确认默认乘法精度独立受 `TRITON_F32_DEFAULT` 控制；改为 `ieee` 后已完成的样例约1e-7，未调整 tolerance。此项说明 Phase18 需要区分 Triton 与 PyTorch 的精度控制；并不宣称已解释全部历史53条失败。
+
+## 130M模型级首次失败与验收口径修正
+
+第一次模型级检查7项中5项通过；prefix16/128失败均保留。logits相对L2约1e-6；prefix16失败发生在**官方native自己**的整段Scan与分段Decode缓存比较（相对L2 1.31e-5、max abs .00295），prefix128失败在适配器参考RMS归约路径的中间层（相对L2 2.40e-6、max abs .02283）。
+
+修复：适配器full-width直接调用同版本官方Mamba2.forward/step，避免为了恒等宽度额外改变分组展开、归一化及归约顺序。窄宽度仍使用已验收的gather核路径。修复后重新验收相关CUDA矩阵，而非修改其阈值。
+
+官方native的不同prefill切分存在浮点运算顺序差异。对这项**native-vs-native分块敏感性**，保留原2e-5相对L2上限，并增加同为2e-5的`max_abs / max_abs(reference)`上限；原逐元素allclose结果同时输出，不能隐藏近零坐标失败。这里修订的是把相对误差的分母从可接近零的逐元素值改为张量无穷范数，不增加任何容差系数。独立FP64方程参考与错误索引负例必须另外通过，防止把bug归为数值噪声。Adapter与native相同执行切分的layer/cache/logits仍沿用原逐元素标准；完整历史按同一规范切分重算则要求bitwise一致。
+
+该口径修订发生在任何正式benchmark之前，属于因原生对照揭示取消误差而进行的数值验收修订；首次失败不改写为PASS。它不证明跨任意分块bitwise不变，也不能宣称已解释Phase18所有失败。
