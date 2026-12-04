@@ -101,6 +101,10 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 
 ## Phase 3B-0
 
+本次公开版本提供阶段代码、冻结配置、汇总统计、图表和来源核验摘要。逐样本输入、原始运行记录、完整封存清单和审查归档保存在实验工作副本。
+
+[来源核验摘要](docs/phase3b0/provenance-summary.json)保留实际运行时记录的提交号。公开源码对应关系见 [SOURCE_COMMITS.tsv](SOURCE_COMMITS.tsv)。
+
 [冻结协议](PHASE3B0_PROTOCOL.md)、[结果](PHASE3B0_RESULTS.md)、[可恢复性](RECOVERABILITY_ANALYSIS.md)与[实测成本](COST_ANALYSIS.md)记录独立确认和机制诊断。原始逐样本结果、性能 trace、失败、输入和 seal 独立同步至被忽略的 `results/phase3b0/`。分析不会修改封存的上游结果。
 
 使用私有证据中的实际命令和记录的代码提交复现实验。确认配置、输入及前置封存同时受 `configs/phase3b0-confirmation-lock.json` 约束。复验使用独立目录，禁止覆盖原始记录。在 CUDA 节点执行 `scripts/run_phase3b0_jobs.py` 时，正式队列逐项检查空闲与已完成输出。Resume 只允许原提交、源码及数据一致。分块 SSD 路径的精度需先以原生逐 token 路径验收。稳态 decode 仍为单 token。

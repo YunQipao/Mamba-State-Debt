@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "audit_execution": {
+    "git_commit": "c7eae7b730180c32c8140b82d8b8e8011f3b3959",
+    "executed_audit_source_sha256": {
+      "scripts/verify_review_run.py": "bddbc1512515beb98c8fe756a7be1593f8c33494dc34bc45de62b9d218720551",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  },
+  "runs": [
+    {
+      "run": "data-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "data-v2",
+      "status": "PASS"
+    },
+    {
+      "run": "pilot-130-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "pilot-370-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "confirmation-130m-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "confirmation-370m-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "diagnostics-130m-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "diagnostics-370m-v1",
+      "status": "PASS"
+    },
+    {
+      "run": "cost-pilot-130m",
+      "status": "PASS"
+    },
+    {
+      "run": "cost-pilot-370m",
+      "status": "PASS"
+    },
+    {
+      "run": "cost-formal-130m",
+      "status": "PASS"
+    },
+    {
+      "run": "cost-formal-370m",
+      "status": "PASS"
+    },
+    {
+      "run": "state-windows-130m-v2",
+      "status": "PASS"
+    },
+    {
+      "run": "state-windows-370m-v2",
+      "status": "PASS"
+    },
+    {
+      "run": "policy-cost-130m",
+      "status": "PASS"
+    },
+    {
+      "run": "policy-cost-370m",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Summary of the original 16 sealed-run audits. The archived inputs, per-sample records, and seals remain in the experiment workspaces."
+}
