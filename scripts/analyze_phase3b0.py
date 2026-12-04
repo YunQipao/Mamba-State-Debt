@@ -87,7 +87,20 @@ def analyze(path):
                     geom.append({"case":case,"id":r["id"],"layer":int(layer),"state":state,**vals,
                                  "strategy_delta_W8":r["strategies"]["local_all"]["scores"].get("windows",{}).get("8",{}).get("delta_nll"),
                                  "head_split":r["heads"][layer] if r["heads"] else None})
-    return {"summary":summary,"effects":effects,"geometry":geom,"source_commit":provenance["git_commit"]}
+    interactions=[]
+    if summary["stage"] == "confirmation":
+        for label,left,right in (("gap_128_minus_32_at_w83","w83-g128","w83-g32"),
+                                  ("w67_minus_w83_at_gap128","w67-g128","w83-g128")):
+            partner={row["id"]:row for row in group[right]}
+            assert set(partner)=={row["id"] for row in group[left]}
+            for hypothesis,name,reference in (("H1","freeze","local_all"),("H2","local_all","full")):
+                def delta(row):
+                    return float(np.mean(np.array(row["strategies"][name]["scores"]["token_nll"][:8])
+                                        -np.array(row["strategies"][reference]["scores"]["token_nll"][:8])))
+                effect=estimate(group[left],lambda row:delta(row)-delta(partner[row["id"]]))
+                interactions.append({"comparison":label,"hypothesis":hypothesis,**effect})
+    return {"summary":summary,"effects":effects,"geometry":geom,"interactions":interactions,
+            "source_commit":provenance["git_commit"]}
 
 
 def cost(path):
