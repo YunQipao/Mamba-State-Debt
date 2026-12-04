@@ -1,0 +1,32 @@
+[
+  {
+    "output": "results/phase3b0/cost-pilot-130m",
+    "command": [
+      "scripts/phase3b0_cost.py",
+      "--model",
+      "mamba2-130m",
+      "--data",
+      "results/phase3b0/data-v2/wiki-discovery.jsonl",
+      "--gaps",
+      "32",
+      "--output",
+      "results/phase3b0/cost-pilot-130m"
+    ],
+    "resume": false
+  },
+  {
+    "output": "results/phase3b0/cost-pilot-370m",
+    "command": [
+      "scripts/phase3b0_cost.py",
+      "--model",
+      "mamba2-370m",
+      "--data",
+      "results/phase3b0/data-v2/wiki-discovery.jsonl",
+      "--gaps",
+      "32",
+      "--output",
+      "results/phase3b0/cost-pilot-370m"
+    ],
+    "resume": false
+  }
+]
