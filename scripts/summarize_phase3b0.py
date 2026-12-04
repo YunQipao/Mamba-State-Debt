@@ -117,7 +117,7 @@ def geometry(diag):
 
 
 def plot_pareto(data,diag,out):
-    fig,axes=plt.subplots(1,2,figsize=(10.5,4.6),layout="constrained")
+    fig,axes=plt.subplots(1,2,figsize=(10.5,4.6),layout="constrained",sharey=True)
     mapping={"full":None,"freeze":"freeze","local_token":"local_all","local_chunk":"local_all",
              "full_gap_chunk":"full_gap_recompute","partial_full_suffix32":"partial_full_suffix32"}
     points={}
@@ -145,18 +145,19 @@ def plot_pareto(data,diag,out):
         for r in points[m]:
             y=r["quality"]["mean"]
             marker_size=24+140*(min(r["recovery"],1)**.5)
-            ax.scatter(r["request_wall"],y,s=marker_size,color="#2360a2" if r["strategy"]!="full" else "#232629",
+            ax.scatter(r["request_wall"],y,s=marker_size,color="#3e876b" if r["on_mean_frontier"] else "#2360a2",
+                       marker="D" if r["on_mean_frontier"] else "o",
                        alpha=.8,edgecolors="white",linewidth=.5)
-            offsets={"full":(5,6),"freeze":(-5,9),"local_token":(6,4),"local_chunk":(-4,-16),
+            offsets={"full":(5,6),"freeze":(-5,9),"local_token":(-8,11),"local_chunk":(-4,-16),
                      "full_gap_chunk":(-4,12),"partial_full_suffix32":(5,-16)}
             ax.annotate(names[r["strategy"]],(r["request_wall"],y),xytext=offsets[r["strategy"]],
-                        textcoords="offset points",ha="right" if r["strategy"] in {"freeze","full_gap_chunk","local_chunk"} else "left",fontsize=8)
+                        textcoords="offset points",ha="right" if offsets[r["strategy"]][0]<0 else "left",fontsize=8)
         ax.axhline(0,color="#9a9fa4",lw=.8)
         ax.set_title(m,loc="left")
         ax.set_xlabel("Median end-to-end request time (s)")
-        ax.set_ylabel("Discovery W8 ΔNLL vs Full")
         ax.spines[["top","right"]].set_visible(False)
         ax.margins(.14,.24)
+    axes[0].set_ylabel("Discovery W8 ΔNLL vs Full")
     fig.suptitle("128-token gap · marker size reflects recovery time")
     fig.savefig(out/"recovery-pareto.png",dpi=190)
     plt.close(fig)
