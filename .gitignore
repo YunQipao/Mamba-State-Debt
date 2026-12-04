@@ -28,3 +28,6 @@ credentials*
 
 # Phase 3A raw experiment data and private audit evidence
 results/phase3a/
+
+# Phase 3B-0 private run evidence
+results/phase3b0/

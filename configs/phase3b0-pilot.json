@@ -1,0 +1,16 @@
+{
+ "seed": 920683,
+ "prefix": 512,
+ "windows": [1, 8, 32, 128],
+ "data_root": "results/phase3b0/data-v1",
+ "cells": [
+   {"name":"w67-g128", "task":"wiki", "gap":128,"fraction":0.67,"mask":"gradient","scope":"all","count":4},
+   {"name":"w83-g128", "task":"wiki", "gap":128,"fraction":0.83,"mask":"gradient","scope":"all","count":4},
+   {"name":"w92-g128", "task":"wiki", "gap":128,"fraction":0.92,"mask":"gradient","scope":"all","count":4},
+   {"name":"w83-g32", "task":"wiki", "gap":32,"fraction":0.83,"mask":"gradient","scope":"all","count":4},
+   {"name":"w83-g512", "task":"wiki", "gap":512,"fraction":0.83,"mask":"gradient","scope":"all","count":4},
+   {"name":"anchor-w83-g128", "task":"wiki", "gap":128,"fraction":0.83,"mask":"anchor","scope":"all","count":4},
+   {"name":"random-w83-g128", "task":"wiki", "gap":128,"fraction":0.83,"mask":"random","scope":"all","count":4},
+   {"name":"recall-w83-g128", "task":"recall", "gap":128,"fraction":0.83,"mask":"gradient","scope":"all","count":16}
+ ]
+}
