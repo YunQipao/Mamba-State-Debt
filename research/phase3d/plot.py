@@ -22,7 +22,7 @@ if 'performance' in r:
    for point in rows:
     resident=(point['weight_bytes']+point['packed_extra_bytes']+point['cache_bytes'])/2**30
     ax.scatter(point['request_ms']['mean'],point['quality_delta_nll']['mean'],c=[resident],vmin=0,vmax=maximum,cmap='viridis',marker='o' if point['engine']=='native' else '^',s=38,edgecolors='white',linewidth=.4)
-   offset=(4,-14) if name=='full' else (4,6)
+   offset=(4,-14) if name in ('full-lm','untrained-0.833333') else (4,6)
    ax.annotate(labels[name],(row['request_ms']['mean'],row['quality_delta_nll']['mean']),fontsize=8,xytext=offset,textcoords='offset points')
   ax.axhline(.1,color='gray',ls='--',lw=.8);ax.margins(x=.20,y=.12);ax.set(title=f'FP32, batch {batch}',xlabel='Measured prefix128 + decode128 (ms)',ylabel='Test delta NLL vs original Full')
  import matplotlib.colors as colors
