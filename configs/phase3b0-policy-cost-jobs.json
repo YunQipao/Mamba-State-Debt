@@ -1,0 +1,12 @@
+[
+  {
+    "output": "results/phase3b0/policy-cost-130m",
+    "command": ["scripts/phase3b0_policy_cost.py", "--model", "mamba2-130m", "--reference", "results/phase3b0/cost-formal-130m", "--output", "results/phase3b0/policy-cost-130m"],
+    "resume": false
+  },
+  {
+    "output": "results/phase3b0/policy-cost-370m",
+    "command": ["scripts/phase3b0_policy_cost.py", "--model", "mamba2-370m", "--reference", "results/phase3b0/cost-formal-370m", "--output", "results/phase3b0/policy-cost-370m"],
+    "resume": false
+  }
+]
