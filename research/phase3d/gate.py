@@ -42,8 +42,9 @@ def main():
    expected=Session(512,make_plan(packed));expected.feed(packed,ids[:,:128]);expected=narrow_cache(packed,expected)
    # Static narrow prefill uses the physical model, so compare stateless physical to packed from zero.
    from phase3b0r_packed import PackedSession
-   ps=PackedSession(512,make_plan(packed));yp=ps.feed(packed,ids)
+   ps=PackedSession(512,make_plan(packed));yp=ps.feed(packed,ids,last_only=False)
    y=model(ids).logits
+   assert y.shape==yp.shape,(y.shape,yp.shape)
    checks={'packed_prefill':assert_close(y,yp,TOL)}
    par=InferenceParams(512,1);parts=[model(ids[:,:128],inference_params=par).logits];par.seqlen_offset=128
    for t in ids[:,128:].split(1,dim=1):parts.append(model(t,inference_params=par).logits);par.seqlen_offset+=1
