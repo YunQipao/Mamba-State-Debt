@@ -113,6 +113,27 @@ def analyze_profile(path):
     return summary
 
 
+def analyze_strong_control(results, model):
+    supplemental=results/f'control-{model}'
+    verify_seal(supplemental)
+    original=read(results/f'formal-{model}'/'timings.json')
+    extra=read(supplemental/'timings.json')
+    rec=[r for r in original if not r['warmup'] and r['strategy']=='recompute']
+    natural=[r for r in original if not r['warmup'] and r['strategy']=='physical']
+    strong=[r for r in original if not r['warmup'] and r['strategy']=='packed_full']+extra
+    summary={}
+    for case in dict.fromkeys(r['case'] for r in rec):
+        control={r['row']:r for r in strong if r['case']==case}
+        probes=[r for r in rec if r['case']==case]
+        no_recovery=[r for r in natural if r['case']==case]
+        assert len(control)==len(probes)==len(no_recovery)
+        assert all(r['input_sha256']==control[r['row']]['input_sha256'] for r in probes+no_recovery)
+        summary[case]={'packed_full_seconds':median(control.values(),'wall'),
+                       'relative_recompute_gain':stats([1-r['wall']/control[r['row']]['wall'] for r in probes]),
+                       'relative_natural_gain':stats([1-r['wall']/control[r['row']]['wall'] for r in no_recovery])}
+    return summary
+
+
 def plots(data,destination):
     import matplotlib
     matplotlib.use('Agg')
@@ -170,6 +191,7 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     data={'formal':{m:analyze_formal(args.results/f'formal-{m}') for m in MODELS},
           'profiles':{m:analyze_profile(args.results/f'profile-{m}') for m in MODELS},
+          'strong_full_controls':{m:analyze_strong_control(args.results,m) for m in MODELS},
           'analysis_execution':execution_metadata(__file__,numpy_version=np.__version__)}
     plots(data,args.output)
     (args.output/'summary.json').write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')

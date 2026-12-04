@@ -1,0 +1,8 @@
+[
+  {"output":"results/phase3b0r/control-130m", "resume":false,
+   "command":["scripts/phase3b0r_controls.py","--config","configs/phase3b0r.json","--model","mamba2-130m","--formal","results/phase3b0r/formal-130m","--output","results/phase3b0r/control-130m"]},
+  {"output":"results/phase3b0r/control-370m", "resume":false,
+   "command":["scripts/phase3b0r_controls.py","--config","configs/phase3b0r.json","--model","mamba2-370m","--formal","results/phase3b0r/formal-370m","--output","results/phase3b0r/control-370m"]},
+  {"output":"results/phase3b0r/counters-130m", "resume":false,
+   "command":["scripts/phase3b0r_counters.py","--config","configs/phase3b0r.json","--model","mamba2-130m","--profile","results/phase3b0r/profile-130m","--output","results/phase3b0r/counters-130m"]}
+]

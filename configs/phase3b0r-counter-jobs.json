@@ -1,4 +1,0 @@
-[
-  {"output":"results/phase3b0r/counters-130m", "resume":false,
-   "command":["scripts/phase3b0r_counters.py","--config","configs/phase3b0r.json","--model","mamba2-130m","--profile","results/phase3b0r/profile-130m","--output","results/phase3b0r/counters-130m"]}
-]
