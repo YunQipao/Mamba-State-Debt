@@ -16,6 +16,8 @@ if 'performance' in r:
   names=sorted({v['strategy'] for v in r['performance']})
   for name in names:
    rows=[v for v in r['performance'] if v['batch']==batch and v['strategy']==name];row=min(rows,key=lambda v:v['request_ms']['mean'])
-   ax.scatter(row['request_ms']['mean'],row['quality_delta_nll']['mean']);ax.annotate(name,(row['request_ms']['mean'],row['quality_delta_nll']['mean']),fontsize=7,xytext=(3,3),textcoords='offset points')
+   ax.scatter(row['request_ms']['mean'],row['quality_delta_nll']['mean'],c=[row['peak_allocated_bytes']/2**30],vmin=0,vmax=max(v['peak_allocated_bytes']/2**30 for v in r['performance']),cmap='viridis');ax.annotate(name,(row['request_ms']['mean'],row['quality_delta_nll']['mean']),fontsize=7,xytext=(3,3),textcoords='offset points')
   ax.axhline(.1,color='gray',ls='--',lw=.8);ax.set(title=f'Static FP32, batch {batch}',xlabel='Measured prefix128 + decode128 (ms)',ylabel='Test delta NLL vs original Full')
- fig.tight_layout();fig.savefig(out/'quality-resource-boundary.png',dpi=160);plt.close(fig)
+ import matplotlib.colors as colors
+ fig.colorbar(plt.cm.ScalarMappable(norm=colors.Normalize(0,max(v['peak_allocated_bytes']/2**30 for v in r['performance'])),cmap='viridis'),ax=axes,label='PyTorch peak allocated GiB',fraction=.03,pad=.06)
+ fig.subplots_adjust(left=.07,right=.85,bottom=.15,wspace=.25);fig.savefig(out/'quality-resource-boundary.png',dpi=160);plt.close(fig)

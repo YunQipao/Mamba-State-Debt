@@ -28,6 +28,8 @@
 
 LoRA、CE/KL蒸馏、SSM参数族调优、静态多宽度、随机切换和一般资源模拟均视为既有机制基线。训练路径采用原生可微scan，无in-place inference cache反向；LoRA合并到物理投影后再测推理。额外参数族不同于原SDT的选择规则，训练参数预算和效果分别列，不以其名字扩大主张。
 
+本轮LoRA in_proj包含共享B/C投影行，SSM参数族另外直接调A_log、dt_bias、D和Conv；未单独实施B/C状态维度稀疏筛选、SDT warmup/重置或原作者全流程。MatMamba作者仓库为[GenRobo/MatMamba](https://github.com/GenRobo/MatMamba)，使用既有锁定3233d4c7e7652ec13f203eb7b03f339c181660f6；本轮再次核对arXiv仍列2024-10-09 v1，SDT为2025-06-09 v3且ICML2025已接收。[MatMamba版本](https://arxiv.org/abs/2410.06718)，[SDT版本](https://arxiv.org/abs/2410.09016)。论文版本与实际执行源码/权重分别锁定，不能仅用最新网页标题代替运行来源。
+
 潜在新增问题仅限：静态输出质量恢复后，未来输出是否仍依赖计算前史；可部署的训练/分配能否在保护Full能力、无完整checkpoint和无全gap重算下改善这个残余。若普通多宽度或随机切换训练已解决，停止新兼容损失。若D1无可用恢复，首先讨论压缩/训练预算边界，不强行推出动态算法。
 
 代码审查发现SSM PEFT作者仓库主要含Mamba1扩展模块，不能因为论文含Mamba2表格就假定现有入口可直接作用于本项目Mamba2。当前不引入该仓库的旧PEFT依赖替换已验收环境。所有来源只作阅读和机制参考，无第三方整仓复制。

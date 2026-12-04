@@ -54,13 +54,24 @@ def main():
    xs=np.array([v['request']['wall_seconds'] for v in z['measurements'][row['mode']]]);fs=np.array([v['request']['wall_seconds'] for v in f['measurements'][full['mode']]])
    rng=np.random.default_rng(847226);gains=1-xs[rng.integers(len(xs),size=(20000,len(xs)))].mean(1)/fs[rng.integers(len(fs),size=(20000,len(fs)))].mean(1)
    row['gain_ci95_descriptive_conditional_best_full']=np.quantile(gains,[.025,.975]).tolist()
+   if row['strategy']=='full' and row['engine']==full['engine'] and row['mode']==full['mode']:row['gain_ci95_descriptive_conditional_best_full']=[0.,0.]
    row['quality_delta_nll']=report['quality'][row['strategy']]['delta_full']
   report['performance']=perf
+  ttft=RAW/'ttft-v1'
+  if (ttft/'seal.json').exists():
+   report['ttft_seal_sha256']=sha(ttft/'seal.json');report['ttft']=[{k:v for k,v in row.items() if k!='warm_model_only_ttft'}|{'ttft_ms':interval([v['wall_seconds']*1000 for v in row['warm_model_only_ttft']])} for row in read(ttft/'rows.json')]
  mat=read(RAW/'matmamba-130m-v1/rows.json');report['matmamba_discovery']={}
  for history in sorted({r['history'] for r in mat}):
   for policy in ('freeze','zero'):
    rows=[r for r in mat if r['history']==history and r['policy']==policy]
    report['matmamba_discovery'][history+'/'+policy]={key:interval([r[key] for r in rows]) for key in ('gap_delta_nll','w8_delta_nll','w32_delta_nll')}
+ if (RAW/'matmamba-recall-v1/seal.json').exists():
+  rows=read(RAW/'matmamba-recall-v1/rows.json');families=sorted({r['family_id'] for r in rows});report['matmamba_recall']={}
+  for level in (1,2):
+   v=[np.mean([r['correct'] for r in rows if r['level']==level and r['family_id']==i]) for i in families]
+   f=[np.mean([r['correct'] for r in rows if r['level']==1 and r['family_id']==i]) for i in families]
+   report['matmamba_recall'][str(level)]={'accuracy':interval(v),'delta_full':interval(np.array(v)-f),'correct':sum(r['correct'] for r in rows if r['level']==level),'variants':64}
+ report['integrity']={p.parent.name:{'seal_sha256':sha(p),'source_git':read(p.parent/'provenance.json')['git_commit']} for p in RAW.glob('*/seal.json') if (p.parent/'provenance.json').exists()}
  events=[]
  for path in RAW.glob('queue-*/events.jsonl'):events += [json.loads(s) for s in path.read_text().splitlines()]
  telemetry=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()] if (RAW/'telemetry.jsonl').exists() else []

@@ -1,0 +1,16 @@
+[
+  {
+    "output": "results/phase3d/ttft-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/prefill_latency.py",
+      "--runs",
+      "results/phase3d/w50-ssm",
+      "results/phase3d/w67-kd",
+      "results/phase3d/w83-kd",
+      "results/phase3d/full-lm",
+      "--output",
+      "results/phase3d/ttft-v1"
+    ]
+  }
+]
