@@ -1,0 +1,12 @@
+[
+  {
+    "output": "results/phase3b0/state-windows-130m",
+    "command": ["scripts/phase3b0_state_windows.py", "--model", "mamba2-130m", "--diagnostics", "results/phase3b0/diagnostics-130m-v1", "--output", "results/phase3b0/state-windows-130m"],
+    "resume": false
+  },
+  {
+    "output": "results/phase3b0/state-windows-370m",
+    "command": ["scripts/phase3b0_state_windows.py", "--model", "mamba2-370m", "--diagnostics", "results/phase3b0/diagnostics-370m-v1", "--output", "results/phase3b0/state-windows-370m"],
+    "resume": false
+  }
+]

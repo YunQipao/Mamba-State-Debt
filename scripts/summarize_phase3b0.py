@@ -59,6 +59,33 @@ def plot_quality(decisions,out):
     plt.close(fig)
 
 
+def plot_recovery_windows(confirmation,out):
+    windows=("W1","W8","W32","W128")
+    contrasts=(("Freeze − Local","freeze","local_all"),("Local − Full","local_all","full"),
+               ("Freeze − Full","freeze","full"))
+    trajectories={}
+    fig,axes=plt.subplots(1,2,figsize=(9.6,3.8),layout="constrained")
+    for model,ax in zip(MODELS,axes):
+        ax.axhline(0,color="#84909a",lw=.8)
+        trajectories[model]={}
+        for (label,strategy,baseline),color in zip(contrasts,("#558066","#2360a2","#bd5730")):
+            rows=[find(confirmation[model],"w83-g128",strategy,baseline,w) for w in windows]
+            means=[row["mean"] for row in rows]
+            limits=np.array([row["ci95"] for row in rows])
+            ax.plot(windows,means,marker="o",color=color,label=label)
+            ax.fill_between(windows,limits[:,0],limits[:,1],color=color,alpha=.10)
+            trajectories[model][strategy+"-"+baseline]=rows
+        ax.set_title(model,loc="left")
+        ax.set_xlabel("Cumulative window after re-expansion")
+        ax.set_ylabel("Paired ΔNLL (nats/token)")
+        ax.spines[["top","right"]].set_visible(False)
+    axes[-1].legend(frameon=False)
+    fig.suptitle("83% / gap 128 · secondary trajectory summaries with 95% intervals")
+    fig.savefig(out/"recovery-windows.png",dpi=190)
+    plt.close(fig)
+    return trajectories
+
+
 def geometry(diag):
     result={}
     for model,run in diag.items():
@@ -102,9 +129,21 @@ def plot_pareto(data,diag,out):
             value=(find(diag[m],"all-g128",mapping[s],"full","W8") if mapping[s] else
                    {"mean":0.,"ci95":[0.,0.]})
             points[m].append({**row,"quality":value})
-        for j,r in enumerate(points[m]):
+        best_loss=float("inf")
+        frontier=[]
+        for row in sorted(points[m],key=lambda p:(p["request_wall"],p["quality"]["mean"])):
+            loss=row["quality"]["mean"]
+            row["on_mean_frontier"]=loss<best_loss
+            if row["on_mean_frontier"]:
+                best_loss=loss
+                frontier.append(row)
+        ax.plot([r["request_wall"] for r in frontier],[r["quality"]["mean"] for r in frontier],
+                color="#3e876b",lw=1.3,alpha=.8)
+        for r in points[m]:
             y=r["quality"]["mean"]
-            ax.scatter(r["request_wall"],y,s=38,color="#2360a2" if r["strategy"]!="full" else "#232629")
+            marker_size=24+140*(min(r["recovery"],1)**.5)
+            ax.scatter(r["request_wall"],y,s=marker_size,color="#2360a2" if r["strategy"]!="full" else "#232629",
+                       alpha=.8,edgecolors="white",linewidth=.5)
             offsets={"full":(5,6),"freeze":(-5,9),"local_token":(6,4),"local_chunk":(-4,-16),
                      "full_gap_chunk":(-4,12),"partial_full_suffix32":(5,-16)}
             ax.annotate(names[r["strategy"]],(r["request_wall"],y),xytext=offsets[r["strategy"]],
@@ -115,7 +154,7 @@ def plot_pareto(data,diag,out):
         ax.set_ylabel("Discovery W8 ΔNLL vs Full")
         ax.spines[["top","right"]].set_visible(False)
         ax.margins(.14,.24)
-    fig.suptitle("128-token gap • one timed input and eight quality documents")
+    fig.suptitle("128-token gap · marker size reflects recovery time")
     fig.savefig(out/"recovery-pareto.png",dpi=190)
     plt.close(fig)
     return points
@@ -133,8 +172,10 @@ def main():
     results=evaluate(confirmation)
     a.output.mkdir(exist_ok=True,parents=True)
     plot_quality(results,a.output)
+    trajectories=plot_recovery_windows(confirmation,a.output)
     points=plot_pareto(data,diag,a.output)
     artifact={"decisions":results,"geometry":geometry(diag),"pareto_points":points,
+              "recovery_windows":trajectories,
               "confirmed_recall":{m:[e for e in r["effects"] if e["task"]=="recall"] for m,r in confirmation.items()},
               "width_gap_interactions":{m:r["interactions"] for m,r in confirmation.items()},
               "cost":data["cost"]}

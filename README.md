@@ -98,3 +98,23 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 ```
 
 全部完整前置run也必须通过verifier。公开导出使用 `scripts/export_review_evidence.py`，保留原JSON与seal，raw仅gzip并记录未压缩SHA；未完成run明确不算PASS。原始journal、stderr和失败日志留在private审查包，权重与大型原始数据不进入公开Git。最终公开安全检查使用 `scripts/audit_public.py`；这不执行push。
+
+## Phase 3B-0
+
+[冻结协议](PHASE3B0_PROTOCOL.md)、[结果](PHASE3B0_RESULTS.md)、[可恢复性](RECOVERABILITY_ANALYSIS.md)与[实测成本](COST_ANALYSIS.md)记录独立确认和机制诊断。原始逐样本结果、性能 trace、失败、输入和 seal 独立同步至被忽略的 `results/phase3b0/`。分析不会修改封存的上游结果。
+
+使用私有证据中的实际命令和记录的代码提交复现实验。确认配置、输入及前置封存同时受 `configs/phase3b0-confirmation-lock.json` 约束。复验使用独立目录，禁止覆盖原始记录。在 CUDA 节点执行 `scripts/run_phase3b0_jobs.py` 时，正式队列逐项检查空闲与已完成输出。Resume 只允许原提交、源码及数据一致。分块 SSD 路径的精度需先以原生逐 token 路径验收。稳态 decode 仍为单 token。
+
+已有完整证据时，可在 CPU 节点重算统计与绘图。以下命令需 NumPy、Matplotlib，路径以仓库根为基准。
+
+```bash
+python scripts/analyze_phase3b0.py \
+  --runs results/phase3b0/{pilot-130-v1,pilot-370-v1,confirmation-130m-v1,confirmation-370m-v1,diagnostics-130m-v1,diagnostics-370m-v1} \
+  --cost results/phase3b0/{cost-pilot-130m,cost-pilot-370m,cost-formal-130m,cost-formal-370m} \
+  --output results/phase3b0/reproduced-analysis
+python scripts/summarize_phase3b0.py \
+  --analysis results/phase3b0/reproduced-analysis/summary.json \
+  --output results/phase3b0/reproduced-summary
+```
+
+Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到端时间以实测为准。
