@@ -13,7 +13,7 @@ from phase3a_dynamic import Session,make_plan
 from phase3a_run import Guard
 from phase3b0r_gate import setup,load,width_plan
 from phase3b0r_packed import PackedMixer,pack_model,narrow_cache,widen_cache
-from phase3b0_run import TOL
+from phase3b0_run import CAL,TOL
 from review_provenance import capture,write,seal
 from runtime import assert_close
 from suffix import scanner
@@ -34,7 +34,7 @@ def main():
     out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
     recall='results/phase3b0/data-v2/recall-discovery.jsonl'
     write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3c/config.json','research/phase3c/PROTOCOL.md',
-          str(Path(__file__).relative_to(ROOT)),'research/phase3c/suffix.py',cfg['data'],recall],models=[a.model,'gpt-neox-20b']))
+          str(Path(__file__).relative_to(ROOT)),'research/phase3c/suffix.py',cfg['data'],recall,CAL[a.model]],models=[a.model,'gpt-neox-20b']))
     model,orders,docs=load(cfg,a.model);pack_model(model,{})
     full=make_plan(model);_,selection=width_plan(model,orders,.83)
     tiers={i:PackedMixer(l.mixer,range(l.mixer.nheads),False) for i,l in enumerate(model.backbone.layers)}
