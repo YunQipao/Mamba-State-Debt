@@ -1,0 +1,50 @@
+[
+  {
+    "output": "results/phase3c/dynamic-graph-130m",
+    "resume": false,
+    "command": [
+      "research/phase3c/dynamic_graph.py",
+      "--model",
+      "mamba2-130m",
+      "--output",
+      "results/phase3c/dynamic-graph-130m"
+    ]
+  },
+  {
+    "output": "results/phase3c/dynamic-graph-370m",
+    "resume": false,
+    "command": [
+      "research/phase3c/dynamic_graph.py",
+      "--model",
+      "mamba2-370m",
+      "--output",
+      "results/phase3c/dynamic-graph-370m"
+    ]
+  },
+  {
+    "output": "results/phase3c/random-allocation-130m",
+    "resume": false,
+    "command": [
+      "research/phase3c/random_allocation.py",
+      "--model",
+      "mamba2-130m",
+      "--output",
+      "results/phase3c/random-allocation-130m",
+      "--config",
+      "research/phase3c/random_config.json"
+    ]
+  },
+  {
+    "output": "results/phase3c/random-allocation-370m",
+    "resume": false,
+    "command": [
+      "research/phase3c/random_allocation.py",
+      "--model",
+      "mamba2-370m",
+      "--output",
+      "results/phase3c/random-allocation-370m",
+      "--config",
+      "research/phase3c/random_config.json"
+    ]
+  }
+]
