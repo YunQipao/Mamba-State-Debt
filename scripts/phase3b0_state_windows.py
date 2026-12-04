@@ -6,8 +6,8 @@ import torch
 from mamba_ssm.models.mixer_seq_simple import MambaLMHeadModel
 
 from analyze_phase3a import verify_seal
-from phase3a_dynamic import Session, make_plan
-from phase3a_run import Guard, divergence
+from phase3a_dynamic import Session, make_plan, replay_local
+from phase3a_run import Guard, divergence, parity_cache, steps
 from phase3b0_block import attach, clone_cache, feed_block, local_scan
 from phase3b0_run import CAL, get_ids, plan, read
 from recall_review import exclusivity
@@ -31,6 +31,17 @@ def probe(model, cfg, cell, row, full, orders, guard):
     feed_block(model, actual, ids[:, boundary-32:boundary], last_only=True)
     actual.trace = None
     local = local_scan(model, checkpoint, actual, histories, full)
+    segment = ids[:, prefix:boundary]
+    native_reference = checkpoint.branch()
+    native_actual = clone_cache(checkpoint, narrow)
+    steps(native_reference, model, segment, guard)
+    steps(native_actual, model, segment, guard)
+    per_token = {i:torch.cat(chunks, dim=1).split(1, dim=1) for i,chunks in histories.items()}
+    native_local = replay_local(model, checkpoint, per_token)
+    native_checks = {name:parity_cache(block, native)
+                     for name,block,native in (("full",reference,native_reference),
+                                               ("freeze",actual,native_actual),
+                                               ("local",local,native_local))}
     actual.select(full)
     windows = {"0": divergence(actual, local, reference)}
     for step in range(1, max(cfg["windows"]) + 1):
@@ -40,7 +51,20 @@ def probe(model, cfg, cell, row, full, orders, guard):
             path.feed(model, ids[:, index:index+1])
         if step in cfg["windows"]:
             windows[str(step)] = divergence(actual, local, reference)
-    return {"id":row["id"], "input_sha256":row["input_sha256"], "state_windows":windows}
+    return {"id":row["id"], "input_sha256":row["input_sha256"], "state_windows":windows,
+            "native_boundary_checks":native_checks}
+
+
+def scalar_differences(current, earlier):
+    """Report drift of derived descriptors separately from native cache acceptance."""
+    comparisons = {}
+    for index, states in current.items():
+        for state, values in states.items():
+            for key, value in values.items():
+                previous = earlier[index][state][key]
+                if value is not None and previous is not None:
+                    comparisons[key] = max(comparisons.get(key, 0.), abs(value-previous))
+    return comparisons
 
 
 def main():
@@ -88,9 +112,11 @@ def main():
         result = probe(model, cfg, cell, row, full, orders, guard)
         earlier = baseline[row["id"]]
         assert result["input_sha256"] == earlier["input_sha256"]
-        assert result["state_windows"]["0"] == earlier["decomposition"], row["id"]
+        result["previous_boundary_scalar_max_abs_difference"] = scalar_differences(
+            result["state_windows"]["0"], earlier["decomposition"])
         measurements.append(result)
         write(out/"measurements.json", measurements)
+        assert all(r["pass"] for r in result["native_boundary_checks"].values()), row["id"]
     write(out/"summary.json", {"status":"PASS", "model":args.model, "rows":len(rows),
           "peak_allocated_bytes":torch.cuda.max_memory_allocated()})
     seal(out)
