@@ -1,0 +1,23 @@
+{
+  "seed": 734219,
+  "data": "results/phase3b0/data-v2/wiki-discovery.jsonl",
+  "models": ["mamba2-130m", "mamba2-370m"],
+  "prefix": 128,
+  "timing_steps": 16,
+  "repeats": 5,
+  "batches": [1, 4, 16, 32],
+  "dtypes": ["float32", "bfloat16"],
+  "widths": [1.0, 0.83, 0.5],
+  "gate_steps": 4,
+  "suffix_documents": 8,
+  "suffix_cut_fraction": 0.6666666666666666,
+  "suffix_head_keep_fraction": 0.5,
+  "gap": 128,
+  "post": 32,
+  "generation_documents": 4,
+  "generation_gap": 16,
+  "generation_post": 16,
+  "minimum_gain": 0.05,
+  "nll_threshold": 0.02,
+  "gpu_budget_hours": 12
+}
