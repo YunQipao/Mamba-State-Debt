@@ -1,0 +1,10 @@
+[
+  {"output":"results/phase3c/suffix-130m","resume":false,
+   "command":["research/phase3c/suffix.py","--model","mamba2-130m","--output","results/phase3c/suffix-130m"]},
+  {"output":"results/phase3c/suffix-370m","resume":false,
+   "command":["research/phase3c/suffix.py","--model","mamba2-370m","--output","results/phase3c/suffix-370m"]},
+  {"output":"results/phase3c/generation-130m","resume":false,
+   "command":["research/phase3c/generation.py","--model","mamba2-130m","--output","results/phase3c/generation-130m"]},
+  {"output":"results/phase3c/generation-370m","resume":false,
+   "command":["research/phase3c/generation.py","--model","mamba2-370m","--output","results/phase3c/generation-370m"]}
+]
