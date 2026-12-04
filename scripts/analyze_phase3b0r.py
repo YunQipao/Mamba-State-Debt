@@ -123,15 +123,27 @@ def plots(data,destination):
            'packed_full':'PF','static_only':'SO','physical_preserve':'HC'}
     for m,(quality,memory) in zip(MODELS,axes):
         formal=data['formal'][m]
-        rows=[r for r in formal['results'] if r['case']==MAIN and r['strategy']!='static']
+        rows=[]
+        for r in formal['results']:
+            if r['case']!=MAIN or r['strategy']=='static':
+                continue
+            peak=formal['native_only_memory']['allocated_peak'] if r['strategy']=='full' else r['peak_bytes']
+            loss=r['post_nll_delta']
+            # Roundoff-level quality jitter should not decide economic dominance.
+            objective=(r['wall'],round(loss,5),peak)
+            rows.append({**r,'peak_bytes':peak,'objective':objective})
+        frontier=[a['strategy'] for a in rows if not any(
+            b['objective']!=a['objective'] and all(x<=y for x,y in zip(b['objective'],a['objective']))
+            for b in rows)]
+        formal['pareto_main']=frontier
         for r in rows:
-            if r['strategy']=='full':
-                r={**r,'peak_bytes':formal['native_only_memory']['allocated_peak']}
             code=codes[r['strategy']]
-            colour='#237d60' if code in {'F','R','PF'} else '#275c9c'
+            efficient=r['strategy'] in frontier
+            colour='#237d60' if efficient else '#275c9c'
+            marker='D' if efficient else 'o'
             x=r['wall'];loss=r['post_nll_delta'];mb=r['peak_bytes']/2**20
-            quality.scatter(x,loss,color=colour,s=30)
-            memory.scatter(x,mb,color=colour,s=30)
+            quality.scatter(x,loss,color=colour,s=30,marker=marker)
+            memory.scatter(x,mb,color=colour,s=30,marker=marker)
             offsets={'F':(3,13),'PF':(-18,-14),'R':(6,3),'D':(8,-9),'HC':(4,10),'SO':(5,3)}
             for ax,y in ((quality,loss),(memory,mb)):
                 ax.annotate(code,(x,y),xytext=offsets.get(code,(5,3)),textcoords='offset points',fontsize=8)
@@ -143,7 +155,7 @@ def plots(data,destination):
             ax.margins(.15,.22)
             ax.spines[['top','right']].set_visible(False)
         quality.set_title('Mamba2-'+m.upper(),loc='left')
-    fig.suptitle('Physical width switching on A100 · 83% width, 128-token gap')
+    fig.suptitle('A100 · 83% width, 128-token gap · diamonds mark the 3-objective frontier')
     fig.supxlabel('F native full · PF packed full · L logical · D natural · HC full Conv history\n'
                   'R full-gap recompute · E exact local replay · SO standalone static',fontsize=9)
     fig.savefig(destination/'latency-quality-memory.png',dpi=190)
@@ -159,6 +171,7 @@ def main():
     data={'formal':{m:analyze_formal(args.results/f'formal-{m}') for m in MODELS},
           'profiles':{m:analyze_profile(args.results/f'profile-{m}') for m in MODELS},
           'analysis_execution':execution_metadata(__file__,numpy_version=np.__version__)}
+    plots(data,args.output)
     (args.output/'summary.json').write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
     with (args.output/'effects.csv').open('w',newline='') as stream:
         columns=['case','gap','strategy','wall','gap_ms_per_token','gap_nll_delta','post_nll_delta','quality_units',
@@ -169,7 +182,6 @@ def main():
             for r in panel['results']:
                 writer.writerow({'model':model,**{k:r[k] for k in columns},'gain_median':r['relative_gain']['median'],
                                  'gain_ci95':r['relative_gain']['ci95']})
-    plots(data,args.output)
 
 
 if __name__=='__main__':
