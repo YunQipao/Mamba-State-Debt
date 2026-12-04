@@ -1,0 +1,25 @@
+[
+  {
+    "output": "results/phase3d/performance-v2",
+    "resume": true,
+    "command": [
+      "research/phase3d/performance.py",
+      "--runs",
+      "results/phase3d/w50-ssm",
+      "results/phase3d/w67-kd",
+      "results/phase3d/w83-kd",
+      "results/phase3d/full-lm",
+      "--output",
+      "results/phase3d/performance-v2"
+    ]
+  },
+  {
+    "output": "results/phase3d/matmamba-recall-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/matmamba_recall.py",
+      "--output",
+      "results/phase3d/matmamba-recall-v1"
+    ]
+  }
+]

@@ -49,8 +49,18 @@ def main():
    fullrows=[r for r in perf if r['strategy']=='full' and r['batch']==row['batch']]
    full=min(fullrows,key=lambda r:r['request_ms']['mean'])
    row['gain_vs_best_full']=1-row['request_ms']['mean']/full['request_ms']['mean'];row['best_full_engine']=full['engine'];row['best_full_mode']=full['mode']
+   raw=read(ROOT/a.performance/'rows.json');z=next(z for z in raw if z['strategy']==row['strategy'] and z['engine']==row['engine'] and z['batch']==row['batch'])
+   f=next(z for z in raw if z['strategy']=='full' and z['engine']==full['engine'] and z['batch']==row['batch'])
+   xs=np.array([v['request']['wall_seconds'] for v in z['measurements'][row['mode']]]);fs=np.array([v['request']['wall_seconds'] for v in f['measurements'][full['mode']]])
+   rng=np.random.default_rng(847226);gains=1-xs[rng.integers(len(xs),size=(20000,len(xs)))].mean(1)/fs[rng.integers(len(fs),size=(20000,len(fs)))].mean(1)
+   row['gain_ci95_descriptive_conditional_best_full']=np.quantile(gains,[.025,.975]).tolist()
    row['quality_delta_nll']=report['quality'][row['strategy']]['delta_full']
   report['performance']=perf
+ mat=read(RAW/'matmamba-130m-v1/rows.json');report['matmamba_discovery']={}
+ for history in sorted({r['history'] for r in mat}):
+  for policy in ('freeze','zero'):
+   rows=[r for r in mat if r['history']==history and r['policy']==policy]
+   report['matmamba_discovery'][history+'/'+policy]={key:interval([r[key] for r in rows]) for key in ('gap_delta_nll','w8_delta_nll','w32_delta_nll')}
  events=[]
  for path in RAW.glob('queue-*/events.jsonl'):events += [json.loads(s) for s in path.read_text().splitlines()]
  telemetry=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()] if (RAW/'telemetry.jsonl').exists() else []
