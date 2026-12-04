@@ -1,0 +1,17 @@
+[
+  {
+    "output": "results/phase3d/w83-kd-long",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_static.py",
+      "--config",
+      "research/phase3d/config-long.json",
+      "--width",
+      "0.8333333333333334",
+      "--method",
+      "kd",
+      "--output",
+      "results/phase3d/w83-kd-long"
+    ]
+  }
+]

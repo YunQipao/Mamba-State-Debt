@@ -15,7 +15,7 @@ def main():
  'analysis_source_sha256':sha(Path(__file__)),'scope':'130M fixed-budget pilot. Bootstrap unit=document/family; timing repeats describe one GPU session, not independent deployments.',
  'evaluation_seal_sha256':sha(ROOT/a.evaluation/'seal.json'),'quality':{},'training':{},'tasks':{},'resources':{}}
  records=read(ROOT/a.evaluation/'rows.json');names=sorted({r['strategy'] for r in records});by={name:{r['id']:r for r in records if r['strategy']==name} for name in names}
- ids=sorted(by['full']);full=np.array([np.mean(by['full'][i]['nll']) for i in ids]);trained=[n for n in names if (RAW/n/'best.pt').exists()];alpha=.05/5
+ ids=sorted(by['full']);full=np.array([np.mean(by['full'][i]['nll']) for i in ids]);trained=[n for n in names if (RAW/n/'best.pt').exists()];alpha=.05/6
  for name in names:
   rows=[by[name][i] for i in ids];assert all(x['input_sha256']==by['full'][i]['input_sha256'] for x,i in zip(rows,ids))
   nll=np.array([np.mean(r['nll']) for r in rows]);metrics={'nll':interval(nll),'ppl_exp_mean_document_nll':float(np.exp(nll.mean())),
@@ -42,7 +42,7 @@ def main():
   for row in read(ROOT/a.performance/'rows.json'):
    for mode,values in row['measurements'].items():
     perf.append({**{k:row[k] for k in ('strategy','engine','batch','weight_bytes','packed_extra_bytes','cache_bytes','cold_prefill_seconds','graph_capture_seconds')},'mode':mode,
-     'decode_ms':interval([v['decode']['wall_seconds']*1000/128 for v in values]),
+     'decode_ms':interval([v['decode']['wall_seconds']*1000/32 for v in values]),
      'request_ms':interval([v['request']['wall_seconds']*1000 for v in values]),
      'peak_allocated_bytes':max(v['peak_allocated_bytes'] for v in values)})
   for row in perf:

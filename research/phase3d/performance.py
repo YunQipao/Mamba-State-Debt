@@ -26,7 +26,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--runs',nargs='*',default=[]);a=p.parse_args()
  cfg=json.loads((ROOT/'research/phase3d/config.json').read_text());setup(cfg,cfg['model'])
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
- spec={'batches':[1,16],'prefix':128,'decode':128,'repeats':9,'gate_steps':4,'precision':'float32',
+ spec={'batches':[1,16],'prefix':128,'decode':128,'timing_decode':32,'repeats':9,'gate_steps':4,'precision':'float32',
  'scope':'Static deployment only; native and packed full receive same optimization. Graph host-input copies included. No dynamic saving inferred.'}
  artifacts=['research/phase3d/config.json','research/phase3d/training.py','research/phase3d/performance.py',
  'research/phase3d/evaluate_static.py','research/phase3c/efficiency.py',cfg['data']+'/discovery.jsonl',CAL[cfg['model']]]
@@ -51,7 +51,7 @@ def main():
     prefix=ids[:,:128];tokens=ids[:,128:];t=time.perf_counter();yp=call(model,session,prefix);torch.cuda.synchronize();cold_prefill=time.perf_counter()-t
     session.params.seqlen_offset=128
     # New batch/cache gate, independent stateless full-sequence scan vs cached decode.
-    expected=model(ids).logits[:,-4:];got=[]
+    expected=model(ids).logits[:,-4:].clone();got=[]
     for k in range(128):
      y=call(model,session,tokens[:,k:k+1])
      if k>=124:got.append(y.clone())
@@ -62,8 +62,8 @@ def main():
     cache_bytes=sum(t.numel()*t.element_size() for v in session.cache.values() for t in v)
     measurements={}
     for mode in ('eager','graph'):
-     def decode():
-      for k in range(128):
+     def decode(length=32):
+      for k in range(length):
        if mode=='graph':static.copy_(tokens[:,k:k+1]);graph.replay()
        else:call(model,session,tokens[:,k:k+1])
      def request():
@@ -72,7 +72,7 @@ def main():
       else:
        # Packed prefill allocates new state; preserve captured addresses and count the copy.
        temp=PackedSession(4096,session.plan);call(model,temp,prefix);reset(session,temp.cache)
-      decode()
+      decode(128)
      decode();request();torch.cuda.synchronize();values=[]
      for repeat in range(spec['repeats']):
       guard.check();reset(session,boundary);torch.cuda.reset_peak_memory_stats()

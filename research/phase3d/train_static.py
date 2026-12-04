@@ -14,11 +14,11 @@ def atomic_save(value,path):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--width',type=float,required=True)
- p.add_argument('--method',choices=['lm','kd','ssm'],required=True);p.add_argument('--resume',action='store_true');a=p.parse_args()
- cfg=json.loads((ROOT/'research/phase3d/config.json').read_text());setup(cfg,cfg['model']);torch.set_grad_enabled(True)
+ p.add_argument('--method',choices=['lm','kd','ssm'],required=True);p.add_argument('--resume',action='store_true');p.add_argument('--config',default='research/phase3d/config.json');a=p.parse_args()
+ cfg=json.loads((ROOT/a.config).read_text());setup(cfg,cfg['model']);torch.set_grad_enabled(True)
  assert json.loads((ROOT/'results/phase3d/gate-v5/summary.json').read_text())['status']=='PASS'
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=a.resume)
- record=capture({**cfg,**vars(a)},['research/phase3d/config.json','research/phase3d/TRAINING_PROTOCOL.md',
+ record=capture({**cfg,**vars(a)},[a.config,'research/phase3d/TRAINING_PROTOCOL.md','research/phase3d/EVALUATION_PLAN.md',
  'research/phase3d/training.py','research/phase3d/train_static.py',cfg['data']+'/train.jsonl',cfg['data']+'/validation.jsonl',
  'results/phase3d/gate-v5/seal.json',CAL[cfg['model']]],models=[cfg['model']])
  record['execution_options']={'resume_requested':a.resume}
@@ -73,7 +73,7 @@ def main():
   'model_parameters':sum(p.numel() for p in model.parameters()),'trainable_bytes':sum(p.numel()*p.element_size() for p in params),
   'teacher_resident':True,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'wall_training_validation_seconds':elapsed,
   'mean_measured_step_seconds':sum(step_times)/len(step_times),'best_validation_nll':best,
-  'scope':'One seed, fixed 262144-token budget, validation checkpoint selection only. Peak includes resident full teacher. No test predictions.'})
+  'scope':'One seed, configured fixed token budget, validation checkpoint selection only. Peak includes resident full teacher. No test predictions.'})
  seal(out)
 
 if __name__=='__main__':main()
