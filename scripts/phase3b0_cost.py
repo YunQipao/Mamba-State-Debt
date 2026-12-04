@@ -60,7 +60,10 @@ def main():
     for gap in args.gaps:
         prefix, segment, post = ids[:, :512], ids[:, 512:512+gap], ids[:, 512+gap:520+gap]
         assert segment.shape[1]==gap and post.shape[1]==8
-        for strategy in ("full","freeze","contiguous","freeze_log","local_token","local_chunk","full_gap_chunk","partial_full_suffix32"):
+        strategies = ("full","freeze","contiguous","freeze_log","local_token","local_chunk","full_gap_chunk","partial_full_suffix32")
+        if gap == 512:
+            strategies = tuple(x for x in strategies if x not in {"contiguous","freeze_log","local_token"})
+        for strategy in strategies:
             visits=[]
             for attempt in range(4):
                 guard.check()
