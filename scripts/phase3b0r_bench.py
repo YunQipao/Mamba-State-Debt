@@ -71,6 +71,8 @@ def request(model,full,logical,segments,strategy,*,quality=False,components=Fals
         return torch.stack(logits) if quality else None
 
     at_gap=run_stage('gap',lambda:decode(current,gap,token_buffer))
+    token_bytes=0 if token_buffer is None else token_buffer.numel()*token_buffer.element_size()
+    hidden_bytes=0 if traces is None else sum(t.numel()*t.element_size() for h in traces.values() for t in h)
     if traces is not None:
         current.trace=None
         dense=run_stage('restore',lambda:local_scan(model,dense,current,traces,full))
@@ -80,10 +82,10 @@ def request(model,full,logical,segments,strategy,*,quality=False,components=Fals
         run_stage('widen_layout',lambda:widen_cache(model,dense,current))
     elif strategy=='logical':
         run_stage('widen_layout',lambda:dense.select(full))
+    del current, traces, token_buffer
     at_post=run_stage('post',lambda:decode(dense,post))
     return {'components':stage_times,'active_cache_bytes':compact_bytes,'retained_full_cache_bytes':full_bytes,
-            'token_bytes':0 if token_buffer is None else token_buffer.numel()*token_buffer.element_size(),
-            'hidden_bytes':0 if traces is None else sum(t.numel()*t.element_size() for h in traces.values() for t in h),
+            'token_bytes':token_bytes,'hidden_bytes':hidden_bytes,
             'gap_logits':at_gap,'post_logits':at_post}
 
 
@@ -172,6 +174,12 @@ def formal(model,full,order,rows,cfg,out):
     guard=Guard()
     tokens=[torch.tensor(r['tokens'],device='cuda')[None] for r in rows[:cfg['requests']]]
     timings, components, quality, models = [],[],[],[]
+    first=cfg['cases'][0]
+    native_shape=split(tokens[0],cfg['prefix'],first['gap'],cfg['post'])
+    guard.check()
+    latency_visit(model,full,full,native_shape,'full')
+    clean_native=latency_visit(model,full,full,native_shape,'full')
+    write(out/'native_only_memory.json',clean_native)
     for case in cfg['cases']:
         plan,selection=width_plan(model,order,case['fraction'])
         gap=case['gap']
@@ -240,6 +248,14 @@ def formal(model,full,order,rows,cfg,out):
         c=request(model,full,plan,main_inputs[0],name,components=True)
         components.append({'case':main['name'],'strategy':name,'input_sha256':rows[0]['input_sha256'],**c,
                            'tier_bytes':tier})
+        start=cfg['prefix']; stop=start+main['gap']
+        for i,ids in enumerate(tokens[:4]):
+            guard.check()
+            result=request(model,full,plan,main_inputs[i],name,quality=True)
+            quality.append({'case':main['name'],'strategy':name,'row':i,'input_sha256':rows[i]['input_sha256'],
+                            'gap_nll':score(result['gap_logits'],ids[0,start+1:stop+1]),
+                            'post_nll':score(result['post_logits'],ids[0,stop+1:stop+cfg['post']+1])})
+        write(out/'quality.json',quality)
     write(out/'components.json',components)
     write(out/'tiers.json',models)
 
