@@ -14,7 +14,7 @@ from phase3b0_block import feed_block
 from phase3b0_run import measure,TOL
 sys.path.insert(0,str(ROOT/'scripts'))
 from phase3b0r_gate import setup,load
-from phase3b0r_packed import PackedSession,pack_model
+from phase3b0r_packed import PackedSession,pack_model,buffer_bytes
 from review_provenance import capture,write,seal
 from runtime import assert_close
 
@@ -38,6 +38,9 @@ def main():
     def decode(s):return torch.stack([s.feed(model,t)[0,0] for t in post.split(1,dim=1)])
     reference=decode(current.branch())
     record={'input_sha256':rows[0]['input_sha256'],'state_bytes':state_bytes(current),
+            'original_parameter_bytes':sum(p.numel()*p.element_size() for p in model.parameters()),
+            'extra_packed_tier_bytes':buffer_bytes(model),
+            'file_backend':'DPC project filesystem, warm file read; not local cold SSD',
             'token_bytes':(n+g)*ids.element_size(),'methods':{},'residency':{}}
     def tensors(cache):return [t for pair in cache.values() for t in pair]
     def size(cache):return sum(t.numel()*t.element_size() for t in tensors(cache))
@@ -46,6 +49,7 @@ def main():
         s.params.key_value_memory_dict={int(i):tuple(t.cuda(non_blocking=True) for t in pair) for i,pair in cache.items()}
         return s
     torch.cuda.synchronize();baseline=torch.cuda.memory_allocated()
+    record['fixed_gpu_allocated_before_pool']=baseline
     pool=[current.branch() for _ in range(cfg['storage_sessions'])]
     torch.cuda.synchronize()
     record['residency']['gpu_16']={'measured_allocated_delta':torch.cuda.memory_allocated()-baseline,
@@ -58,11 +62,17 @@ def main():
     record['residency']['cpu_16_measured_gpu_delta']=torch.cuda.memory_allocated()-baseline
     del host_pool
     record['cpu_offload_seconds']=copy_time['wall_seconds']
-    path=out/'checkpoint.pt';torch.save(cpu,path);record['ssd_file_bytes']=path.stat().st_size
-    quant={}
-    for i,(conv,state) in current.cache.items():
-        scale=state.abs().amax(-1,keepdim=True).clamp_min(1e-12)/127
-        quant[i]=(conv.cpu(),(state/scale).round().clamp(-127,127).to(torch.int8).cpu(),scale.cpu())
+    path=out/'checkpoint.pt'
+    _,save_time=measure(lambda:torch.save(cpu,path))
+    record['file_write_seconds']=save_time['wall_seconds'];record['ssd_file_bytes']=path.stat().st_size
+    def quantize():
+        result={}
+        for i,(conv,state) in current.cache.items():
+            scale=state.abs().amax(-1,keepdim=True).clamp_min(1e-12)/127
+            result[i]=(conv.cpu(),(state/scale).round().clamp(-127,127).to(torch.int8).cpu(),scale.cpu())
+        return result
+    quant,encode_time=measure(quantize)
+    record['quantize_and_offload_seconds']=encode_time['wall_seconds']
     record['quantized_host_bytes']=sum(t.numel()*t.element_size() for v in quant.values() for t in v)
     def from_quant():
         return restored({i:(conv.cuda(),q.cuda().float()*scale.cuda()) for i,(conv,q,scale) in quant.items()})
@@ -87,7 +97,9 @@ def main():
                 target=ids[0,n+g+1:n+g+w+1]
                 delta=float(torch.nn.functional.cross_entropy(pred,target)-torch.nn.functional.cross_entropy(reference,target))
                 if name!='int8_state':assert_close(pred,reference,TOL)
-                record['methods'][name]={'post_delta_nll':delta,'max_logits_error':float((pred-reference).abs().max())}
+                delta8=float(torch.nn.functional.cross_entropy(pred[:8],target[:8])-torch.nn.functional.cross_entropy(reference[:8],target[:8]))
+                record['methods'][name]={'post_delta_nll':delta,'post_delta_nll_w8':delta8,
+                                         'max_logits_error':float((pred-reference).abs().max())}
             del s
         record['methods'][name]['timing']=samples
         write(out/'measurements.json',record)
