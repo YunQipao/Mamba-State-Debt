@@ -165,9 +165,13 @@ def plots(data,destination):
             x=r['wall'];loss=r['post_nll_delta'];mb=r['peak_bytes']/2**20
             quality.scatter(x,loss,color=colour,s=30,marker=marker)
             memory.scatter(x,mb,color=colour,s=30,marker=marker)
-            offsets={'F':(3,13),'PF':(-18,-14),'R':(6,3),'D':(8,-9),'HC':(4,10),'SO':(5,3)}
+            offsets={'F':(3,13),'PF':(-19,-15),'R':(8,7),'D':(9,-13),'HC':(6,10),'SO':(5,3),'E':(10,2)}
             for ax,y in ((quality,loss),(memory,mb)):
-                ax.annotate(code,(x,y),xytext=offsets.get(code,(5,3)),textcoords='offset points',fontsize=8)
+                shift=offsets.get(code,(5,3))
+                if m=='130m' and ax is quality:
+                    shift={'D':(-14,21),'HC':(14,24),'R':(8,-18),'PF':(-30,-17),'E':(6,-6)}.get(code,shift)
+                leader={'arrowstyle':'-','color':'#89949d','lw':.65} if code not in ('SO','L') else None
+                ax.annotate(code,(x,y),xytext=shift,textcoords='offset points',fontsize=8,arrowprops=leader)
         quality.axhline(.02,ls='--',lw=1,color='#8e827b')
         quality.set_ylabel('W8 ΔNLL (nats/token)')
         memory.set_ylabel('PyTorch peak allocation (MiB)')
