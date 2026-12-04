@@ -18,6 +18,7 @@ def main():
  'research/phase3d/config.json',cfg['data']+'/calibration.jsonl',*sources],models=[name,'gpt2']))
  package=types.ModuleType('official_matmamba');package.__path__=[str(ROOT/'third_party/MatMamba/matmamba')];sys.modules['official_matmamba']=package
  model=importlib.import_module('official_matmamba.mixer_seq_simple').MatMambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/name),device='cuda',dtype=torch.float32).eval()
+ for layer in model.backbone.layers:layer.mixer.use_mem_eff_path=False
  r=json.loads((ROOT/cfg['data']/'calibration.jsonl').read_text().splitlines()[0]);ids=torch.tensor(r['gpt2_tokens'][:265],device='cuda')[None];records=[]
  for level in (1,2):
   for layer in model.backbone.layers:layer.mixer.mixnmatch=True;layer.mixer.mixnmatch_dims=layer.mixer.d_model//level;layer.mixer.chunk_size=256
