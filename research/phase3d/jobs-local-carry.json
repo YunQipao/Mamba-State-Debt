@@ -1,0 +1,11 @@
+[
+  {
+    "output": "results/phase3d/local-carry-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/local_carry_vjp.py",
+      "--output",
+      "results/phase3d/local-carry-v1"
+    ]
+  }
+]
