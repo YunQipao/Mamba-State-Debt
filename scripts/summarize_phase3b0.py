@@ -1,5 +1,6 @@
 """Summarize held-out effects and plot measured recovery tradeoffs."""
 import argparse
+import hashlib
 import json
 import statistics
 from pathlib import Path
@@ -8,6 +9,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+
+from review_audit_metadata import execution_metadata
 
 
 MODELS=("mamba2-130m","mamba2-370m")
@@ -165,7 +168,8 @@ def main():
     p.add_argument("--analysis",required=True,type=Path)
     p.add_argument("--output",required=True,type=Path)
     a=p.parse_args()
-    data=json.loads(a.analysis.read_text())
+    source=a.analysis.read_bytes()
+    data=json.loads(source)
     confirmation={r["summary"]["model"]:r for r in data["runs"] if r["summary"]["stage"]=="confirmation"}
     diag={r["summary"]["model"]:r for r in data["runs"] if r["summary"]["stage"]=="diagnostics"}
     assert set(confirmation)==set(diag)==set(MODELS)
@@ -174,7 +178,10 @@ def main():
     plot_quality(results,a.output)
     trajectories=plot_recovery_windows(confirmation,a.output)
     points=plot_pareto(data,diag,a.output)
-    artifact={"decisions":results,"geometry":geometry(diag),"pareto_points":points,
+    artifact={"analysis_sha256":hashlib.sha256(source).hexdigest(),
+              "summarizer_execution":execution_metadata(__file__,numpy_version=np.__version__,
+                                                        matplotlib_version=matplotlib.__version__),
+              "decisions":results,"geometry":geometry(diag),"pareto_points":points,
               "recovery_windows":trajectories,
               "confirmed_recall":{m:[e for e in r["effects"] if e["task"]=="recall"] for m,r in confirmation.items()},
               "width_gap_interactions":{m:r["interactions"] for m,r in confirmation.items()},
