@@ -66,3 +66,14 @@ H2 pilot 两条全层条件中，缺失 head 恢复与所有 head 恢复的质�
 - 新数据均为旧探索输入；没有新增独立确认、780M/1.3B、batch64、正式接受率、生产serving或跨设备证据。Random仅一套固定映射。
 - 本机编译检查首次命中系统Python缓存写权限，改用显式临时pycache后通过；服务器无rsync，使用tar/scp追加同步。Git公开工作副本缺作者配置，设为已有Codex身份后完成本地提交。一次GitHub目录树请求传输失败，改为锁定commit读取特定官方文件。
 - 更宽泛的公开路径预扫描命中了既有历史来源文档的公共旧路径，不是新服务器凭据；保持历史不重写，以确切本项目私有目录与密钥/令牌/内网规则重新检查。初次失败审计保留在私有收尾记录，不隐去。
+
+## 2026-12-04 Phase3D失败与边界
+
+- gate-v1工厂误认Block/Mixer；v2将last-only logits与全序列比较；v3原生Conv的12/20-head channel-last stride不合法。独立修复并保留partial，Conv只换等值布局。
+- gate-v4随机adjoint元素级失败未通过改阈值处理。v5只对真实LM局部激活/adjoint取得独立FP64资格，不保证任意随机梯度。
+- functional-gate-v1全模型跨三块LoRA梯度94/96失败，最大relative-L2约0.001971。单块约6.3e-7通过，固定同输出adjoint仍有跨块失败；首/尾层固定局部输入/adjoint的FP64三块VJP又约1e-6通过。根因未定，不能直接说官方initial-state backward有错。D2入口保持拒绝，未训练新损失，D3不在该路径训练。
+- 83% KD validation ΔNLL约0.015，独立test0.10414、同时区间上界0.13830，未建立0.1等效。未根据test追加83% LM、改rank/LR或延长。有限预算不证明更多训练也不可能成功。
+- 召回Full50/64、83% KD17/64。官方MatMamba Full/50%各32/64是边界，不把LoRA失败外推全部嵌套模型；该追加也非新的独立确认。
+- BF16旧输入第3/4步logits相对误差约0.00222/0.01250。连续化update参数的4步控制通过，只定位布局/Kernel分支，未放行BF16主性能。
+- performance-v1含诊断Tensor，峰值不宜作部署结论，主动停止并保留partial。v2移除诊断驻留；顺序Graph池仍影响峰值，补5独立进程。Eager测量有Graph驻留，峰值不等于无Graph Eager；不能线性外推并发。
+- 无370M训练、手机/Metal、长期Agent、混合宽度serving、量化Full或同体量独立模型完整比较。6次非零退出计入资源，不将缺项填成实测。本机py_compile触及系统缓存权限，改用无写入AST检查；文档追加脚本stdin编码失败后改直接补丁，均无实验数据改动。

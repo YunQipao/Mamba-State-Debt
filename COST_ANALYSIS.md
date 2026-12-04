@@ -192,3 +192,11 @@ A同一活跃+暂停分区总状态仍接近Full，七策略没有相对Packed F
 等优化Graph下50%静态FP32宽度在batch1/4/16/32出现实际节省，旧Eager/batch1 NO-GO不能泛化到全部执行方式。新batch16动态请求的自然恢复虽快，gap质量很差；完整gap重算将恢复后状态对齐，但含热prefill的请求估计改善约3.1%/1.6%，不足冻结5%门槛且370M重复波动。静态速度不能等同动态同质量收益。详情、内存副本、冷启动与短测量限制见research/phase3c/EFFICIENCY_BOUNDARY.md；旧成本表原样保留。
 
 保护前2/3上游后，后缀恢复部分约12.48/24.47ms，对应完整scan约36.14/72.00ms。边界记录与实际请求尚未完成同Graph闭环，不报告端到端后缀收益。新增存储CPU仿真只是旧测量驱动的容量/串行恢复模型，分列GPU/CPU总量与写入成本，不是serving吞吐。
+
+## 2026-12-04 Phase3D：训练后静态点
+
+精确表、TTFT、TPOT、吞吐、重复及5个独立峰值见research/phase3d/RESOURCE_PARETO.md和analysis.json。FP32/batch16训练83%最快请求263.719ms，对最快等优化Full280.687ms改善6.05%（本次时序95%区间5.49%–6.84%）；独立ΔNLL0.10414、召回17/64 vs Full50/64未过质量。50%约25.46%节省对应ΔNLL1.5086/召回0，不能称同质量加速。batch1的83%慢约6.01%。
+
+Packed83%含437.633MiB物理权重、290.517MiB额外tier、batch16 active cache249MiB；独立Graph峰值1.591GiB。Native Full权重492.056MiB、cache298.5MiB、独立峰值0.904GiB；只对Packed Full的2.145GiB比较会高估容量优势。顺序Graph峰值保留，不当最小部署需求。新训练模型未有质量合格的动态路径，不由静态时间估算动态净收益。
+
+六训练各262144预测Token，teacher、冷首步/热步成本分列。全部队列进程墙钟1.510h含CPU/加载/编译，远低22h；NVML积分只覆盖部分阶段。未测生产SLO、量化强基线或手机功耗，系统路线CONDITIONAL GO，新恢复器与完整论文实验仍NO-GO。
