@@ -12,6 +12,7 @@ from phase3a_dynamic import Session,make_plan,state_bytes
 from phase3a_run import Guard
 from phase3b0_block import feed_block
 from phase3b0_run import measure,TOL
+sys.path.insert(0,str(ROOT/'scripts'))
 from phase3b0r_gate import setup,load
 from phase3b0r_packed import PackedSession,pack_model
 from review_provenance import capture,write,seal

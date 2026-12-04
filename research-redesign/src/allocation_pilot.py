@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT/'src'))
 from phase3a_dynamic import Session,make_plan,state_bytes
 from phase3a_run import Guard,allocation
 from phase3b0_run import CAL,TOL,measure
+sys.path.insert(0,str(ROOT/'scripts'))
 from phase3b0r_gate import setup,load
 from phase3b0r_packed import PackedSession,pack_model,narrow_cache,widen_cache
 from review_provenance import capture,write,seal
