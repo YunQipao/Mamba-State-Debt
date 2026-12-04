@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Source and seal integrity for eight successful runs and one recorded hardware-counter timeout.",
+  "audit_execution": {
+    "git_commit": "7df140255474810d430da127449be1245152b90d",
+    "executed_audit_source_sha256": {
+      "scripts/verify_review_run.py": "bddbc1512515beb98c8fe756a7be1593f8c33494dc34bc45de62b9d218720551",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  },
+  "runs": [
+    {
+      "run": "gate-130m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "gate-370m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "profile-130m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "profile-370m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "formal-130m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "formal-370m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "control-130m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "control-370m",
+      "integrity": "PASS",
+      "experiment_status": "PASS"
+    },
+    {
+      "run": "counters-130m",
+      "integrity": "PASS",
+      "experiment_status": "TIMEOUT"
+    }
+  ]
+}

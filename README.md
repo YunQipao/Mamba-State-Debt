@@ -122,3 +122,11 @@ python scripts/summarize_phase3b0.py \
 ```
 
 Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到端时间以实测为准。
+
+## Phase 3B-0R
+
+[阶段报告](PHASE3B0R_RESULTS.md)、[冻结协议](PHASE3B0R_PROTOCOL.md)、[原生 CUDA 验收](PHYSICAL_NARROW_VALIDATION.md)和[性能剖析](PROFILE_ANALYSIS.md)记录真实物理缩宽复核。系统优化路线为 CONDITIONAL GO，新恢复算法为 NO-GO。
+
+预打包和紧凑缓存使两模型的完整 gap 恢复请求相对 Native Full 改善约 6.75% / 6.88%。同样预打包的 Full 仍更快，简单完整重算仅占请求约 1.8%。质量、显存、实际计时和范围详见报告。Nsight 硬件流量采样超时，原失败记录已保存。
+
+[来源核验摘要](docs/phase3b0r/provenance-summary.json)列出八组成功实验和一组采样超时记录。实际运行提交与公开源码提交的对应关系见 [SOURCE_COMMITS.tsv](SOURCE_COMMITS.tsv)。公开代码、配置、汇总表和图表与本地实验记录对应，完整私有输入与日志保存在实验工作副本。
