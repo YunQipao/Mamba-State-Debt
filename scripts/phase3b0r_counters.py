@@ -3,6 +3,7 @@ import argparse
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -39,11 +40,40 @@ def worker(args):
     torch.cuda.synchronize()
 
 
+def collect(command, stdout, stderr, timeout):
+    process=subprocess.Popen(command,stdout=stdout,stderr=stderr,start_new_session=True)
+
+    def stop(signum, _frame=None):
+        try:
+            os.killpg(process.pid,signum)
+        except ProcessLookupError:
+            pass
+
+    def interrupted(signum, frame):
+        stop(signum,frame)
+        raise SystemExit(128+signum)
+
+    previous=signal.signal(signal.SIGTERM,interrupted)
+    try:
+        return process.wait(timeout=timeout),False
+    except subprocess.TimeoutExpired:
+        stop(signal.SIGTERM)
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            stop(signal.SIGKILL)
+            process.wait()
+        return 124,True
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--config',required=True);p.add_argument('--model',required=True)
     p.add_argument('--profile',required=True);p.add_argument('--output',required=True)
     p.add_argument('--worker',choices=('native','packed'))
+    p.add_argument('--collector-timeout',type=float,default=90.)
     args=p.parse_args()
     if args.worker:
         worker(args)
@@ -63,10 +93,10 @@ def main():
                      '--metrics',','.join(METRICS),'--launch-count','1',sys.executable,
                      str(Path(__file__).resolve()),*sys.argv[1:],'--worker',path]
             with (out/f'{path}.stderr').open('w') as stderr, (out/f'{path}.stdout').open('w') as stdout:
-                process=subprocess.run(command,env={**os.environ},stdout=stdout,stderr=stderr)
+                code,timed_out=collect(command,stdout,stderr,args.collector_timeout)
             contents=capture_file.read_text() if capture_file.exists() else ''
-            got_metrics=process.returncode==0 and all(metric in contents for metric in METRICS)
-            status.append({'path':path,'returncode':process.returncode,'has_counters':got_metrics,'command':command})
+            got_metrics=code==0 and all(metric in contents for metric in METRICS)
+            status.append({'path':path,'returncode':code,'timed_out':timed_out,'has_counters':got_metrics,'command':command})
             if not got_metrics:
                 break
     write(out/'summary.json',{'status':'PASS','model':args.model,'hardware_counters_available':bool(status) and
