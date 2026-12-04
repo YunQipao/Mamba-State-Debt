@@ -1,0 +1,1356 @@
+{
+  "schema": 1,
+  "exporter_sha256": "64dde8f3382fafdf70c19977f4126dc32048ff91897bfcd55fbd9cc9e1896485",
+  "private_final": "3627bf267588628317f29292d1fd7580f581eb0a",
+  "files": [
+    {
+      "path": "docs/phase3d/evidence/bf16-layout-v1/provenance.json.gz",
+      "private_path": "results/phase3d/bf16-layout-v1/provenance.json",
+      "original_sha256": "e03731dd0941523903bb278e42818da6357f9708b2f01efe9be079a20d5e833c",
+      "gzip_sha256": "bec87e37236a42487d8dc98de3d3b337fb236bef4a64fc3db0fea69014b449d2",
+      "original_bytes": 28365,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-layout-v1/rows.json.gz",
+      "private_path": "results/phase3d/bf16-layout-v1/rows.json",
+      "original_sha256": "182f31b452d9c2508ba70f311b31f2d8405a432750beebae341f8fa989b2570a",
+      "gzip_sha256": "8d7b76f22c835a63875cb39d776b6fb9f0cf1b84a3c64c44ee2f537bddb59c08",
+      "original_bytes": 60106,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-layout-v1/seal.json.gz",
+      "private_path": "results/phase3d/bf16-layout-v1/seal.json",
+      "original_sha256": "a50261d873927b8f310dbeece9c4f4a3f0e9d60056f93d19d9002c2026cae0de",
+      "gzip_sha256": "135cd8d161efb0b6991052d4a0986c1353eb4216caf305b31e4c05ca61648c3e",
+      "original_bytes": 472,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-layout-v1/summary.json.gz",
+      "private_path": "results/phase3d/bf16-layout-v1/summary.json",
+      "original_sha256": "2741e5da33879fc673a969f9dd030c3f95be4813c6ce17863cc99c560fc9d6e7",
+      "gzip_sha256": "deca72f805e47ab422c18c13f9d87503101a237e957620955ac77d15f6a4bb69",
+      "original_bytes": 226,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-local-v1/provenance.json.gz",
+      "private_path": "results/phase3d/bf16-local-v1/provenance.json",
+      "original_sha256": "031e60d0d4c57ad0deb86742189b55264518df56e786527b163be83ef2a973fa",
+      "gzip_sha256": "009763f823caf960f62ec5a1c811699f1c3b3f5095d690f168b6ee0ddb35dbf5",
+      "original_bytes": 28309,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-local-v1/rows.json.gz",
+      "private_path": "results/phase3d/bf16-local-v1/rows.json",
+      "original_sha256": "5688722b9e4b792bf56c1ce8dcacd3fe5b41d2064309d9b1101bb525907c2aed",
+      "gzip_sha256": "1974055a1f3d6894e2d652f7bea7866865e4c1d2a29d90eda4b4d06b25e63ab2",
+      "original_bytes": 3208,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-local-v1/seal.json.gz",
+      "private_path": "results/phase3d/bf16-local-v1/seal.json",
+      "original_sha256": "4d85bc2768cab18d72e0e47d1ccee5f232c15484535e4e037e43120e86ffe4c1",
+      "gzip_sha256": "26d15d33c64d3a645a87a35e456047f6b96c75c26af8ed8d4bd8050249f2e505",
+      "original_bytes": 471,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-local-v1/summary.json.gz",
+      "private_path": "results/phase3d/bf16-local-v1/summary.json",
+      "original_sha256": "cf611da60c886157ede0aadceb3040a0ef22051ef9a919497452ea9171a331d1",
+      "gzip_sha256": "5e0773a80f773b0559370804c9ee8f34fdbb2b5e344e8f0fad64d832340b4dda",
+      "original_bytes": 130,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-trace-v1/provenance.json.gz",
+      "private_path": "results/phase3d/bf16-trace-v1/provenance.json",
+      "original_sha256": "82974a28af8fa682b050af377b3a45bb170693a063236917b1a1ecd5461a9599",
+      "gzip_sha256": "2e592d7864e891b988b442818cad49af33c14d80486b33d5e9854a93b8c61600",
+      "original_bytes": 28303,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-trace-v1/rows.json.gz",
+      "private_path": "results/phase3d/bf16-trace-v1/rows.json",
+      "original_sha256": "f18809b668acc9d9e44f7311882122b8368aea05d4408e9227d466f367615b29",
+      "gzip_sha256": "5c94ce77cc496dbb55240931741ec616533232ee99f318c74cc4510cfb34ce2f",
+      "original_bytes": 61228,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-trace-v1/seal.json.gz",
+      "private_path": "results/phase3d/bf16-trace-v1/seal.json",
+      "original_sha256": "292b0eebe5491b4599b476cb42dbb2f93cb0af281a5526a3ff95f195620c02c3",
+      "gzip_sha256": "f1cd306d2fc4aa61ebf874d4f7b03cbcacf4497f891b8d146ffce572c0cdcb04",
+      "original_bytes": 472,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/bf16-trace-v1/summary.json.gz",
+      "private_path": "results/phase3d/bf16-trace-v1/summary.json",
+      "original_sha256": "545e52937e0ec835c0b8b90017066aa5a4d7acb03ee1fa340bd8371cac0733b9",
+      "gzip_sha256": "eb2ab8a10a02d227930c2887f88d0e803ff7f0d572570f6d4443fc4432cd58e4",
+      "original_bytes": 227,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/carry-diagnostic-v1/provenance.json.gz",
+      "private_path": "results/phase3d/carry-diagnostic-v1/provenance.json",
+      "original_sha256": "608eef4e86119bb0e2c441c87642b3047f458830d0cbdd30913dc20e30614ef0",
+      "gzip_sha256": "c1c96c9a0e5395267ef1626f07d101baff9ae950fa511ce34290700e4bcf5f24",
+      "original_bytes": 28325,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/carry-diagnostic-v1/rows.json.gz",
+      "private_path": "results/phase3d/carry-diagnostic-v1/rows.json",
+      "original_sha256": "32b6b3620936195f6767b4ba4b19da567e4490c4f189fa735b7d99690337719b",
+      "gzip_sha256": "eee8ce6c66ffd0994fc8a4d60fd5245ba999ed500243163fc7889d5c59f6cea8",
+      "original_bytes": 35065,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/carry-diagnostic-v1/seal.json.gz",
+      "private_path": "results/phase3d/carry-diagnostic-v1/seal.json",
+      "original_sha256": "a1144a9c6d26914618074d20be003b224d94b09ac0ed9cca4fda64ec1ef7be17",
+      "gzip_sha256": "59ae71c2ee4eca8dae72c05d0fe2f3a8b8ccce4105ba731561a36b395163b11e",
+      "original_bytes": 472,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/carry-diagnostic-v1/summary.json.gz",
+      "private_path": "results/phase3d/carry-diagnostic-v1/summary.json",
+      "original_sha256": "0137d74a592a6e964c1b1b56268b4adf37eca057545b65377f7bb843a912066d",
+      "gzip_sha256": "d47aee3d661dabd910aedc2b4cba30929fde0ca062e07af0d13c29300e6726f8",
+      "original_bytes": 162,
+      "private_source_commit": "69fb67df653bfe806dc11b32f032ec775979e368",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/data-audit-v1/provenance.json.gz",
+      "private_path": "results/phase3d/data-audit-v1/provenance.json",
+      "original_sha256": "a8c0e94245330828486ade2ae1ed4b9e5b9b3aaf43a49ec2dc19f7eb8e9f2f93",
+      "gzip_sha256": "7694eb8b8606352a00b82fd8bfbc09ddcb7b228da982e095e54e8edec432b9be",
+      "original_bytes": 42916,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/data-audit-v1/seal.json.gz",
+      "private_path": "results/phase3d/data-audit-v1/seal.json",
+      "original_sha256": "b891d7102d278913dc63dae6b6c2a66f630d0d577994962de937bf50300f90a2",
+      "gzip_sha256": "622447d939b70aac3773405fb4510820f12c0d466b112087d17cb78bc93c6f5d",
+      "original_bytes": 341,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/data-audit-v1/summary.json.gz",
+      "private_path": "results/phase3d/data-audit-v1/summary.json",
+      "original_sha256": "22fa6856c2db29d381122247f21d16c5357618c665d352135fc4f24054c5616d",
+      "gzip_sha256": "d71eb36eb4b93d11693f2382654fbe69a4529530b8683f316a937d7985ab78a5",
+      "original_bytes": 807,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/data-v1/provenance.json.gz",
+      "private_path": "results/phase3d/data-v1/provenance.json",
+      "original_sha256": "ee9a05fdd045dcb44ee0ae1b42dab17fefb9d96792548e3fadafed50915b8e1f",
+      "gzip_sha256": "f15591b949ee9c25c52f4d7f0a188d7f9ac9fd64a4ab2f30d065aa9212690e80",
+      "original_bytes": 29027,
+      "private_source_commit": "862e781d1b35adacb6c7b0c5b54a744e9341e173",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/data-v1/seal.json.gz",
+      "private_path": "results/phase3d/data-v1/seal.json",
+      "original_sha256": "1f688ad7ee19d6d6184df208173dbd6519f13c2cf547c95d5560e8128d8f3300",
+      "gzip_sha256": "ea17efd8ed7b47045a3f45a5f0b38a8658109e4b9dc36c0c75fd424a091fadb0",
+      "original_bytes": 1025,
+      "private_source_commit": "862e781d1b35adacb6c7b0c5b54a744e9341e173",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/data-v1/summary.json.gz",
+      "private_path": "results/phase3d/data-v1/summary.json",
+      "original_sha256": "8ac4bf9c2b39e5f6779bb6d0c025f563ad72590d4282ae2383b4c1500cb85c92",
+      "gzip_sha256": "3910b47f06a78085fdc422f4b384218a927e9bca0c4b18fae9f241a1c665115f",
+      "original_bytes": 1610,
+      "private_source_commit": "862e781d1b35adacb6c7b0c5b54a744e9341e173",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/eval-test-v1/provenance.json.gz",
+      "private_path": "results/phase3d/eval-test-v1/provenance.json",
+      "original_sha256": "92087f479e1771ec3e2c08d35f97fea54616a6c3e586ad574adbd5f3d064dc4f",
+      "gzip_sha256": "531f42109b25c282e39c30e83c265b20ff770399513cfc0259af33e98fef7364",
+      "original_bytes": 32258,
+      "private_source_commit": "443a1361014d6faa74eaf75f2d5ef9202a996875",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/eval-test-v1/rows.json.gz",
+      "private_path": "results/phase3d/eval-test-v1/rows.json",
+      "original_sha256": "33d909d9a38bfbad915b0178b6612dd7212f00750d9da9518042458793a700a1",
+      "gzip_sha256": "1ced13dea34e1107b9612d702cfeffc19e6a89454cd2f4b94eaa51462aaa7a1a",
+      "original_bytes": 10345605,
+      "private_source_commit": "443a1361014d6faa74eaf75f2d5ef9202a996875",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/eval-test-v1/seal.json.gz",
+      "private_path": "results/phase3d/eval-test-v1/seal.json",
+      "original_sha256": "a69b3c7769b2a2fceaf972a5ae4584bafb023ab117c4aa60577740dd79a12295",
+      "gzip_sha256": "c92e6cdc863b3a0324b54e7f2fe4fa691fe85325017f0f5a4fbb125852da4e7c",
+      "original_bytes": 610,
+      "private_source_commit": "443a1361014d6faa74eaf75f2d5ef9202a996875",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/eval-test-v1/summary.json.gz",
+      "private_path": "results/phase3d/eval-test-v1/summary.json",
+      "original_sha256": "ad66297662181ff7de92cfe4f56a4d2166d4720de1704c2672ca6ad643ab8bab",
+      "gzip_sha256": "4e6e21460083c1fa195f85842cee2c0dcb041fd64fb1bd82d77a10aa701a17d1",
+      "original_bytes": 36424,
+      "private_source_commit": "443a1361014d6faa74eaf75f2d5ef9202a996875",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/failure-ledger-v1/provenance.json.gz",
+      "private_path": "results/phase3d/failure-ledger-v1/provenance.json",
+      "original_sha256": "e4a55843d1460c6d50ffa8a5681a6d31579c30fa2313f88a8732391b60f7abcf",
+      "gzip_sha256": "787dd00cbcea4abba93ccc76bd3f33f412ddf707fc80e8f26c727349adb146a0",
+      "original_bytes": 37457,
+      "private_source_commit": "c8e01048181829435328361d224a62b91e2651da",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/failure-ledger-v1/seal.json.gz",
+      "private_path": "results/phase3d/failure-ledger-v1/seal.json",
+      "original_sha256": "bcb37d92dfa737c9336773372a1d6d96e75f8798c0158dd22d05009393f5cdbc",
+      "gzip_sha256": "6f843e7da580b59d880970fa2df90bf6e44c90b9a36c6b54f478d74c4d481ff8",
+      "original_bytes": 342,
+      "private_source_commit": "c8e01048181829435328361d224a62b91e2651da",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/failure-ledger-v1/summary.json.gz",
+      "private_path": "results/phase3d/failure-ledger-v1/summary.json",
+      "original_sha256": "18042f0cf6dd1413f3c9d4692cac3c5d4e0a2c7bcca9b3242ed95dfcd422b253",
+      "gzip_sha256": "7c6a9868e82c2a031def6dc1b752b0ee63be8a6a7cfd2bc6cba832a554fc3dc3",
+      "original_bytes": 14883,
+      "private_source_commit": "c8e01048181829435328361d224a62b91e2651da",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/baseline-validation.json.gz",
+      "private_path": "results/phase3d/full-lm/baseline-validation.json",
+      "original_sha256": "c77780a89c3460f4080330636728a382ae0d63720d144b4b69affb2f6237178e",
+      "gzip_sha256": "accf448e79731e6e3e731e69e6da4cd4afb52cf037cf0669797b06637b897796",
+      "original_bytes": 3588,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/best-validation.json.gz",
+      "private_path": "results/phase3d/full-lm/best-validation.json",
+      "original_sha256": "a7030bdab01a2fe33417d1d7e65ab0f7c846d7ae99c9ed10e2170cb53e82cf2e",
+      "gzip_sha256": "317c59876599e23a3ffa7dce5e797f7756e0dbe424a554339bffacb8385fecba",
+      "original_bytes": 3832,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/curve.json.gz",
+      "private_path": "results/phase3d/full-lm/curve.json",
+      "original_sha256": "b6435df905d205ad290e3bc703f47481fb34098c804ae394450e0aceebc2d6bd",
+      "gzip_sha256": "065c929c558116e79fc96dc3de7c002e62646cd12ca1168736daf7e81f332a8b",
+      "original_bytes": 2796,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/full-validation.json.gz",
+      "private_path": "results/phase3d/full-lm/full-validation.json",
+      "original_sha256": "0bb06d079fdb97ab0c399bf0d8f20b66753b36c7405bc76cf63842e5312e5180",
+      "gzip_sha256": "aa2c68745ae5ddae99fdfb9731831c8949999188f946c2519972c96419cf6f4e",
+      "original_bytes": 3604,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/provenance.json.gz",
+      "private_path": "results/phase3d/full-lm/provenance.json",
+      "original_sha256": "8ea449dc78b95f899fb3d3ff4274a0a2eb0d4f3dae248687435e06c1e705960a",
+      "gzip_sha256": "89185c5e65ce14e799b929363ff29f0a0b4452892afdef8ab553cf214bab18e1",
+      "original_bytes": 28719,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/seal.json.gz",
+      "private_path": "results/phase3d/full-lm/seal.json",
+      "original_sha256": "e7456de7ecb7facfab1ea9d9b15fa12fda9210205c760247e41fc6fbaf3ee33a",
+      "gzip_sha256": "119a4501864fe95d3b7ab22c2a97efc154794e8d6f9de05bf6da991c22970a88",
+      "original_bytes": 1294,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/steps.jsonl.gz",
+      "private_path": "results/phase3d/full-lm/steps.jsonl",
+      "original_sha256": "733aeecbcf759714598e19b6a0aff4993b5d8b684b4c4bc086ec1e0e73eec641",
+      "gzip_sha256": "6adc97ec9850b28565cfa89874ba2db7cf0810c0ab5af1f6403f6000f36e7dec",
+      "original_bytes": 54619,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/full-lm/summary.json.gz",
+      "private_path": "results/phase3d/full-lm/summary.json",
+      "original_sha256": "c9690dcdcd056e0f0d3bcdcf436dd4508a1d411fedba9c3e433da0b9666cc90a",
+      "gzip_sha256": "233cf9f683552e45130b007f16f98910bc705a9eccea74cb280b769af64d62d7",
+      "original_bytes": 625,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/functional-gate-v1/cases.json.gz",
+      "private_path": "results/phase3d/functional-gate-v1/cases.json",
+      "original_sha256": "124c5609901320b9aae82d7d60798f88592a75b02cbc2bb7acff047ff1ae594d",
+      "gzip_sha256": "cb4356418e56111e94286f3158ee48e0feff3afcbc1cedb7c23c32fe6d08e260",
+      "original_bytes": 22639,
+      "private_source_commit": "0d1a884043a7d91e683b44d1c7ac6111ee2bfa8d",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/functional-gate-v1/gradients.json.gz",
+      "private_path": "results/phase3d/functional-gate-v1/gradients.json",
+      "original_sha256": "80f6d339db7e4ec7032528564a3d9c68037d1bce7bcab76ef9854e66072d7e67",
+      "gzip_sha256": "c0f96797059dacb0733f2a55b3bf508b1e4630d9da8b273c6c830754bdcc152b",
+      "original_bytes": 10315,
+      "private_source_commit": "0d1a884043a7d91e683b44d1c7ac6111ee2bfa8d",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/functional-gate-v1/provenance.json.gz",
+      "private_path": "results/phase3d/functional-gate-v1/provenance.json",
+      "original_sha256": "cb5cceeb0a8bc484c5bc0f9f7a39de782db8375bd3c4327c1b0b9a81e9d7ab3f",
+      "gzip_sha256": "d7d5f6d5f0224e3e58aae637abfaf187d8b2d19c0df2b4cb3d1f0897b55569fb",
+      "original_bytes": 28472,
+      "private_source_commit": "0d1a884043a7d91e683b44d1c7ac6111ee2bfa8d",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v1/provenance.json.gz",
+      "private_path": "results/phase3d/gate-v1/provenance.json",
+      "original_sha256": "ad4b5b5a64eb8034f002e1976027e48b2cffe6b1a1f44ead8d35b84a65f28c92",
+      "gzip_sha256": "25a7c1bd030ea0d7bf783a50f2fdd93c5d59eab59d66f795dfbbc814da0106ba",
+      "original_bytes": 28130,
+      "private_source_commit": "5f45c4c2644ff6d9813aeecb18599dcacf009af0",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v2/provenance.json.gz",
+      "private_path": "results/phase3d/gate-v2/provenance.json",
+      "original_sha256": "6b0a4d39c225f72515537710ed99b596758958539b5fd63c695b0f20175bf813",
+      "gzip_sha256": "98ced2de1c7f0495d7a1c7e8319ace843af18bc8ab7c3a60317cdf50da84ad59",
+      "original_bytes": 28130,
+      "private_source_commit": "665807d7e99d0e59c833bfd3bbba1d2928e8df02",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v3/cases.json.gz",
+      "private_path": "results/phase3d/gate-v3/cases.json",
+      "original_sha256": "136e820a0eca3beea91dc819a09153a9c2a3e43926dfbe73bea1aa51eb96f14c",
+      "gzip_sha256": "f8d13df0a5d09b6e4b1c7a5c706c3804b5ef069c70c5f0beed6d6ac22335291c",
+      "original_bytes": 5856,
+      "private_source_commit": "2feef7bdbbc2cfeab03c3b05cf84e9744094bd91",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v3/provenance.json.gz",
+      "private_path": "results/phase3d/gate-v3/provenance.json",
+      "original_sha256": "32191d709bea6264a6821d292db8f9b4d11f38292a0665a1ae97687c259b32f4",
+      "gzip_sha256": "bc576e7ab7f9d0d27e9663e33f8edd780371d838fe3bbf8ee7a9e17ad975d0dd",
+      "original_bytes": 28129,
+      "private_source_commit": "2feef7bdbbc2cfeab03c3b05cf84e9744094bd91",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v4/cases.json.gz",
+      "private_path": "results/phase3d/gate-v4/cases.json",
+      "original_sha256": "945f6f0a77ec69f24af1d18a1ec2d560227b673e50daf132089fcef60730cc72",
+      "gzip_sha256": "a2dee73c48230018a2eaa09210811c4fce67420f12c5cefb81f765e0b673d336",
+      "original_bytes": 5855,
+      "private_source_commit": "1fcc1e1abd7c4a67f373e732bb928a08bc376294",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v4/gradient-0.5-0.json.gz",
+      "private_path": "results/phase3d/gate-v4/gradient-0.5-0.json",
+      "original_sha256": "06f0d55aad5234c659a57b73113999cc82777b56f7c9c37269f88f0c50af6b49",
+      "gzip_sha256": "e70b4842399401b032c4d66bc5ada159e536e3328e822c80149d394392f002ef",
+      "original_bytes": 1331,
+      "private_source_commit": "1fcc1e1abd7c4a67f373e732bb928a08bc376294",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v4/gradient-0.5-23.json.gz",
+      "private_path": "results/phase3d/gate-v4/gradient-0.5-23.json",
+      "original_sha256": "be3dd7b8fd1bf67bca8308fd3dda3f2e8f4e2efdf6e1597c107f0520da102d9e",
+      "gzip_sha256": "52b6fd353e4a469fc126a96d5af86e0ee75a365f4b80f8fb44de75c956a15a08",
+      "original_bytes": 1325,
+      "private_source_commit": "1fcc1e1abd7c4a67f373e732bb928a08bc376294",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v4/provenance.json.gz",
+      "private_path": "results/phase3d/gate-v4/provenance.json",
+      "original_sha256": "72c89906072f4217f7d7fab844cd279b1b90498f68b3feb36f1e37c0cb1f6465",
+      "gzip_sha256": "0e79aa9286416478c1b2cb4fd77b51146ede429337f43f88277528264a5dabf3",
+      "original_bytes": 28130,
+      "private_source_commit": "1fcc1e1abd7c4a67f373e732bb928a08bc376294",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/cases.json.gz",
+      "private_path": "results/phase3d/gate-v5/cases.json",
+      "original_sha256": "edc423fe29fd3ee87d55cef13dbaf5ca34d4ae4b06075ce4ad06e8136c17a3dc",
+      "gzip_sha256": "640f7f3cc7e530b5b4be21adbc159f0acfd8d451cdb88d2df38a3d7871607920",
+      "original_bytes": 23549,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/gradient-0.5-0.json.gz",
+      "private_path": "results/phase3d/gate-v5/gradient-0.5-0.json",
+      "original_sha256": "2fee64b6ffcf36732cbeb60492cae8e3014f295a069c9f57d149e5e94ea7571d",
+      "gzip_sha256": "11a71c11b923a6737554819d4bcb2b43b401e6c6f936bdbc07e6681f178670fd",
+      "original_bytes": 1516,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/gradient-0.5-23.json.gz",
+      "private_path": "results/phase3d/gate-v5/gradient-0.5-23.json",
+      "original_sha256": "1f568c3797e8cd202034c063948032fc6c2955803016db77779946ebb61bc4d3",
+      "gzip_sha256": "57a51d1d82cc4f4b4cdb815a8f8db5db02e717bf2df37d07fab278d42298e8c1",
+      "original_bytes": 1522,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/gradient-0.6666666666666666-0.json.gz",
+      "private_path": "results/phase3d/gate-v5/gradient-0.6666666666666666-0.json",
+      "original_sha256": "61d27eb11eb99169df31701d67feecaca38963bd7d22c10691c1b7a73c99ec94",
+      "gzip_sha256": "4281380427aca34e9532706fe9ff1bee059391c0ed6076a4049027a4ebe5d9f1",
+      "original_bytes": 1521,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/gradient-0.6666666666666666-23.json.gz",
+      "private_path": "results/phase3d/gate-v5/gradient-0.6666666666666666-23.json",
+      "original_sha256": "cabf50e789777c294ba1d53c6deb4de51ddfb6e23b3b6fd90a62ee821de7b81b",
+      "gzip_sha256": "b63c0029fc7d1787f67b02d3ed90948f43dc3dfcdb03ab301f3b572b154e608e",
+      "original_bytes": 1523,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/gradient-0.8333333333333334-0.json.gz",
+      "private_path": "results/phase3d/gate-v5/gradient-0.8333333333333334-0.json",
+      "original_sha256": "8a9631207acc2c7ea51f70505960b41a9b1a4d50b1f88d742b6bcb1860b7e211",
+      "gzip_sha256": "0323ae78c714ffb194b7ddd612eec4265b46ec26f1880f5fbc22604087bbac1b",
+      "original_bytes": 1522,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/gradient-0.8333333333333334-23.json.gz",
+      "private_path": "results/phase3d/gate-v5/gradient-0.8333333333333334-23.json",
+      "original_sha256": "db94278c94b520611fdaa2592e908dcfff522db99ccfeb81e5cc025055b7be48",
+      "gzip_sha256": "672ccc096aaf5413540ff2b3438e351cbb6644394ffe33b61bcf744b862a7ce3",
+      "original_bytes": 1519,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/lora-vjp.json.gz",
+      "private_path": "results/phase3d/gate-v5/lora-vjp.json",
+      "original_sha256": "9d9e2dac1c79bfb03395389c9b4161378307655df66f73b1845b4ddd944c868c",
+      "gzip_sha256": "2d947c50a3cf7a432d8aa3db8be55458ca7d3d81aa6d70c2819a73f19cda3ff2",
+      "original_bytes": 159,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/provenance.json.gz",
+      "private_path": "results/phase3d/gate-v5/provenance.json",
+      "original_sha256": "69e4cf65196342d00ace26f7cb218f4d21a6477af583d64eb947a9f1bdcc23a0",
+      "gzip_sha256": "ed60bb2eb530332b5824461c0416c963dea75ad58c53110def1df0fed4eb0198",
+      "original_bytes": 28129,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/seal.json.gz",
+      "private_path": "results/phase3d/gate-v5/seal.json",
+      "original_sha256": "d39cd59117b95193f76e50816f1b2880a6a1cbaf371005a03721c2ac99562f0e",
+      "gzip_sha256": "f9f5aec01fae810fad595c4f6d07bd7dd0408a7383df2d6e4ab50e608c2e4581",
+      "original_bytes": 1508,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/gate-v5/summary.json.gz",
+      "private_path": "results/phase3d/gate-v5/summary.json",
+      "original_sha256": "8e62173b44ff653280a007667eb27c07497f28cdcbceef024a7fe8663cbcdff0",
+      "gzip_sha256": "2a3ae9b20967b273d6bdecea627dbfeef266ebb90b2e365fc979108a8b1edb6a",
+      "original_bytes": 134,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/local-carry-v1/provenance.json.gz",
+      "private_path": "results/phase3d/local-carry-v1/provenance.json",
+      "original_sha256": "a9ca3a2bcc55cf65263c8a4e1259f9b25f7e77f8037da0c6c40d2863149d8cfb",
+      "gzip_sha256": "ff2acd36d36ecb0bf57817c8c86b17134df49a3b31e4bd0aff1a39f9fff75d34",
+      "original_bytes": 28313,
+      "private_source_commit": "331b8cb644a54241b421b966719de1db96a06030",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/local-carry-v1/rows.json.gz",
+      "private_path": "results/phase3d/local-carry-v1/rows.json",
+      "original_sha256": "f9f3ac5a08f3e7905121e42643b54765666690c0da406ff6c15ff811a450917f",
+      "gzip_sha256": "a7459077ff71265027af580c33cd540c126e567de2ccc6b2672d9147f5f79d32",
+      "original_bytes": 5757,
+      "private_source_commit": "331b8cb644a54241b421b966719de1db96a06030",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/local-carry-v1/seal.json.gz",
+      "private_path": "results/phase3d/local-carry-v1/seal.json",
+      "original_sha256": "373a1440991810f8da62a459ef0cb97a939278725147706012dd4db467630571",
+      "gzip_sha256": "3e9330126714fef31ead5041c21400dee9fe8236f265e7efc0ac74fd36088d4b",
+      "original_bytes": 470,
+      "private_source_commit": "331b8cb644a54241b421b966719de1db96a06030",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/local-carry-v1/summary.json.gz",
+      "private_path": "results/phase3d/local-carry-v1/summary.json",
+      "original_sha256": "fdece1b052763b46cd9c61d8b8c77cf25136f111728d156a8b218ae527cdbd1a",
+      "gzip_sha256": "af13c4d6c74fba6a332e4de178e40f0da1a384acf532b03a0e56c08435401140",
+      "original_bytes": 173,
+      "private_source_commit": "331b8cb644a54241b421b966719de1db96a06030",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-130m-v1/architecture.json.gz",
+      "private_path": "results/phase3d/matmamba-130m-v1/architecture.json",
+      "original_sha256": "fb8525c512e5437c9ee7ae4c69225821e96975a9c7c27ef418a79c72d5349a84",
+      "gzip_sha256": "4abced3d37694f27911d9aa4ff136f2c2297ed6e12a4c8a323332e01c6e387e4",
+      "original_bytes": 2540,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-130m-v1/provenance.json.gz",
+      "private_path": "results/phase3d/matmamba-130m-v1/provenance.json",
+      "original_sha256": "3ddf964dc8a0fee10ae26106c09f28f60062992cc197c4bbff127b1b42344acd",
+      "gzip_sha256": "1810c60637b66143cdea38ff6269ce694e827c0b5235b35296dab335e0cf72e6",
+      "original_bytes": 29665,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-130m-v1/rows.json.gz",
+      "private_path": "results/phase3d/matmamba-130m-v1/rows.json",
+      "original_sha256": "ca6aa07560559a1aba603094f03724181a271900b73f599bd253a9445a585106",
+      "gzip_sha256": "466a4dabc59db1788435fa7558e7609f8a038d2422960e7c71549186aa667c08",
+      "original_bytes": 96766,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-130m-v1/seal.json.gz",
+      "private_path": "results/phase3d/matmamba-130m-v1/seal.json",
+      "original_sha256": "24c6f7a1b202c47f660bbcdc282c200c89de47ecc0c1643578370ab0351ff2b7",
+      "gzip_sha256": "287c18805f9d44c9f42fc2d260e8b3f981ad6a5193776fa031f370b1d7f4b811",
+      "original_bytes": 609,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-130m-v1/summary.json.gz",
+      "private_path": "results/phase3d/matmamba-130m-v1/summary.json",
+      "original_sha256": "dac29bf0300a6b27267a194fe92c9bf6272fa27557db1c2b9d2d6b737338fa3b",
+      "gzip_sha256": "0b5e9faf8f1c94f097d14a2f78f2a28da5e9ebf63b644b991942885ed8f6fc2a",
+      "original_bytes": 263,
+      "private_source_commit": "0c6b4d8b1327bd25861c8464dd77391419e14da0",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-gate-v1/cases.json.gz",
+      "private_path": "results/phase3d/matmamba-gate-v1/cases.json",
+      "original_sha256": "74fedadb895f9714635ca1136ef35e3d2faaaf26b85a909c73cedc5d809f6eab",
+      "gzip_sha256": "1ba3ef91ba85dcdee904624de8fefb846d4f5dd36134a64cdee82d20277adf16",
+      "original_bytes": 11390,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-gate-v1/provenance.json.gz",
+      "private_path": "results/phase3d/matmamba-gate-v1/provenance.json",
+      "original_sha256": "b89be59a44bded1cd43dfcfc09dfabdd8be78acce8eef638ad5a21c4b6cfc83d",
+      "gzip_sha256": "8d237767d5ced9cf7559383c52884471eecdf44b9b292fde3ca1b3aae21fdcce",
+      "original_bytes": 29623,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-gate-v1/seal.json.gz",
+      "private_path": "results/phase3d/matmamba-gate-v1/seal.json",
+      "original_sha256": "a4d98e668aeb7757b88411176ddd1fbef55e0f14fee0cec4869e52c74a5f5d3a",
+      "gzip_sha256": "072a0467a499953404b2a935054a08aca9fd4254a781cce485f5f1fc527206c2",
+      "original_bytes": 473,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-gate-v1/summary.json.gz",
+      "private_path": "results/phase3d/matmamba-gate-v1/summary.json",
+      "original_sha256": "5b5209bcd34553bb649697c511f621efdabe6ceffa73cfb33265a4600b34272e",
+      "gzip_sha256": "2936ebd16021ce5f887a20f009840af8b7e644f3693f31e1e96f1999cbb6264e",
+      "original_bytes": 159,
+      "private_source_commit": "9c46a059e34111fe9ac5f791ebaf4c9215f031ea",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-recall-v1/provenance.json.gz",
+      "private_path": "results/phase3d/matmamba-recall-v1/provenance.json",
+      "original_sha256": "637f5ef30dcc390617cd348e0b510566c6354731e6f19f7d3599af8cc0bf41ce",
+      "gzip_sha256": "e632131d81971cb467b608f337eb8787aa7affe49f28dbbbe11387ea0a7b9c26",
+      "original_bytes": 30223,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-recall-v1/seal.json.gz",
+      "private_path": "results/phase3d/matmamba-recall-v1/seal.json",
+      "original_sha256": "56a529debfd7f2df67ef37633a5f1139bce6fdbab77a5eded2ac1d798d1b4bd7",
+      "gzip_sha256": "4fb4678fab77eedc98ece0f71988a7725ac093bb4332cdf0acdf854839eab740",
+      "original_bytes": 606,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/matmamba-recall-v1/summary.json.gz",
+      "private_path": "results/phase3d/matmamba-recall-v1/summary.json",
+      "original_sha256": "1011cd3844b2070c3612e588f05d663eb3ca9c46c69cedfad23f6018ca30557f",
+      "gzip_sha256": "a576f529bb805bcff317f674c3b73c7806d25c7637bcd7da46a293648695ba16",
+      "original_bytes": 315,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-lm-native/provenance.json.gz",
+      "private_path": "results/phase3d/memory-full-lm-native/provenance.json",
+      "original_sha256": "6c17c7a87d408b9aff0d7b89670fb42639e2123d507c3402b2f0d82de65d42c0",
+      "gzip_sha256": "9b7a78dfe191ca22ba466e6723434f7d3872625534ac9904587e8fff329ac441",
+      "original_bytes": 29134,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-lm-native/rows.json.gz",
+      "private_path": "results/phase3d/memory-full-lm-native/rows.json",
+      "original_sha256": "50c67f35a8d87aa834a25a85856fd4d3f6a0485f2a3a6ccf463a039550dbee0d",
+      "gzip_sha256": "d8eb32c10001ae021936c0737b78e67e149c18077c39ab702c5437aa5e117e67",
+      "original_bytes": 689,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-lm-native/seal.json.gz",
+      "private_path": "results/phase3d/memory-full-lm-native/seal.json",
+      "original_sha256": "2a95436ecf3ad6f9bea5ec2f22e03e14e2e0bd2c0e36894f52d45a088af3a91c",
+      "gzip_sha256": "4817e875957f56f398a2cf6c8927cced7e49b78a589647b4aca0426eaeaff20b",
+      "original_bytes": 470,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-lm-native/summary.json.gz",
+      "private_path": "results/phase3d/memory-full-lm-native/summary.json",
+      "original_sha256": "78ee101d7760987980da77ac3774246c363b28864f5f8af88904dd9c8240d258",
+      "gzip_sha256": "7d98682826b6762fab2c0f3d3cbdcc1a97e07e04a5422326ce6a1c27f4231124",
+      "original_bytes": 3767,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-native/provenance.json.gz",
+      "private_path": "results/phase3d/memory-full-native/provenance.json",
+      "original_sha256": "075c4f36634f53e6282b9c4bfab1c0d8cd5819f37940d1760339b8e33405a245",
+      "gzip_sha256": "442f5fca25fac9f5ad0a7c0be5182d2c31b2bee578b079e44830a2c5ddc03f2a",
+      "original_bytes": 28754,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-native/rows.json.gz",
+      "private_path": "results/phase3d/memory-full-native/rows.json",
+      "original_sha256": "076f5b2e31727dc2710c8e6238e81c9286606512cdebb2dff3e7b95c0c9fe03d",
+      "gzip_sha256": "3b24dd877cef07a6684cdc5e1086f74b8a805b241f9995ad1ad602e66510b046",
+      "original_bytes": 690,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-native/seal.json.gz",
+      "private_path": "results/phase3d/memory-full-native/seal.json",
+      "original_sha256": "7b8c4bb69dbc8f37be2f5f287ea3863097dbd42faec022a56923a70b31a7fa36",
+      "gzip_sha256": "66f2ed3027bb8e1b2ae0187890f4be40ad30a94a3d0af4c9da8606cfa7667831",
+      "original_bytes": 471,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-native/summary.json.gz",
+      "private_path": "results/phase3d/memory-full-native/summary.json",
+      "original_sha256": "9d61b3f16a3d23e488087d1d45118e52403c72e6795a11ef5addec5f5c21e789",
+      "gzip_sha256": "54a39c0713ecaa035028b8e823c77485174b43f52a1e910cabac0a5bc9f96cf2",
+      "original_bytes": 3764,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-packed/provenance.json.gz",
+      "private_path": "results/phase3d/memory-full-packed/provenance.json",
+      "original_sha256": "cddd1c3a4f9f839ab225b3a8b70a72ec170116af05329c0e665883395c67a970",
+      "gzip_sha256": "77a4c616c797d868827e61ac64f983c0e27bd0d440f85e180dadb45250bc1a34",
+      "original_bytes": 28754,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-packed/rows.json.gz",
+      "private_path": "results/phase3d/memory-full-packed/rows.json",
+      "original_sha256": "8bfad670b4adace0114bf3056fa2d285506dd18ed5f77a1a898b002f989c4557",
+      "gzip_sha256": "4f1b446fd88d7161f99858c94b184156b6bb9ec9208f6589ed6d91e257236af9",
+      "original_bytes": 695,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-packed/seal.json.gz",
+      "private_path": "results/phase3d/memory-full-packed/seal.json",
+      "original_sha256": "2235091439ae6fdf47ae37da857b2597017b2e47071d9c55940b8a457abe05a0",
+      "gzip_sha256": "f39f906151632a75d361e77b553e552d3e3ae719ae6c32505204ca4b205b55b6",
+      "original_bytes": 471,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-full-packed/summary.json.gz",
+      "private_path": "results/phase3d/memory-full-packed/summary.json",
+      "original_sha256": "f00206138b0425ac40bbdb01198d011d1a5b7d42c7e9abf4eecd5c4bc869c292",
+      "gzip_sha256": "f3b4855b3748ebcc8334ccb52c1e3696b16953ab4fe93303dcd8e00652958052",
+      "original_bytes": 3773,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w50-packed/provenance.json.gz",
+      "private_path": "results/phase3d/memory-w50-packed/provenance.json",
+      "original_sha256": "16cf34b58e5731cc7c708a0b46b7a84f3687044f7b27f519a0dd5587971a51ea",
+      "gzip_sha256": "2701dfde3a99b8a71bf05f1ec8eb3271b299226f59910db201b18e6406a92c7b",
+      "original_bytes": 29125,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w50-packed/rows.json.gz",
+      "private_path": "results/phase3d/memory-w50-packed/rows.json",
+      "original_sha256": "58f868076adf8f4e26cb96dde27066e0aa1a10b98d9897f5b5c2b8b8ba4efba3",
+      "gzip_sha256": "92909ec2566a4bd857e60c75b86dcb56fed818c063607242210389ade6083d5f",
+      "original_bytes": 697,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w50-packed/seal.json.gz",
+      "private_path": "results/phase3d/memory-w50-packed/seal.json",
+      "original_sha256": "265bdedfe643f67854bde040a761ddec596302573b19f1b6b32847529f285ac9",
+      "gzip_sha256": "343e52bf1105b73b3395b0a0d37bc2b737bd041caaa6c2354ebdb3c2836188e8",
+      "original_bytes": 471,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w50-packed/summary.json.gz",
+      "private_path": "results/phase3d/memory-w50-packed/summary.json",
+      "original_sha256": "933cfbaad6d933f0a5f02bc51ef80bcb2cd0720cbd0e1812cc96686f3c9ac939",
+      "gzip_sha256": "281edc02b39c7d670a3af68533fd257815bf6794fba6ed9d436ff84210ddedce",
+      "original_bytes": 3776,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w83-packed/provenance.json.gz",
+      "private_path": "results/phase3d/memory-w83-packed/provenance.json",
+      "original_sha256": "867ba4f056e18f5f33babd2ce267eda60b4224a5c57db408af63c21993c3aed0",
+      "gzip_sha256": "ce7bc0d085bfb056a587b9b38493e459cddeab8214ec29cb7551b37de76a86c8",
+      "original_bytes": 29121,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w83-packed/rows.json.gz",
+      "private_path": "results/phase3d/memory-w83-packed/rows.json",
+      "original_sha256": "163b52655248264b1bb252f9053a0a85fffdbdedd91b99e1f9b1becbd3cd04de",
+      "gzip_sha256": "0fd0a673f4adf4899c369cb44f144f0902ed129ecdf9416040e6597144f5e256",
+      "original_bytes": 696,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w83-packed/seal.json.gz",
+      "private_path": "results/phase3d/memory-w83-packed/seal.json",
+      "original_sha256": "6d449eb86d129d116ce7eedf4c1e3cee794f7427290461fab90953bd3c6d1b59",
+      "gzip_sha256": "bc1d45006f9587421c92b4f5d11f57b9b3a1d5676ae82a3e03109f905c7d1991",
+      "original_bytes": 471,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/memory-w83-packed/summary.json.gz",
+      "private_path": "results/phase3d/memory-w83-packed/summary.json",
+      "original_sha256": "0da73da94ebf77a377ea637b98a64b8dea9ad50cb62f0a5d02e6a7859325cc42",
+      "gzip_sha256": "2da59af4cffa3aa03fe468f200eb5ac8a49018faaf23f69c3aa14502fa462f75",
+      "original_bytes": 3775,
+      "private_source_commit": "373c99c032d6250f2d401a2433c62f7357fd5c68",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/performance-v1/provenance.json.gz",
+      "private_path": "results/phase3d/performance-v1/provenance.json",
+      "original_sha256": "0d19bfbe6f9fd4b00b97aa8c8881569eca16b43ba497e74238122f4f9ba73087",
+      "gzip_sha256": "0bbc412ea4dfacede2c416415afe279df9d347caf65b486b42aac9a5c21d48e7",
+      "original_bytes": 30147,
+      "private_source_commit": "443a1361014d6faa74eaf75f2d5ef9202a996875",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/performance-v1/rows.json.gz",
+      "private_path": "results/phase3d/performance-v1/rows.json",
+      "original_sha256": "0a78417a15d46e7e0bf2e1297d31b477fdba4b0283fbb7cf1f4f994e635562cf",
+      "gzip_sha256": "037060d25aa33720607bc4420568f5d2344eba08ae3a40daaf7d461ce93b29e1",
+      "original_bytes": 113216,
+      "private_source_commit": "443a1361014d6faa74eaf75f2d5ef9202a996875",
+      "original_completion_seal_present": false
+    },
+    {
+      "path": "docs/phase3d/evidence/performance-v2/provenance.json.gz",
+      "private_path": "results/phase3d/performance-v2/provenance.json",
+      "original_sha256": "59f3552fcadd7763f5d3e616f2cdcc454dd01551cba4571da5d0a33d9c3d7890",
+      "gzip_sha256": "8dcbd4a33c834f76760e664505e08559120cc008abceed9321a9ff7fd9b76601",
+      "original_bytes": 30317,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/performance-v2/rows.json.gz",
+      "private_path": "results/phase3d/performance-v2/rows.json",
+      "original_sha256": "548bd4748ee2693c866026018549e1d1e288b9c006c6b92d27e586d1570d989d",
+      "gzip_sha256": "7391f14d61584e4e76bc03c515640505f4707717152e27233004b572f9dfa3e2",
+      "original_bytes": 535786,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/performance-v2/seal.json.gz",
+      "private_path": "results/phase3d/performance-v2/seal.json",
+      "original_sha256": "2b6b05098373876e846b791ea6aca3af60c77d0d8ba63eda7afe37afee2c28e4",
+      "gzip_sha256": "596525f86c29ecdd828aa665b954ce926e0fbe17b623645ccab3775dc5a62345",
+      "original_bytes": 473,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/performance-v2/summary.json.gz",
+      "private_path": "results/phase3d/performance-v2/summary.json",
+      "original_sha256": "1302c21c22eef1a4b8c2bd7fba53a953becd532659177b1958bc571b82728afd",
+      "gzip_sha256": "df5567ffc81e32e1d72e8990aff693072bbcaf41e73b915b7562784a08a1a69f",
+      "original_bytes": 345,
+      "private_source_commit": "25a0b5d3120c071cec7544a45079a057bc9d98ff",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/tasks-v1/provenance.json.gz",
+      "private_path": "results/phase3d/tasks-v1/provenance.json",
+      "original_sha256": "ab522d22a2fe18e28d76276dcc03bfcedbab50718afaa93ff0e0eed115af3a14",
+      "gzip_sha256": "0e1dfce210314aa480ef2e5301600cfc355b690ff2db00eaea5df28cd01437e9",
+      "original_bytes": 28244,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/tasks-v1/seal.json.gz",
+      "private_path": "results/phase3d/tasks-v1/seal.json",
+      "original_sha256": "180796942c1f9b3875e1d42178d4fdfd094d6a2f75973d537714b7472c91e840",
+      "gzip_sha256": "5f3d48e24cd69c369697caa45f8be34276253a801dbe4d76417809c6c9a2e624",
+      "original_bytes": 766,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/tasks-v1/summary.json.gz",
+      "private_path": "results/phase3d/tasks-v1/summary.json",
+      "original_sha256": "a332b8f98bfe63b9ec4767ffbaf7d100569b1a5541b08627334cbf7d5589d84c",
+      "gzip_sha256": "23b6c955e3dba5c6c0a92de9b4bb6ceaa96ece9cf086143b40add44910cfa60c",
+      "original_bytes": 555,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/ttft-v1/provenance.json.gz",
+      "private_path": "results/phase3d/ttft-v1/provenance.json",
+      "original_sha256": "23123aa7d7aedd279545307b0f330591c9231b38c4aac88c324c001cef10d625",
+      "gzip_sha256": "f6d357b36b1b28d519ac55a02ef69631eb3780ce59a4b27815d4e613e2e11a25",
+      "original_bytes": 30015,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/ttft-v1/rows.json.gz",
+      "private_path": "results/phase3d/ttft-v1/rows.json",
+      "original_sha256": "fbf40e94c640a935f0991eae7f823b7cfe464a1d326189d67d19564d8bf08410",
+      "gzip_sha256": "33835215e3037be743cf9b82c80182b1e7001697428b7dd218420f4f47a38e4e",
+      "original_bytes": 41618,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/ttft-v1/seal.json.gz",
+      "private_path": "results/phase3d/ttft-v1/seal.json",
+      "original_sha256": "4c6754152818b6ea1086b8f4969fafed98c9cb9158e64c468af7d6a3268edb55",
+      "gzip_sha256": "a67ad471fd6aef2a1f4e0c29eb2d092ae2ce0827d5fbc0abb0bfcc28ba3ece97",
+      "original_bytes": 471,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/ttft-v1/summary.json.gz",
+      "private_path": "results/phase3d/ttft-v1/summary.json",
+      "original_sha256": "48354eea1b1348edb45f890cc5d3d6a1d60d42a353d852288068fd5ec27ac1ed",
+      "gzip_sha256": "933d91461fd08d59c174597cf7f7e8bdf3c82767b3a57ad2b2b2c12b3c6ac0b9",
+      "original_bytes": 182,
+      "private_source_commit": "54339cf02c1af2abd3d36dc0d81bef4cdbb485f4",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/baseline-validation.json.gz",
+      "private_path": "results/phase3d/w50-kd/baseline-validation.json",
+      "original_sha256": "7937106e9186c97add6b72bc1607e492cbfb23916171e9e18498a8a756f87832",
+      "gzip_sha256": "b7a0e9cfa93846ee4c219de773763b477c6069b4505768ec0686a6edb7e1374a",
+      "original_bytes": 3826,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/best-validation.json.gz",
+      "private_path": "results/phase3d/w50-kd/best-validation.json",
+      "original_sha256": "62c8392ad5f6de91e14668da6d48a62c7dfa7a3fdc701527fc8bb5960e98e825",
+      "gzip_sha256": "e2edf26736cd214f37a27d6687be827d094ebe619e88bc3699e723c3ebf4dedb",
+      "original_bytes": 3827,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/curve.json.gz",
+      "private_path": "results/phase3d/w50-kd/curve.json",
+      "original_sha256": "6c3f1ff47c5afa2651b0313f28a8e7b5b0cca6a65152c956c1bb108054da9577",
+      "gzip_sha256": "1f074c789958f517a7fcf69a8ef4a7dcf1e4ce8501b64a756ce7c5532047e8dc",
+      "original_bytes": 2899,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/full-validation.json.gz",
+      "private_path": "results/phase3d/w50-kd/full-validation.json",
+      "original_sha256": "a403807f64352255e67bfc27eec093257e606624c15af63e0a2b1b2cb0aa6cb2",
+      "gzip_sha256": "cc70a9c6b84db99f39979556fac61d62bab11fb2b44c5ca290c6d6bb5d6580f0",
+      "original_bytes": 3599,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/provenance.json.gz",
+      "private_path": "results/phase3d/w50-kd/provenance.json",
+      "original_sha256": "25455f44c10822ff70cdc42dcc61095ec64924cf442b61cc0fd16c4f7d175386",
+      "gzip_sha256": "4f215c67e1d329032f880f18320ccd91863bbe9cfc64d0aca7dfc0cba9df9f70",
+      "original_bytes": 28717,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/seal.json.gz",
+      "private_path": "results/phase3d/w50-kd/seal.json",
+      "original_sha256": "7c1cedb8e900a70274da29b14765d161feaafc2372ca3c651af3f8c18d4cd9d4",
+      "gzip_sha256": "4e2da228319e2f727bddfcfb8edf75e071567f2f14a1a40f868a58bc14c566f6",
+      "original_bytes": 1294,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/steps.jsonl.gz",
+      "private_path": "results/phase3d/w50-kd/steps.jsonl",
+      "original_sha256": "70baf954b88f50fed68f22d67093f32ccfac63094aec9ba201ad7680417793b8",
+      "gzip_sha256": "da6642acfc291d97930cc5daf8586507fce85c65f5d2aee996d9436fec142e48",
+      "original_bytes": 57853,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-kd/summary.json.gz",
+      "private_path": "results/phase3d/w50-kd/summary.json",
+      "original_sha256": "87d01504f3d9822018b1231c2b8eacd8d4fe87d3539369eea01f850f948e00fc",
+      "gzip_sha256": "7dd3f3787548f05f3fd511177cff5d480720cf9e9372754905e1a8e0342811b0",
+      "original_bytes": 622,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/baseline-validation.json.gz",
+      "private_path": "results/phase3d/w50-lm/baseline-validation.json",
+      "original_sha256": "ba785eb36e911823a47125a2f0ea132eefcdce287df82a3c5bf300468774ba73",
+      "gzip_sha256": "27bb345ae7ece85920f519c3763f6033871476f48caa93e1dc804556efcd838b",
+      "original_bytes": 3823,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/best-validation.json.gz",
+      "private_path": "results/phase3d/w50-lm/best-validation.json",
+      "original_sha256": "3b843007ce00efaf4a322ecb3e05f0c690e726c4b5741a2390b21cc69cb7b4db",
+      "gzip_sha256": "cd01fbab69aa935c6cc76d8fadb56e77390fac9c9a3f71cc87c46fd519e7d64e",
+      "original_bytes": 3830,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/curve.json.gz",
+      "private_path": "results/phase3d/w50-lm/curve.json",
+      "original_sha256": "eefcf180bdcf2ee753d5a8b22c4e4b655e48abc321e218a5d67738e6d99da20e",
+      "gzip_sha256": "e06611da7f1e21f1f7c5e0810acd9fc8a6d447d5787192f4b5cb7be420210da9",
+      "original_bytes": 2786,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/full-validation.json.gz",
+      "private_path": "results/phase3d/w50-lm/full-validation.json",
+      "original_sha256": "b3871a915f5ea1a699aed87949a59133556527d852e59e11d50b1e3aebac5f8e",
+      "gzip_sha256": "5e0b683df15636ecca2942a79c8e0bf59f631962be03a0e9fd40d60579cd94cd",
+      "original_bytes": 3609,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/provenance.json.gz",
+      "private_path": "results/phase3d/w50-lm/provenance.json",
+      "original_sha256": "0b4cf55f77c774128bcf120e6fef409224c4ff4b144416bf828f6cb93c5c96d0",
+      "gzip_sha256": "2dc89d80fceff47c32ffe7ecf10c4eb7ddc1a7bb86a5faf37feb96d2203e515a",
+      "original_bytes": 28717,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/seal.json.gz",
+      "private_path": "results/phase3d/w50-lm/seal.json",
+      "original_sha256": "08881a7d614483ee9cad9b7ef9a82de625777b6aa0fafccf00c18da56e2e0bf5",
+      "gzip_sha256": "88a439bb0e9f8f38b440857ecf44023f1ea91f06c03529427ed5f05a6cec6126",
+      "original_bytes": 1293,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/steps.jsonl.gz",
+      "private_path": "results/phase3d/w50-lm/steps.jsonl",
+      "original_sha256": "73c86dc19e4a7344d411c542d17a1b80064ddc41f8c5af98e6d75c6d9d9a047a",
+      "gzip_sha256": "70be713f307ee2979c2cfac55c240e81c374fcc7859eeaa83a2697906ddda084",
+      "original_bytes": 54252,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-lm/summary.json.gz",
+      "private_path": "results/phase3d/w50-lm/summary.json",
+      "original_sha256": "be7c72e04237041bb236e71299fb6407a93a47c5e046832ef205ce0f1691e433",
+      "gzip_sha256": "b4872ba5e92ec70b3c898c566999a0925a24f874f015069f32d8af8bd95117e6",
+      "original_bytes": 624,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/baseline-validation.json.gz",
+      "private_path": "results/phase3d/w50-ssm/baseline-validation.json",
+      "original_sha256": "60fb1456b1ced996d680ff43653c2a627727eaf461fb7f80c7c847ea5f57cf21",
+      "gzip_sha256": "af0f008ec51ece9b32797a0dd655c18d5dbbde4b076835916d0f3b0c7375ba08",
+      "original_bytes": 3820,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/best-validation.json.gz",
+      "private_path": "results/phase3d/w50-ssm/best-validation.json",
+      "original_sha256": "c206dc5a223726d003b5c2e5d6833d73d9cb32af6e068ff520cc79ad43c22889",
+      "gzip_sha256": "4db25f3c9a9a842a7885f0653055a77cfa5cd7524637617cf771da9e027762d2",
+      "original_bytes": 3836,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/curve.json.gz",
+      "private_path": "results/phase3d/w50-ssm/curve.json",
+      "original_sha256": "09bdf0a42c60e4a73d2a48988a08ddf44985e5608184d084524b1cc09dceba33",
+      "gzip_sha256": "e3e382d9f55fd54d0239eace4c21b9a1b106e505ece5b470303308b80c89c6cd",
+      "original_bytes": 2897,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/full-validation.json.gz",
+      "private_path": "results/phase3d/w50-ssm/full-validation.json",
+      "original_sha256": "0bb06d079fdb97ab0c399bf0d8f20b66753b36c7405bc76cf63842e5312e5180",
+      "gzip_sha256": "aa2c68745ae5ddae99fdfb9731831c8949999188f946c2519972c96419cf6f4e",
+      "original_bytes": 3604,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/provenance.json.gz",
+      "private_path": "results/phase3d/w50-ssm/provenance.json",
+      "original_sha256": "e9ed0cf579cbfac160c11bc7e761286076ccbc80e1e329c90da0d8ccccabb938",
+      "gzip_sha256": "feea2c0ba26c50073b2f66b4ceaac5f8df8479715015bf2c10d730597c0cd90c",
+      "original_bytes": 28721,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/seal.json.gz",
+      "private_path": "results/phase3d/w50-ssm/seal.json",
+      "original_sha256": "6bbf6c4d7d8eba3a107953baa5662e2fb1f76e72af06ae03355ec09e475dce8d",
+      "gzip_sha256": "08a365bd1b6cba98fa50012b2e6e1b2572314f089bd305fe1157a32f07e27126",
+      "original_bytes": 1295,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/steps.jsonl.gz",
+      "private_path": "results/phase3d/w50-ssm/steps.jsonl",
+      "original_sha256": "e9ef770e52de48cbd6655b13797767d579bed1dcb0b1d0ad6d08a0117944f815",
+      "gzip_sha256": "c4d11ef0dd37bb4057875e5bb8aaced065a4c1ecf62427f2c73c31be8db3ea3f",
+      "original_bytes": 57790,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w50-ssm/summary.json.gz",
+      "private_path": "results/phase3d/w50-ssm/summary.json",
+      "original_sha256": "3aaa17d3d9e6d3d5db761b2826caf71f69e3bb13157cab947d1998d5f6823df2",
+      "gzip_sha256": "1ab170c52d7d97a29a8c56d80ed6ac1e458b0fcfe94f2b5cf27d98f0e67c3bac",
+      "original_bytes": 623,
+      "private_source_commit": "f7001abd5b35caebeae3bf0bb43bff1c44406c52",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/baseline-validation.json.gz",
+      "private_path": "results/phase3d/w67-kd/baseline-validation.json",
+      "original_sha256": "0bc920b366a1a5ae1e49192e1c1fe75bbb7b08352bbf3dd9fcace126c0352efc",
+      "gzip_sha256": "48aa779ed8f6da2de04c0a8b653590bdb0222b4b2b36a871bd19e84bff05e49f",
+      "original_bytes": 3831,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/best-validation.json.gz",
+      "private_path": "results/phase3d/w67-kd/best-validation.json",
+      "original_sha256": "7625a7c09b8ef7b7b33b23d42b75162cfefbe6d61c9441ae8eddf277388bdc0b",
+      "gzip_sha256": "bdaf28dbbbc1a666ec9c99ad5d1939951afd89147064652e0b38dc5659d75052",
+      "original_bytes": 3832,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/curve.json.gz",
+      "private_path": "results/phase3d/w67-kd/curve.json",
+      "original_sha256": "b091bee9f640f24139d9d55f5305ebd8bc902f3ed535e1ca65c3e25569a4defd",
+      "gzip_sha256": "3e4df35b242d5cb36dddc12ac0694b5bd9db7fe38ae6dc7c85006dfa6572d224",
+      "original_bytes": 2907,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/full-validation.json.gz",
+      "private_path": "results/phase3d/w67-kd/full-validation.json",
+      "original_sha256": "429dba511877205aaeaf203b0756952a8dfcef5e4a1fe03af95f891a4d57e09e",
+      "gzip_sha256": "01377e967330ffbf5418072f668d9c41523b42c6ef9f31ef69308684834e3c25",
+      "original_bytes": 3606,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/provenance.json.gz",
+      "private_path": "results/phase3d/w67-kd/provenance.json",
+      "original_sha256": "756d97c17431552bbcc611aba2b2c7a7dcdb2019ac735ff3feac77f6bab4dc49",
+      "gzip_sha256": "1bb3e320a3dbcbbb31adfd4f5526821ab7b86ef353a6a1e7248cfd2a4f4ac9d3",
+      "original_bytes": 28948,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/seal.json.gz",
+      "private_path": "results/phase3d/w67-kd/seal.json",
+      "original_sha256": "09ba8edf8f28026f912c9640eb632853dbd50c6c951e8d7e90b1028244ff49fc",
+      "gzip_sha256": "3a5d25a1b5097f1db32fc393bf6acf9f69e43b1b411ec966d84cd207d76b9e3c",
+      "original_bytes": 1295,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/steps.jsonl.gz",
+      "private_path": "results/phase3d/w67-kd/steps.jsonl",
+      "original_sha256": "888465d3f755ea8fe94256d1b0735f579551824bafe0fed1edab9c61ea2491da",
+      "gzip_sha256": "45f4357e4ba397ebf2bed5f5a20720d51bb798c21138d59d2a0c52d427c5e39d",
+      "original_bytes": 57916,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w67-kd/summary.json.gz",
+      "private_path": "results/phase3d/w67-kd/summary.json",
+      "original_sha256": "1173635ce8a88a9c039df50f4b22940a85364a08ffdaae928bb0848ff81d45b0",
+      "gzip_sha256": "1b6dbf2d9e404265e32cb65093f31d62564ac4bcd54786aa25bd2b673e5edfef",
+      "original_bytes": 644,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/baseline-validation.json.gz",
+      "private_path": "results/phase3d/w83-kd/baseline-validation.json",
+      "original_sha256": "338496976aac435875f950a9eaf873be7ab9cec92a668e9c499852177bd03259",
+      "gzip_sha256": "be9f4bb0b6532af8a4cbe61016037600ccd0155ed9cb964dc232b63a2016d704",
+      "original_bytes": 3836,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/best-validation.json.gz",
+      "private_path": "results/phase3d/w83-kd/best-validation.json",
+      "original_sha256": "215723266844c73d11128559f896e0ed6f86089f6a2045b9fa4241eff8806967",
+      "gzip_sha256": "535be6e00866eddef74ef39672a53081a6666092a2ddfb5e0e20b5ef7f28492d",
+      "original_bytes": 3837,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/curve.json.gz",
+      "private_path": "results/phase3d/w83-kd/curve.json",
+      "original_sha256": "11f35ea6b67eed6b2582b7e6f911401cbfbe3fba2eda1a0d3a53414f27ef6f7d",
+      "gzip_sha256": "75ad2879f77a2b8032df4d08b27f879deb2bdcf5b2978f8d2cf7a2b41e96f0e0",
+      "original_bytes": 2931,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/full-validation.json.gz",
+      "private_path": "results/phase3d/w83-kd/full-validation.json",
+      "original_sha256": "a403807f64352255e67bfc27eec093257e606624c15af63e0a2b1b2cb0aa6cb2",
+      "gzip_sha256": "cc70a9c6b84db99f39979556fac61d62bab11fb2b44c5ca290c6d6bb5d6580f0",
+      "original_bytes": 3599,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/provenance.json.gz",
+      "private_path": "results/phase3d/w83-kd/provenance.json",
+      "original_sha256": "cd97279430fc6db971d84fb28d28b1f39522e570afabc4d921f76b156c2b9263",
+      "gzip_sha256": "f9483b95859271c02ce875e11d217037aae0100995166a6860f62c716443452c",
+      "original_bytes": 28948,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/seal.json.gz",
+      "private_path": "results/phase3d/w83-kd/seal.json",
+      "original_sha256": "e79823c5146a4847481f36e2609a47482df93a6ef7d168997960aff4a3c1f430",
+      "gzip_sha256": "d7c52d2a8d45e1d4dcee58625e4d769a38696d1865e3c0f9e565f4eb51700a23",
+      "original_bytes": 1295,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/steps.jsonl.gz",
+      "private_path": "results/phase3d/w83-kd/steps.jsonl",
+      "original_sha256": "daa2f825ab1400f5e3c7401f9618f428283dbdf76b6c02c870f2bb913c48f4ee",
+      "gzip_sha256": "13d4e7d21b6d3d1e46148cf0937de825128b6cfc4749a5db3f7dca4409cbf39f",
+      "original_bytes": 58355,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/w83-kd/summary.json.gz",
+      "private_path": "results/phase3d/w83-kd/summary.json",
+      "original_sha256": "5ce4cbb24a95e6988a31361bb51f43e7151b1c80937d36d1813cca0ffc4d0dbb",
+      "gzip_sha256": "29b97cbf529d1ca5dfc55f2343a77110dae9230b50cf07717b0a40467b8cf73a",
+      "original_bytes": 647,
+      "private_source_commit": "cd1d401b25a423dafdead73c849af4a60d693e5c",
+      "original_completion_seal_present": true
+    },
+    {
+      "path": "docs/phase3d/evidence/verification.json.gz",
+      "private_path": "results/phase3d/verification.json",
+      "original_sha256": "6b4eb6935357285987e16ffe1fcc9052c1f7e93cc4ba4c5a0a3943d2b73de768",
+      "gzip_sha256": "b15031e6a044dae233f9f7a859c61ef0cebe4300bf9658b14bb177f33319baae",
+      "original_bytes": 8500,
+      "kind": "closing_CPU_audit_not_original_experiment_seal"
+    },
+    {
+      "path": "docs/phase3d/evidence/config-routing-audit.json.gz",
+      "private_path": "results/phase3d/config-routing-audit.json",
+      "original_sha256": "fc4314c1555270ced891feb6a85479bf8f624df8d66a00810fa33e23ed27a680",
+      "gzip_sha256": "920820ce7a5373184b54c9990f9dc307d99b8917d442bedcaa24e7bd3f9d141d",
+      "original_bytes": 2958,
+      "kind": "closing_CPU_audit_not_original_experiment_seal"
+    }
+  ],
+  "scope": "Exact deterministic gzip of selected metrics/provenance/original seals and failed partials. Subset only: no token datasets, target/generated token records, model/adapter/optimizer checkpoints, telemetry, machine logs, private LOG or sync receipt. Original seals list omitted files; this is not a full private archive or public-only CUDA verification."
+}

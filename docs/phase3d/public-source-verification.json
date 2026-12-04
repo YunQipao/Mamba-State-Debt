@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "exact_exported_files": 150,
+  "original_provenance_checked": 33,
+  "known_sanitized_document_exceptions": [
+    {
+      "file": "docs/CODE_AUDIT.md",
+      "original_sha256": "2cd7bfe51a02aa1b3551465591b8e47418d07b7ee83c3ee17122b603668d2f97",
+      "public_sha256": "9e18d06598110558b77a0343ab399b9ed644802896da8c7fca770a7ab9f4fdf4"
+    },
+    {
+      "file": "docs/inherited/M1_ACCEPTANCE_VALIDATION.md",
+      "original_sha256": "39a17d1916e2233518bfd8666ba20671f93473ae8b74650663627fdbe9664d5b",
+      "public_sha256": "dc8fabf6d0b76c66f6ae6e785ae09d397d842be7462ee0792b32a5659926095b"
+    },
+    {
+      "file": "docs/inherited/M1_INCREMENTAL_DECODE.md",
+      "original_sha256": "ec054e8269ad84bbda0635129041f9c3f3d03c5d2f57f71274a0d8b2230d1ed8",
+      "public_sha256": "6a684d32cdb6413b8eacc56121a3e068998fdfc3a369d98bf07be5ab7bde867b"
+    }
+  ],
+  "scope": "Exact compressed/original bytes, original complete seals or post-exit partial ledger, recorded config hashes and mapped source checked. Only three inherited sanitized documents differ; no executable exception. Does not publish inputs/checkpoints, rerun CUDA, independently verify installed binaries or turn failed gates into success."
+}

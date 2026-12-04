@@ -133,3 +133,5 @@ Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到
 本轮状态为PARTIAL：六个130M小预算训练有效恢复部分NLL，但83%独立质量/记忆未达到可用条件；D2跨块梯度门禁失败，未启动多宽切换训练或新兼容损失。静态batch16速度收益不能当作同质量动态收益。
 
 七份阶段报告与复现入口在[research/phase3d](research/phase3d/README.md)，主要阅读[质量结果](research/phase3d/QUALITY_RECOVERY_RESULTS.md)、[资源表](research/phase3d/RESOURCE_PARETO.md)、[状态兼容](research/phase3d/STATE_COMPATIBILITY.md)和[下一步取舍](research/phase3d/NEXT_RESEARCH_PLAN.md)。原始失败、checkpoint与机器资料保留在Git忽略的私有results/phase3d，不以完整性PASS替代科学门禁。按本轮指令仅本地提交与同步，不push，不自动进入完整论文实验。
+
+发布补充：阶段结束后用户另行授权push，现公开经审查的Phase3D子集。[发布说明及证据核验](docs/phase3d/PUBLICATION.md)列出范围、原执行版本映射与复现限制；此前“不push”记录属于原阶段快照，科学判定与停止条件不变。

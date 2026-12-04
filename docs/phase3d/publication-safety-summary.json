@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "tracked_files_scanned": 689,
+  "reachable_objects_scanned": 1392,
+  "issues": [],
+  "gitignore_checks": "PASS",
+  "scope": "Pre-push known-secret, forbidden-asset, size and reachable-history scan. Full operational audit stays private. Counts refer to the audited staged snapshot."
+}
