@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-04 Asia/Shanghai",
+  "new_author_code_inspections": [
+    {
+      "repository": "yinwangsong/ElastiLM",
+      "commit": "043ad233695e43b2229cf741f06c443ccd8ba9a1",
+      "path": "ELASTICLLM/Anchor_layers/llama_layers.py",
+      "git_blob_sha": "b735565e2327dcc56883a84ae865ad532efc63fc",
+      "url": "https://github.com/yinwangsong/ElastiLM/blob/043ad233695e43b2229cf741f06c443ccd8ba9a1/ELASTICLLM/Anchor_layers/llama_layers.py",
+      "scope": "Author code inspected: one-layer pruning loss on 10 BookCorpus samples, LLaMA7B FP16. Not reproduced."
+    },
+    {
+      "repository": "enyac-group/Quamba",
+      "commit": "c474646a922d176f0c6bca0d54cf0fcda8cf9c65",
+      "path": "profile_mamba.py",
+      "git_blob_sha": "198199e51d03c9203d10cd472fd08cff811aa31b",
+      "url": "https://github.com/enyac-group/Quamba/blob/c474646a922d176f0c6bca0d54cf0fcda8cf9c65/profile_mamba.py",
+      "scope": "Author profiling code inspected: model/cache byte accounting and profiling wrapper; README Graph timing flags. Not reproduced."
+    }
+  ],
+  "inherited_manifest": "research-redesign/literature-sources.json",
+  "unverified_official_implementation": [
+    "CHASE",
+    "Q-Mamba ACL2025",
+    "HiState",
+    "PrefixChain",
+    "SpecMamba"
+  ],
+  "limitations": "Code inspection and paper review, not full official model reproduction. Repository metadata/tree transport failed once; specific pinned source files fetched successfully."
+}

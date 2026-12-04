@@ -1,0 +1,166 @@
+{
+  "scope": "Synthetic immutable 640-token sessions; no append, overlap, bandwidth contention or serving throughput modeled. State-only GPU quota 512MiB excludes model/workspace. Latencies inherited from a single old document. INT8 quality not independently accepted.",
+  "seed": 734219,
+  "sessions": 256,
+  "arrivals": 1024,
+  "gpu_state_quota_bytes": 536870912,
+  "cpu_quota_bytes": 8589934592,
+  "trace_sha256": "88a8aff5a0ac4ba0c82575aa2906b16d6dba94de1350644d7385aaa6c7d90d29",
+  "input_sha256": "d586687c232ddbcee1cbace0cf8726915a3b5a50b222ba6b902e17a2cdb54688",
+  "models": {
+    "130m": {
+      "state_bytes": 19562496,
+      "quantized_state_bytes": 5554176,
+      "token_bytes": 5120,
+      "methods": {
+        "gpu_resident": {
+          "gpu_bytes": 5007998976,
+          "cpu_bytes": 0,
+          "total_storage_bytes": 5007998976,
+          "fits_quota": false,
+          "misses": 0,
+          "hot_full_slots": 27,
+          "miss_restore_ms": 0.5270708352327347,
+          "serial_restore_seconds": 0.0,
+          "initial_encode_or_offload_seconds": 0,
+          "serial_total_including_setup_seconds": 0.0,
+          "initial_payload_write_bytes": 0,
+          "restore_payload_read_bytes": 0
+        },
+        "cpu_offload": {
+          "gpu_bytes": 528187392,
+          "cpu_bytes": 5007998976,
+          "total_storage_bytes": 5536186368,
+          "fits_quota": true,
+          "misses": 432,
+          "hot_full_slots": 27,
+          "miss_restore_ms": 1.0861856862902641,
+          "serial_restore_seconds": 0.4692322164773941,
+          "initial_encode_or_offload_seconds": 10.363524913787842,
+          "serial_total_including_setup_seconds": 10.832757130265236,
+          "initial_payload_write_bytes": 5007998976,
+          "restore_payload_read_bytes": 8450998272
+        },
+        "cpu_int8": {
+          "gpu_bytes": 528187392,
+          "cpu_bytes": 1421869056,
+          "total_storage_bytes": 1950056448,
+          "fits_quota": true,
+          "misses": 432,
+          "hot_full_slots": 27,
+          "miss_restore_ms": 2.6979418471455574,
+          "serial_restore_seconds": 1.1655108779668808,
+          "initial_encode_or_offload_seconds": 6.585770845413208,
+          "serial_total_including_setup_seconds": 7.751281723380089,
+          "initial_payload_write_bytes": 1421869056,
+          "restore_payload_read_bytes": 2399404032
+        },
+        "tokens_only": {
+          "gpu_bytes": 528187392,
+          "cpu_bytes": 1310720,
+          "total_storage_bytes": 529498112,
+          "fits_quota": true,
+          "misses": 432,
+          "hot_full_slots": 27,
+          "miss_restore_ms": 34.680373035371304,
+          "serial_restore_seconds": 14.981921151280403,
+          "initial_encode_or_offload_seconds": 0,
+          "serial_total_including_setup_seconds": 14.981921151280403,
+          "initial_payload_write_bytes": 1310720,
+          "restore_payload_read_bytes": 2211840
+        },
+        "cpu_checkpoint_plus_gap": {
+          "gpu_bytes": 528187392,
+          "cpu_bytes": 5008261120,
+          "total_storage_bytes": 5536448512,
+          "fits_quota": true,
+          "misses": 432,
+          "hot_full_slots": 27,
+          "miss_restore_ms": 42.519157752394676,
+          "serial_restore_seconds": 18.3682761490345,
+          "initial_encode_or_offload_seconds": 10.363524913787842,
+          "serial_total_including_setup_seconds": 28.731801062822342,
+          "initial_payload_write_bytes": 5008261120,
+          "restore_payload_read_bytes": 8451440640
+        }
+      }
+    },
+    "370m": {
+      "state_bytes": 52101120,
+      "quantized_state_bytes": 14745600,
+      "token_bytes": 5120,
+      "methods": {
+        "gpu_resident": {
+          "gpu_bytes": 13337886720,
+          "cpu_bytes": 0,
+          "total_storage_bytes": 13337886720,
+          "fits_quota": false,
+          "misses": 0,
+          "hot_full_slots": 10,
+          "miss_restore_ms": 0.8871313184499741,
+          "serial_restore_seconds": 0.0,
+          "initial_encode_or_offload_seconds": 0,
+          "serial_total_including_setup_seconds": 0.0,
+          "initial_payload_write_bytes": 0,
+          "restore_payload_read_bytes": 0
+        },
+        "cpu_offload": {
+          "gpu_bytes": 521011200,
+          "cpu_bytes": 13337886720,
+          "total_storage_bytes": 13858897920,
+          "fits_quota": false,
+          "misses": 634,
+          "hot_full_slots": 10,
+          "miss_restore_ms": 2.5263549759984016,
+          "serial_restore_seconds": 1.6017090547829866,
+          "initial_encode_or_offload_seconds": 182.98987245559692,
+          "serial_total_including_setup_seconds": 184.5915815103799,
+          "initial_payload_write_bytes": 13337886720,
+          "restore_payload_read_bytes": 33032110080
+        },
+        "cpu_int8": {
+          "gpu_bytes": 521011200,
+          "cpu_bytes": 3774873600,
+          "total_storage_bytes": 4295884800,
+          "fits_quota": true,
+          "misses": 634,
+          "hot_full_slots": 10,
+          "miss_restore_ms": 5.648610182106495,
+          "serial_restore_seconds": 3.5812188554555178,
+          "initial_encode_or_offload_seconds": 7.965894937515259,
+          "serial_total_including_setup_seconds": 11.547113792970777,
+          "initial_payload_write_bytes": 3774873600,
+          "restore_payload_read_bytes": 9348710400
+        },
+        "tokens_only": {
+          "gpu_bytes": 521011200,
+          "cpu_bytes": 1310720,
+          "total_storage_bytes": 522321920,
+          "fits_quota": true,
+          "misses": 634,
+          "hot_full_slots": 10,
+          "miss_restore_ms": 68.98283679038286,
+          "serial_restore_seconds": 43.735118525102735,
+          "initial_encode_or_offload_seconds": 0,
+          "serial_total_including_setup_seconds": 43.735118525102735,
+          "initial_payload_write_bytes": 1310720,
+          "restore_payload_read_bytes": 3246080
+        },
+        "cpu_checkpoint_plus_gap": {
+          "gpu_bytes": 521011200,
+          "cpu_bytes": 13338148864,
+          "total_storage_bytes": 13859160064,
+          "fits_quota": false,
+          "misses": 634,
+          "hot_full_slots": 10,
+          "miss_restore_ms": 84.81459971517324,
+          "serial_restore_seconds": 53.77245621941984,
+          "initial_encode_or_offload_seconds": 182.98987245559692,
+          "serial_total_including_setup_seconds": 236.76232867501676,
+          "initial_payload_write_bytes": 13338148864,
+          "restore_payload_read_bytes": 33032759296
+        }
+      }
+    }
+  }
+}
