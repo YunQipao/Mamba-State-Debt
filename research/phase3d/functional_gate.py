@@ -22,9 +22,9 @@ def main():
  with torch.no_grad():
   for layer in master.backbone.layers:
    for module in (layer.mixer.in_proj,layer.mixer.out_proj):module.b.normal_(std=.001)
- runner=FunctionalSchedule(master,order,[1.,5/6]);r=json.loads((ROOT/cfg['data']/'calibration.jsonl').read_text().splitlines()[0]);ids=torch.tensor(r['tokens'][:257],device='cuda')[None]
+ runner=FunctionalSchedule(master,order,[1.,2/3,3/4,5/6]);r=json.loads((ROOT/cfg['data']/'calibration.jsonl').read_text().splitlines()[0]);ids=torch.tensor(r['tokens'][:257],device='cuda')[None]
  records=[]
- for fraction in (1.,5/6):
+ for fraction in (1.,2/3,3/4,5/6):
   reference,selection=physical(master,order,fraction);add_adapters(reference,cfg['rank'],cfg['lora_alpha'])
   with torch.no_grad():
    for i,layer in enumerate(reference.backbone.layers):
