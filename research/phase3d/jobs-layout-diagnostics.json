@@ -1,0 +1,21 @@
+[
+  {
+    "output": "results/phase3d/carry-diagnostic-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/carry_diagnostic.py",
+      "--output",
+      "results/phase3d/carry-diagnostic-v1"
+    ]
+  },
+  {
+    "output": "results/phase3d/bf16-layout-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/bf16_trace.py",
+      "--materialize-update",
+      "--output",
+      "results/phase3d/bf16-layout-v1"
+    ]
+  }
+]

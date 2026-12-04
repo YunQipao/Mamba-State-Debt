@@ -12,12 +12,18 @@ from phase3b0_run import CAL,TOL
 from review_provenance import capture,write,seal
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--materialize-update',action='store_true');a=p.parse_args()
  cfg=json.loads((ROOT/'research/phase3d/config.json').read_text());setup(cfg,cfg['model'])
  data='results/phase3b0/data-v2/wiki-discovery.jsonl';out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
  write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3d/config.json','research/phase3d/TRAINING_PROTOCOL.md',
  'research/phase3d/bf16_trace.py','research/phase3d/training.py','research/phase3d/gate.py',data,CAL[cfg['model']]],models=[cfg['model']]))
  model=load_model().to(torch.bfloat16);attach(model);order=orders(cfg['model']);full=make_plan(model)
+ if a.materialize_update:
+  import phase3b0r_packed as packed_module
+  original_update=packed_module.selective_state_update
+  def update(state,x,dt,A,B,C,D,**kwargs):
+   return original_update(state,x,dt.contiguous(),A.contiguous(),B,C,D.contiguous(),**{k:(v.contiguous() if isinstance(v,torch.Tensor) else v) for k,v in kwargs.items()})
+  packed_module.selective_state_update=update
  r=json.loads((ROOT/data).read_text().splitlines()[0]);ids=torch.tensor(r['tokens'][:132],device='cuda')[None]
  initial=Session(512,full);initial.feed(model,ids[:,:128]);plan,sel=width_plan(model,order,.5);pack_model(model,sel)
  actual=narrow_cache(model,initial);expected=initial.branch();expected.select(plan)
