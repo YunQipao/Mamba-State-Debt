@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-04 Asia/Shanghai",
+  "inherited": [
+    "research-redesign/literature-sources.json",
+    "research/phase3c/literature_code_manifest.json"
+  ],
+  "new_code": [
+    {
+      "repository": "furiosa-ai/ssm-peft",
+      "commit": "6a0a7247cc8905d01c70089f620d46d565c259d2",
+      "path": "mamba-peft/mamba_ssm_peft/peft/ssm_peft.py",
+      "blob_sha": "480276e1efa31bc8082b1020ef7fd7d856bf860f",
+      "url": "https://github.com/furiosa-ai/ssm-peft/blob/6a0a7247cc8905d01c70089f620d46d565c259d2/mamba-peft/mamba_ssm_peft/peft/ssm_peft.py",
+      "scope": "Pinned author source inspected; not a full paper reproduction."
+    },
+    {
+      "repository": "horseee/LLM-Pruner",
+      "commit": "128a07d977f9b205d60ab14cfbc6a78f8a8e39d2",
+      "path": "post_training.py",
+      "blob_sha": "22f6450de1809e690ddcca2e62876343855367aa",
+      "url": "https://github.com/horseee/LLM-Pruner/blob/128a07d977f9b205d60ab14cfbc6a78f8a8e39d2/post_training.py",
+      "scope": "Pinned author source inspected; not a full paper reproduction."
+    }
+  ],
+  "primary_paper_findings": [
+    "SDT Appendix E.2: Mamba2 A constraint requires different parameter selection; original S4 SDT cannot be directly transplanted.",
+    "Star Elastic Appendix D: Nano v2 6B-to-12B transplantation; Appendix A fixed 64 Mamba heads applies to Nano v3, not verified as Nano v2 Appendix D head mapping."
+  ],
+  "unverified": [
+    "Exact Elastic Nano v2 6B/12B released head coordinate maps",
+    "Full CHASE author training implementation and weights"
+  ],
+  "scope": "Primary papers and author code, no novelty proof from absence of search hits."
+}

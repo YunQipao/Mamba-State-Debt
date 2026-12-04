@@ -1,0 +1,63 @@
+[
+  {
+    "output": "results/phase3d/bf16-local-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/bf16_diagnostic.py",
+      "--output",
+      "results/phase3d/bf16-local-v1"
+    ]
+  },
+  {
+    "output": "results/phase3d/w50-lm",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_static.py",
+      "--width",
+      "0.5",
+      "--method",
+      "lm",
+      "--output",
+      "results/phase3d/w50-lm"
+    ]
+  },
+  {
+    "output": "results/phase3d/w50-kd",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_static.py",
+      "--width",
+      "0.5",
+      "--method",
+      "kd",
+      "--output",
+      "results/phase3d/w50-kd"
+    ]
+  },
+  {
+    "output": "results/phase3d/w50-ssm",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_static.py",
+      "--width",
+      "0.5",
+      "--method",
+      "ssm",
+      "--output",
+      "results/phase3d/w50-ssm"
+    ]
+  },
+  {
+    "output": "results/phase3d/full-lm",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_static.py",
+      "--width",
+      "1.0",
+      "--method",
+      "lm",
+      "--output",
+      "results/phase3d/full-lm"
+    ]
+  }
+]
