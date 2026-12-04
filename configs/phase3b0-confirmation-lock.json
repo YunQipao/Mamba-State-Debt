@@ -1,0 +1,17 @@
+{
+  "config_sha256": "ca379891d38060d68e3a70e75ac68aa7f4ca61e728cff96dbb4ac7dedb5402c8",
+  "files": {
+    "results/phase3b0/data-v2/seal.json": "0aa54f3da54d7d15c7da8260c6707e284cb828fc8fae6eb952140ad4fa59961e",
+    "results/phase3b0/pilot-130-v1/seal.json": "9300308b92e0c522f7bb8114273dec420cb9e4a39d8eabb219d7a5a544a2c8d5",
+    "results/phase3b0/pilot-370-v1/seal.json": "9379fafdffe52515059ab0e50105f5019601fd621198065666b96a09b40e4361",
+    "results/phase3b0/cost-pilot-130m/seal.json": "95c36fd8a9c07713d1d443fec039676b7a15126d6b1ef2e11551afc0d3023966",
+    "results/phase3b0/cost-pilot-370m/seal.json": "25a3b9feecb0c41e54acd58fa8f0a21c245a7d702b4689ddaca79bb330c9bbb6",
+    "results/phase3b0/pilot-130-v1/gate.json": "5fa14cc47e86cadb4c1a91daa5caafe3b1811063afe68bef5d52a7da175d41d8",
+    "results/phase3b0/pilot-370-v1/gate.json": "680008c7a368562fc2d332ffcea9cd2ccdde1278038936f98ef6fc8b83e84775",
+    "results/phase3b0/data-v2/wiki-confirmation.jsonl": "bca4d00c1395b009e8a64c04b8b2375ffb721c041a28f328b19178dc2fc0bb05",
+    "results/phase3b0/data-v2/recall-confirmation.jsonl": "1ffe361f51d515886d6190b801c29d2f6be4c83ad87a043bca4b7259bd27237b",
+    "src/phase3b0_block.py": "c8c121b197cc02cdf77fb56ae5c0d4581d6f1cac7aa9519e1fb23ba298b939a1",
+    "PHASE3B0_PROTOCOL.md": "c41d212513d2bed4c1a07616a595eeeb2ae466cd8c8adbfc90f009248eb75496"
+  },
+  "chronology": "Frozen after both discovery and cost pilots sealed, before either confirmation run."
+}

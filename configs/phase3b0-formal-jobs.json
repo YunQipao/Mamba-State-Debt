@@ -1,0 +1,94 @@
+[
+  {
+    "output": "results/phase3b0/confirmation-130m-v1",
+    "command": [
+      "src/phase3b0_run.py",
+      "--config",
+      "configs/phase3b0-confirmation.json",
+      "--model",
+      "mamba2-130m",
+      "--stage",
+      "confirmation",
+      "--output",
+      "results/phase3b0/confirmation-130m-v1"
+    ],
+    "resume": true
+  },
+  {
+    "output": "results/phase3b0/confirmation-370m-v1",
+    "command": [
+      "src/phase3b0_run.py",
+      "--config",
+      "configs/phase3b0-confirmation.json",
+      "--model",
+      "mamba2-370m",
+      "--stage",
+      "confirmation",
+      "--output",
+      "results/phase3b0/confirmation-370m-v1"
+    ],
+    "resume": true
+  },
+  {
+    "output": "results/phase3b0/diagnostics-130m-v1",
+    "command": [
+      "src/phase3b0_run.py",
+      "--config",
+      "configs/phase3b0-diagnostics.json",
+      "--model",
+      "mamba2-130m",
+      "--stage",
+      "diagnostics",
+      "--output",
+      "results/phase3b0/diagnostics-130m-v1"
+    ],
+    "resume": true
+  },
+  {
+    "output": "results/phase3b0/diagnostics-370m-v1",
+    "command": [
+      "src/phase3b0_run.py",
+      "--config",
+      "configs/phase3b0-diagnostics.json",
+      "--model",
+      "mamba2-370m",
+      "--stage",
+      "diagnostics",
+      "--output",
+      "results/phase3b0/diagnostics-370m-v1"
+    ],
+    "resume": true
+  },
+  {
+    "output": "results/phase3b0/cost-formal-130m",
+    "command": [
+      "scripts/phase3b0_cost.py",
+      "--model",
+      "mamba2-130m",
+      "--data",
+      "results/phase3b0/data-v2/wiki-discovery.jsonl",
+      "--gaps",
+      "128",
+      "512",
+      "--output",
+      "results/phase3b0/cost-formal-130m"
+    ],
+    "resume": false
+  },
+  {
+    "output": "results/phase3b0/cost-formal-370m",
+    "command": [
+      "scripts/phase3b0_cost.py",
+      "--model",
+      "mamba2-370m",
+      "--data",
+      "results/phase3b0/data-v2/wiki-discovery.jsonl",
+      "--gaps",
+      "128",
+      "512",
+      "--output",
+      "results/phase3b0/cost-formal-370m"
+    ],
+    "resume": false
+  }
+]

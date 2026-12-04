@@ -1,0 +1,50 @@
+{
+  "prefix": 512,
+  "seed": 920683,
+  "windows": [
+    1,
+    8,
+    32,
+    128
+  ],
+  "data_root": "results/phase3b0/data-v2",
+  "lock": "configs/phase3b0-confirmation-lock.json",
+  "cells": [
+    {
+      "name": "w83-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 160,
+      "task": "wiki"
+    },
+    {
+      "name": "w67-g128",
+      "gap": 128,
+      "fraction": 0.67,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 160,
+      "task": "wiki"
+    },
+    {
+      "name": "w83-g32",
+      "gap": 32,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 160,
+      "task": "wiki"
+    },
+    {
+      "name": "recall-w83-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 256,
+      "task": "recall"
+    }
+  ]
+}

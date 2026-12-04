@@ -1,0 +1,76 @@
+{
+  "prefix": 512,
+  "seed": 920683,
+  "windows": [
+    1,
+    8,
+    32,
+    128
+  ],
+  "data_root": "results/phase3b0/data-v2",
+  "cells": [
+    {
+      "name": "all-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 8,
+      "task": "wiki"
+    },
+    {
+      "name": "first-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "first",
+      "count": 2,
+      "task": "wiki"
+    },
+    {
+      "name": "middle-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "middle",
+      "count": 2,
+      "task": "wiki"
+    },
+    {
+      "name": "last-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "last",
+      "count": 2,
+      "task": "wiki"
+    },
+    {
+      "name": "middle-group-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "middle_group",
+      "count": 2,
+      "task": "wiki"
+    },
+    {
+      "name": "all-g512",
+      "gap": 512,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 2,
+      "task": "wiki"
+    },
+    {
+      "name": "recall-all-g128",
+      "gap": 128,
+      "fraction": 0.83,
+      "mask": "gradient",
+      "scope": "all",
+      "count": 8,
+      "task": "recall"
+    }
+  ]
+}
