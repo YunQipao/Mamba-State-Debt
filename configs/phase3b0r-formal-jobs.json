@@ -1,0 +1,6 @@
+[
+  {"output":"results/phase3b0r/formal-130m", "resume":false,
+   "command":["scripts/phase3b0r_bench.py","--config","configs/phase3b0r.json","--model","mamba2-130m","--gate","results/phase3b0r/gate-130m","--stage","formal","--output","results/phase3b0r/formal-130m"]},
+  {"output":"results/phase3b0r/formal-370m", "resume":false,
+   "command":["scripts/phase3b0r_bench.py","--config","configs/phase3b0r.json","--model","mamba2-370m","--gate","results/phase3b0r/gate-370m","--stage","formal","--output","results/phase3b0r/formal-370m"]}
+]
