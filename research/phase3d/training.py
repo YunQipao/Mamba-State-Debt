@@ -35,7 +35,7 @@ def physical(model,order,fraction):
  result=copy.deepcopy(model);selection={}
  with torch.no_grad():
   for i,(l,original) in enumerate(zip(result.backbone.layers,model.backbone.layers)):
-   m=l.mixer;keep=round(original.nheads*fraction);heads=sorted(order[i][:keep]);selection[i]=heads
+   m=l.mixer;original=original.mixer;keep=round(original.nheads*fraction);heads=sorted(order[i][:keep]);selection[i]=heads
    tier=PackedMixer(original,heads,False);width=tier.width
    m.d_inner=width;m.d_ssm=width;m.nheads=keep;m.expand=width/m.d_model
    def linear(w,b):
