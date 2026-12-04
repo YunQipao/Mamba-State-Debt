@@ -1,5 +1,6 @@
 {
   "scope": "Synthetic immutable 640-token sessions; no append, overlap, bandwidth contention or serving throughput modeled. State-only GPU quota 512MiB excludes model/workspace. Latencies inherited from a single old document. INT8 quality not independently accepted.",
+  "source_sha256": "04884aeb75ce13be383e988288000057123bba9070a77ea17080c2b58b35424c",
   "seed": 734219,
   "sessions": 256,
   "arrivals": 1024,

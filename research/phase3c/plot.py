@@ -25,12 +25,13 @@ fig,ax=plt.subplots(1,2,figsize=(10,4),layout='constrained')
 colors=['#24364b','#dc8a29','#007f88']
 for a,(m,v) in zip(ax,r['models'].items()):
  p=v['dynamic']['policies'];names=['full','natural','recompute']
- a.bar(names,[p[n]['hot_gap_post_median_ms'] for n in names],color=colors)
+ y=[p[n]['hot_gap_post_median_ms'] for n in names]
+ a.bar(names,y,color=colors,yerr=[[v-p[n]['range_ms'][0] for v,n in zip(y,names)],[p[n]['range_ms'][1]-v for v,n in zip(y,names)]],capsize=3)
  a.set(title=f'Mamba2-{m}, FP32 batch16',ylabel='Hot gap + post request stage (ms)');a.grid(axis='y',alpha=.15)
  for i,n in enumerate(names):
   text='Full' if n=='full' else f"gap dNLL={v['dynamic']['quality_first_document'][n]['gap_delta_nll']:.2f}"
   a.text(i,p[n]['hot_gap_post_median_ms'],text,ha='center',va='bottom',fontsize=9)
-fig.suptitle('128 narrow steps + 32 full steps; recovery cannot repair gap outputs',fontsize=11)
+fig.suptitle('128 narrow steps + 32 full steps; recovery cannot repair gap outputs\nQuality: one old document; timing: 5 repeats, min/max bars',fontsize=10)
 fig.savefig(dest/'dynamic-cost-quality.png',dpi=180);plt.close(fig)
 
 fig,ax=plt.subplots(1,2,figsize=(10,4),layout='constrained')
@@ -41,5 +42,5 @@ for a,(m,v) in zip(ax,r['models'].items()):
  for n,j,c in [('natural',0,'#dc8a29'),('suffix_exact',2,'#007f88'),('full_gap',3,'#24364b')]:
   y=s[n]['delta_w8'];lo,hi=y['ci95_unadjusted'];a.errorbar(x[j],y['mean'],yerr=[[y['mean']-lo],[hi-y['mean']]],fmt='o',color=c,capsize=3,label=n)
  a.axhline(0,color='gray',lw=.8);a.set(title=f'Mamba2-{m}, protected-prefix suffix',xlabel='Recovery-only median time (ms)',ylabel='W8 dNLL vs Full');a.legend(fontsize=8);a.grid(alpha=.15)
-fig.suptitle('8 old documents; unadjusted document bootstrap; boundary recording excluded on x',fontsize=10)
+fig.suptitle('8 old documents; unadjusted document bootstrap\nRecovery-only x excludes boundary recording',fontsize=10)
 fig.savefig(dest/'suffix-cost-quality.png',dpi=180);plt.close(fig)

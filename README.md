@@ -1,17 +1,24 @@
-# Mamba-State-Debt
+# Mamba-State-Debt — Phase 2
 
-本仓库发布 Mamba2 固定宽度基线、原生 CUDA 正确性测试和独立记忆召回基准。第二阶段复核在 A100、Mamba2-130M/370M、FP32、batch1 和已验收数值补丁范围内判定为 **READY**。实验范围、限制和核验结果见 [复核报告](results/public/review/PHASE2_REVIEW_REPORT.md)。基线登记和来源分别见 [BASELINES.md](BASELINES.md) 与 [源码审计](docs/CODE_AUDIT.md)。
+最新阶段（2026-12-04）：[Phase 3C 研究调整与实际探索](research/phase3c/EXPLORATION_RESULTS.md)。新增多batch/精度门禁、等优化CUDA Graph、后缀精确scan、动态恢复成本、Random对照和少量自由生成。旧阶段结论按历史保留；本轮推荐先核查训练模型的跨前史缓存兼容边界，未启动下一阶段或训练。数值失败与质量反例一并公开，不宣称同质量端到端加速。
 
-## Phase 3A：动态宽度与状态恢复
+阶段材料：[研究问题](research/phase3c/RESEARCH_PIVOT.md) · [文献核查](research/phase3c/LITERATURE_UPDATE.md) · [七个候选](research/phase3c/DERIVED_IDEAS.md) · [性能边界](research/phase3c/EFFICIENCY_BOUNDARY.md) · [下一轮方案](research/phase3c/NEXT_RESEARCH_PLAN.md)。
 
-动态宽度的原生 CUDA 验收通过 20/20。对 130M 和 370M 的冻结确认中，恢复后的独立停更效应为 **H1 PARTIAL**，局部精确重放与 Full 轨迹的质量差异为 **H2 SUPPORTED**。结论限于确认协议中的模型、宽度与恢复窗口。
+复现Phase 3C时，继承下述验收环境、已下载权重和原始数据manifest，在项目根目录运行：
 
-- [Phase 3A 完整结果](PHASE3A_RESULTS.md)
-- [实验协议和确认配置](PHASE3A_PROTOCOL.md)
-- [主次效应和配对区间](docs/phase3a/effects.csv)
-- [验收和来源核验摘要](docs/phase3a/evidence/)
+```bash
+.venv/bin/python scripts/run_phase3b0_jobs.py --jobs research/phase3c/jobs-efficiency.json --log-dir results/phase3c/queue-efficiency
+.venv/bin/python scripts/run_phase3b0_jobs.py --jobs research/phase3c/jobs-diagnostics.json --log-dir results/phase3c/queue-diagnostics
+.venv/bin/python scripts/run_phase3b0_jobs.py --jobs research/phase3c/jobs-followup.json --log-dir results/phase3c/queue-followup
+python3 research/phase3c/storage_simulation.py
+python3 research/phase3c/analyze.py
+python3 research/phase3c/plot.py
+```
 
-运行入口包括 `tests/phase3a_a0.py`、`scripts/prepare_phase3a_data.py`、`scripts/run_phase3a_queue.py`、`scripts/analyze_phase3a.py`。原实验的输入、缓存与逐样本记录见本地证据包。公开配置中的数据、A0 门禁和校准路径对应原工作目录。按公开源码复验时，应在自己的运行目录生成并验证这些前置材料，再登记新运行的哈希和封存记录。精确复核原运行使用原始证据。
+按顺序运行，已seal队列项会跳过；失败门禁保留原始记录。`analyze.py`需要继承Phase4R原始证据及完整私有执行历史，用于严格重建运行时源码；纯公开副本可查看`docs/phase3c/evidence/`的精确gzip指标和source-map，不能假称具备私有原始环境。原始模型、输入数据与机器日志不进公开Git。同步采用独立私有bundle和追加raw目录，已有文件必须先比SHA256；公开仓库只接收审查后的内容，不用于覆盖完整私有项目。
+
+
+本阶段只建立基线和 benchmark，不实现 IDEAS.md 新方法，不执行 State Debt 核心假设实验。初次交付为 **PARTIAL**；本轮严格复核后的最新判定见 `results/public/review/phase3_entry_verdict.json` 及 `PHASE2_REVIEW_REPORT.md`。原4,070条正式质量记录保留；已补充28,672条独立记忆任务记录及数值/梯度/来源审计，旧Git字段缺陷仍保留。完整基线、比较限制、失败与阶段状态见 BASELINES.md 和 `results/public/STAGE2_REPORT.md`；代码来源与修复见 docs/CODE_AUDIT.md。
 
 ## 环境
 
@@ -68,21 +75,23 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 - 两种tokenizer的PPL独立报告。Teacher forcing、任务准确率、自由生成分开。缓存字节是实际tensor numel×element_size；Python元数据、allocator、临时激活另外报告，不能将逻辑mask当显存节省。
 - MatMamba是官方checkpoint固定tier推理复现；ReplaySSM是官方kernel的独立API端口；Freeze等是机制适配；CHASE官方训练模型未复现。任何部分都不宣传为完整论文复现。
 
-## 公开版本与复现记录
+## 同步与公开提交
 
-公开版本包含实验代码、测试、配置、来源和分组结果。两份汇总表分别覆盖 [原生基线](results/public/native_summary.csv) 和 [独立记忆召回](results/public/review/recall_summary.csv)。逐样本结果、原始日志、权重、下载缓存和研究草案保存在项目的本地审核材料中。使用上面的下载与评估命令可以在自己的环境中生成新的输入和结果。
+本机指定项目与服务器项目仅同步本项目源文件、配置、文档和结果，历史文件保留；模型权重/下载缓存按manifest可重新取得，不提交Git。服务器无rsync时可将源代码打tar包，使用本地SSH配置上传，使用 `tar --no-same-owner --no-same-permissions -xzf` 解包到新项目，防止macOS UID导致Git拒绝读取；传输凭证、机器地址与私钥路径均不写入公开命令示例。禁止使用`--delete`覆盖历史，禁止旧仓库push或force push。
 
-公开 Git 历史经过文件范围筛选。原始运行记录中的提交哈希按采集值保存，可用 [提交映射](SOURCE_COMMITS.tsv) 找到对应的公开源码版本。映射保留受核验的执行源码和配置字节。发布版调整过部分说明文字。公开摘要和 seal 描述的是原实验，完整 seal 复核需要具备对应的原始文件。
+公开前审查 `git diff --cached`、文件大小、敏感内容及.gitignore。当前只制作新仓库本地提交；公开push需用户审核和明确授权。阶段完成后停止，不自动进入第三阶段。
 
 最终验收与正式结果采用 `chunk_size=256`、`TRITON_F32_DEFAULT=ieee`、`STATE_DEBT_SCAN_PRECISION=fp64_cumsum`。这是项目进程内的原生Triton数值补丁，非完全未修改的官方kernel；官方单Token CUDA更新未改。chunk16仅是保留的失败诊断，不能作为充分修复。正式阈值保持原逐元素allclose、相对L2和补充max归一化上限，未放宽通过。详见BASELINES与docs/scan_precision.patch。
 
 `configs/benchmark.json`控制模型、CUDA设备、数据/manifest、dtype、任务、预算、种子和统计窗口；`--smoke`/`--resume`选择能力或续跑模式。`configs/matmamba.json`提供相同的官方checkpoint固定tier配置入口（`--config`）；CUDA组件回归测试使用固定fixture和CLI参数，不支持CPU替代。更改数据或precision必须重新门禁并冻结manifest，不能复用既有结果标签。
 
-来源记录限制：既有运行原始Git commit为空、dirty=False因Git所有权错误无效。原文件保留；`results/public/provenance_addendum.json`逐源码SHA256与历史commit核对，给出可复现的canonical commit，不能证明原运行HEAD/dirty状态。后续入口在Git查询失败时立即报错。该问题计入初次交付的 PARTIAL 判定。
+来源记录限制：既有运行原始Git commit为空、dirty=False因Git所有权错误无效。原文件保留；`results/public/provenance_addendum.json`逐源码SHA256与历史commit核对，给出可复现的canonical commit，不能证明原运行HEAD/dirty状态。后续入口在Git查询失败时立即报错。该问题计入PARTIAL，不把原始记录追溯伪装为完整。
+
+公开历史安全审查对一处旧导出脚本的服务器项目路径做了未发布历史清理；原始全部提交保存在 `results/private/pre-public-history.bundle`，映射在同目录。canonical来源补充已对清理后的历史重新核验29/29。没有向任何远端推送或force push；私有证据不能提交公开Git。
 
 ## 第二阶段严格复核与独立召回（2026-12-03）
 
-初次交付的 PARTIAL 记录保留作为历史结论。准入规则见 `docs/PHASE3_ENTRY_CRITERIA.md`，补丁、来源和任务细节分别见 `docs/NUMERICS_REVIEW.md`、`docs/PROVENANCE_REVIEW.md`、`docs/RECALL_REVIEW_PROTOCOL.md`。
+旧阶段的PARTIAL记录保留为历史结论；本轮补充证据与重新判定见 `results/public/review/PHASE2_REVIEW_REPORT.md`（只在最终独立审计完成后生成）。准入规则见 `docs/PHASE3_ENTRY_CRITERIA.md`，补丁、来源和任务细节分别见 `docs/NUMERICS_REVIEW.md`、`docs/PROVENANCE_REVIEW.md`、`docs/RECALL_REVIEW_PROTOCOL.md`。仍不进入第三阶段，不push。
 
 本轮使用 `review_provenance.capture` schema2；旧 `runtime.provenance` 只保留作历史兼容，不能将旧记录器的字段缺陷追溯修复。新实验应先提交干净关键源码，显式绑定消费数据、模型与tokenizer文件，完成后seal；源代码AST审计以 `docs/precision_source_manifest.json` 锁定的官方两文件为输入。
 
@@ -90,7 +99,7 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 
 `src/recall_review.py` 支持 `--config`、`--mode validation/test`、`--model`、`--selection`、`--calibration-file`、`--gradient-gate`、`--output` 和 `--resume`。原子journal逐行续跑要求相同实际Git、关键源码、协议和输入；resume命令选项如实保存，协议hash另排除调度标志。资源等待控制器 `scripts/run_review_queue.py` 要求GPU持续空闲30秒，其他任务出现时自己的子进程退出并保留已完成样例。不得同时启动两个相同输出目录的writer。
 
-在持有原始审核材料和原始实验 Git 历史的工作副本中，可执行以下独立 CPU 审计：
+最终CPU独立审计示例（不重新执行GPU实验）：
 
 ```bash
 .venv/bin/python scripts/audit_recall_results.py --runs results/private/recall-test-130-v1 results/private/recall-test-370-v1 --output results/private/recall-final-audit.json
@@ -100,10 +109,6 @@ PYTHONPATH=src TRITON_F32_DEFAULT=ieee .venv/bin/python src/matmamba_eval.py --m
 全部完整前置run也必须通过verifier。公开导出使用 `scripts/export_review_evidence.py`，保留原JSON与seal，raw仅gzip并记录未压缩SHA；未完成run明确不算PASS。原始journal、stderr和失败日志留在private审查包，权重与大型原始数据不进入公开Git。最终公开安全检查使用 `scripts/audit_public.py`；这不执行push。
 
 ## Phase 3B-0
-
-本次公开版本提供阶段代码、冻结配置、汇总统计、图表和来源核验摘要。逐样本输入、原始运行记录、完整封存清单和审查归档保存在实验工作副本。
-
-[来源核验摘要](docs/phase3b0/provenance-summary.json)保留实际运行时记录的提交号。公开源码对应关系见 [SOURCE_COMMITS.tsv](SOURCE_COMMITS.tsv)。
 
 [冻结协议](PHASE3B0_PROTOCOL.md)、[结果](PHASE3B0_RESULTS.md)、[可恢复性](RECOVERABILITY_ANALYSIS.md)与[实测成本](COST_ANALYSIS.md)记录独立确认和机制诊断。原始逐样本结果、性能 trace、失败、输入和 seal 独立同步至被忽略的 `results/phase3b0/`。分析不会修改封存的上游结果。
 
@@ -122,11 +127,3 @@ python scripts/summarize_phase3b0.py \
 ```
 
 Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到端时间以实测为准。
-
-## Phase 3B-0R
-
-[阶段报告](PHASE3B0R_RESULTS.md)、[冻结协议](PHASE3B0R_PROTOCOL.md)、[原生 CUDA 验收](PHYSICAL_NARROW_VALIDATION.md)和[性能剖析](PROFILE_ANALYSIS.md)记录真实物理缩宽复核。系统优化路线为 CONDITIONAL GO，新恢复算法为 NO-GO。
-
-预打包和紧凑缓存使两模型的完整 gap 恢复请求相对 Native Full 改善约 6.75% / 6.88%。同样预打包的 Full 仍更快，简单完整重算仅占请求约 1.8%。质量、显存、实际计时和范围详见报告。Nsight 硬件流量采样超时，原失败记录已保存。
-
-[来源核验摘要](docs/phase3b0r/provenance-summary.json)列出八组成功实验和一组采样超时记录。实际运行提交与公开源码提交的对应关系见 [SOURCE_COMMITS.tsv](SOURCE_COMMITS.tsv)。公开代码、配置、汇总表和图表与本地实验记录对应，完整私有输入与日志保存在实验工作副本。

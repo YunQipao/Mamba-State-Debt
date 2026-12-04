@@ -52,3 +52,5 @@ Eager路径仍约16–18ms/step（130M）与33–34ms/step（370M），缩宽通
 本轮CPU预算模型的固定规则为256个不可变640-token会话、1024次Zipf(1.1)恢复、seed734219、512MiB状态GPU配额、8GiB CPU配额、LRU完整热槽。CPU与GPU副本重复计入总存储，miss恢复串行累加，写入/编码准备另列。130M/370M的LRU miss分别432/634；CPU恢复总约0.47/1.60秒，token-only约14.98/43.74秒。370M全部FP32 host状态约12.42GiB，违反此8GiB配额；INT8 host约3.52GiB但质量未获确认。模型与工作区不在512MiB状态配额中，不能把配额推算当A100实测容量。
 
 这是测量驱动的合成成本模型，不是多会话真实吞吐实验。没有请求追加、并发传输、负载下带宽或真实Agent trace；shared-prefix也未新跑。通用offload/quant/recompute已被文献覆盖，本轮未发现支持开发新通用存储算法的独立优势。
+
+新suffix条件的总head保留为83.33%；继承Phase4R的370M统一Gradient为27/32=84.375%，其late预算也按该总数分配。两批协议不同，不直接把新suffix质量与旧Gradient做配对效应。Random追加严格保持旧预算，只有它可与旧七策略直接配对。

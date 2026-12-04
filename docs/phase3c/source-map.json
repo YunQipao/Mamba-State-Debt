@@ -1,0 +1,14 @@
+{
+  "scope": "Public commits preserve exact new executable source. Private original execution commit/seals remain unchanged. Operational LOG excluded; three pre-existing sanitized documentation files differ, no executable exception.",
+  "private_to_public": {
+    "c4612297d125888f2ac1efb33664ba48bc7fa6b7": "57f79acad3f7d653cd4768dd215ca4a549dea6fe",
+    "029d5535bda455ae7716810e2cee33b1d718bca0": "a6f34fdd06b549107f22cc355873af606987a69b",
+    "9f2cacfd9b1a8d766675635df93cd754ede728f9": "fac56c1cd630d20584c32d82fe0cc089ebacdb93",
+    "85ac446e23e9f73a4a3d9c8081511177260f8055": "58fa59a2b9135184ab055ccf905a7dc82814cfac",
+    "7c0302769c4bfc0c7b47bff359e53e82e779698f": "feb3104c7c6934b3d6b86b6808ab571b1a19a13b",
+    "34bbcfc0013248e28261e4469d72cf607cd501e2": "86390b9476f5cd50cf70e3fc733e61825b2e85c2",
+    "0a1c2640300d2a62a6612882ca9b826265b8b4d9": "b63ea27a31bff6d6e1a7abc0a581058df897d17e",
+    "72e6bc2633ba49d3fb21ad648f8173fa897e5998": "a2ed7ca15e1096a4012b99106b5c5e929a246a12",
+    "afa57795f182f1ab37fd52f023524626020ee577": "a824b93532814642f38b0f276878627d36476db8"
+  }
+}
