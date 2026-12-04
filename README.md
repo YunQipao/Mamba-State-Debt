@@ -127,3 +127,9 @@ python scripts/summarize_phase3b0.py \
 ```
 
 Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到端时间以实测为准。
+
+## Phase 3D：有限预算质量补偿与兼容性验收
+
+本轮状态为PARTIAL：六个130M小预算训练有效恢复部分NLL，但83%独立质量/记忆未达到可用条件；D2跨块梯度门禁失败，未启动多宽切换训练或新兼容损失。静态batch16速度收益不能当作同质量动态收益。
+
+七份阶段报告与复现入口在[research/phase3d](research/phase3d/README.md)，主要阅读[质量结果](research/phase3d/QUALITY_RECOVERY_RESULTS.md)、[资源表](research/phase3d/RESOURCE_PARETO.md)、[状态兼容](research/phase3d/STATE_COMPATIBILITY.md)和[下一步取舍](research/phase3d/NEXT_RESEARCH_PLAN.md)。原始失败、checkpoint与机器资料保留在Git忽略的私有results/phase3d，不以完整性PASS替代科学门禁。按本轮指令仅本地提交与同步，不push，不自动进入完整论文实验。

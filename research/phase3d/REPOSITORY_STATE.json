@@ -1,0 +1,11 @@
+{
+  "observed_date": "2026-12-04 Asia/Shanghai",
+  "private_start": "c06eaf2de92991477786af12b07a945632012c3f",
+  "public_main_observed": "2d408904b2b87433f1b246f3e97334e8f0a71f49",
+  "public_observation": "Read-only GitHub branches/main API",
+  "push_authorized_for_phase3d": false,
+  "push_performed": false,
+  "scientific_status": "PARTIAL",
+  "d2_training": "NOT_RUN: frozen whole-model carried-gradient gate failed",
+  "stage_stop": "No full paper experiments; wait for user review"
+}
