@@ -1,5 +1,5 @@
 """Fixed-checkpoint paired quality, retaining token-level metrics and greedy tasks."""
-import argparse,json,sys
+import argparse,hashlib,json,sys
 from pathlib import Path
 import torch
 import torch.nn.functional as F
@@ -46,7 +46,8 @@ def main():
    y=full if name=='full' else model(ids).logits[:,:-1]
    loss=F.cross_entropy(y.flatten(0,1),ids[:,1:].flatten(),reduction='none')
    kl=(prob*(teacher-y.log_softmax(-1))).sum(-1).flatten();agree=(y.argmax(-1)==full.argmax(-1)).flatten()
-   records.append({'id':r['id'],'input_sha256':r['input_sha256'],'strategy':name,'tokens':loss.numel(),
+   records.append({'id':r['id'],'source_cohort_input_sha256':r['input_sha256'],
+      'input_sha256':hashlib.sha256(json.dumps(ids[0].tolist(),separators=(',',':')).encode()).hexdigest(),'strategy':name,'tokens':loss.numel(),
       'nll':loss.double().cpu().tolist(),'kl':kl.double().cpu().tolist(),'top1':agree.cpu().tolist()})
   write(out/'rows.json',records)
  if a.tasks:
@@ -57,10 +58,11 @@ def main():
     guard.check();ids=torch.tensor(r['tokens'],device='cuda')[None];target=[r['target_token']] if task=='recall' else r['target']
     for name,model in candidates.items():
      par=InferenceParams(2048,1);logits=model(ids,inference_params=par,num_last_tokens=1).logits;par.seqlen_offset=ids.shape[1]
-     generated=[]
+     first_target_probability=float(logits[0,-1].float().softmax(-1)[target[0]]);generated=[]
      for _ in target:
       token=logits[:,-1].argmax(-1)[:,None];generated.append(token.item());logits=model(token,inference_params=par,num_last_tokens=1).logits;par.seqlen_offset+=1
-     tasks.append({'task':task,'id':r['id'],'family_id':r.get('family_id',r['id']),'strategy':name,'target':target,'generated':generated,'correct':generated==target})
+     tasks.append({'task':task,'id':r['id'],'family_id':r.get('family_id',r['id']),'strategy':name,'target':target,'generated':generated,'correct':generated==target,
+       'context_token_sha256':hashlib.sha256(json.dumps(r['tokens'],separators=(',',':')).encode()).hexdigest(),'first_target_probability':first_target_probability})
    write(out/'tasks.json',tasks)
  write(out/'summary.json',{'status':'PASS','split':a.split,'documents':len(rows),'strategies':list(candidates),'checkpoint_selection':info,
   'scope':'Document-paired teacher-forced metrics, merged physical adapters. Greedy target-span exact match separate; original full-vocab logits not retained.'});seal(out)
