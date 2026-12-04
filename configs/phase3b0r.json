@@ -1,0 +1,18 @@
+{
+  "models": ["mamba2-130m", "mamba2-370m"],
+  "data": "results/phase3b0/data-v2/wiki-discovery.jsonl",
+  "seed": 291407,
+  "prefix": 512,
+  "post": 8,
+  "requests": 6,
+  "warmups": 1,
+  "gate_gap": 32,
+  "cases": [
+    {"name":"w83-g128", "fraction":0.83, "gap":128},
+    {"name":"w92-g32", "fraction":0.92, "gap":32},
+    {"name":"w67-g512", "fraction":0.67, "gap":512}
+  ],
+  "minimum_e2e_gain": 0.05,
+  "post_quality_threshold_nats": 0.02,
+  "maximum_gpu_budget_hours": 6
+}
