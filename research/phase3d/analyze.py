@@ -15,7 +15,7 @@ def main():
  'analysis_source_sha256':sha(Path(__file__)),'scope':'130M fixed-budget pilot. Bootstrap unit=document/family; timing repeats describe one GPU session, not independent deployments.',
  'evaluation_seal_sha256':sha(ROOT/a.evaluation/'seal.json'),'quality':{},'training':{},'tasks':{},'resources':{}}
  records=read(ROOT/a.evaluation/'rows.json');names=sorted({r['strategy'] for r in records});by={name:{r['id']:r for r in records if r['strategy']==name} for name in names}
- ids=sorted(by['full']);full=np.array([np.mean(by['full'][i]['nll']) for i in ids]);trained=[n for n in names if (RAW/n/'best.pt').exists()];alpha=.05/max(1,sum(n.startswith('w') for n in trained))
+ ids=sorted(by['full']);full=np.array([np.mean(by['full'][i]['nll']) for i in ids]);trained=[n for n in names if (RAW/n/'best.pt').exists()];alpha=.05/5
  for name in names:
   rows=[by[name][i] for i in ids];assert all(x['input_sha256']==by['full'][i]['input_sha256'] for x,i in zip(rows,ids))
   nll=np.array([np.mean(r['nll']) for r in rows]);metrics={'nll':interval(nll),'ppl_exp_mean_document_nll':float(np.exp(nll.mean())),
@@ -53,9 +53,16 @@ def main():
   report['performance']=perf
  events=[]
  for path in RAW.glob('queue-*/events.jsonl'):events += [json.loads(s) for s in path.read_text().splitlines()]
+ telemetry=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()] if (RAW/'telemetry.jsonl').exists() else []
+ telemetry=[s for s in telemetry if s.get('status')=='ok'];covered=active=0.
+ for x,y in zip(telemetry,telemetry[1:]):
+  dt=min(y['unix_time']-x['unix_time'],3.)
+  if x['gpu_process_count']==1:covered+=dt;active+=dt*x['utilization_percent']/100
  report['resources']={'queue_process_wall_seconds':sum(e['seconds'] for e in events if e['event']=='exit'),
   'guard_wait_seconds':sum(e['wait_seconds'] for e in events if e['event']=='start'),'application_failures':sum(e['returncode']!=0 for e in events if e['event']=='exit'),
   'contention_exits':sum(e['contention'] for e in events if e['event']=='exit'),'private_raw_bytes':sum(p.stat().st_size for p in RAW.rglob('*') if p.is_file()),
-  'note':'Process wall includes loading/CPU/cold compilation. Training summary includes validation; no fabricated GPU-active-hour equality.'}
+  'nvml_single_process_sampled_seconds':covered,'nvml_active_equivalent_seconds_estimate':active,
+  'sampled_peak_memory_mib':max([s['memory_used_mib'] for s in telemetry],default=None),
+  'note':'Process wall includes loading/CPU/cold compilation. NVML utilization integral is approximate; monitor started after early D0, gaps clipped at3s. Training summary includes validation.'}
  out=ROOT/a.output;out.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');print(out)
 if __name__=='__main__':main()
