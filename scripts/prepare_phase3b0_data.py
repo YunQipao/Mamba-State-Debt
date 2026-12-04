@@ -1,6 +1,7 @@
 """Create new cohorts solely from unused documents and unused recall entities."""
 import argparse
 import json
+from pathlib import Path
 
 from transformers import AutoTokenizer
 
