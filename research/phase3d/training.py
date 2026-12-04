@@ -24,7 +24,17 @@ class LoRALinear(nn.Module):
   with torch.no_grad():self.base.weight.add_(self.b@self.a,alpha=self.scale)
   return self.base
 
+def enable_training_layout():
+ import mamba_ssm.modules.mamba2 as native
+ if hasattr(native,'_phase3d_original_conv'):return
+ native._phase3d_original_conv=native.causal_conv1d_fn
+ def aligned_conv(x,*args,**kwargs):
+  if x.stride(1)==1 and (x.stride(0)%8 or x.stride(2)%8):x=x.contiguous()
+  return native._phase3d_original_conv(x,*args,**kwargs)
+ native.causal_conv1d_fn=aligned_conv
+
 def load_model(name='mamba2-130m'):
+ enable_training_layout()
  model=MambaLMHeadModel.from_pretrained(str(ROOT/'assets/models'/name),device='cuda',dtype=torch.float32).eval()
  for l in model.backbone.layers:l.mixer.chunk_size=256;l.mixer.use_mem_eff_path=False
  return model

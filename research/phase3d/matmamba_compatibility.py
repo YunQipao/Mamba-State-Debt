@@ -51,7 +51,7 @@ def main():
     tier(1);y=decode(branch,post);target=ids[:,257:289];base=score(full_post,target);values=score(y,target)-base
     states={str(i):{'conv_rel_l2':float((v[0]-full_end.key_value_memory_dict[i][0]).double().norm()/full_end.key_value_memory_dict[i][0].double().norm().clamp_min(1e-12)),
                    'ssm_rel_l2':float((v[1]-full_end.key_value_memory_dict[i][1]).double().norm()/full_end.key_value_memory_dict[i][1].double().norm().clamp_min(1e-12))} for i,v in end.key_value_memory_dict.items()}
-    records.append({'id':r['id'],'input_sha256':r['input_sha256'],'history':history,'policy':policy,
+    records.append({'id':r['id'],'input_sha256':__import__('hashlib').sha256(json.dumps(ids[0].tolist(),separators=(',',':')).encode()).hexdigest(),'source_document_sha256':r['document_sha256'],'history':history,'policy':policy,
      'gap_delta_nll':float((score(yg,ids[:,129:257])-score(full_gap,ids[:,129:257])).mean()),
      'w8_delta_nll':float(values[:8].mean()),'w32_delta_nll':float(values.mean()),'state':states,
      'cache_bytes':sum(t.numel()*t.element_size() for pair in end.key_value_memory_dict.values() for t in pair)})
