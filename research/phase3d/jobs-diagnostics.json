@@ -1,0 +1,4 @@
+[
+ {"output":"results/phase3d/matmamba-gate-v1","resume":false,"command":["research/phase3d/matmamba_gate.py","--output","results/phase3d/matmamba-gate-v1"]},
+ {"output":"results/phase3d/bf16-trace-v1","resume":false,"command":["research/phase3d/bf16_trace.py","--output","results/phase3d/bf16-trace-v1"]}
+]

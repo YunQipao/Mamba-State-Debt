@@ -1,0 +1,4 @@
+[
+ {"output":"results/phase3d/w67-kd","resume":true,"command":["research/phase3d/train_static.py","--width","0.6666666666666666","--method","kd","--output","results/phase3d/w67-kd"]},
+ {"output":"results/phase3d/w83-kd","resume":true,"command":["research/phase3d/train_static.py","--width","0.8333333333333334","--method","kd","--output","results/phase3d/w83-kd"]}
+]

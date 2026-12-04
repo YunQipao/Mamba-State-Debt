@@ -15,7 +15,7 @@ def main():
  'analysis_source_sha256':sha(Path(__file__)),'scope':'130M fixed-budget pilot. Bootstrap unit=document/family; timing repeats describe one GPU session, not independent deployments.',
  'evaluation_seal_sha256':sha(ROOT/a.evaluation/'seal.json'),'quality':{},'training':{},'tasks':{},'resources':{}}
  records=read(ROOT/a.evaluation/'rows.json');names=sorted({r['strategy'] for r in records});by={name:{r['id']:r for r in records if r['strategy']==name} for name in names}
- ids=sorted(by['full']);full=np.array([np.mean(by['full'][i]['nll']) for i in ids]);trained=[n for n in names if n.startswith('w')];alpha=.05/max(1,len(trained))
+ ids=sorted(by['full']);full=np.array([np.mean(by['full'][i]['nll']) for i in ids]);trained=[n for n in names if (RAW/n/'best.pt').exists()];alpha=.05/max(1,sum(n.startswith('w') for n in trained))
  for name in names:
   rows=[by[name][i] for i in ids];assert all(x['input_sha256']==by['full'][i]['input_sha256'] for x,i in zip(rows,ids))
   nll=np.array([np.mean(r['nll']) for r in rows]);metrics={'nll':interval(nll),'ppl_exp_mean_document_nll':float(np.exp(nll.mean())),
