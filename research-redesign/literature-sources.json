@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-12-04 Asia/Shanghai",
+  "scope": "Primary source code inspection; not full reproduction",
+  "repositories": [
+    {
+      "repository": "GenRobo/MatMamba",
+      "commit": "3233d4c7e7652ec13f203eb7b03f339c181660f6",
+      "path": "matmamba/mamba2.py",
+      "url": "https://github.com/GenRobo/MatMamba/blob/3233d4c7e7652ec13f203eb7b03f339c181660f6/matmamba/mamba2.py",
+      "inspected": true
+    },
+    {
+      "repository": "Johnny-Liou/ReplaySSM",
+      "commit": "73a9592e9d8a2268620e8883a82f5cec7442ed36",
+      "path": "emulation/mamba2_replay.py",
+      "url": "https://github.com/Johnny-Liou/ReplaySSM/blob/73a9592e9d8a2268620e8883a82f5cec7442ed36/emulation/mamba2_replay.py",
+      "inspected": true
+    },
+    {
+      "repository": "ruipeterpan/marconi",
+      "commit": "08016617b1524e6bf6ac29b680641cc945bda7f0",
+      "path": "radix_cache_hybrid.py",
+      "url": "https://github.com/ruipeterpan/marconi/blob/08016617b1524e6bf6ac29b680641cc945bda7f0/radix_cache_hybrid.py",
+      "inspected": true
+    },
+    {
+      "repository": "arabel1a/sparse-prefix-caching",
+      "commit": "d3050d44ed9d878c396cf3fcf632d63743ffed5b",
+      "path": "spase_cache/strategies.py",
+      "url": "https://github.com/arabel1a/sparse-prefix-caching/blob/d3050d44ed9d878c396cf3fcf632d63743ffed5b/spase_cache/strategies.py",
+      "inspected": true
+    },
+    {
+      "repository": "Menezmic21/mamba2_ghost",
+      "commit": "7e58ec7f2bfff8cf3825493e2caa93d72b6e6f0e",
+      "path": "src/compressor/ghost.py",
+      "url": "https://github.com/Menezmic21/mamba2_ghost/blob/7e58ec7f2bfff8cf3825493e2caa93d72b6e6f0e/src/compressor/ghost.py",
+      "inspected": true
+    },
+    {
+      "repository": "facebookresearch/LayerSkip",
+      "commit": "494752e5fbb0a82989f6cb384841684b1c2ef5c3",
+      "path": "self_speculation/self_speculation_generator.py",
+      "url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py",
+      "inspected": true
+    }
+  ],
+  "unverified_official_code": [
+    "CHASE",
+    "HiState",
+    "PrefixChain",
+    "Balanced State Subspaces",
+    "SpecMamba"
+  ],
+  "additional_primary_papers": [
+    {
+      "url": "https://arxiv.org/html/2605.07182v1",
+      "inspected_scope": "Star Elastic section3 and AppendixD: trained nested cache transplantation and quality; Megatron/NeMo links not a verified AppendixD script",
+      "official_reproduction": false
+    },
+    {
+      "url": "https://arxiv.org/html/2511.16664v1",
+      "inspected_scope": "Nemotron Elastic group-aware width and training curriculum",
+      "official_reproduction": false
+    },
+    {
+      "url": "https://arxiv.org/html/2609.32486v2",
+      "inspected_scope": "ESSH methods/export evaluation; static tiers distinct from history switching",
+      "official_reproduction": false
+    },
+    {
+      "url": "https://arxiv.org/html/2510.02823v4",
+      "inspected_scope": "CompreSSM section3 and AppendixE selective Mamba",
+      "official_reproduction": false
+    },
+    {
+      "url": "https://proceedings.mlr.press/v306/mohan26a.html",
+      "inspected_scope": "ICML primary abstract; no full method reproduction",
+      "official_reproduction": false
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/issues/69854",
+      "inspected_scope": "SPARE author engineering RFC; not peer-reviewed deployment guarantee",
+      "official_reproduction": false
+    }
+  ],
+  "search_scope": "Latest search 2026-12-04; 2024-2026 focus, CALM 2022 retained as foundational; primary papers and author repos, no novelty proof by absence."
+}

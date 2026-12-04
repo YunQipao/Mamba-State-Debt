@@ -1,0 +1,26 @@
+{
+  "baseline_private_commit": "4d7046b",
+  "public_reference": "55903eba3d886d00f7b12fa18e8914a6fa9fa6a6",
+  "scope": "Hashes before Phase 4R final append; old reports retained. Source and raw CSV row-level interpretation documented in shared-existing-results-audit. No rerun of prior experiments.",
+  "files": {
+    "LOG.md": "b4411398ac12c8b2057d3c100232ea90c1eb7ce26a1b8011770c7114032928ad",
+    "IDEAS.md": "e80f6d9ac511c336d5537d1dbd905ee54786fc14bd0503f7b97ce35d6df77e8d",
+    "LITERATURE.md": "4dd481f353892a6b00f5230278d986b896554f69629082ae7b1028a1c1212804",
+    "BASELINES.md": "9d0f614be7156a27b5c3ee31b044a5661177643f7a3cd74a9115c30b3c16c14f",
+    "PHASE3A_RESULTS.md": "4401134a711014cc2855e7d9df9222d858e4c8c853f9e2fbb0e8a48420669a4c",
+    "PHASE3B0_RESULTS.md": "c56280e745fda2b61d1e673521ffce5a476fdb535e9723f0b2f554240808e608",
+    "PHASE3B0R_RESULTS.md": "6dac5367584677ef6b3055e33c1ba86bf315b8f63b62fe491c2463059aa9fba4",
+    "RECOVERABILITY_ANALYSIS.md": "082eb2e87f462c897379d1eb84215afef6bcffd96a01a80bb037d4f13bc63eb7",
+    "COST_ANALYSIS.md": "c8492f66aab2a9ab9270f5ccebf4cbc97432c47edf5a0b232df94b2270f6ad8b",
+    "PROFILE_ANALYSIS.md": "c6ed54ece8b6bf06fa8d05506feaa1077d03562571394cac261ecd9fd1157455",
+    "FAILURE_ANALYSIS.md": "7866705049d1712d812637ea5e4389d4eccfc2d58e51ea8ac697f7f1f302148e",
+    "history/shared-existing-results-audit.md": "e71092804220c39e651a2d3e4959dda91d57109ef3e9bad39d9826360a5b0d22",
+    "results/phase3b0r/final-verification.json": "ada176866bfe04e0639cf7ea1d8bb792ac43a37160719152b3c235dc22cdd7be",
+    "results/phase3b0/final-provenance-verification.json": "ecfe3cb2d3a85cc903d6c5f7884e104edc3ce5bb26464f87c2d12ffe7ee1a2be"
+  },
+  "phase4r_historical_digest_recheck": {
+    "sealed_runs": 31,
+    "status": "PASS",
+    "scope": "Present sealed historical runs only; no invented seal for unsealed failures; file digest verification does not reconstruct absent original provenance."
+  }
+}
