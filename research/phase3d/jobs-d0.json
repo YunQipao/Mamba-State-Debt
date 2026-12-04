@@ -1,4 +1,4 @@
 [
- {"output":"results/phase3d/gate-v4","resume":false,"command":["research/phase3d/gate.py","--output","results/phase3d/gate-v4"]},
+ {"output":"results/phase3d/gate-v5","resume":false,"command":["research/phase3d/gate.py","--output","results/phase3d/gate-v5"]},
  {"output":"results/phase3d/matmamba-130m-v1","resume":false,"command":["research/phase3d/matmamba_compatibility.py","--output","results/phase3d/matmamba-130m-v1"]}
 ]

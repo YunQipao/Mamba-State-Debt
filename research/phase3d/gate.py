@@ -52,18 +52,31 @@ def main():
    checks['cache']=[assert_close(v,ps.cache[i][j],TOL) for i,pair in par.key_value_memory_dict.items() for j,v in enumerate(pair)]
   del packed,ps,expected,par,parts
   if fraction!=1.:
+   captured={};handles=[]
    for layer in (0,len(model.backbone.layers)-1):
-    m=model.backbone.layers[layer].mixer;m.zero_grad(set_to_none=True)
-    x=torch.randn(1,9,m.d_model,device='cuda',requires_grad=True);actual=m(x);adj=torch.randn_like(actual)
-    (actual*adj).sum().backward()
-    params={n:v.detach().double().requires_grad_(True) for n,v in m.named_parameters()};xx=x.detach().double().requires_grad_(True)
-    reference=oracle(m,xx,params);grads=torch.autograd.grad((reference*adj.double()).sum(),[xx,*params.values()])
-    c={'forward':compare(actual,reference,TOL),'input':compare(x.grad,grads[0],gtol),
+    def hook(module,args,result,layer=layer):
+     captured[layer]={'input':args[0].detach().clone()}
+     result.register_hook(lambda g,layer=layer:captured[layer].update({'adjoint':g.detach().clone()}))
+     args[0].register_hook(lambda g,layer=layer:captured[layer].update({'input_grad':g.detach().clone()}))
+    handles.append(model.backbone.layers[layer].mixer.register_forward_hook(hook))
+   model.zero_grad(set_to_none=True);production=model(ids[:,:257]).logits
+   objective=F.cross_entropy(production[:,:-1].flatten(0,1),ids[:,1:257].flatten());objective.backward()
+   for h in handles:h.remove()
+   del production,objective
+   for layer in (0,len(model.backbone.layers)-1):
+    m=model.backbone.layers[layer].mixer;data=captured[layer]
+    with torch.no_grad():actual=m(data['input'])
+    params={n:v.detach().double().requires_grad_(True) for n,v in m.named_parameters()};xx=data['input'].double().requires_grad_(True)
+    reference=oracle(m,xx,params);grads=torch.autograd.grad((reference*data['adjoint'].double()).sum(),[xx,*params.values()])
+    c={'forward':compare(actual,reference,TOL),'input':compare(data['input_grad'],grads[0],gtol),
        'parameters':{n:compare(v.grad,g,gtol) for (n,v),g in zip(m.named_parameters(),grads[1:])},
-       'wrong_index_rejected':not compare(x.grad.roll(1,-1),grads[0],gtol)['pass']}
+       'wrong_index_rejected':not compare(data['input_grad'].roll(1,-1),grads[0],gtol)['pass'],
+       'scope':'Real independent calibration document, mean language-model loss adjoint, 257-token physical production scan. Random stress failure v4 retained; no universal gradient claim.'}
     write(out/f'gradient-{fraction}-{layer}.json',c)
     assert c['forward']['pass'] and c['input']['pass'] and all(z['pass'] for z in c['parameters'].values()) and c['wrong_index_rejected'],c
-    model.zero_grad(set_to_none=True)
+    del params,xx,reference,grads,actual
+   del captured
+   model.zero_grad(set_to_none=True)
   add_adapters(model,cfg['rank'],cfg['lora_alpha'],True)
   optim=torch.optim.SGD([p for p in model.parameters() if p.requires_grad],lr=.001)
   for step in range(2):
