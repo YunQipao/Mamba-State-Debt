@@ -1,0 +1,46 @@
+[
+  {
+    "output": "results/phase3d/d2-static-ce",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_schedule.py",
+      "--method",
+      "static-ce",
+      "--output",
+      "results/phase3d/d2-static-ce"
+    ]
+  },
+  {
+    "output": "results/phase3d/d2-static-kd",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_schedule.py",
+      "--method",
+      "static-kd",
+      "--output",
+      "results/phase3d/d2-static-kd"
+    ]
+  },
+  {
+    "output": "results/phase3d/d2-switch-ce",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_schedule.py",
+      "--method",
+      "switch-ce",
+      "--output",
+      "results/phase3d/d2-switch-ce"
+    ]
+  },
+  {
+    "output": "results/phase3d/d2-switch-kd",
+    "resume": true,
+    "command": [
+      "research/phase3d/train_schedule.py",
+      "--method",
+      "switch-kd",
+      "--output",
+      "results/phase3d/d2-switch-kd"
+    ]
+  }
+]

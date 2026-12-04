@@ -1,0 +1,11 @@
+[
+  {
+    "output": "results/phase3d/functional-gate-v1",
+    "resume": false,
+    "command": [
+      "research/phase3d/functional_gate.py",
+      "--output",
+      "results/phase3d/functional-gate-v1"
+    ]
+  }
+]
