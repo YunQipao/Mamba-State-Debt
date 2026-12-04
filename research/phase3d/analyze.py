@@ -37,6 +37,7 @@ def main():
     z=[np.mean([r['correct'] for r in sub if r['family_id']==i and r['strategy']==name]) for i in families]
     fullz=[np.mean([r['correct'] for r in sub if r['family_id']==i and r['strategy']=='full']) for i in families]
     report['tasks'][task][name]={'accuracy':interval(z),'delta_full':interval(np.array(z)-fullz),'variant_count':sum(r['strategy']==name for r in sub)}
+    if task=='recall':report['tasks'][task][name]['both_variants_correct_families']=sum(all(r['correct'] for r in sub if r['family_id']==i and r['strategy']==name) for i in families)
  if a.performance:
   report['performance_seal_sha256']=sha(ROOT/a.performance/'seal.json');perf=[]
   for row in read(ROOT/a.performance/'rows.json'):
@@ -71,6 +72,8 @@ def main():
    v=[np.mean([r['correct'] for r in rows if r['level']==level and r['family_id']==i]) for i in families]
    f=[np.mean([r['correct'] for r in rows if r['level']==1 and r['family_id']==i]) for i in families]
    report['matmamba_recall'][str(level)]={'accuracy':interval(v),'delta_full':interval(np.array(v)-f),'correct':sum(r['correct'] for r in rows if r['level']==level),'variants':64}
+   report['matmamba_recall'][str(level)]['both_variants_correct_families']=sum(all(r['correct'] for r in rows if r['level']==level and r['family_id']==i) for i in families)
+ report['isolated_memory']=[read(p) for p in sorted(RAW.glob('memory-*/summary.json')) if (p.parent/'seal.json').exists()]
  report['integrity']={p.parent.name:{'seal_sha256':sha(p),'source_git':read(p.parent/'provenance.json')['git_commit']} for p in RAW.glob('*/seal.json') if (p.parent/'provenance.json').exists()}
  events=[]
  for path in RAW.glob('queue-*/events.jsonl'):events += [json.loads(s) for s in path.read_text().splitlines()]
@@ -84,6 +87,6 @@ def main():
   'contention_exits':sum(e['contention'] for e in events if e['event']=='exit'),'private_raw_bytes':sum(p.stat().st_size for p in RAW.rglob('*') if p.is_file()),
   'nvml_single_process_sampled_seconds':covered,'nvml_active_equivalent_seconds_estimate':active,
   'sampled_peak_memory_mib':max([s['memory_used_mib'] for s in telemetry],default=None),
-  'note':'Process wall includes loading/CPU/cold compilation. NVML utilization integral is approximate; monitor started after early D0, gaps clipped at3s. Training summary includes validation.'}
+  'note':'Process wall includes loading/CPU/cold compilation. NVML utilization integral is approximate; monitor started after early D0 and ended before final fresh-process memory probes, gaps clipped at3s. Queue wall covers those probes. Training summary includes validation.'}
  out=ROOT/a.output;out.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');print(out)
 if __name__=='__main__':main()
