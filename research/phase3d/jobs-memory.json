@@ -1,0 +1,63 @@
+[
+  {
+    "output": "results/phase3d/memory-full-packed",
+    "resume": false,
+    "command": [
+      "research/phase3d/memory_probe.py",
+      "--engine",
+      "packed",
+      "--output",
+      "results/phase3d/memory-full-packed"
+    ]
+  },
+  {
+    "output": "results/phase3d/memory-full-native",
+    "resume": false,
+    "command": [
+      "research/phase3d/memory_probe.py",
+      "--engine",
+      "native",
+      "--output",
+      "results/phase3d/memory-full-native"
+    ]
+  },
+  {
+    "output": "results/phase3d/memory-w83-packed",
+    "resume": false,
+    "command": [
+      "research/phase3d/memory_probe.py",
+      "--engine",
+      "packed",
+      "--output",
+      "results/phase3d/memory-w83-packed",
+      "--run",
+      "results/phase3d/w83-kd"
+    ]
+  },
+  {
+    "output": "results/phase3d/memory-w50-packed",
+    "resume": false,
+    "command": [
+      "research/phase3d/memory_probe.py",
+      "--engine",
+      "packed",
+      "--output",
+      "results/phase3d/memory-w50-packed",
+      "--run",
+      "results/phase3d/w50-ssm"
+    ]
+  },
+  {
+    "output": "results/phase3d/memory-full-lm-native",
+    "resume": false,
+    "command": [
+      "research/phase3d/memory_probe.py",
+      "--engine",
+      "native",
+      "--output",
+      "results/phase3d/memory-full-lm-native",
+      "--run",
+      "results/phase3d/full-lm"
+    ]
+  }
+]
