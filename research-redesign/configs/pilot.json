@@ -1,0 +1,18 @@
+{
+  "seed": 624017,
+  "data": "results/phase3b0/data-v2/wiki-confirmation.jsonl",
+  "offset": 0,
+  "documents": 12,
+  "discovery_documents": 4,
+  "prefix": 512,
+  "gap": 128,
+  "post": 32,
+  "allocation_fraction": 0.8333333333333334,
+  "allocation_fraction_370m": 0.84375,
+  "storage_sessions": 16,
+  "storage_repeats": 3,
+  "practical_nll": 0.02,
+  "pilot_relative_quality_improvement": 0.2,
+  "budget_hours": 12,
+  "scope": "Previously viewed engineering samples. Discovery first 4, internal holdout next 8, no new independent confirmation claim."
+}

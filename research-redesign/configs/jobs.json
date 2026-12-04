@@ -1,0 +1,6 @@
+[
+ {"output":"results/redesign/ab-130m","resume":false,"command":["research-redesign/src/allocation_pilot.py","--config","research-redesign/configs/pilot.json","--model","mamba2-130m","--output","results/redesign/ab-130m"]},
+ {"output":"results/redesign/ab-370m","resume":false,"command":["research-redesign/src/allocation_pilot.py","--config","research-redesign/configs/pilot.json","--model","mamba2-370m","--output","results/redesign/ab-370m"]},
+ {"output":"results/redesign/storage-130m","resume":false,"command":["research-redesign/src/storage_pilot.py","--config","research-redesign/configs/pilot.json","--model","mamba2-130m","--output","results/redesign/storage-130m"]},
+ {"output":"results/redesign/storage-370m","resume":false,"command":["research-redesign/src/storage_pilot.py","--config","research-redesign/configs/pilot.json","--model","mamba2-370m","--output","results/redesign/storage-370m"]}
+]
