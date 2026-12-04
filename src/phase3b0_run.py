@@ -128,8 +128,11 @@ def example(model, cfg, cell, row, full, orders, diagnostics=False):
         _, narrow_gap = measure(lambda: feed_block(model,actual,segment,last_only=True))
     actual.trace = None
     local, replay_time = measure(lambda: local_scan(model,checkpoint,actual,histories,full))
-    candidates = {"full":reference.branch(),"freeze":actual.branch(),"local_all":local}
+    candidates = {"full":reference.branch(),"freeze":actual.branch(),"local_all":local.branch()}
     if diagnostics:
+        fresh = checkpoint.branch()
+        feed_block(model,fresh,segment,last_only=True)
+        candidates.update({"full_gap_recompute":fresh,"full_state_oracle":reference.branch()})
         candidates.update({"local_conv":restore(actual,local,narrow,"conv"),
                            "local_ssm":restore(actual,local,narrow,"ssm"),
                            "zero":actual.branch()})
@@ -232,6 +235,7 @@ def main():
         old=read(out/"provenance.json")
         for k in ("git_commit","artifact_sha256","critical_file_sha256","precision_profile","executing_modules"):
             assert meta[k]==old[k],k
+        assert {k:v for k,v in meta["config"].items() if k!="resume"} == {k:v for k,v in old["config"].items() if k!="resume"}
         write(out/f"attempt-{time.time_ns()}.json",meta)
     else:
         write(out/"provenance.json",meta)

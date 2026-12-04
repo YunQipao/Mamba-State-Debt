@@ -70,7 +70,10 @@ def main():
                 phases={}
                 base=Session(512+gap+8,full)
                 _,phases["prefill"]=measure(lambda:base.feed(model,prefix))
-                a,phases["checkpoint_copy"]=measure(base.branch)
+                if strategy in {"local_token","local_chunk","full_gap_chunk","partial_full_suffix32"}:
+                    a,phases["checkpoint_copy"]=measure(base.branch)
+                else:
+                    a=base
                 narrow = strategy!="full"
                 width=contiguous if strategy=="contiguous" else gradient
                 if narrow:
@@ -121,12 +124,28 @@ def main():
         base.feed(model,ids[:, :512])
         base.select(width)
         exclusivity()
-        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA]) as profile:
+        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA], record_shapes=True) as profile:
             token_loop(base,model,ids[:, 512:528],guard)
             torch.cuda.synchronize()
-        for e in profile.key_averages():
+        for e in profile.key_averages(group_by_input_shape=True):
             profiles.append({"path":path,"operator":e.key,"calls":e.count,
-                             "cpu_self_us":e.self_cpu_time_total,"device_self_us":e.self_device_time_total})
+                             "cpu_self_us":e.self_cpu_time_total,"device_self_us":e.self_device_time_total,"input_shapes":e.input_shapes})
+    # Both end-to-end narrow paths use the Phase 3A adapter; this isolated
+    # projection/readout gather benchmark distinguishes a real slice from indexing.
+    first = model.backbone.layers[0].mixer
+    ncols = gradient[0].active.numel() * first.headdim
+    chosen=(gradient[0].active[:,None]*first.headdim+torch.arange(first.headdim,device="cuda")).flatten()
+    weight = first.out_proj.weight
+    micro = {}
+    for kind, op in (("prefix_view",lambda:weight[:,:ncols]),("prefix_contiguous",lambda:weight[:,:ncols].contiguous()),
+                     ("indexed_copy",lambda:weight.index_select(1,chosen))):
+        op()
+        values=[]
+        for _ in range(5):
+            _, m=measure(lambda:[op() for _ in range(32)])
+            values.append(m)
+        micro[kind]=values
+    write(out/"selection-microbenchmark.json",{"shapes":[list(weight.shape),ncols],"measurements":micro,"calls_per_sample":32})
     write(out/"operator-profile.json",profiles)
     write(out/"summary.json",{"status":"PASS","strategies":len(results),"repeats":3,"model":args.model,
           "timing_scope":"One GPU, warm runs. Python dispatch and synchronization included in request wall time."})
