@@ -21,7 +21,7 @@ def main():
  'research/phase3c/efficiency.py','research/phase3d/config.json',cfg['data']+'/discovery.jsonl',CAL[cfg['model']],'results/phase3d/performance-v2/seal.json']
  if a.run:artifacts += [a.run+'/'+f for f in ('best.pt','seal.json')]
  write(out/'provenance.json',capture({**cfg,**vars(a),'batch':16,'prefix':128,'decode':128,'repeats':3},artifacts,models=[cfg['model']]))
- model=load_model();model.requires_grad_(False)
+ model=load_model(cfg['model']);model.requires_grad_(False)
  if a.run:
   candidate,_=load_candidate(model,orders(cfg['model']),a.run,cfg);del model;model=merge(candidate);del candidate
  model.requires_grad_(False);weights=nbytes(model)

@@ -16,11 +16,13 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--width',type=float,required=True)
  p.add_argument('--method',choices=['lm','kd','ssm'],required=True);p.add_argument('--resume',action='store_true');p.add_argument('--config',default='research/phase3d/config.json');a=p.parse_args()
  cfg=json.loads((ROOT/a.config).read_text());setup(cfg,cfg['model']);torch.set_grad_enabled(True)
- assert json.loads((ROOT/'results/phase3d/gate-v5/summary.json').read_text())['status']=='PASS'
+ gate=cfg.get('gate_run','results/phase3d/gate-v5')
+ assert json.loads((ROOT/gate/'summary.json').read_text())['status']=='PASS'
+ assert json.loads((ROOT/gate/'provenance.json').read_text())['config']['model']==cfg['model'],'Gate belongs to a different model'
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=a.resume)
  record=capture({**cfg,**vars(a)},[a.config,'research/phase3d/TRAINING_PROTOCOL.md','research/phase3d/EVALUATION_PLAN.md',
  'research/phase3d/training.py','research/phase3d/train_static.py',cfg['data']+'/train.jsonl',cfg['data']+'/validation.jsonl',
- 'results/phase3d/gate-v5/seal.json',CAL[cfg['model']]],models=[cfg['model']])
+ gate+'/seal.json',gate+'/provenance.json',CAL[cfg['model']]],models=[cfg['model']])
  record['execution_options']={'resume_requested':a.resume}
  record['protocol_sha256']=hashlib.sha256(json.dumps({k:v for k,v in record['config'].items() if k!='resume'},sort_keys=True).encode()).hexdigest()
  if a.resume:
@@ -28,7 +30,7 @@ def main():
   for field in ['git_commit','critical_file_sha256','artifact_sha256','executing_modules','active_combined_forward_bindings','protocol_sha256']:assert record[field]==old[field],field
   write(out/f'attempt-provenance-{len(list(out.glob("attempt-provenance-*")))+1}.json',record)
  else:write(out/'provenance.json',record)
- teacher=load_model();teacher.requires_grad_(False)
+ teacher=load_model(cfg['model']);teacher.requires_grad_(False)
  model,selection=physical(teacher,orders(cfg['model']),a.width)
  add_adapters(model,cfg['rank'],cfg['lora_alpha'],a.method=='ssm')
  params=[p for p in model.parameters() if p.requires_grad];optimizer=torch.optim.AdamW(params,lr=cfg['lr'],weight_decay=cfg['weight_decay'])

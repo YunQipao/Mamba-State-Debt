@@ -35,7 +35,7 @@ def main():
  'results/phase3d/tasks-v1/recall-test.jsonl','results/phase3d/w83-kd/best.pt','results/phase3d/w83-kd/seal.json',CAL[cfg['model']]]
  artifacts += [run+'/'+f for run in a.runs for f in ('best.pt','summary.json','seal.json')]
  write(out/'provenance.json',capture({**cfg,**vars(a),'conditions':[[5/6,32],[5/6,192],[3/4,128]]},artifacts,models=[cfg['model']]))
- teacher=load_model();teacher.requires_grad_(False);order=orders(cfg['model']);guard=Guard();records=[];tasks=[]
+ teacher=load_model(cfg['model']);teacher.requires_grad_(False);order=orders(cfg['model']);guard=Guard();records=[];tasks=[]
  docs=[json.loads(s) for s in (ROOT/cfg['data']/'test.jsonl').read_text().splitlines()];recall=[json.loads(s) for s in (ROOT/'results/phase3d/tasks-v1/recall-test.jsonl').read_text().splitlines()]
  for name,run in [('untrained',None),('independent-83','results/phase3d/w83-kd'),*[(Path(r).name,r) for r in a.runs]]:
   model=copy.deepcopy(teacher);add_adapters(model,cfg['rank'],cfg['lora_alpha']);cls=IndependentRunner if name=='independent-83' else FunctionalSchedule

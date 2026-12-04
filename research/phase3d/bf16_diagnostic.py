@@ -16,7 +16,7 @@ def main():
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
  write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3d/config.json','research/phase3d/TRAINING_PROTOCOL.md',
  'research/phase3d/training.py','research/phase3d/gate.py','research/phase3d/bf16_diagnostic.py',cfg['data']+'/calibration.jsonl',CAL[cfg['model']]],models=[cfg['model']]))
- model=load_model().to(torch.bfloat16);order=orders(cfg['model']);hidden={}
+ model=load_model(cfg['model']).to(torch.bfloat16);order=orders(cfg['model']);hidden={}
  hooks=[model.backbone.layers[i].mixer.register_forward_pre_hook(lambda m,args,i=i:hidden.update({i:args[0].detach().clone()})) for i in (0,12,23)]
  row=json.loads((ROOT/cfg['data']/'calibration.jsonl').read_text().splitlines()[0]);ids=torch.tensor(row['tokens'][:17],device='cuda')[None]
  model(ids)

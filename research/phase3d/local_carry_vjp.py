@@ -15,7 +15,7 @@ def main():
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
  write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3d/local_carry_vjp.py','research/phase3d/training.py','research/phase3d/functional_schedule.py',
  'research/phase3d/gate.py','research/phase3d/config.json',cfg['data']+'/calibration.jsonl',CAL[cfg['model']]],models=[cfg['model']]))
- model=load_model();add_adapters(model,8,16);data={};handles=[]
+ model=load_model(cfg['model']);add_adapters(model,8,16);data={};handles=[]
  with torch.no_grad():
   for layer in model.backbone.layers:
    for module in (layer.mixer.in_proj,layer.mixer.out_proj):module.b.normal_(std=.001)

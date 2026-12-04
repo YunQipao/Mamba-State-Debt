@@ -42,7 +42,7 @@ def main():
  candidates=[('full',None),*[(f'untrained-{f:g}',f) for f in cfg['widths']],*[(Path(r).name,r) for r in a.runs]]
  rows=json.loads((out/'rows.json').read_text()) if a.resume and (out/'rows.json').exists() else [];guard=Guard()
  for name,item in candidates:
-  base=load_model();base.requires_grad_(False);order=orders(cfg['model'])
+  base=load_model(cfg['model']);base.requires_grad_(False);order=orders(cfg['model'])
   if item is None:model=base
   elif isinstance(item,float):model=physical(base,order,item)[0];del base
   else:

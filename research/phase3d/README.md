@@ -36,3 +36,5 @@ functional_schedule/train_schedule/evaluate_schedule与jobs-d2为**未执行训�
 ```
 
 verify_evidence.py从每次记录的Git重建包括research/在内的所有已跟踪artifact，模型/数据/库仍核对实际SHA。失败partial没有补造原seal；failure_ledger.py只在所有作业退出后封存事后文件清单，其作用是保留失败，不是改成成功。同步采用快进Git bundle与增量私有文件复制，先检查冲突和SHA，禁止公开仓库覆盖私有证据。本阶段不push。
+
+收尾配置防误用：gate.py和train_static.py支持--config；其他入口读取明确的canonical config。config.model现在显式传给模型加载器，训练还校验gate_run（默认gate-v5）的模型身份；评价核对checkpoint的模型、rank、alpha与原Head映射。更换370M/数据/预算须先建立对应新gate和输出目录，不能复用130M的PASS。当前验收与结果仍仅130M；这些分派/拒绝检查不构成370M或新设备验收。训练/主性能只支持已验收CUDA路径，不宣称CPU/Metal后端。

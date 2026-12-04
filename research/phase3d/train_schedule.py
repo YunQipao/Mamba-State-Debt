@@ -27,7 +27,7 @@ def main():
   for field in ['git_commit','critical_file_sha256','artifact_sha256','executing_modules','active_combined_forward_bindings','protocol_sha256']:assert record[field]==old[field],field
   write(out/f'attempt-provenance-{len(list(out.glob("attempt-provenance-*")))+1}.json',record)
  else:write(out/'provenance.json',record)
- teacher=load_model();teacher.requires_grad_(False);model=copy.deepcopy(teacher);add_adapters(model,cfg['rank'],cfg['lora_alpha'])
+ teacher=load_model(cfg['model']);teacher.requires_grad_(False);model=copy.deepcopy(teacher);add_adapters(model,cfg['rank'],cfg['lora_alpha'])
  runner=FunctionalSchedule(model,orders(cfg['model']),[1.,2/3,5/6]);params=[p for p in model.parameters() if p.requires_grad]
  optimizer=torch.optim.AdamW(params,lr=cfg['lr'],weight_decay=0.)
  train=[json.loads(s) for s in (ROOT/cfg['data']/'train.jsonl').read_text().splitlines()];valid=[json.loads(s) for s in (ROOT/cfg['data']/'validation.jsonl').read_text().splitlines()]

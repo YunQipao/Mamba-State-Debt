@@ -18,7 +18,7 @@ def main():
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
  write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3d/functional_schedule.py','research/phase3d/functional_gate.py',
  'research/phase3d/training.py','research/phase3d/gate.py','research/phase3d/config.json','research/phase3d/D2_PROTOCOL.md',cfg['data']+'/calibration.jsonl',CAL[cfg['model']]],models=[cfg['model']]))
- master=load_model();add_adapters(master,cfg['rank'],cfg['lora_alpha']);order=orders(cfg['model'])
+ master=load_model(cfg['model']);add_adapters(master,cfg['rank'],cfg['lora_alpha']);order=orders(cfg['model'])
  with torch.no_grad():
   for layer in master.backbone.layers:
    for module in (layer.mixer.in_proj,layer.mixer.out_proj):module.b.normal_(std=.001)

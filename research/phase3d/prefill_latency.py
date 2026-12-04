@@ -21,7 +21,7 @@ def main():
  write(out/'provenance.json',capture({**cfg,**vars(a),'prefix':128,'repeats':9},artifacts,models=[cfg['model']]))
  docs=[json.loads(s) for s in (ROOT/cfg['data']/'discovery.jsonl').read_text().splitlines()];rows=[];guard=Guard()
  for name,item in [('full',None),*[(f'untrained-{f:g}',f) for f in cfg['widths']],*[(Path(r).name,r) for r in a.runs]]:
-  base=load_model();base.requires_grad_(False);order=orders(cfg['model'])
+  base=load_model(cfg['model']);base.requires_grad_(False);order=orders(cfg['model'])
   if item is None:model=base
   elif isinstance(item,float):model=physical(base,order,item)[0];del base
   else:model,_=load_candidate(base,order,item,cfg);del base;merge(model)

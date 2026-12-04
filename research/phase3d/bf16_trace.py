@@ -17,7 +17,7 @@ def main():
  data='results/phase3b0/data-v2/wiki-discovery.jsonl';out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
  write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3d/config.json','research/phase3d/TRAINING_PROTOCOL.md',
  'research/phase3d/bf16_trace.py','research/phase3d/training.py','research/phase3d/gate.py',data,CAL[cfg['model']]],models=[cfg['model']]))
- model=load_model().to(torch.bfloat16);attach(model);order=orders(cfg['model']);full=make_plan(model)
+ model=load_model(cfg['model']).to(torch.bfloat16);attach(model);order=orders(cfg['model']);full=make_plan(model)
  if a.materialize_update:
   import phase3b0r_packed as packed_module
   original_update=packed_module.selective_state_update

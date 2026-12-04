@@ -27,12 +27,12 @@ def compare(a,b,tol):
  return r
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()
- cfg=json.loads((ROOT/'research/phase3d/config.json').read_text());setup(cfg,cfg['model']);torch.set_grad_enabled(True)
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--config',default='research/phase3d/config.json');a=p.parse_args()
+ cfg=json.loads((ROOT/a.config).read_text());setup(cfg,cfg['model']);torch.set_grad_enabled(True)
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False)
- write(out/'provenance.json',capture({**cfg,**vars(a)},['research/phase3d/config.json','research/phase3d/TRAINING_PROTOCOL.md',
+ write(out/'provenance.json',capture({**cfg,**vars(a)},[a.config,'research/phase3d/TRAINING_PROTOCOL.md',
  'research/phase3d/training.py','research/phase3d/gate.py',cfg['data']+'/calibration.jsonl',CAL[cfg['model']]],models=[cfg['model']]))
- base=load_model();order=orders(cfg['model']);rows=[json.loads(x) for x in (ROOT/cfg['data']/'calibration.jsonl').read_text().splitlines()]
+ base=load_model(cfg['model']);order=orders(cfg['model']);rows=[json.loads(x) for x in (ROOT/cfg['data']/'calibration.jsonl').read_text().splitlines()]
  ids=torch.tensor(rows[0]['tokens'][:265],device='cuda')[None];guard=Guard();records=[];oracle=ref_function()
  gtol=json.loads((ROOT/'configs/calibration-review.json').read_text())['gradient_tolerance']
  for fraction in (1.,*cfg['widths']):

@@ -13,8 +13,11 @@ from review_provenance import capture,write,seal
 from runtime import assert_close
 
 def load_candidate(base,order,run,cfg):
+ trained=json.loads((ROOT/run/'provenance.json').read_text())['config']
+ for key in ('model','rank','lora_alpha'):assert trained[key]==cfg[key],f'Checkpoint config mismatch: {key}'
  checkpoint=torch.load(ROOT/run/'best.pt',map_location='cpu',weights_only=False)
  model,sel=physical(base,order,checkpoint['width']);add_adapters(model,cfg['rank'],cfg['lora_alpha'],checkpoint['method']=='ssm')
+ assert sel==checkpoint['selection'],'Checkpoint head mapping mismatch'
  restore_trainable(model,checkpoint['trainable']);return model.eval(),checkpoint
 
 def main():
@@ -27,7 +30,7 @@ def main():
  artifacts += [run+'/'+file for run in a.runs for file in ('best.pt','summary.json','seal.json')]
  if a.tasks:artifacts += ['results/phase3d/tasks-v1/recall-test.jsonl','results/phase3d/tasks-v1/lambada-test.jsonl']
  write(out/'provenance.json',capture({**cfg,**vars(a)},artifacts,models=[cfg['model'],'gpt-neox-20b']))
- base=load_model();base.requires_grad_(False);order=orders(cfg['model']);candidates={'full':base};info={}
+ base=load_model(cfg['model']);base.requires_grad_(False);order=orders(cfg['model']);candidates={'full':base};info={}
  for f in cfg['widths']:candidates[f'untrained-{f:g}']=physical(base,order,f)[0]
  for run in a.runs:
   name=Path(run).name;model,ck=load_candidate(base,order,run,cfg)
