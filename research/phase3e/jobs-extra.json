@@ -1,0 +1,1 @@
+[{"output":"results/phase3e/matched-input-v1","resume":false,"command":["research/phase3e/matched_input_probe.py","--output","results/phase3e/matched-input-v1"]},{"output":"results/phase3e/state-erasure-v1","resume":false,"command":["research/phase3e/state_erasure.py","--output","results/phase3e/state-erasure-v1"]}]

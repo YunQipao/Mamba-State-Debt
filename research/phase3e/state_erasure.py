@@ -10,7 +10,7 @@ from mamba_ssm.utils.generation import InferenceParams
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3e/data-v2';cfg,out=init(a.output,[data+'/wiki-discovery.jsonl',data+'/recall-discovery.jsonl','results/phase3e/importance-v1/scores.json']);model=load_model(cfg['model']).requires_grad_(False);tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True);score=json.loads((ROOT/'results/phase3e/importance-v1/scores.json').read_text());guard=Guard();groups=[]
- for i in (0,12):
+ for i in (0,12,23):
   lang=sorted(range(24),key=lambda h:score['language'][i][h]);mem=sorted(range(24),key=lambda h:score['memory'][i][h]);contrast=sorted(range(24),key=lambda h:mem.index(h)-lang.index(h));groups.extend([(f'layer{i}-memory_high_language_low',i,contrast[-2:]),(f'layer{i}-language_high_memory_low',i,contrast[:2])])
  samples=rows(data+'/wiki-discovery.jsonl')+[r for r in rows(data+'/recall-discovery.jsonl') if r['delay_inserted_tokens']==128];records=[]
  for r in samples:
