@@ -9,7 +9,7 @@ from performance import NativeSession
 from phase3b0_run import measure
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--engine',choices=['native','packed','shared','physical'],required=True);p.add_argument('--heads',type=int,default=24);p.add_argument('--batch',type=int,default=16);a=p.parse_args();data='results/phase3e/data-v2/wiki-calibration.jsonl';cfg,out=init(a.output,[data,'results/phase3e/shared-gate-v1/seal.json','research/phase3c/efficiency.py','research/phase3d/performance.py'])
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--engine',choices=['native','packed','shared','physical'],required=True);p.add_argument('--heads',type=int,default=24);p.add_argument('--batch',type=int,default=16);a=p.parse_args();data='results/phase3e/data-v2/wiki-calibration.jsonl';cfg,out=init(a.output,[data,'results/phase3e/shared-gate-v1/seal.json','research/phase3c/efficiency.py','research/phase3d/performance.py'],spec={**vars(a),'precision':'float32','prefix':128,'decode':128,'repeats':9})
  assert json.loads((ROOT/'results/phase3e/shared-gate-v1/summary.json').read_text())['status']=='PASS'
  model=load_model(cfg['model']).requires_grad_(False);order=orders(cfg['model']);selection={i:sorted(o[:a.heads]) for i,o in enumerate(order)}
  reference=physical_selection(model,selection) if a.engine=='shared' else None

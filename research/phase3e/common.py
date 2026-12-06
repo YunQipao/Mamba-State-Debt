@@ -14,14 +14,16 @@ from phase3a_run import Guard
 from runtime import assert_close,errors
 
 def rows(path):return [json.loads(s) for s in (ROOT/path).read_text().splitlines()]
-def init(output,extra=(),cuda=True):
+def init(output,extra=(),cuda=True,spec=None):
  cfg=json.loads((ROOT/'research/phase3e/config.json').read_text())
- if cuda:setup(cfg,cfg['model'])
+ if cuda:
+  assert cfg['model']=='mamba2-130m','Phase3E new execution is accepted only for130M;370M is a mapping recipe, not an accepted new experiment'
+  setup(cfg,cfg['model'])
  out=ROOT/output;out.mkdir(parents=True,exist_ok=False)
  files=['research/phase3e/config.json','research/phase3e/PROTOCOL.md',CAL[cfg['model']]]
  files += [str(p.relative_to(ROOT)) for p in (ROOT/'research/phase3e').glob('*.py')]
  files += ['research/phase3d/training.py','research/phase3d/gate.py','research/phase3d/functional_schedule.py',*extra]
- write(out/'provenance.json',capture({**cfg,'command':sys.argv},files,models=[cfg['model']] if cuda else ['gpt-neox-20b'],cuda=cuda))
+ write(out/'provenance.json',capture({**cfg,**(spec or {}),'command':sys.argv},files,models=[cfg['model']] if cuda else ['gpt-neox-20b'],cuda=cuda))
  return cfg,out
 
 def physical_selection(model,selection):
