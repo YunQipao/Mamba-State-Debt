@@ -23,6 +23,9 @@ lines += ['',f'预设两组中{passed_reversals}/2通过。该有限结论不能
 '单层相同读出抑制的gap损失与未来W8损失、固定层对联合删除的非加性均在analysis.json。NLL本身非线性，联合损失非加性不独立证明新的递归定理。物理F/L/A新探索为256-prefill/128-gap/128-post，只8篇，不升级历史H1判定。inactive Conv与SSM均冻结，区别于早期全Conv持续更新策略；L需额外完整局部投影/卷积，为Oracle。','',
 '|选择|W8 A−F|W8 L−F|W8 A−L|','|---|---|---|---|']
 for n,x in r['schedule'].items():lines.append(f"|{n}|{ci(x['8']['A_minus_F'])}|{ci(x['8']['L_minus_F'])}|{ci(x['8']['A_minus_L'])}|")
+lines += ['', '## 简单解释变量与稳定性', '', f"记忆分数分半校准Spearman={r['importance']['split_half_memory_spearman']:.4f}，只有16族，不等于跨任务稳定。", '', '|代理变量|与记忆删除导数的Spearman|', '|---|---:|']
+for name,value in r['importance']['memory_score_correlations'].items():lines.append(f'|{name}|{value:.4f}|')
+lines += ['', '名义衰减只用A与dt_bias，不含输入依赖dt；state/readout能量与梯度都只是有限校准代理。低相关不能排除更好的非线性解释，也不能证明独立因果机制。逐延迟、逐层分数保留在analysis.json；新增排序不读取确认标签。']
 lines += ['', '误差向量分解、交叉项与余弦保留原始geometry；没有把两个误差范数相加当总误差。此处CI为探索性文档区间。','',
 '文献风险：BASS/SPAR已报告层间记忆差异与检索保护预算；GHOST、输入驱动state audit也直接相关。新的证据应是受控Head功能与训练目标的边界，而不是给普通梯度/秩加权重新命名。']
 lines += ['','## 本层状态与历史传输的反例','','以下仅16探索族，SSM查询前擦除；post-norm读出评分与本层储存不是同一干预。','','|层|Head组|SSM擦除查询ΔNLL描述性区间|','|---:|---|---|']

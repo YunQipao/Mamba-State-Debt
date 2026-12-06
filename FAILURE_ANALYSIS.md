@@ -77,3 +77,13 @@ H2 pilot 两条全层条件中，缺失 head 恢复与所有 head 恢复的质�
 - BF16旧输入第3/4步logits相对误差约0.00222/0.01250。连续化update参数的4步控制通过，只定位布局/Kernel分支，未放行BF16主性能。
 - performance-v1含诊断Tensor，峰值不宜作部署结论，主动停止并保留partial。v2移除诊断驻留；顺序Graph池仍影响峰值，补5独立进程。Eager测量有Graph驻留，峰值不等于无Graph Eager；不能线性外推并发。
 - 无370M训练、手机/Metal、长期Agent、混合宽度serving、量化Full或同体量独立模型完整比较。6次非零退出计入资源，不将缺项填成实测。本机py_compile触及系统缓存权限，改用无写入AST检查；文档追加脚本stdin编码失败后改直接补丁，均无实验数据改动。
+
+## Phase3E 补充（2026-12-06）
+
+保留results/phase3e/failure-ledger-v2，v1不覆盖。包括data-v1样本库存不足、training-data-v1误把Token计数当序列、discovery-v1 Random1数值拒绝、bf16-v1 batch接口错误、Mac CPU回执缺transformers、analysis-v1统计索引冲突。后者已加task键并通过5项回归；所有修复不更换确认数据、门槛或已完成预测。最早null仅一族的设计不足在确认前补全部16探索族，不事后改任务。
+
+科学负例：MemoryAnchor语言严重恶化；严格反转0/2未过；普通记忆混合后新结构主召回无增量；所有Head窄模型未达到Full语言/记忆联合质量；查询读出高分不意味着本层SSM储存重要。新PTB训练与旧WikiText域不同，语言失败不证明容量绝对不足。
+
+工程未解决：BF16四个窄配置长轨迹失败，完整24层跨块96项梯度94项失败依旧。浅层通过不代替完整门禁。新共享布局无投影权重副本，但窄视图算子拆分更慢，动态缓存仍双buffer。正式性能前发现Graph缓存指针失效入口，改为copy至捕获缓存后重新通过整个请求门禁才计时；未使用错误路径结果。旧审计程序逐文件fork慢，两个CPU审计结果最终均完整PASS，未更改核验标准。
+
+证据完整性PASS仅表示原文件、原提交和SHA相符，不将科学失败、数值失败或无原provenance的取证记录转为实验成功。动态训练继续BLOCKED，阶段停在3E，未push。

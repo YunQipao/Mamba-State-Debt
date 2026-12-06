@@ -135,3 +135,9 @@ Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到
 七份阶段报告与复现入口在[research/phase3d](research/phase3d/README.md)，主要阅读[质量结果](research/phase3d/QUALITY_RECOVERY_RESULTS.md)、[资源表](research/phase3d/RESOURCE_PARETO.md)、[状态兼容](research/phase3d/STATE_COMPATIBILITY.md)和[下一步取舍](research/phase3d/NEXT_RESEARCH_PLAN.md)。原始失败、checkpoint与机器资料保留在Git忽略的私有results/phase3d，不以完整性PASS替代科学门禁。按本轮指令仅本地提交与同步，不push，不自动进入完整论文实验。
 
 发布补充：阶段结束后用户另行授权push，现公开经审查的Phase3D子集。[发布说明及证据核验](docs/phase3d/PUBLICATION.md)列出范围、原执行版本映射与复现限制；此前“不push”记录属于原阶段快照，科学判定与停止条件不变。
+
+## Phase 3E：记忆、结构选择与共享执行
+
+本轮总体PARTIAL。此前Phase3D主要为统一Gradient宽度，未使用Anchor；本轮补齐等480Heads的Anchor/记忆/联合与状态轴机制基线、独立128召回族、2×2静态训练及真实storage别名审计。结构与普通记忆任务训练均有效，但新结构未在强混合基线上提高主召回，窄模型语言质量仍未达标；共享参数减少副本，实际窄请求更慢。动态梯度与BF16窄门禁仍BLOCKED。
+
+从[阶段入口](research/phase3e/README.md)阅读冻结协议、八份报告、图表与完整来源说明。原始证据及Adapter在被忽略的results/phase3e，PTB原文在被忽略的assets；不进入公开Git。本轮只同步与本地提交，不push，不自动进入完整论文实验。

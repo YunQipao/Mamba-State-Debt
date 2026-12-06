@@ -200,3 +200,11 @@ A同一活跃+暂停分区总状态仍接近Full，七策略没有相对Packed F
 Packed83%含437.633MiB物理权重、290.517MiB额外tier、batch16 active cache249MiB；独立Graph峰值1.591GiB。Native Full权重492.056MiB、cache298.5MiB、独立峰值0.904GiB；只对Packed Full的2.145GiB比较会高估容量优势。顺序Graph峰值保留，不当最小部署需求。新训练模型未有质量合格的动态路径，不由静态时间估算动态净收益。
 
 六训练各262144预测Token，teacher、冷首步/热步成本分列。全部队列进程墙钟1.510h含CPU/加载/编译，远低22h；NVML积分只覆盖部分阶段。未测生产SLO、量化强基线或手机功耗，系统路线CONDITIONAL GO，新恢复器与完整论文实验仍NO-GO。
+
+## Phase3E 补充（2026-12-06）：共享权重不等于端到端收益
+
+详见research/phase3e/SHARED_LAYOUT_ANALYSIS.md及analysis.json。所有tiers真实共享515958528字节参数storage；Full含buffer约492.396MiB，旧Packed Full约837.048MiB。仍驻留Full参数，不能与独立窄模型混称总容量优势。batch16、FP32、等CUDA Graph优化、128-prefill/128-decode：SharedFull283.63ms、Shared20/24为492.00ms、Shared12/24为427.14ms；Native独立20/24为308.98ms。Profiler5步Shared20为1940个CUDA事件，Full980；分段4linear/2Conv是当前主要布局代价。Profiler未进入主性能计时。
+
+动态Full128→Narrow32→Full32使用compact active加保留Full dormant，所有buffer实际计费；不是精确恢复checkpoint，亦不声称总状态减少。额外Graph缓存、临时prefill/copy、冷启动与热运行单列。所有新性能为原Gradient未训练权重，不能拼接新Joint训练质量。量化Full、独立小模型、多tier图池同时驻留、Adapter共享与真实serving未测，是部署结论缺项。
+
+六静态训练各262144预测Token；执行队列保守墙钟1.474h，非CUDA kernel活跃计费。详见阶段资源报告；遥测仅后半段，不能将1175.05秒利用率积分作为完整阶段活跃时间。有限共享存储机制验证成立，同质量速度/容量闭环尚未成立。

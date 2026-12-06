@@ -38,3 +38,4 @@ results/phase3d/
 
 # Phase 3E private inputs, raw evidence and model artifacts
 results/phase3e/
+results/phase3e-local-transfer-snapshots/
