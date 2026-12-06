@@ -20,7 +20,13 @@ def test_paired_bootstrap_constant_effect():
 def test_tied_rank_is_not_arbitrary_id_order():
  assert abs(m.spearman([0,0,1,1],[0,0,1,1])-1)<1e-12
 
+def test_same_document_distinct_task_records_do_not_collide():
+ rows=[{'id':'doc','intervention':'head','task':'wiki','nll':1.},
+       {'id':'doc','intervention':'head','task':'trajectory_shadow','delta_nll':.2}]
+ index=m.indexed(rows,key=('intervention','id','task'))
+ assert len(index)==2 and index[('head','doc','wiki')]['nll']==1.
+
 if __name__=='__main__':
  for name,fn in list(globals().items()):
   if name.startswith('test_'):fn()
- print('4 statistics checks passed (standalone runner; pytest optional).')
+ print('5 statistics checks passed (standalone runner; pytest optional).')

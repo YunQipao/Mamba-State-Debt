@@ -47,7 +47,7 @@ def importance():
  result['memory_score_correlations']={n:spearman(b,v) for n,v in [('original_gxw_rank',gxw),('nominal_log_decay_A_softplus_bias',decay),('state_energy',norm),('ghost_head_diagonal_product',forward),('postnorm_readout_energy',energy)]};return result
 
 def ablations():
- disc=read('ablations-discovery-v1/rows.json');confirm=read('ablations-confirmation-v1/rows.json');result={'reversal_confirmation':[],'layer_effects':[]};idx={(r['intervention'],r['id']):r for r in disc}
+ disc=read('ablations-discovery-v1/rows.json');confirm=read('ablations-confirmation-v1/rows.json');result={'reversal_confirmation':[],'layer_effects':[]};idx=indexed(disc,key=('intervention','id','task'))
  for layer in (0,12):
   names=[f'layer{layer}-memory_high_language_low',f'layer{layer}-language_high_memory_low'];part=[[r for r in confirm if r['intervention']==n] for n in names];w=[[r for r in p if r['task']=='wiki'] for p in part];q=[[r for r in p if r['task']=='recall' and r['delay']==128] for p in part];l=estimate(paired(w[0],w[1],'nll'),alpha=.05/4);m=estimate(paired(q[0],q[1],'answer_nll',True),alpha=.05/4);result['reversal_confirmation'].append({'layer':layer,'language_M_minus_L':l,'memory_M_minus_L':m,'pass':l['ci'][1]<-.01 and m['ci'][0]>.02})
  for layer in range(24):
@@ -59,7 +59,7 @@ def ablations():
    effects=[]
    for r in rs:
     if r['task']!=task or r.get('delay')!=delay:continue
-    one,two=[idx[(f'layer{i}-gradient-bottom4',r['id'])] for i in pair];v=r[metric]-one[metric]-two[metric]+one['full'][metric];effects.append({**r,'effect':v})
+    one,two=[idx[(f'layer{i}-gradient-bottom4',r['id'],r['task'])] for i in pair];v=r[metric]-one[metric]-two[metric]+one['full'][metric];effects.append({**r,'effect':v})
    values=list(clustered(effects,'effect').values());result['interactions'].append({'layers':pair,'task':task,'union_minus_sum_effect':estimate(values)})
  return result
 
@@ -79,9 +79,9 @@ def resources():
  return {'queue_exits':len(exits),'nonzero_exits':sum(x['returncode']!=0 for x in exits),'contention_exits':sum(x['contention'] for x in exits),'exclusive_process_wall_seconds_including_compile_cpu':sum(x['seconds'] for x in exits),'guard_wait_seconds':sum(x['wait_seconds'] for x in events if x['event']=='start'),'late_telemetry_samples':len(ok),'late_telemetry_start_unix':ok[0]['unix_time'] if ok else None,'late_telemetry_end_unix':ok[-1]['unix_time'] if ok else None,'late_covered_utilization_integral_seconds':integral,'late_sampled_peak_gpu_mib':max((x['memory_used_mib'] for x in ok),default=None),'control_restart_idle_gap_seconds':json.loads((RAW/'resumed-driver.json').read_text())['start_unix']-next(r['unix_time'] for r in exits if r['output']=='results/phase3e/confirmation-v1'),'scope':'Queue wall is conservative GPU reservation/execution bound including compilation/CPU, not measured active kernel time. NVML began during later training; early utilization and peak not reconstructed. CPU prepare failures are separate.'}
 
 def main():
- out=RAW/'analysis-v1';out.mkdir(parents=True,exist_ok=False);files=[str(p.relative_to(ROOT)) for p in (Path(__file__).parent).glob('*.py')]+['research/phase3e/CONFIRMATION_PROTOCOL.md','research/phase3e/TRAINING_PROTOCOL.md']
+ out=RAW/'analysis-v2';out.mkdir(parents=True,exist_ok=False);files=[str(p.relative_to(ROOT)) for p in (Path(__file__).parent).glob('*.py')]+['research/phase3e/CONFIRMATION_PROTOCOL.md','research/phase3e/TRAINING_PROTOCOL.md']
  for p in RAW.rglob('*'):
-  if p.is_file() and p.suffix in ('.json','.jsonl') and 'analysis-v1' not in p.parts and 'data-v' not in p.parent.name and p.name not in ('provenance.json',):files.append(str(p.relative_to(ROOT)))
+  if p.is_file() and p.suffix in ('.json','.jsonl') and out not in p.parents and 'data-v' not in p.parent.name and p.name not in ('provenance.json',):files.append(str(p.relative_to(ROOT)))
  write(out/'provenance.json',capture({'seed':930617,'bootstrap':10000,'command':sys.argv,'numpy_version':np.__version__},files,cuda=False))
  raw=read('confirmation-v1/rows.json');result={'confirmation':quality(raw),'untrained_contrasts':contrasts(raw,[('memory_anchor','gradient_anchor'),('memory','gradient'),('joint','gradient'),('joint','language_gate')],.05/4),'training_contrasts':contrasts(raw,[('train-B-joint-lm','train-A-gradient-lm'),('train-C-gradient-memory','train-A-gradient-lm'),('train-D-joint-memory','train-C-gradient-memory')],.05/3),'importance':importance(),'ablations':ablations(),'performance':performance(),'resources':resources()}
  mat=read('matmamba-confirmation-v1/rows.json');result['matmamba']={}

@@ -4,7 +4,8 @@ import numpy as np
 def indexed(rows,key='id'):
  result={}
  for r in rows:
-  assert r[key] not in result,('duplicate independent record',r[key]);result[r[key]]=r
+  identity=tuple(r[k] for k in key) if isinstance(key,(tuple,list)) else r[key]
+  assert identity not in result,('duplicate independent record',identity);result[identity]=r
  return result
 
 def clustered(rows,metric):

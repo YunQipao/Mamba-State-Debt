@@ -17,7 +17,7 @@ def main():
   try:
    if not (out/'provenance.json').exists():
     assert a.allow_partials
-    ledger=json.loads((ROOT/'results/phase3e/failure-ledger-v1/summary.json').read_text());assert directory in {r['directory'] for r in ledger['partial_runs'] if not r['original_provenance_present']}
+    ledger=json.loads((ROOT/'results/phase3e/failure-ledger-v2/summary.json').read_text());assert directory in {r['directory'] for r in ledger['partial_runs'] if not r['original_provenance_present']}
     for path in out.rglob('*'):
      if path.is_file():
       m=ledger['files'][str(path.relative_to(ROOT))];assert sha(path)==m['sha256'] and path.stat().st_size==m['bytes']
@@ -40,7 +40,7 @@ def main():
    partial=not (out/'seal.json').exists()
    if partial:
     assert a.allow_partials,'Original completion seal absent'
-    ledger=json.loads((ROOT/'results/phase3e/failure-ledger-v1/summary.json').read_text())
+    ledger=json.loads((ROOT/'results/phase3e/failure-ledger-v2/summary.json').read_text())
     assert directory in {r['directory'] for r in ledger['partial_runs']}
     for path in out.rglob('*'):
      if path.is_file():

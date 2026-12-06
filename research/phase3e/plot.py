@@ -11,7 +11,7 @@ r=json.loads((HERE/'analysis.json').read_text());q=r['confirmation'];full=q['ful
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':160})
 fig,axes=plt.subplots(1,2,figsize=(13,5),constrained_layout=True)
 sets=[ [('full','Full'),('gradient','Gradient'),('memory','Memory'),('joint','Joint'),('language_gate','Language gate'),('memory_anchor','Memory + Anchor'),('ghost_state106','State106 (different axis)')], [('full','Full'),('train-A-gradient-lm','A: Gradient + LM/KD'),('train-B-joint-lm','B: Joint + LM/KD'),('train-C-gradient-memory','C: Gradient + memory'),('train-D-joint-memory','D: Joint + memory'),('train-full-memory','Full + memory')]]
-for ax,entries,title in zip(axes,sets,['No training: equal Head budget except State106','Fixed262,144-token LoRA comparison']):
+for ax,entries,title in zip(axes,sets,['Head480 candidates; Full / State106 are references','Fixed262,144-token LoRA comparison']):
  for j,(name,label) in enumerate(entries):
   x=q[name]['delta_nll_full']['mean'];y=100*q[name]['recall']['128']['accuracy']['mean'];ax.scatter(x,y,s=70,marker='D' if name=='ghost_state106' else 'o',label=label,zorder=3)
  ax.axvline(.1,c='black',ls='--',lw=1);ax.axhline(100*(full-.05),c='grey',ls=':',lw=1);ax.set(xlabel='NLL - original Full (nats/token)',ylabel='Unrestricted recall accuracy (%)',title=title,ylim=(0,103));ax.legend(fontsize=8,loc='lower right');ax.grid(alpha=.2)
