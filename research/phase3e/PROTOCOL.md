@@ -17,3 +17,5 @@
 共享布局独立于质量排序：保持完整模型功能的同步Head重排、前缀参数视图与真实storage审计。按旧FP32 atol=.002,rtol=.0002,relativeL2=.00002验收；原梯度tol atol=.0002,rtol=.001,relativeL2=.0002不变。BF16以同精度Native/Logical为参考，不采用放宽阈值；失败保留。性能必须先通过对应门禁，Full同优化，计入图池/隐式复制/完整权重/dormant状态。
 
 动态跨块梯度只有限诊断，不以损失下降替代门禁。若未通过，保持BLOCKED，禁止动态训练。BF16、共享布局、静态结构质量分别判定。最多一次有限修复迭代；没有真实同质量收益不宣称部署成功。
+
+CPU库存修订（任何模型预测之前）：排除历史后，WikiText validation/test仅44篇满足513 Token，冻结cal8/discovery8/confirmation28。初始data-v1保留请求48篇而assert失败的inventory，不产生预测；新data-v2独立目录。文档数限制降低语言非劣检验功效，不能事后减少召回确认族。
