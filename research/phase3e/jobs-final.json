@@ -27,6 +27,15 @@
     ]
   },
   {
+    "output": "results/phase3e/schedule-discovery-v1",
+    "resume": false,
+    "command": [
+      "research/phase3e/schedule_quality.py",
+      "--output",
+      "results/phase3e/schedule-discovery-v1"
+    ]
+  },
+  {
     "output": "results/phase3e/confirmation-v1",
     "resume": false,
     "command": [
