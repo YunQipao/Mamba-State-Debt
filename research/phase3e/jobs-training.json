@@ -1,0 +1,89 @@
+[
+  {
+    "output": "results/phase3e/static-training-gate-v1",
+    "resume": false,
+    "command": [
+      "research/phase3e/training_gate.py",
+      "--output",
+      "results/phase3e/static-training-gate-v1"
+    ]
+  },
+  {
+    "output": "results/phase3e/train-A-gradient-lm",
+    "resume": false,
+    "command": [
+      "research/phase3e/train_static.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3e/train-A-gradient-lm"
+    ]
+  },
+  {
+    "output": "results/phase3e/train-B-joint-lm",
+    "resume": false,
+    "command": [
+      "research/phase3e/train_static.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3e/train-B-joint-lm"
+    ]
+  },
+  {
+    "output": "results/phase3e/train-C-gradient-memory",
+    "resume": false,
+    "command": [
+      "research/phase3e/train_static.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "memory",
+      "--output",
+      "results/phase3e/train-C-gradient-memory"
+    ]
+  },
+  {
+    "output": "results/phase3e/train-D-joint-memory",
+    "resume": false,
+    "command": [
+      "research/phase3e/train_static.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "memory",
+      "--output",
+      "results/phase3e/train-D-joint-memory"
+    ]
+  },
+  {
+    "output": "results/phase3e/train-full-lm",
+    "resume": false,
+    "command": [
+      "research/phase3e/train_static.py",
+      "--structure",
+      "full",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3e/train-full-lm"
+    ]
+  },
+  {
+    "output": "results/phase3e/train-full-memory",
+    "resume": false,
+    "command": [
+      "research/phase3e/train_static.py",
+      "--structure",
+      "full",
+      "--objective",
+      "memory",
+      "--output",
+      "results/phase3e/train-full-memory"
+    ]
+  }
+]

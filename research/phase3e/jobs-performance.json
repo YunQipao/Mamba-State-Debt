@@ -1,0 +1,152 @@
+[
+  {
+    "output": "results/phase3e/perf-native-24-b1",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "native",
+      "--heads",
+      "24",
+      "--batch",
+      "1",
+      "--output",
+      "results/phase3e/perf-native-24-b1"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-packed-24-b1",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "packed",
+      "--heads",
+      "24",
+      "--batch",
+      "1",
+      "--output",
+      "results/phase3e/perf-packed-24-b1"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-shared-24-b1",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "24",
+      "--batch",
+      "1",
+      "--output",
+      "results/phase3e/perf-shared-24-b1"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-shared-20-b1",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "20",
+      "--batch",
+      "1",
+      "--output",
+      "results/phase3e/perf-shared-20-b1"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-native-24-b16",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "native",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3e/perf-native-24-b16"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-packed-24-b16",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "packed",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3e/perf-packed-24-b16"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-shared-24-b16",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3e/perf-shared-24-b16"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-shared-20-b16",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3e/perf-shared-20-b16"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-shared-12-b16",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "12",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3e/perf-shared-12-b16"
+    ]
+  },
+  {
+    "output": "results/phase3e/perf-physical-20-b16",
+    "resume": false,
+    "command": [
+      "research/phase3e/shared_performance.py",
+      "--engine",
+      "physical",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3e/perf-physical-20-b16"
+    ]
+  }
+]
