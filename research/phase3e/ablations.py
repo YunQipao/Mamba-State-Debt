@@ -31,8 +31,8 @@ def main():
   # Readout is removed only during gap; local Conv/SSM remain maintained (Shadow semantics).
   mode['trajectory']=True
   for r in (samples[:8] if a.role=='discovery' else []):
-   ids=torch.tensor(r['tokens'],device='cuda')[None];y=model(ids).logits[0,416:424].float();loss=float(nn.functional.cross_entropy(y,ids[0,417:425]));gates[layer][heads]=1;ref=model(ids).logits[0,416:424].float();full_loss=float(nn.functional.cross_entropy(ref,ids[0,417:425]));gates[layer][heads]=0
-   records.append({'intervention':name,'layer':layer,'heads':heads,'id':r['id'],'family_id':r['id'],'task':'trajectory_shadow','post_w8_nll':loss,'full_post_w8_nll':full_loss,'delta_nll':loss-full_loss,'prefix':384,'gap':32})
+   ids=torch.tensor(r['tokens'],device='cuda')[None];whole=model(ids).logits[0].float();y=whole[416:424];loss=float(nn.functional.cross_entropy(y,ids[0,417:425]));gap_loss=float(nn.functional.cross_entropy(whole[384:416],ids[0,385:417]));gates[layer][heads]=1;full_y=model(ids).logits[0].float();ref=full_y[416:424];full_loss=float(nn.functional.cross_entropy(ref,ids[0,417:425]));full_gap_loss=float(nn.functional.cross_entropy(full_y[384:416],ids[0,385:417]));gates[layer][heads]=0
+   records.append({'intervention':name,'layer':layer,'heads':heads,'id':r['id'],'family_id':r['id'],'task':'trajectory_shadow','gap_nll':gap_loss,'full_gap_nll':full_gap_loss,'gap_delta_nll':gap_loss-full_gap_loss,'post_w8_nll':loss,'full_post_w8_nll':full_loss,'delta_nll':loss-full_loss,'prefix':384,'gap':32})
   gates[layer][heads]=1;mode['trajectory']=False;write(out/'rows.json',records);print(name,len(records),flush=True)
  for h in hooks:h.remove()
  write(out/'summary.json',{'status':'PASS','rows':len(records),'interventions':len(interventions),'seconds':time.monotonic()-started,'scope':'Exploratory causal post-norm readout gates, SAME head group across language and three recall delays. Trajectory uses readout-only gap suppression/Shadow, not Freeze or physical pruning.'});seal(out)

@@ -18,6 +18,15 @@
     ]
   },
   {
+    "output": "results/phase3e/interactions-v1",
+    "resume": false,
+    "command": [
+      "research/phase3e/interactions.py",
+      "--output",
+      "results/phase3e/interactions-v1"
+    ]
+  },
+  {
     "output": "results/phase3e/confirmation-v1",
     "resume": false,
     "command": [
