@@ -6,7 +6,7 @@ from transformers import AutoTokenizer
 from prepare_phase3a_data import articles,token_hash,make_recall
 
 def main():
- cfg,out=init('results/phase3e/training-data-v1',['research/phase3e/TRAINING_PROTOCOL.md','assets/data/phase3e/ptb.train.txt','results/phase3e/importance-v1/mappings.json'],cuda=False);known=set();prefixes=set();oldrec=[];paths=[]
+ cfg,out=init('results/phase3e/training-data-v2',['research/phase3e/TRAINING_PROTOCOL.md','assets/data/phase3e/ptb.train.txt','results/phase3e/importance-v1/mappings.json'],cuda=False);known=set();prefixes=set();oldrec=[];paths=[]
  for top in ('assets/data','assets/recall_review_v1','results/phase3a','results/phase3b0','results/phase3d','results/phase3e/data-v2'):
   for p in (ROOT/top).rglob('*.jsonl'):
    if p.name.startswith('._') or p.stat().st_size>100_000_000:continue
@@ -16,7 +16,7 @@ def main():
     except ValueError:continue
     if not isinstance(r,dict):continue
     if 'document_sha256' in r:known.add(r['document_sha256'])
-    if 'tokens' in r:prefixes.add(token_hash(r['tokens'][:257]))
+    if 'tokens' in r and isinstance(r['tokens'],list):prefixes.add(token_hash(r['tokens'][:257]))
     if 'key_strings' in r:oldrec.append(r)
  tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True);rng=random.Random(cfg['seed']);validation=[];arrow=next((ROOT/'assets/data').rglob('wikitext-train.arrow'))
  for i,text in enumerate(articles(Dataset.from_file(str(arrow)))):
