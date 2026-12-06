@@ -89,7 +89,7 @@ def main():
   for d in (32,128,512):
    rr=[r for r in mat if r['level']==level and r['delay']==d];result['matmamba'][f'{level}-delay{d}']={'accuracy':estimate(list(clustered(rr,'correct').values())),'correct':sum(r['correct'] for r in rr),'rows':len(rr)}
  result['training']={p.name:json.loads((p/'summary.json').read_text()) for p in RAW.glob('train-*') if (p/'seal.json').exists()};result['bf16']=[{'batch':r['batch'],'fraction':r['fraction'],'pass':r['pass'],'first_failed_logits_step':next((x['step'] for x in r['checks'] if not x['logits']['pass']),None)} for name in ('bf16-v1','bf16-b16-v2') for r in read(name+'/rows.json')];result['gradient_depth']=[{'depth':r['depth'],'variant':r['variant'],'passed':sum(x['pass'] for x in r['gradient']),'count':len(r['gradient']),'max_relative_l2':max(x['relative_l2'] for x in r['gradient'])} for r in read('gradient-depth-v1/rows.json')]
- result['schedule']={}
+ result['shared_storage']={str(k):read(f'shared-gate-v1/storage-{k}.json') for k in (24,20,12)};result['shared_dynamic']=read('shared-dynamic-v1/rows.json');result['profile']=read('profile-views-v1/summary.json');result['schedule']={}
  schedule=read('schedule-discovery-v1/rows.json')
  for name in ('gradient','gradient_legacy_anchor','joint'):
   rs=[r for r in schedule if r['strategy']==name];result['schedule'][name]={str(w):{k:estimate([r['windows'][str(w)][k] for r in rs]) for k in ('A_minus_F','L_minus_F','A_minus_L')} for w in (1,8,32,128)}
