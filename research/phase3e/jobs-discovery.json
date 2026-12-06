@@ -1,0 +1,1 @@
+[{"output":"results/phase3e/importance-v1","resume":false,"command":["research/phase3e/importance.py","--output","results/phase3e/importance-v1"]},{"output":"results/phase3e/discovery-v1","resume":false,"command":["research/phase3e/quality.py","--role","discovery","--output","results/phase3e/discovery-v1"]}]
