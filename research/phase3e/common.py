@@ -21,7 +21,7 @@ def init(output,extra=(),cuda=True):
  files=['research/phase3e/config.json','research/phase3e/PROTOCOL.md',CAL[cfg['model']]]
  files += [str(p.relative_to(ROOT)) for p in (ROOT/'research/phase3e').glob('*.py')]
  files += ['research/phase3d/training.py','research/phase3d/gate.py','research/phase3d/functional_schedule.py',*extra]
- write(out/'provenance.json',capture(cfg,files,models=[cfg['model']] if cuda else [],cuda=cuda))
+ write(out/'provenance.json',capture({**cfg,'command':sys.argv},files,models=[cfg['model']] if cuda else [],cuda=cuda))
  return cfg,out
 
 def physical_selection(model,selection):
