@@ -1,4 +1,4 @@
-"""Requested official nested-width comparator on the same already-viewed texts.
+"""Official nested-width comparator on the independently frozen Phase3E texts.
 
 Adapted StageD loader for a newly frozen independent confirmation. Tokenizers,
 pretraining, and head tying differ; compare task ability, not raw token NLL.
