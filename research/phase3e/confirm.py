@@ -7,7 +7,7 @@ from ghost_control import state_prune
 from mamba_ssm.utils.generation import InferenceParams
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3e/data-v2';mp='results/phase3e/mappings-v2/mappings.json';gp='results/phase3e/ghost-calibration-v1/mappings.json';extra=['research/phase3e/CONFIRMATION_PROTOCOL.md','research/phase3e/TRAINING_PROTOCOL.md',mp,gp,'results/phase3e/null-probe-v1/seal.json','results/phase3e/lambada-v1/test.jsonl',data+'/wiki-confirmation.jsonl',data+'/recall-confirmation.jsonl','results/phase3e/discovery-v2/gates.json']
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3e/data-v2';mp='results/phase3e/mappings-v2/mappings.json';gp='results/phase3e/ghost-calibration-v1/mappings.json';extra=['research/phase3e/CONFIRMATION_PROTOCOL.md','research/phase3e/TRAINING_PROTOCOL.md',mp,gp,'results/phase3e/null-probe-v1/seal.json','results/phase3e/data-audit-v1/seal.json','results/phase3e/lambada-v1/test.jsonl',data+'/wiki-confirmation.jsonl',data+'/recall-confirmation.jsonl','results/phase3e/discovery-v2/gates.json']
  runs=['train-'+x for x in ('A-gradient-lm','B-joint-lm','C-gradient-memory','D-joint-memory','full-lm','full-memory')]
  for n in runs:extra += ['results/phase3e/'+n+'/'+f for f in ('best.pt','seal.json')]
  extra += ['results/phase3d/w83-kd/'+f for f in ('best.pt','seal.json')];cfg,out=init(a.output,extra)
