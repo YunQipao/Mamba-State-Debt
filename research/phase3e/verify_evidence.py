@@ -5,9 +5,26 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'src'))
 from review_provenance import sha,write
 
-def blob(head,path):
- p=subprocess.run(['git','-C',str(ROOT),'cat-file','blob',head+':'+path],capture_output=True)
- return p.stdout if p.returncode==0 else None
+class GitBatch:
+ def __init__(self):
+  self.check=subprocess.Popen(['git','-C',str(ROOT),'cat-file','--batch-check'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+  self.content=subprocess.Popen(['git','-C',str(ROOT),'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE);self.cache={}
+ def lookup(self,head,path):
+  assert '\n' not in path and '\n' not in head
+  self.check.stdin.write((head+':'+path+'\n').encode());self.check.stdin.flush();header=self.check.stdout.readline().decode().strip().split()
+  if len(header)!=3 or header[1]!='blob':return None
+  oid,_,size=header;size=int(size)
+  if oid not in self.cache:
+   self.content.stdin.write((oid+'\n').encode());self.content.stdin.flush();actual=self.content.stdout.readline().decode().strip().split();assert actual==[oid,'blob',str(size)]
+   h=hashlib.sha256();remaining=size
+   while remaining:
+    chunk=self.content.stdout.read(min(2**20,remaining));assert chunk;h.update(chunk);remaining-=len(chunk)
+   assert self.content.stdout.read(1)==b'\n';self.cache[oid]=(h.hexdigest(),size)
+  return self.cache[oid]
+ def close(self):
+  for child in (self.check,self.content):child.stdin.close();child.stdout.close();child.wait()
+BATCH=GitBatch()
+def manifest(head,path):return BATCH.lookup(head,path)
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--allow-partials',action='store_true');p.add_argument('directories',nargs='+');a=p.parse_args()
@@ -25,10 +42,10 @@ def main():
    rec=json.loads((out/'provenance.json').read_text());head=rec['git_commit'];assert rec['schema']==2 and len(head)==40
    assert rec['critical_source_clean'] is True
    assert hashlib.sha256(json.dumps(rec['config'],sort_keys=True).encode()).hexdigest()==rec['config_sha256']
-   for path,h in rec['critical_file_sha256'].items():assert hashlib.sha256(blob(head,path)).hexdigest()==h,path
+   for path,h in rec['critical_file_sha256'].items():assert manifest(head,path)[0]==h,path
    for path,m in rec['artifact_sha256'].items():
-    source=blob(head,path)
-    if source is not None:actual=hashlib.sha256(source).hexdigest();size=len(source)
+    source=manifest(head,path)
+    if source is not None:actual,size=source
     else:
      if path not in cache:cache[path]=(sha(ROOT/path),(ROOT/path).stat().st_size)
      actual,size=cache[path]
@@ -56,8 +73,10 @@ def main():
      for key in ('git_commit','critical_file_sha256','artifact_sha256','executing_modules','active_combined_forward_bindings','protocol_sha256'):assert attempt[key]==rec[key],key
    rows.append({'directory':directory,'status':'PARTIAL_INTEGRITY_VERIFIED' if partial else 'PASS','recorded_git':head,'tracked_artifacts_reconstructed':True,'original_completion_seal_present':not partial})
   except Exception as exc:rows.append({'directory':directory,'status':'FAIL','error':repr(exc)})
+  write(ROOT/(a.output+'.progress.json'),{'completed':len(rows),'runs':rows})
+ BATCH.close()
  accepted={'PASS','PARTIAL_INTEGRITY_VERIFIED','NO_ORIGINAL_PROVENANCE_FORENSIC_ONLY'}
  write(ROOT/a.output,{'status':'PASS' if all(r['status'] in accepted for r in rows) else 'FAIL','runs':rows,
-  'scope':'Integrity/source verification only; does not turn failed science/numerics into success. Original provenance/seals retained.'})
+  'audit_source_git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),'audit_script_sha256':sha(Path(__file__)),'engine':'persistent git batch-check plus content SHA256, cached by immutable object ID','scope':'Integrity/source verification only; does not turn failed science/numerics into success. Original provenance/seals retained.'})
  print(json.dumps(rows));assert all(r['status'] in accepted for r in rows)
 if __name__=='__main__':main()

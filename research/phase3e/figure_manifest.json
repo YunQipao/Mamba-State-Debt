@@ -1,0 +1,15 @@
+{
+  "source_git": "ca64cab4cdc302695e5ab6dfbe9f532d76a4e892",
+  "script_sha256": "1251fcb31869e89ddc5ea9a81820a22019ca00cf24bd5e8db7fc8a9f85fd92aa",
+  "analysis_sha256": "f88d280cce96d1f8ab9a93a2c657ff52a820d3ab5e448ad5ee2e83446f59e145",
+  "matplotlib": "3.9.4",
+  "numpy": "2.0.2",
+  "files": {
+    "quality_tradeoff.png": "67e72379b544af697ee3bd2a3fea506a54a3623fb161fff5851ea2ca25448fa0",
+    "importance_rankings.png": "6f03a346d57364ce917a3a1e5f444a1ec095ec460fe2fb9a91558b955cea30a8",
+    "training_curves.png": "cb051be822ed2d31e03b3e641f1d919d7cc4821ebb7a19f783323a5bd7025abe",
+    "resource_boundary.png": "811624c7bf498013469d8850d498ac360abe0a8a2ecebd32f8d8f380b8dc109b",
+    "functional_transfer.png": "f63f4adb3cc476aba2a7752f3b839603c7ff3c6eba7c7e7da26deca8cc5d0942",
+    "trajectory_discovery.png": "9f128f5d4578c2e3654191d7c2531f9ad0a71a4d9271fe420cd5b6e70196d207"
+  }
+}
