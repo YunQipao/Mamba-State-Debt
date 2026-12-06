@@ -55,7 +55,7 @@ def main():
  for mode in ('eager','graph'):
   request(mode=='graph');torch.cuda.synchronize()
   for repeat in range(9):
-   guard.check();torch.cuda.reset_peak_memory_stats();_,t=measure(lambda:request(mode=='graph'));records.append({'mode':mode,'repeat':repeat,'request_seconds':t['wall_seconds'],'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'reserved_bytes':torch.cuda.memory_reserved()})
+   guard.check();torch.cuda.reset_peak_memory_stats();_,t=measure(lambda:request(mode=='graph'));records.append({'mode':mode,'repeat':repeat,'request_seconds':t['wall_seconds'],'cuda_stream_seconds':t['stream_seconds'],'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'reserved_bytes':torch.cuda.memory_reserved()})
   times=[]
   for repeat in range(9):
    prefill()
