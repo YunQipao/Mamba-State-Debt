@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "private_final": "cab7d61963f05ef5e13a75a51e82b3f465a933df",
+  "exact_final_source_files": 66,
+  "source_and_seal_audit_status": "PASS",
+  "source_audit_sha256": "4406e73856d3f24972d809c2003a19744de1fd0d0c66a3398d58b602b1eb1c33",
+  "complete_runs": 44,
+  "partial_integrity_only": 4,
+  "forensic_only_without_original_provenance": 2,
+  "scope": "Exact source/config/report/analysis/figure export. Integrity PASS does not imply scientific acceptance. Original private inputs, weights, logs and operational history excluded."
+}
