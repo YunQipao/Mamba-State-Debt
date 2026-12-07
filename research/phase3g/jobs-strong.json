@@ -1,0 +1,38 @@
+[
+  {
+    "output": "results/phase3g/ghost2-calibration-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/ghost2_calibrate.py",
+      "--output",
+      "results/phase3g/ghost2-calibration-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/spar-probe-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/spar_probe.py",
+      "--output",
+      "results/phase3g/spar-probe-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/discovery-strong-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/static.py",
+      "--models",
+      "ghost2-112",
+      "ghost2-96",
+      "ghost2-64",
+      "ghost2-32",
+      "spar-64",
+      "sparr-64",
+      "--inherit-full",
+      "results/phase3g/discovery-v1",
+      "--output",
+      "results/phase3g/discovery-strong-v1"
+    ]
+  }
+]

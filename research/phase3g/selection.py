@@ -27,8 +27,9 @@ def build(master,name,bases=None):
  bases=calibration() if bases is None else bases;kind,_,number=name.partition('-');rank=int(number.split('-')[0]) if number else 128
  if kind in ('gradient','joint','anchor'):
   sel=head_selection(kind,rank);return physical_selection(master,sel),None,{'family':'native_head','heads':sel,'effective_ranks':[128]*24}
- if kind in ('ghost','energy','random'):
-  if kind=='ghost':coords=json.loads((ROOT/'results/phase3g/calibration-v1/ghost-mappings.json').read_text())[str(rank)]['coordinates']
+ if kind in ('ghost','ghost2','energy','random'):
+  if kind=='ghost2':coords=json.loads((ROOT/'results/phase3g/ghost2-calibration-v1/mappings.json').read_text())[str(rank)]['coordinates']
+  elif kind=='ghost':coords=json.loads((ROOT/'results/phase3g/calibration-v1/ghost-mappings.json').read_text())[str(rank)]['coordinates']
   elif kind=='energy':coords=[e.argsort(descending=True,stable=True)[:rank].sort().values.tolist() for e in bases['state_energy']]
   else:
    seed=int(name.split('-')[2]);rng=random.Random(seed);coords=[sorted(rng.sample(range(128),rank)) for _ in range(24)]

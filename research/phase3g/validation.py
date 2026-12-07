@@ -25,7 +25,7 @@ def main():
   for t in range(h.shape[1]):state=state*torch.exp(dt[:,t].double()*(-m.A_log.double().exp()))[:,:,None,None]+(dt[:,t,:,None,None].double()*x[:,t].double().unsqueeze(-1))*b[:,t,None,None,:].double()
   tier=full[i].share_q(q[i][:,:96]);cv,ss=tier.allocate(h);tier.scan(h,cv,ss);check('fixed_local_fp64_projection_layer'+str(i),[compare(ss,state@q[i][:,:96].double(),TOL)])
  branch=st.branch();assert all(t.data_ptr()!=st.cache[i][j].data_ptr() for i,p in branch.cache.items() for j,t in enumerate(p));saved=st.cache[0][1].clone();branch.cache[0][1].add_(1);check('branch_isolation',[compare(st.cache[0][1],saved,TOL)])
- bad=s.branch();bad.cache[0][1]=bad.cache[0][1].roll(1,-1);wrong=compare(bad.cache[0][1],s.cache[0][1],TOL);assert not wrong['pass'],'Wrong state coordinates not detected'
+ bad=s.branch();wrong=compare(bad.cache[0][1].roll(1,-1),s.cache[0][1],TOL);assert not wrong['pass'],'Wrong state coordinates not detected'
  prefix=StateSession(full);prefix.feed(model,ids[:,:128]);good=prefix.branch();gy=good.feed(model,ids[:,128:129]);missing=prefix.branch()
  for pair in missing.cache.values():pair[0].zero_()
  negative=compare(missing.feed(model,ids[:,128:129]),gy,TOL);assert not negative['pass'],'Missing Conv history not detected'
