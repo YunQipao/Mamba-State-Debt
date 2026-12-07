@@ -1,6 +1,56 @@
 [
- {"output":"results/phase3h/confirmation-dynamic130-v1","command":["research/phase3h/dynamic.py","--output","results/phase3h/confirmation-dynamic130-v1","--role","confirmation"]},
- {"output":"results/phase3h/confirmation-static-v1","command":["research/phase3h/static.py","--output","results/phase3h/confirmation-static-v1","--role","confirmation"]},
- {"output":"results/phase3h/confirmation-history-v1","command":["research/phase3h/history.py","--output","results/phase3h/confirmation-history-v1","--role","confirmation"]},
- {"output":"results/phase3h/confirmation-dynamic370-v1","command":["research/phase3h/dynamic.py","--output","results/phase3h/confirmation-dynamic370-v1","--role","confirmation","--model","mamba2-370m"]}
+  {
+    "output": "results/phase3h/confirmation-dynamic130-v1",
+    "command": [
+      "research/phase3h/dynamic.py",
+      "--output",
+      "results/phase3h/confirmation-dynamic130-v1",
+      "--role",
+      "confirmation"
+    ]
+  },
+  {
+    "output": "results/phase3h/confirmation-static-v1",
+    "command": [
+      "research/phase3h/static.py",
+      "--output",
+      "results/phase3h/confirmation-static-v1",
+      "--role",
+      "confirmation"
+    ]
+  },
+  {
+    "output": "results/phase3h/confirmation-history-v1",
+    "command": [
+      "research/phase3h/history.py",
+      "--output",
+      "results/phase3h/confirmation-history-v1",
+      "--role",
+      "confirmation"
+    ]
+  },
+  {
+    "output": "results/phase3h/confirmation-dynamic370-v1",
+    "command": [
+      "research/phase3h/dynamic.py",
+      "--output",
+      "results/phase3h/confirmation-dynamic370-v1",
+      "--role",
+      "confirmation",
+      "--model",
+      "mamba2-370m"
+    ]
+  },
+  {
+    "output": "results/phase3h/secondary-history-v1",
+    "command": [
+      "research/phase3h/history.py",
+      "--output",
+      "results/phase3h/secondary-history-v1",
+      "--role",
+      "confirmation",
+      "--data",
+      "results/phase3h/secondary-data-v1/memory.jsonl"
+    ]
+  }
 ]
