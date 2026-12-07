@@ -78,7 +78,15 @@ def memory_dynamic(run):
   part=[r for f,rr in families.items() if f in common[task] and {r['variant'] for r in rr}=={0,1} and len(rr)==2 for r in rr]
   if not part:continue
   dif=[{**r,'delta_correct':r['correct']-r['full']['correct'],'delta_nll':r['answer_nll']-r['full']['answer_nll'],'delta_contrast':r['logit_contrast']-r['full']['logit_contrast']} for r in part]
-  out['cells'].append({'case':case,'task':task,'strategy':strategy,'correct':sum(r['correct'] for r in part),'full_correct':sum(r['full']['correct'] for r in part),'rows':len(part),'complete_families':len(part)//2,'delta_accuracy':estimate(list(cluster(dif,'delta_correct').values()),alpha=.05/18),'delta_answer_nll':estimate(list(cluster(dif,'delta_nll').values()),alpha=.05/18),'delta_logit_contrast':estimate(list(cluster(dif,'delta_contrast').values()),alpha=.05/18),'scope':'Secondary complete paired-family intervals, not pooled strategy rows.'})
+  out['cells'].append({'case':case,'task':task,'strategy':strategy,'correct':sum(r['correct'] for r in part),'full_correct':sum(r['full']['correct'] for r in part),'rows':len(part),'complete_families':len(part)//2,'requested_families':128 if out['summary'].get('role')=='confirmation' else 4,'status':'BLOCKED' if len(part)/2 < .75*(128 if out['summary'].get('role')=='confirmation' else 4) else 'CONDITIONAL_ON_NUMERIC_ACCEPTANCE','delta_accuracy':estimate(list(cluster(dif,'delta_correct').values()),alpha=.05/108),'delta_answer_nll':estimate(list(cluster(dif,'delta_nll').values()),alpha=.05/108),'delta_logit_contrast':estimate(list(cluster(dif,'delta_contrast').values()),alpha=.05/108),'scope':'Diagnostic complete paired-family display; conservative108-slot Bonferroni, separate from frozen18 accuracy contrasts. No pooled strategies or post-hoc hypothesis.'})
+ out['planned_accuracy_contrasts']=[]
+ for task in ('color','digit','direction'):
+  for case in sorted({r['case'] for r in rs}):
+   local=[r for r in rs if r['task']==task and r['case']==case and r['strategy']=='local_exact' and r['family_id'] in common[task]];zero=[r for r in rs if r['task']==task and r['case']==case and r['strategy']=='zero_natural' and r['family_id'] in common[task]]
+   if not local:continue
+   full=[{**r,'correct':r['full']['correct']} for r in local]
+   for label,x,y in [('local_minus_full',local,full),('zero_minus_local',zero,local)]:
+    expected=128 if out['summary'].get('role')=='confirmation' else 4;out['planned_accuracy_contrasts'].append({'task':task,'case':case,'contrast':label,'effect':estimate(paired(x,y,'correct'),alpha=.05/18),'requested_families':expected,'accepted_families':len(common[task]),'status':'BLOCKED' if len(common[task])<.75*expected else 'CONDITIONAL_ON_NUMERIC_ACCEPTANCE','scope':'Original eighteen reserved accuracy contrasts across three tasks; blocked digit slots never recycled.'})
  return out
 
 def main():

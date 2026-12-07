@@ -36,7 +36,7 @@ Zero/Natural同时丢失缩减前的prefix分量，甚至drop-expand零gap也会
  mt='|任务 / case / 策略|接受完整族|正确 / Full正确 / 条数|Δ答案NLL区间|\n|---|---|---|---|\n';mem=a['memory_dynamic'].get('confirmation-memory-v1',{})
  for r in mem.get('cells',[]):
   if r['strategy'] in ('zero_natural','local_exact','full_gap_recompute'):mt+=f"|{r['task']} / {r['case']} / {r['strategy']}|{r['complete_families']}|{r['correct']} / {r['full_correct']} / {r['rows']}|{interval(r['delta_answer_nll'])}|\n"
- reports['STATE_DEBT_BY_DIMENSION.md']+='\n事实在低维阶段写入、查询在恢复完整维度后进行，gap实际长度包含事实而非固定128。数字动态任务探索Native分段no-op拒绝3/8（37.5%），按预设停止线BLOCKED；没有换样本或放宽容限。颜色/方向只在共同完整配对族上报告，区间为18个次要对比保留的校正，不扩展为数字动态结论。\n\n'+mt
+ reports['STATE_DEBT_BY_DIMENSION.md']+='\n事实在低维阶段写入、查询在恢复完整维度后进行，gap实际长度包含事实而非固定128。数字动态任务探索Native分段no-op拒绝3/8（37.5%），按预设停止线BLOCKED；没有换样本或放宽容限。颜色/方向只在共同完整配对族上报告，预定18个准确率对比（Local−Full及Zero−Local）的区间另存planned_accuracy_contrasts；数字阻塞名额不回收。下表NLL等诊断保守按108个显示名额校正，不扩展为新的确认假设或数字动态结论。\n\n'+mt
  ca=a.get('causal',{});cj=a.get('causal_joint',{});ct='|任务 / 覆盖 / 秩 / 干预|logit对比提升（描述区间）|\n|---|---|\n'
  for r in cj.get('cells',[]):
   if r['group']=='all24' and (r['rank'] in (96,128) or r['kind']=='ssm_and_conv'):ct+=f"|{r['task']} / {r['group']} / {r['rank']} / {r['kind']}|{interval(r['contrast_gain'])}|\n"
@@ -56,7 +56,7 @@ Clean/Corrupted交换事实标签；写入、事实传递、查询前、最后�
  rr=a['resources'];reports['RESOURCE_PARETO.md']='# 实际资源与功能Pareto边界\n\n'+stamp+rt+'''
 这些是已经分配的tensor字节与去重storage，非FLOPs推算。State96与Head18的SSM核心同为13.5MiB；Conv是否保持完整历史导致总缓存略不同。均匀BASS仍保留完整输入/输出投影、Conv和模型权重，另存Q及执行buffer。GHOST Native坐标提取也切B/C投影与Conv通道。非均匀SPAR当前padding128，实际缓存仍Full大小，不把有效平均秩领取为实际缓存收益。表中单模型storage不是整套诊断进程的峰值；引用master、F/L/A、checkpoint、日志等共存时峰值更高。
 
-'''+f"本轮累计独占实验子进程墙钟 {rr['exclusive_process_wall_seconds']:.3f}秒（{rr['exclusive_process_wall_seconds']/3600:.3f}小时，含CPU/编译），记录到的竞争退出{rr['contention_exits']}次；守卫等待{rr['guard_wait_seconds']:.3f}秒含每次固定5秒空闲检查。NVML采样峰值{rr['sampled_peak_mib']:.0f}MiB，利用率积分只覆盖启动采样后的区间，不能外推为全阶段GPU活跃时间或能耗。原始结果字节数以最终三方清单为准（analysis生成时快照{rr['raw_bytes']}字节）。\n\n"+('''没有压缩配置同时通过冻结的语言+三任务记忆非劣性区间，按协议停止新的batch1/16/32部署时间矩阵。`execution.py`仅为准备好的条件原型，未运行的TTFT、TPOT、吞吐、Graph池和端到端时延均为NOT_RUN，不能拿旧阶段速度或理论维度下降拼接本轮质量。额外副本/旋转/转换/历史状态成本不能忽略；最佳保护层方案接近功能目标，但尚未取得已验收的紧凑执行闭环。
+'''+f"本轮累计独占实验子进程墙钟 {rr['exclusive_process_wall_seconds']:.3f}秒（{rr['exclusive_process_wall_seconds']/3600:.3f}小时，含CPU/编译），记录到的竞争退出{rr['contention_exits']}次；守卫等待{rr['guard_wait_seconds']:.3f}秒含每次固定5秒空闲检查。NVML采样峰值{rr['sampled_peak_mib']:.0f}MiB，利用率积分只覆盖启动采样后的区间，不能外推为全阶段GPU活跃时间或能耗。原始结果字节数以最终三方清单为准（analysis生成时快照{rr['raw_bytes']}字节）。\n\n"+('''预注册的State Dimension主确认候选没有同时通过冻结的语言+三任务记忆非劣性区间，按协议停止新的batch1/16/32部署时间矩阵。`execution.py`仅为准备好的条件原型，未运行的TTFT、TPOT、吞吐、Graph池和端到端时延均为NOT_RUN，不能拿旧阶段速度或理论维度下降拼接本轮质量。额外副本/旋转/转换/历史状态成本不能忽略；最佳保护层方案接近功能目标，但尚未取得已验收的紧凑执行闭环。
 ''' if not a.get('execution') else '已执行的条件性能矩阵、全部同精度Full/State-Full基线与独立batch/Graph验收见analysis execution字段；静态收益不等于动态收益。\n')+'''
 恢复计时是诊断子程序，gap计时含逐层输入记录和衰减诊断，不能算部署延迟。Full-gap时间按文档/gap去重，因为同一次参考被复用于多个case；不得把这些副本当重复计时。Local需完整prefix checkpoint+实际层输入；Partial需有限输入+Conv预热；Dormant保留互补分量后没有SSM容量节省。完整历史重算可用Token日志而不用checkpoint，但费用包含完整prefix+gap。动态升降维峰值、真实多会话容量和CPU总存储节省均未建立。
 
