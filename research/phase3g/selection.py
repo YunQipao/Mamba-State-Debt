@@ -34,18 +34,18 @@ def build(master,name,bases=None):
   else:
    seed=int(name.split('-')[2]);rng=random.Random(seed);coords=[sorted(rng.sample(range(128),rank)) for _ in range(24)]
   return state_prune(master,{i:c for i,c in enumerate(coords)}),None,{'family':'native_coordinate','coordinates':coords,'effective_ranks':[rank]*24}
- qs=bases['q_dt'] if kind=='bassdt' else bases['q'];ranks=[rank]*24;padded=False
+ qs=bases['q'] if kind.endswith('raw') else bases['q_dt'];ranks=[rank]*24;padded=False
  if kind in ('spar','sparr','sparfull'):
   protected=[]
   if kind in ('sparr','sparfull'):
-   probe='spar-probe-v1' if rank==64 else 'spar-probe112-v1';protected=json.loads((ROOT/'results/phase3g'/probe/'summary.json').read_text())['protected_layers']
-  ranks=allocation(bases['singular_values'],rank,protected,protected_rank=128 if kind=='sparfull' else None);padded=True
+   probe='spar-weighted64-v1' if rank==64 else 'spar-weighted112-v1';protected=json.loads((ROOT/'results/phase3g'/probe/'summary.json').read_text())['protected_layers']
+  ranks=allocation(bases['singular_values_dt'],rank,protected,protected_rank=128 if kind=='sparfull' else None);padded=True
  model=attach_state(master);sub=[]
  for q,r in zip(qs,ranks):
   value=q[:,:r].to('cuda')
   if padded:value=nn.functional.pad(value,(0,128-r))
   sub.append(value)
- tiers=make_tiers(model,sub);return model,tiers,{'family':'balanced_padded' if padded else 'balanced_physical','effective_ranks':ranks,'physical_ranks':[128]*24 if padded else ranks,'basis_definition':'postConv B/C Eq3' if kind!='bassdt' else 'delta-weighted-write sensitivity','padding_scope':'Padded nonuniform baseline is quality-only, full physical state charged, not a deployed compact SPAR reproduction' if padded else 'Actual compact uniform state'}
+ tiers=make_tiers(model,sub);return model,tiers,{'family':'balanced_padded' if padded else 'balanced_physical','effective_ranks':ranks,'physical_ranks':[128]*24 if padded else ranks,'basis_definition':'pre-delta coupling proxy' if kind.endswith('raw') else 'Eq3 B=delta*Btilde; mean across group heads','padding_scope':'Padded nonuniform baseline is quality-only, full physical state charged, not a deployed compact SPAR reproduction' if padded else 'Actual compact uniform state'}
 
 def predict(model,tiers,ids):
  if tiers is None:return model(ids).logits

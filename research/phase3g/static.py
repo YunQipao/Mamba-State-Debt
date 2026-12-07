@@ -15,18 +15,20 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--role',choices=['discovery','confirmation'],default='discovery');p.add_argument('--models',nargs='+');p.add_argument('--inherit-full');a=p.parse_args();assert json.loads((ROOT/'results/phase3g/validation-v2/summary.json').read_text())['status']=='PASS','New runtime gate required';data='results/phase3g/data-v2';extra=[data+'/language-calibration.jsonl',data+f'/language-{a.role}.jsonl',data+f'/memory-{a.role}.jsonl','results/phase3g/calibration-v1/seal.json','results/phase3g/calibration-v1/bases.pt','results/phase3g/calibration-v1/ghost-mappings.json','results/phase3e/mappings-v2/mappings.json'];names=['full','ghost-112','ghost-96','ghost-64','ghost-32','energy-96','random-96-1207093','random-96-1207094','random-96-1207095','bass-128','bass-112','bass-96','bassdt-96','bass-64','bass-32','gradient-18','joint-18','anchor-18','gradient-21']
  if a.role=='confirmation':
   lock=json.loads((ROOT/'research/phase3g/CONFIRMATION_LOCK.json').read_text());names=lock['static_models'];extra+=['research/phase3g/CONFIRMATION_LOCK.json',data+'/lambada-confirmation.jsonl']
- if (ROOT/'results/phase3g/spar-probe-v1/seal.json').exists():
-  extra+=['results/phase3g/spar-probe-v1/seal.json']
+ if (ROOT/'results/phase3g/spar-weighted64-v1/seal.json').exists():
+  extra+=['results/phase3g/spar-weighted64-v1/seal.json']
   if a.role=='discovery':names+=['spar-64','sparr-64']
  if (ROOT/'results/phase3g/ghost2-calibration-v1/seal.json').exists():
   extra+=['results/phase3g/ghost2-calibration-v1/seal.json','results/phase3g/ghost2-calibration-v1/mappings.json']
   if a.role=='discovery':names+=['ghost2-112','ghost2-96','ghost2-64','ghost2-32']
- if (ROOT/'results/phase3g/spar-probe112-v1/seal.json').exists():
-  extra+=['results/phase3g/spar-probe112-v1/seal.json']
+ if (ROOT/'results/phase3g/spar-weighted112-v1/seal.json').exists():
+  extra+=['results/phase3g/spar-weighted112-v1/seal.json']
   if a.role=='discovery':names+=['sparr-112','sparfull-112']
  if a.models:
   assert a.role=='discovery' and set(a.models)<=set(names);names=a.models
  if a.inherit_full:extra+=[a.inherit_full+'/seal.json',a.inherit_full+'/rows.json']
+ if any(n.startswith(('bass-','spar-','sparr-','sparfull-')) for n in names):
+  assert json.loads((ROOT/'results/phase3g/validation-weighted-v1/summary.json').read_text())['status']=='PASS';extra+=['results/phase3g/validation-weighted-v1/seal.json']
  cfg,out=init(a.output,extra,spec={'role':a.role,'models':names});master=load_model(cfg['model']).requires_grad_(False);docs=rows(data+f'/language-{a.role}.jsonl');mem=rows(data+f'/memory-{a.role}.jsonl');cal=rows(data+'/language-calibration.jsonl')[0];guard=Guard();records=[];gates=[]
  for name in names:
   guard.check();m,tiers,description=build(master,name);g=state_gate(m,tiers,cal);g.update({'model':name,'description':description,'all_model_and_tier_storage_bytes':resident(m,tiers)});gates.append(g);write(out/'gates.json',gates)

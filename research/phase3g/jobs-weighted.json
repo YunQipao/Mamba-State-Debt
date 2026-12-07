@@ -1,0 +1,84 @@
+[
+  {
+    "output": "results/phase3g/validation-weighted-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/validation_weighted.py",
+      "--output",
+      "results/phase3g/validation-weighted-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/spar-weighted64-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/spar_probe.py",
+      "--average-rank",
+      "64",
+      "--basis-key",
+      "q_dt",
+      "--output",
+      "results/phase3g/spar-weighted64-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/spar-weighted112-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/spar_probe.py",
+      "--average-rank",
+      "112",
+      "--basis-key",
+      "q_dt",
+      "--output",
+      "results/phase3g/spar-weighted112-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/discovery-weighted-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/static.py",
+      "--models",
+      "bass-112",
+      "bass-96",
+      "bass-64",
+      "bass-32",
+      "spar-64",
+      "sparr-64",
+      "sparr-112",
+      "sparfull-112",
+      "--inherit-full",
+      "results/phase3g/discovery-v1",
+      "--output",
+      "results/phase3g/discovery-weighted-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/dynamic-weighted-pilot-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/dynamic.py",
+      "--output",
+      "results/phase3g/dynamic-weighted-pilot-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/memory-dynamic-pilot-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/memory_dynamic.py",
+      "--output",
+      "results/phase3g/memory-dynamic-pilot-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/causal-pilot-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/causal.py",
+      "--output",
+      "results/phase3g/causal-pilot-v1"
+    ]
+  }
+]

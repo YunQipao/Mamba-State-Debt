@@ -12,13 +12,13 @@ def measured(fn):
 def plans(model,full,bases,name):
  if name.startswith('head'):
   key='joint' if 'joint' in name else 'gradient';return make_tiers(model,heads=head_selection(key,18)),None
- rank=112 if '112' in name else 64 if '64' in name else 96;selected=[int(name.rsplit('layer',1)[1])] if 'layer' in name else list(range(24));qs=[];complements=[];eye=torch.eye(128,device='cuda');coords=json.loads((ROOT/'results/phase3g/ghost2-calibration-v1/mappings.json','results/phase3g/ghost2-calibration-v1/seal.json').read_text())['96']['coordinates'] if name.startswith('coordinate') else None
+ rank=112 if '112' in name else 64 if '64' in name else 96;selected=[int(name.rsplit('layer',1)[1])] if 'layer' in name else list(range(24));qs=[];complements=[];eye=torch.eye(128,device='cuda');coords=json.loads((ROOT/'results/phase3g/ghost2-calibration-v1/mappings.json').read_text())['96']['coordinates'] if name.startswith('coordinate') else None
  for i,t in enumerate(full):
   if i not in selected:qs.append(None);complements.append(None);continue
   if coords is not None:
    kept=coords[i];lost=[j for j in range(128) if j not in kept];qs.append(eye[:,kept]);complements.append(eye[:,lost])
   else:
-   q=bases['q'][i].to('cuda');qs.append(q[:,:rank]);complements.append(q[:,rank:])
+   q=bases[bases.get('_basis_key','q_dt')][i].to('cuda');qs.append(q[:,:rank]);complements.append(q[:,rank:])
  return [t.share_q(q) for t,q in zip(full,qs)],complements
 
 def losses(y,labels,reference):
@@ -43,11 +43,11 @@ def decomposition(actual,local,reference):
  return out
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--role',choices=['discovery','confirmation'],default='discovery');a=p.parse_args();data='results/phase3g/data-v2';extra=[data+f'/language-{a.role}.jsonl','results/phase3g/calibration-v1/bases.pt','results/phase3g/ghost2-calibration-v1/mappings.json','results/phase3g/ghost2-calibration-v1/seal.json','results/phase3g/validation-v2/seal.json','results/phase3e/mappings-v2/mappings.json']
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--role',choices=['discovery','confirmation'],default='discovery');p.add_argument('--basis-key',choices=['q','q_dt'],default='q_dt');a=p.parse_args();data='results/phase3g/data-v2';extra=[data+f'/language-{a.role}.jsonl','results/phase3g/calibration-v1/bases.pt','results/phase3g/ghost2-calibration-v1/mappings.json','results/phase3g/ghost2-calibration-v1/seal.json','results/phase3g/validation-v2/seal.json','results/phase3e/mappings-v2/mappings.json']
  if a.role=='confirmation':extra+=['research/phase3g/CONFIRMATION_LOCK.json']
- cfg,out=init(a.output,extra,spec={'role':a.role,'scope':'Teacher-forced natural fixed-token state-rank debt, diagnostic input logging included in gap timing'});assert json.loads((ROOT/'results/phase3g/validation-v2/summary.json').read_text())['status']=='PASS';master=load_model(cfg['model']).requires_grad_(False);model=attach_state(master);full=make_tiers(model);bases=calibration();guard=Guard();source=rows(data+f'/language-{a.role}.jsonl');source=source[:4] if a.role=='discovery' else source;cases=['bass96-all','coordinate96-all','head-gradient18','head-joint18'];cases+=['bass112-all','bass64-all','bass96-layer0','bass96-layer12','bass96-layer23'] if a.role=='discovery' else [];records=[];gates=[];states=[];recoveries=[]
+ cfg,out=init(a.output,extra,spec={'role':a.role,'basis_key':a.basis_key,'scope':'Teacher-forced natural fixed-token state-rank debt, diagnostic input logging included in gap timing'});assert json.loads((ROOT/'results/phase3g/validation-v2/summary.json').read_text())['status']=='PASS';master=load_model(cfg['model']).requires_grad_(False);model=attach_state(master);full=make_tiers(model);bases=calibration();bases['_basis_key']=a.basis_key;guard=Guard();source=rows(data+f'/language-{a.role}.jsonl');source=source[:4] if a.role=='discovery' else source;cases=['bass96-all','coordinate96-all','head-gradient18','head-joint18'];cases+=['bass112-all','bass64-all','bass96-layer0','bass96-layer12','bass96-layer23'] if a.role=='discovery' else [];records=[];gates=[];states=[];recoveries=[]
  if a.role=='confirmation':
-  lock=json.loads((ROOT/'research/phase3g/CONFIRMATION_LOCK.json').read_text());assert cases==lock['dynamic_cases'];assert len(source)==lock['dynamic_documents']
+  lock=json.loads((ROOT/'research/phase3g/CONFIRMATION_LOCK.json').read_text());assert a.basis_key==lock['basis_key'];assert cases==lock['dynamic_cases'];assert len(source)==lock['dynamic_documents']
  for row in source:
   ids=torch.tensor(row['tokens'],device='cuda')[None];n,w=128,128
   for gap in ([32,128] if a.role=='discovery' else [128]):
