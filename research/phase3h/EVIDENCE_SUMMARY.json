@@ -1,0 +1,36 @@
+{
+  "status": "CLOSED_FOR_REVIEW",
+  "base_private": "18de756df8ee35dd85fe96ed4212826fd242f685",
+  "base_public": "3d8235a293f556da4038bf1c119799f71615279b",
+  "public_H_commit": null,
+  "push_authorized": false,
+  "scientific_mechanism": "GO_BOUNDED",
+  "independent_paper": "CONDITIONAL_GO",
+  "new_ordinary_compression": "NO_GO",
+  "complex_recovery": "NO_GO",
+  "joint_latency_peak_deployment": "NO_GO",
+  "persistent_compact_representation": "VALIDATED_CONDITIONAL_SYSTEM_VALUE",
+  "files": {
+    "research/phase3h/PROTOCOL.md": "6c1e4ce2cfead24d327970c63340c7b6f56a277ba2c5c99adf186699e84e980c",
+    "research/phase3h/CONFIRMATION_LOCK.json": "e6f1715219e3fd521c98aaa22b0fa6d2f75de36b5812667be128d62d1b715790",
+    "research/phase3h/LITERATURE_UPDATE.md": "8062c4a29b7aa157a2f462fdbc17e89b486aafdb47ad42523a9fb9a4eb86fcb0",
+    "research/phase3h/COMPUTATION_MEMORY_DECOUPLING.md": "8bce6bbb7e3ddbb034601098a89221e5a0320da969a6a3962871148106bc8ce4",
+    "research/phase3h/HISTORICAL_LOSS_ANALYSIS.md": "e7798b22a19ff951587a6d9ec99a1eb6e839ffe891c68c62328e71305e434732",
+    "research/phase3h/COMPACT_STATE_VALIDATION.md": "e043f6b95b4cbcdb5483399f5391047f12e3c1758ce590251b4139cc214306ab",
+    "research/phase3h/RESOURCE_PARETO.md": "354c6f099eedcff6b4f99a3d29904f3e906415642038b46fd5d99e0e006b0839",
+    "research/phase3h/NEXT_RESEARCH_PLAN.md": "1618805e1c5c304ca2c89582a92fb02aeff86a3968e23cb42d1a65a6df2e2468",
+    "research/phase3h/RESULTS_SUMMARY.md": "09feed6da64373b5d6a8a31d4b8237e80888979b4745ca88e75e2ca40c9f3cb7",
+    "research/phase3h/PATH_MEMORY_PROTOCOL.md": "ff2b0b873a7f3349a68a22d4ba70e63977fcfcc54719711f325a767f34dbdda2",
+    "research/phase3h/PATH_MEMORY_RESULTS.md": "145011b05b1c217516d5ebe5b1a72a290e55758b7dfdc435cb95d1ece7fb0615",
+    "research/phase3h/PATH_INFORMATION_CONTRACT.md": "b260d2e3743be78c9ae990572b1b8208f74a339b8e7aff743593cb9adc45d97f",
+    "research/phase3h/analysis.json": "46ff9b49daafe7807caf4dabf2eda8c7cfa6c693d884ffc5c10f12b2babb5ca3"
+  },
+  "evidence": {
+    "source-audit-final-v3.json": "45efb7e0c699a35e55e794ce810032a3dfc863433373e7aff0ccf1156ea50775",
+    "runtime-module-audit-v1.json": "ce17a22773274d02d32ca52ffeecc4e3094d154c92bd2e8d3386478a1f296932",
+    "resource-audit-v1.json": "0a5b2fd2d06c5c76c22714a956e482b4eab9cfc3db55212d8797f3a62323e1b9",
+    "history-costs-v2.json": "14389a6e44b1172b5d06e0f9c230754cfb4bc02bbca09f35ddd8e72157712673",
+    "secondary-input-audit-v1.json": "44416bbc0a0f0dd37365df999bab59a5b0fa1b363f65b92b6b5bf9c95ebdd3d4"
+  },
+  "scope": "Private evidence pointers are hashes, not public exports. Final synchronization receipt remains private and is not recursively hashed here."
+}

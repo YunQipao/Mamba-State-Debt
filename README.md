@@ -153,3 +153,7 @@ The accepted evaluation scope is Mamba2-130M, FP32. BF16 narrow, full-chain cros
 ## Phase 3G — bounded state-axis study
 
 See [stage summary](research/phase3g/RESULTS_SUMMARY.md), [frozen protocol](research/phase3g/PROTOCOL.md), [source qualifications](research/phase3g/README.md), and [next research decision](research/phase3g/NEXT_RESEARCH_PLAN.md). State compression preserves language much better than ordinary Head pruning at similar cache bytes, but does not establish joint functionality or real end-to-end gains. Original source auditing reports PASS_WITH_QUARANTINE with one excluded auxiliary run; failed audit/results stay private and unchanged. No next full-paper phase is authorized.
+
+### Phase 3H: computation paths, recurrent capacity, and historical loss
+
+The private-stage review starts at [Phase 3H summary](research/phase3h/RESULTS_SUMMARY.md). It contains the frozen protocol, new two-model path controls, independent memory counterexamples, compact nonuniform state validation, actual FP32/Eager/Graph resource comparisons and branch-specific stop decisions. Raw successes, rejected inputs and ended partials remain private under `results/phase3h/`; models and reference-source assets remain excluded from Git. This stage authorizes local commits and verified Mac/server synchronization only: **no push and no automatic full-paper experiments**.
