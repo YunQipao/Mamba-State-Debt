@@ -10,6 +10,12 @@ def metric(y,target,other):
  z=y.float().log_softmax(-1);return {'answer_probability':float(z[target].exp()),'answer_nll':float(-z[target]),'logit_contrast':float(z[target]-z[other]),'correct':int(int(z.argmax())==target)}
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3f/data-v1';scores='results/phase3e/importance-v1/scores.json';cfg,out=init(a.output,[data+'/memory-discovery.jsonl',data+'/language-calibration.jsonl',scores]);native=load_model().requires_grad_(False);m=copy.deepcopy(native);attach(m);plan=make_plan(m);guard=Guard();cal=rows(data+'/language-calibration.jsonl')[0];ids=torch.tensor(cal['tokens'][:257],device='cuda')[None];session=Session(4096,plan);session.feed(m,ids[:,:128]);s=session.branch();y=feed_block(m,s,ids[:,128:]);checks=[assert_close(y,native(ids).logits[0,128:],TOL)]
+ # Compare all cache components against independent Native full prefill.
+ native_cache=InferenceParams(4096,1);native(ids,inference_params=native_cache)
+ checks += [assert_close(t,native_cache.key_value_memory_dict[i][j],TOL) for i,pair in s.cache.items() for j,t in enumerate(pair)]
+ bad=session.branch();bad.cache[23][1].add_(1000);wrong=feed_block(m,bad,ids[:,128:]);assert not compare(wrong,y,TOL)['pass'],'Cache pollution negative control not detected'
+ for i,pair in session.cache.items():
+  for j,t in enumerate(pair):assert t.data_ptr()!=s.cache[i][j].data_ptr(),'Branch alias pollution'
  sc=json.loads((ROOT/scores).read_text());groups=[]
  for i in (0,12,23):
   lo=sorted(range(24),key=lambda h:sc['language'][i][h]);mo=sorted(range(24),key=lambda h:sc['memory'][i][h]);rank=sorted(range(24),key=lambda h:mo.index(h)-lo.index(h));groups += [(i,'query-high',rank[-2:]),(i,'language-high',rank[:2])]
