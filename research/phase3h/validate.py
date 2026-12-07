@@ -17,7 +17,9 @@ def main():
   selection=selectors(model,kind,count);compact=[HeadStateOnly(l.mixer,selection[i],True) for i,l in enumerate(model.backbone.layers)];masked=[HeadStateOnly(l.mixer,selection[i],False) for i,l in enumerate(model.backbone.layers)];ac=transform(pre,compact);ar=transform(pre,masked);ac.trace={};yc=ac.feed(model,ids[:,128:256]);trace=ac.trace;ac.trace=None;yr=ar.feed(model,ids[:,128:256]);save(kind+'_compact_vs_masked',[compare(yc,yr,TOL),*check_pairs(ac,ar,compact)]);local=local_replay(model,checkpoint,trace,full);save(kind+'_same_local_input',check_pairs(ac,local,compact))
  if a.model=='mamba2-130m':
   # Gradual removal of D and normalization features must reach ordinary logical Head semantics.
-  aa=transform(pre,plans(model,'joint-selectednorm'));bb=transform(pre,plans(model,'head-joint'));ya=aa.feed(model,ids[:,128:256]);yb=bb.feed(model,ids[:,128:256]);save('selectednorm_vs_ordinary_head',[compare(ya,yb,TOL),*check_pairs(aa,bb)])
+  aa=transform(pre,plans(model,'joint-selectednorm'));bb=transform(pre,plans(model,'head-joint'));ya=aa.feed(model,ids[:,128:256]);yb=bb.feed(model,ids[:,128:256]);checks=[compare(ya,yb,TOL)]
+  for i,t in enumerate(bb.tiers):checks.extend([compare(aa.cache[i][0][:,t.conv_ids],bb.cache[i][0],TOL),compare(aa.cache[i][1],bb.cache[i][1],TOL)])
+  save('selectednorm_vs_ordinary_head',checks)
   for name in ('bass-112','sparr-112','sparfull-112'):
    m,compact,padded,desc=compact_build(master,name);cs=StateSession(compact);ps=StateSession(padded);cy=cs.feed(m,ids[:,:128]);ry=ps.feed(m,ids[:,:128]);checks=[compare(cy,ry,TOL)]
    for i,r in enumerate(desc['effective_ranks']):checks.extend([compare(cs.cache[i][0],ps.cache[i][0],TOL),compare(cs.cache[i][1],ps.cache[i][1][...,:r],TOL),{'pass':cs.cache[i][1].shape[-1]==r and cs.cache[i][1].untyped_storage().nbytes()==cs.cache[i][1].numel()*cs.cache[i][1].element_size()}])
