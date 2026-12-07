@@ -29,3 +29,7 @@ Shared execution: new matched original Gradient weights/data, Full and83%, Nativ
 Numerical diagnostics independent quota≤1800GPU-process seconds. BF16 one branch comparison, materialized vs reference at B1/16 and128decode if accepted. Gradient use original24layers/257tokens/fixed LM adjoint and FP64 reference at depth/length ladder, no relaxed tol. Shallow success never authorizes dynamic training; old94/96 failure retained. Tolerances inherited FP32 atol.002/rtol.0002/relativeL2 2e-5, gradientsatol.0002/rtol.001/relativeL2 .0002. Corresponding BF16 original thresholds unchanged.
 
 Stop branches on failure/covered novelty; all success/failed originals, Git/config/source/module/weights/input SHA and seals retained. Final eight reports, LOG, Mac/server hash sync, local private commit and safe public export/push; stop for review.
+
+### Pre-run source audit clarification
+
+D and E also differ in optimizer details: D clips gradient norm1 and retains a .1 cosine LR floor, E has no clipping and zero cosine endpoint. F intentionally keeps E's fixed AdamW/schedule/loss as written, changes natural corpus and language-only selection; it is not a single-variable causal D reproduction. No claim that a F improvement alone proves PTB was the sole cause. All natural validation/training window lengths are explicitly logged (training256, validation512). D validation256 differs. Each change is fixed before F model prediction.
