@@ -1,0 +1,72 @@
+[
+  {
+    "output": "results/phase3f/discovery-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/quality.py",
+      "--output",
+      "results/phase3f/discovery-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/training-gate-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/training_gate.py",
+      "--output",
+      "results/phase3f/training-gate-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/train-A-gradient-lm",
+    "resume": false,
+    "command": [
+      "research/phase3f/train.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3f/train-A-gradient-lm"
+    ]
+  },
+  {
+    "output": "results/phase3f/train-B-joint-lm",
+    "resume": false,
+    "command": [
+      "research/phase3f/train.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3f/train-B-joint-lm"
+    ]
+  },
+  {
+    "output": "results/phase3f/train-anchor-lm",
+    "resume": false,
+    "command": [
+      "research/phase3f/train.py",
+      "--structure",
+      "anchor",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3f/train-anchor-lm"
+    ]
+  },
+  {
+    "output": "results/phase3f/train-full-lm",
+    "resume": false,
+    "command": [
+      "research/phase3f/train.py",
+      "--structure",
+      "full",
+      "--objective",
+      "lm",
+      "--output",
+      "results/phase3f/train-full-lm"
+    ]
+  }
+]
