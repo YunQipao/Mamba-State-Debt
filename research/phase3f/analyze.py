@@ -46,7 +46,7 @@ def main():
   result['comparisons'].append(d)
  if (RAW/'multi-axis-v1/rows.json').exists():
   mr=read('multi-axis-v1/rows.json');result['multi_axis_discovery']=summaries(mr);result['multi_axis_gates']=read('multi-axis-v1/gates.json')
- for name in ('train-A-gradient-lm','train-B-joint-lm','train-anchor-lm','train-full-lm','train-C-gradient-memory','train-D-joint-memory','train-full-memory','train-gradient-staged'):
+ for name in ('train-A-gradient-lm','train-B-joint-lm','train-anchor-lm','train-full-lm','train-C-gradient-memory','train-D-joint-memory','train-full-memory','train-gradient-staged','train-anchor-memory'):
   p=RAW/name/'summary.json'
   if p.exists():result.setdefault('training',{})[name]=json.loads(p.read_text())
  ca=read('causal-v1/rows.json') if (RAW/'causal-v1/seal.json').exists() else [];result['causal']=[]
@@ -59,6 +59,20 @@ def main():
  for name in ('gradient-ladder-v1','bf16-fp32-state-v1'):
   if (RAW/name/'summary.json').exists():result['numerics'][name]={'summary':read(name+'/summary.json'),'rows':read(name+'/rows.json')}
  ev=[json.loads(s) for p in RAW.glob('queue-*/events.jsonl') for s in p.read_text().splitlines()];exits=[r for r in ev if r['event']=='exit'];te=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()];te=[r for r in te if 'utilization_percent' in r];result['resources']={'exclusive_process_wall_seconds':sum(r['seconds'] for r in exits),'queue_exits':len(exits),'nonzero_exits':sum(r['returncode']!=0 for r in exits),'contention_exits':sum(r['contention'] for r in exits),'guard_wait_seconds':sum(r['wait_seconds'] for r in ev if r['event']=='start'),'telemetry_samples':len(te),'partial_covered_utilization_integral_seconds':sum((b['unix_time']-a['unix_time'])*a['utilization_percent']/100 for a,b in zip(te,te[1:]) if b['unix_time']-a['unix_time']<5),'sampled_peak_mib':max(r['memory_used_mib'] for r in te),'scope':'Process wall includes compile/CPU; telemetry starts after discovery/part of gate, never extrapolated to complete GPU active time.'}
- result['analysis_provenance']={'source_git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD']).decode().strip(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'numpy':np.__version__,'seed':1072031,'bootstrap_draws':10000,'source_json_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.rglob('*.json') if out not in p.parents},'scope':'CPU derived statistics only. Original experiment provenance/seals separate. No model/test tuning.'}
+ result['trained_storage']=[]
+ if (RAW/'trained-storage-v1/seal.json').exists():
+  tr=read('trained-storage-v1/rows.json')
+  for key in sorted({(r['model'],r['task'],r['layer'],r['component']) for r in tr if r['role']=='storage'}):
+   model,task,layer,component=key;part=[r for r in tr if r['role']=='storage' and (r['model'],r['task'],r['layer'],r['component'])==key];result['trained_storage'].append({'model':model,'task':task,'layer':layer,'component':component,'gain':estimate([r['probability']-r['corrupt']['probability'] for r in part]),'scope':'Four discovery families/task, common original2Heads, not independent confirmation.'})
+ result['matmamba']={}
+ if (RAW/'matmamba-v1/seal.json').exists():
+  rr=read('matmamba-v1/rows.json')
+  for task in ('color','digit'):
+   result['matmamba'][task]={}
+   for delay in (32,128,512):
+    result['matmamba'][task][str(delay)]={}
+    for level in (1,2):
+     part=[r for r in rr if r['task']==task and r['delay']==delay and r.get('query_number',1)==1 and r['level']==level];result['matmamba'][task][str(delay)][str(level)]={'correct':sum(r['correct'] for r in part),'rows':len(part),'accuracy':estimate(list(cluster(part,'correct').values()))}
+ result['analysis_provenance']={'source_git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD']).decode().strip(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'dependency_sha256':{n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['research/phase3e/analysis_core.py','research/phase3f/CONFIRMATION_LOCK.json','research/phase3f/PROTOCOL.md']},'numpy':np.__version__,'seed':1072031,'bootstrap_draws':10000,'source_json_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.rglob('*') if p.is_file() and p.suffix in ('.json','.jsonl') and out not in p.parents},'scope':'CPU derived statistics only. Original experiment provenance/seals separate. No model/test tuning.'}
  text=json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n';(out/'analysis.json').write_text(text);(ROOT/'research/phase3f/analysis.json').write_text(text);(out/'summary.json').write_text(json.dumps({'status':'PASS','scope':'Frozen CPU paired analysis, does not turn numerical failures into scientific pass.'}));files={str(p.relative_to(out)):{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in out.iterdir() if p.is_file()};(out/'seal.json').write_text(json.dumps({'files':files},indent=2));print('CPU statistics done')
 if __name__=='__main__':main()
