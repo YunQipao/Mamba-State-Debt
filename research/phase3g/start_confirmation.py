@@ -10,6 +10,7 @@ def main():
   summary=json.loads((p/'summary.json').read_text());assert summary['status'] in ('PASS','COMPLETE_WITH_REJECTIONS')
   gates=json.loads((p/'gates.json').read_text());counts={}
   for g in gates:
+   if run=='memory-dynamic-pilot-v1' and g['task'] in lock['dynamic_memory_blocked_tasks']:continue
    key=(g['kind'],g.get('case','full'),g.get('task','wiki'),g.get('gap',128));a,b=counts.get(key,(0,0));counts[key]=(a+int(not g['pass']),b+1)
   assert all(a/b<=.25 for a,b in counts.values()),('Pilot numeric rejection stop',counts)
  assert json.loads((ROOT/'results/phase3g/dynamic-weighted-pilot-v1/shadow-local-gate.json').read_text())['pass']

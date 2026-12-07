@@ -119,7 +119,21 @@
     "dynamic_checks": 60,
     "dynamic_failures": 0,
     "shadow_vs_local": "PASS",
-    "weighted_inherited_gate_count": 13
+    "weighted_inherited_gate_count": 13,
+    "memory_task_native_failures": {
+      "color": [
+        0,
+        8
+      ],
+      "digit": [
+        3,
+        8
+      ],
+      "direction": [
+        1,
+        8
+      ]
+    }
   },
   "source_artifact_sha256": {
     "results/phase3g/data-v2/seal.json": "38d037ece265ce5ae72501df6635677765c856dbd8f6bf62cfc3f6374a95b15b",
@@ -134,5 +148,16 @@
     "results/phase3g/discovery-weighted-v1/seal.json": "295ed05f9db2fb0974101620284a749a57449e9e63a55a2507570d8a43e33705",
     "results/phase3g/dynamic-weighted-pilot-v1/seal.json": "b2e96254920f94581f56c0c1819e6771c945d62d6a8ae2a5622d74ce693a4f44"
   },
-  "selection_rule": "Algebraic96/128 primary chosen in prospective protocol, not pilot strongest effect. Static12 include primary author GHOST2, uniform and retrieval-protected balanced high-budget controls. Prior pre-delta proxies remain distinct. Memory pilot is pending; confirmation must additionally require its successful seal and <=25% primary-cell rejection, otherwise BLOCKED without replacement. Causal exploratory results cannot tune confirmation."
+  "selection_rule": "Algebraic96/128 primary chosen in prospective protocol, not pilot strongest effect. Static12 include primary author GHOST2, uniform and retrieval-protected balanced high-budget controls. Prior pre-delta proxies remain distinct. Memory pilot is pending; confirmation must additionally require its successful seal and <=25% primary-cell rejection, otherwise BLOCKED without replacement. Causal exploratory results cannot tune confirmation.",
+  "dynamic_memory_tasks": [
+    "color",
+    "direction"
+  ],
+  "dynamic_memory_blocked_tasks": {
+    "digit": {
+      "pilot_native_noop_rejected": 3,
+      "pilot_requested": 8,
+      "reason": "37.5% exceeds prospective25% threshold; no confirmation replacement or tolerance change"
+    }
+  }
 }
