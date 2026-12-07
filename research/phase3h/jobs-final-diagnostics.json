@@ -1,0 +1,4 @@
+[
+ {"output":"results/phase3h/conv-ssm-diagnostic-v1","command":["research/phase3h/conv_ssm_diagnostic.py"]},
+ {"output":"results/phase3h/path-memory-v1","command":["research/phase3h/path_memory.py"]}
+]

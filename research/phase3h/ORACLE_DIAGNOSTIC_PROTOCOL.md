@@ -1,0 +1,5 @@
+# Bounded Conv/SSM source diagnostic (after130M NLP primary results)
+
+The primary D-only control keeps all recurrence capacity yet has positive W8 residual. Cumulative windows alone can confound early switch transients with later harm. The secondary exact9–32/33–128 diagnostic is not a new main success criterion and is not proof that Conv cannot contribute: stacked causal convolutions and their feedback through SSM can carry historical errors.
+
+Use only the original8 H discovery documents,130M, prefix128/gap128/post128. Two fixed cases: full-state D control and state-only Joint. At return to Full compare natural zero/lift, same-local exact replay, Full **Conv-only** replacement, Full **SSM-only** replacement and both caches replaced. All Full information is diagnostic Oracle, not deployable or free. Both-replaced output/cache must match F under original tolerance; rejected inputs retained, no replacements. Report actual post-window NLL, not additive attribution percentages. Not an independent confirmation, no new universal storage/readout roles. Do not extend this bounded diagnostic or develop a new recovery algorithm.
