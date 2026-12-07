@@ -1,0 +1,20 @@
+[
+  {
+    "output": "results/phase3g/validation-v2",
+    "resume": false,
+    "command": [
+      "research/phase3g/validation_finish.py",
+      "--output",
+      "results/phase3g/validation-v2"
+    ]
+  },
+  {
+    "output": "results/phase3g/discovery-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/static.py",
+      "--output",
+      "results/phase3g/discovery-v1"
+    ]
+  }
+]
