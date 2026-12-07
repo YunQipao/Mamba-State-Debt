@@ -22,6 +22,9 @@ class IndependentUnits(unittest.TestCase):
   try:result=g.memory_dynamic('fake')
   finally:g.read=old
   self.assertEqual(len(result['cells']),12);self.assertTrue(all(r['complete_families']==1 and r['rows']==2 for r in result['cells']))
+ def test_public_projection_removes_per_input_costs(self):
+  r={'dynamic':{'x':{'recovery_costs':[{'id':'doc','gap':128,'case':'a','full_gap_scan_seconds':.1},{'id':'doc','gap':128,'case':'b','full_gap_scan_seconds':.1}]}},'head_axis_control':{'curves':[{'per_document_delta_nll':[1,2],'mean_delta_nll':1.5}]}}
+  q=g.public_projection(r);self.assertNotIn('recovery_costs',q['dynamic']['x']);self.assertEqual(q['dynamic']['x']['recovery_cost_summary']['unique_full_gap_reference']['records'],1);self.assertNotIn('per_document_delta_nll',q['head_axis_control']['curves'][0]);self.assertIn('recovery_costs',r['dynamic']['x'])
  def test_identical_paired_bootstrap(self):
   e=g.estimate(np.zeros(64),alpha=.05/4);self.assertEqual(e['ci'],[0,0]);self.assertEqual(e['units'],64)
 if __name__=='__main__':unittest.main()

@@ -1,5 +1,5 @@
 """CPU-only frozen paired statistics; original source revisions define proxy labels."""
-import argparse,collections,hashlib,json,math,subprocess,sys
+import argparse,copy,collections,hashlib,json,math,subprocess,sys
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2];RAW=ROOT/'results/phase3g';sys.path.insert(0,str(ROOT/'research/phase3e'))
@@ -89,6 +89,22 @@ def memory_dynamic(run):
     expected=128 if out['summary'].get('role')=='confirmation' else 4;out['planned_accuracy_contrasts'].append({'task':task,'case':case,'contrast':label,'effect':estimate(paired(x,y,'correct'),alpha=.05/18),'requested_families':expected,'accepted_families':len(common[task]),'status':'BLOCKED' if len(common[task])<.75*expected else 'CONDITIONAL_ON_NUMERIC_ACCEPTANCE','scope':'Original eighteen reserved accuracy contrasts across three tasks; blocked digit slots never recycled.'})
  return out
 
+def public_projection(result):
+ public=copy.deepcopy(result)
+ for value in public.get('dynamic',{}).values():
+  rr=value.pop('recovery_costs',[]);bycase={}
+  for case in sorted({r['case'] for r in rr}):
+   part=[r for r in rr if r['case']==case];bycase[case]={k:{'median':float(np.median([r[k] for r in part])),'min':min(r[k] for r in part),'max':max(r[k] for r in part),'records':len(part)} for k in part[0] if k.endswith('_seconds')}
+  refs={(r['id'],r['gap']):r['full_gap_scan_seconds'] for r in rr};value['recovery_cost_summary']={'per_case':bycase,'unique_full_gap_reference':{'records':len(refs),'median_seconds':float(np.median(list(refs.values()))) if refs else None},'scope':'Diagnostic aggregate times only. Reused Full-gap references deduplicated by document/gap; no deployment latency claim.'}
+ if 'causal_controls' in public:
+  rr=public['causal_controls'].pop('rows');cells=[]
+  for task,site in sorted({(r['task'],r['site']) for r in rr}):
+   part=[r for r in rr if r['task']==task and r['site']==site];cells.append({'task':task,'site':site,'families':len(part),'mean_full_donor_contrast_gain':float(np.mean([r['all_layers_ssm_and_conv_oracle']['logit_contrast']-r['corrupt']['logit_contrast'] for r in part])),'scope':'Exploratory accepted-control aggregate, no independent confirmation.'})
+  public['causal_controls']['cells']=cells
+ for r in public.get('head_axis_control',{}).get('curves',[]):r.pop('per_document_delta_nll',None)
+ public['public_export_scope']='Aggregate statistics, structural/gate metadata and source hashes only. Original per-input predictions, logs, tensors and detailed timing records stay in private sealed analysis/raw files.'
+ return public
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',default='analysis-v1');a=p.parse_args();out=RAW/a.output;assert not out.exists();out.mkdir();result={'static_discovery':{},'dynamic':{},'memory_dynamic':{}}
  full=[r for r in read('discovery-v1/rows.json') if r['model']=='full']
@@ -116,6 +132,7 @@ def main():
      x=sub(ar,a,task,main);y=sub(ar,b,task,main)
      if x and y:entry[task]=estimate(paired(x,y,key),alpha=.05/24)
     result['auxiliary']['structure_contrasts'].append(entry)
+  result['auxiliary']['rejected_training_review']=read('auxiliary-review-v1/summary.json')
   result['auxiliary']['training']={p.parent.name:json.loads(p.read_text()) for p in RAW.glob('aux-*/summary.json')}
  if (RAW/'causal-joint-v1/seal.json').exists():
   jr=read('causal-joint-v1/rows.json');result['causal_joint']={'summary':read('causal-joint-v1/summary.json'),'gates':read('causal-joint-v1/gates.json'),'cells':[]}
@@ -123,6 +140,13 @@ def main():
    part=[r for r in jr if (r['task'],r['group'],r['rank'],r['kind'])==(task,group,rank,kind)];result['causal_joint']['cells'].append({'task':task,'group':group,'rank':rank,'kind':kind,'contrast_gain':estimate([r['logit_contrast']-r['baseline']['logit_contrast'] for r in part]),'clean_hybrid_contrast_gain':estimate([r['clean_hybrid_reference']['logit_contrast']-r['baseline']['logit_contrast'] for r in part]),'scope':'Post-pilot discovery coverage diagnostic; few accepted families, uncorrected descriptive intervals only, no causal confirmation.'})
  if (RAW/'causal-controls-v1/seal.json').exists():result['causal_controls']={'summary':read('causal-controls-v1/summary.json'),'rows':read('causal-controls-v1/rows.json')}
  events=[json.loads(l) for p in RAW.glob('queue-*/events.jsonl') for l in p.read_text().splitlines()];ex=[r for r in events if r['event']=='exit'];te=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()];te=[r for r in te if 'utilization_percent' in r];result['resources']={'exclusive_process_wall_seconds':sum(r['seconds'] for r in ex),'completed_processes':len(ex),'nonzero_exits':sum(r['returncode']!=0 for r in ex),'contention_exits':sum(r['contention'] for r in ex),'guard_wait_seconds':sum(r['wait_seconds'] for r in events if r['event']=='start'),'telemetry_samples':len(te),'sampled_peak_mib':max([r['memory_used_mib'] for r in te],default=0),'partial_utilization_integral_seconds':sum((b['unix_time']-a['unix_time'])*a['utilization_percent']/100 for a,b in zip(te,te[1:]) if b['unix_time']-a['unix_time']<5),'raw_bytes':sum(p.stat().st_size for p in RAW.rglob('*') if p.is_file()),'scope':'Process wall includes CPU/compiler. Queue guard waits include mandatory5s idle checks, not all external waiting. Telemetry excludes earliest calibration; no extrapolated total active time.'}
+ if (RAW/'head-axis-control-v1/seal.json').exists():
+  hp=RAW/'head-axis-control-v1';result['head_axis_control']={'summary':read('head-axis-control-v1/summary.json'),'gates':read('head-axis-control-v1/gates.json'),'curves':[]}
+  if (hp/'rows.json').exists():
+   hr=read('head-axis-control-v1/rows.json')
+   for strategy in sorted({r['strategy'] for r in hr}):
+    part=[r for r in hr if r['strategy']==strategy]
+    for w in ('1','8','32','128'):result['head_axis_control']['curves'].append({'strategy':strategy,'window':int(w),'documents':len(part),'mean_delta_nll':float(np.mean([r['windows'][w]['delta_nll'] for r in part])),'per_document_delta_nll':[r['windows'][w]['delta_nll'] for r in part],'cache_bytes':part[0]['active_cache_bytes'],'scope':'Post-main-confirmation discovery only; not a fifth formal contrast or independent replication.'})
  result['execution']=[]
  for ep in RAW.glob('execution-*/summary.json'):
   if not (ep.parent/'seal.json').exists():continue
@@ -131,5 +155,5 @@ def main():
    part=[r for r in rr if r['mode']==mode];entry['modes'][mode]={key:estimate([r[key] for r in part]) for key in ('request_seconds','tpot_seconds','ttft_seconds')};entry['modes'][mode]['peak_allocated_bytes']=max(r['peak_allocated_bytes'] for r in part);entry['modes'][mode]['reserved_bytes']=max(r['reserved_bytes'] for r in part)
   result['execution'].append(entry)
  result['provenance']={'git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'input_json_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.rglob('*.json') if out not in p.parents},'numpy':np.__version__,'bootstrap_draws':10000,'seed':1207093}
- text=json.dumps(result,indent=2,allow_nan=False)+'\n';(out/'analysis.json').write_text(text);(ROOT/'research/phase3g/analysis.json').write_text(text);(out/'summary.json').write_text(json.dumps({'status':'PASS','scope':'CPU statistics only; raw numerical rejection remains a rejection.'}));files={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in out.iterdir()};(out/'seal.json').write_text(json.dumps({'files':files},indent=2));print('G paired analysis complete')
+ text=json.dumps(result,indent=2,allow_nan=False)+'\n';(out/'analysis.json').write_text(text);public=public_projection(result);(ROOT/'research/phase3g/analysis.json').write_text(json.dumps(public,indent=2,allow_nan=False)+'\n');(out/'summary.json').write_text(json.dumps({'status':'PASS','scope':'CPU statistics only; raw numerical rejection remains a rejection.'}));files={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in out.iterdir()};(out/'seal.json').write_text(json.dumps({'files':files},indent=2));print('G paired analysis complete')
 if __name__=='__main__':main()

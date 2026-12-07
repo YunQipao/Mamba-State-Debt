@@ -17,7 +17,7 @@ State维度在112/96等预算下对语言损失明显优于未训练Head裁剪�
 
 GHOST2使用锁定作者代码的逐样本 sum((H*C)^2)、逐层重新校准及soft surgery，再独立验收Native物理提取；FP32适配器、独立校准数据及推理库不同于原论文环境。`ghost`是作者legacy评分，不能替代primary `ghost2`。先前PhaseE/F能量代理不算完整GHOST复现。BASS按照论文Gramian/SVD/正交投影公式，主线B=ΔBtilde并对共享组Heads平均；这是明确的公式级实现假设。SPAR采用谱尾分配，SPAR-R使用独立256个LAMBADA完整词探测、rp8/k6；`sparfull`把保护层保持128，是简单加强floor参考，不是原SPAR-R或本项目新算法。非均匀参考当前padding到物理128，不能领取紧凑缓存或速度收益。
 
-`discovery-v1/strong/highbudget`的早期BASS/SPAR为pre-Δ代理；主线为`discovery-weighted-v1`及正式确认。原始Git、标签和失败记录均保留，不能混合。固定三个Random96种子全部保留，其中一个发现集语言NLL约15.48；独立投影路径核查最坏文档与Native物理路径一致，只能排除该检查覆盖的实现不一致，不能擅自宣布根因。
+`discovery-v1/strong/highbudget`的早期BASS/SPAR为pre-Δ代理；主线为`discovery-weighted-v1`及正式确认。原始Git、标签和失败记录均保留，不能混合。GHOST2的16384是每层/每秩的校准window-bank Token数，并非总forward计算：4个秩×24层的当前实现重复完整model forward共1572864个Token实例，另有校验/局部递归；原作者activation-caching优化未复现。4096个不同源Token、实际墙钟和重复计算应分别计账。固定三个Random96种子全部保留，其中一个发现集语言NLL约15.48；独立投影路径核查最坏文档与Native物理路径一致，只能排除该检查覆盖的实现不一致，不能擅自宣布根因。
 
 预定门槛：ΔNLL上界≤0.1、每项记忆相对Full下界≥−5pp，单侧α=.05/48，配对族/文档Bootstrap10000次。最佳保护Full层参考的点估计接近Full，但颜色/数字区间仍略越过−5pp，非劣性尚未建立；这与“平均损失已超过5pp”不同。没有按结果放宽门槛或追加同一确认样本。算法贡献判断：现有强方法已覆盖主要静态收益，新的普通排序算法NO-GO；功能保持基线及有限独立扩展CONDITIONAL GO。
 '''
@@ -33,10 +33,10 @@ Zero/Natural同时丢失缩减前的prefix分量，甚至drop-expand零gap也会
 
 恢复参考包括自然演化、prefix Freeze/Decay、有限32-token局部重放（零SSM初态，另有Conv预热）、完整局部重放、干净checkpoint+完整gap scan，以及从零状态重算prefix+gap。有限窗口不叫精确恢复；checkpoint+完整gap恢复固定Token历史的Full缓存/预测，不能修复此前已输出的Token。实际时间只属于带完整诊断的恢复子程序，不是部署端到端加速。新复杂恢复器仍缺乏超越这些基线的明确收益空间，NO-GO。
 '''
- mt='|任务 / case / 策略|接受完整族|正确 / Full正确 / 条数|Δ答案NLL区间|\n|---|---|---|---|\n';mem=a['memory_dynamic'].get('confirmation-memory-v1',{})
+ mt='|任务 / case / 策略|状态 / 接受完整族|正确 / Full正确 / 条数|Δ答案NLL区间|\n|---|---|---|---|\n';mem=a['memory_dynamic'].get('confirmation-memory-v1',{})
  for r in mem.get('cells',[]):
-  if r['strategy'] in ('zero_natural','local_exact','full_gap_recompute'):mt+=f"|{r['task']} / {r['case']} / {r['strategy']}|{r['complete_families']}|{r['correct']} / {r['full_correct']} / {r['rows']}|{interval(r['delta_answer_nll'])}|\n"
- reports['STATE_DEBT_BY_DIMENSION.md']+='\n事实在低维阶段写入、查询在恢复完整维度后进行，gap实际长度包含事实而非固定128。数字动态任务探索Native分段no-op拒绝3/8（37.5%），按预设停止线BLOCKED；没有换样本或放宽容限。颜色/方向只在共同完整配对族上报告，预定18个准确率对比（Local−Full及Zero−Local）的区间另存planned_accuracy_contrasts；数字阻塞名额不回收。下表NLL等诊断保守按108个显示名额校正，不扩展为新的确认假设或数字动态结论。\n\n'+mt
+  if r['strategy'] in ('zero_natural','local_exact','full_gap_recompute'):mt+=f"|{r['task']} / {r['case']} / {r['strategy']}|{r['status']} / {r['complete_families']}|{r['correct']} / {r['full_correct']} / {r['rows']}|{interval(r['delta_answer_nll'])}|\n"
+ reports['STATE_DEBT_BY_DIMENSION.md']+='\n事实在低维阶段写入、查询在恢复完整维度后进行，gap实际长度包含事实而非固定128。数字动态任务探索Native分段no-op拒绝3/8（37.5%），按预设停止线BLOCKED；没有换样本或放宽容限。颜色/方向只在共同完整配对族上报告；方向仅89/128族，按独立族完整性不足75%标BLOCKED，其结果只是诊断，不作为确认支持；颜色111/128族仍是数值选择条件下的证据，预定18个准确率对比（Local−Full及Zero−Local）的区间另存planned_accuracy_contrasts；数字阻塞名额不回收。下表NLL等诊断保守按108个显示名额校正，不扩展为新的确认假设或数字动态结论。\n\n'+mt
  ca=a.get('causal',{});cj=a.get('causal_joint',{});ct='|任务 / 覆盖 / 秩 / 干预|logit对比提升（描述区间）|\n|---|---|\n'
  for r in cj.get('cells',[]):
   if r['group']=='all24' and (r['rank'] in (96,128) or r['kind']=='ssm_and_conv'):ct+=f"|{r['task']} / {r['group']} / {r['rank']} / {r['kind']}|{interval(r['contrast_gain'])}|\n"
