@@ -36,7 +36,7 @@ def main():
   for i,pair in one.cache.items():
    for j,t in enumerate(pair):checks.append(assert_close(t,whole.cache[i][j][index:index+1],TOL))
  del whole,wy,one,oy,got
- write(out/'batch-gate.json',{'status':'PASS','checks':checks,'scope':'Compact vs padded accepted quality reference, or same-batch Native. Original tolerance unchanged.'});del reference,y
+ write(out/'batch-gate.json',{'status':'PASS','checks':checks,'scope':'Compact vs padded accepted quality reference, or same-batch Native. Original tolerance unchanged.'});del reference,y,expected,t,pair
  if a.engine not in ('native','state-full'):del padded
  if model is not master:del master
  gc.collect();torch.cuda.empty_cache();guard=Guard()
