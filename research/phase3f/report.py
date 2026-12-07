@@ -56,7 +56,9 @@ save('MULTI_AXIS_RESULTS.md',ls)
 ls=['# 共享执行与有限数值修复','','## 同权重/同输入/同精度/同优化比较','','130M原Gradient，FP32 batch16，128prefill+128decode，9次热请求；Full适用同样CUDA Graph/Packed优化。未训练映射的速度不能拼接训练后Joint/Anchor质量。','',
 '|路径|Heads|请求ms（重复区间）|所有唯一参数＋buffer MiB|cache MiB|峰值allocated GiB|','|---|---:|---|---:|---:|---:|']
 for x in r.get('execution',[]):ls.append(f"|{x['engine']}|{x['heads']}|{ci(x['graph_request_ms'])}|{x['storage']['all_unique_storage_bytes']/2**20:.3f}|{x['cache_bytes']/2**20:.3f}|{x['peak_allocated_bytes']/2**30:.3f}|")
-ls += ['', '只有通过对应Native物理子模型交叉门禁（适用时）、全部128步Graph/Eager整请求和最终cache的配置才计时。共享83%在新校准输入relativeL2=2.000865e-5、maxabs=.0035095时被拒绝，原阈值2e-5不放宽；其空白是拒绝而非慢/快结果。不能拿旧E的共享83%速度补当前表。计时前释放参考张量；Graph池仍驻留于Eager计时，不能称Eager-only峰值。冷启动/首次gate/捕获另存，不把诊断Oracle计入主请求，也不把缓存后的首进程调用称从未编译过的冷系统。','',
+ls += ['', '|路径|Heads|热TTFT ms|Graph TPOT ms|Graph稳态tokens/s|峰值reserved GiB|', '|---|---:|---|---|---:|---:|']
+for x in r.get('execution',[]):ls.append(f"|{x['engine']}|{x['heads']}|{ci(x['warm_ttft_ms'])}|{ci(x['graph_tpot_ms'])}|{x['batch']*1000/x['graph_tpot_ms']['mean']:.1f}|{x['peak_reserved_bytes']/2**30:.3f}|")
+ls += ['', '吞吐为batch/实测稳态TPOT，不是完整请求吞吐；TTFT含prefill与相应缓存准备，未混入首次编译。完整请求时间、Eager TPOT、冷启动和capture在原始记录与analysis中分别保留。', '', '只有通过对应Native物理子模型交叉门禁（适用时）、全部128步Graph/Eager整请求和最终cache的配置才计时。共享83%在新校准输入relativeL2=2.000865e-5、maxabs=.0035095时被拒绝，原阈值2e-5不放宽；其空白是拒绝而非慢/快结果。不能拿旧E的共享83%速度补当前表。计时前释放参考张量；Graph池仍驻留于Eager计时，不能称Eager-only峰值。冷启动/首次gate/捕获另存，不把诊断Oracle计入主请求，也不把缓存后的首进程调用称从未编译过的冷系统。','',
 'Hot预打包仅复制一个热宽度的分段输入投影与Conv，out_proj和norm保留共享view，恢复1次GEMM/1次Conv；真实额外副本完整计费。Shared为4GEMM/2Conv，少副本但更多启动/拼接；不声称低成本编译必然自动融合这些分段。未做大规模自定义Kernel、广泛compile搜索或混合会话serving。','',
 '## BF16控制','','旧全部BF16窄4/4失败不变。新控制在128-token BF16 prefill后将SSM缓存转FP32，保留相同量化初态，两路径都如此；这不是全历史FP32 state或全BF16的等价验收。缓存扩大实际计费，无BF16窄性能或训练主张。','',
 '|batch|宽度|新控制128步通过|','|---:|---:|---|']
