@@ -1,0 +1,143 @@
+[
+  {
+    "output": "results/phase3f/causal-numerical-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/causal_numerical_probe.py",
+      "--output",
+      "results/phase3f/causal-numerical-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/multi-axis-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/multi_axis.py",
+      "--output",
+      "results/phase3f/multi-axis-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/gradient-ladder-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/gradient_ladder.py",
+      "--output",
+      "results/phase3f/gradient-ladder-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/bf16-fp32-state-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/bf16_state_precision.py",
+      "--output",
+      "results/phase3f/bf16-fp32-state-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-native-24",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "native",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-native-24"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-packed-24",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "packed",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-packed-24"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-packed-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "packed",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-packed-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-shared-24",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-shared-24"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-shared-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-shared-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-hot-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "hot",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-hot-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-physical-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "physical",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-physical-20"
+    ]
+  }
+]
