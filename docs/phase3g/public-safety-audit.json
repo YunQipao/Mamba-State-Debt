@@ -1,0 +1,71 @@
+{
+  "audit_execution": {
+    "git_commit": "eaa9c96d48c713b1826b35ca85b34a1201b4c027",
+    "executed_audit_source_sha256": {
+      "scripts/audit_public.py": "982fd79b5a7fc41d1f487374975f8c5c027e5b4b9a3a6dcec36cc309054c31a1",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.9.6 (default, Apr 17 2026, 18:15:52) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  },
+  "status": "FAIL",
+  "private_literal_rules": 4,
+  "tracked_files_scanned": 907,
+  "reachable_objects_scanned": 2476,
+  "issues": [
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    },
+    {
+      "location": ".gitignore",
+      "kind": "private_literal_2"
+    }
+  ],
+  "gitignore_checks": "PASS",
+  "scope": "Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history, including decompressed gzip metric records. Not proof against every possible secret. No public push performed."
+}
