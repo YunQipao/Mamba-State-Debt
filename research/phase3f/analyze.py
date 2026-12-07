@@ -44,12 +44,14 @@ def main():
   for task in ('color','digit'):
    x=estimate(paired(subset(rs,a,task,128),subset(rs,b,task,128),'correct'),alpha=.05/9);d[task+'_accuracy_delta']=x;d[task+'_gain_pass']=x['mean']>=.05 and x['ci'][0]>0 and d['nll_delta']['ci'][1]<=.1
   result['comparisons'].append(d)
- if (RAW/'multi-axis-v1/rows.json').exists():
-  mr=read('multi-axis-v1/rows.json');result['multi_axis_discovery']=summaries(mr);result['multi_axis_gates']=read('multi-axis-v1/gates.json')
+ axis_run='multi-axis-v2' if (RAW/'multi-axis-v2/seal.json').exists() else 'multi-axis-v1'
+ if (RAW/axis_run/'seal.json').exists():
+  mr=read(axis_run+'/rows.json');result['multi_axis_discovery']=summaries(mr);result['multi_axis_gates']=read(axis_run+'/gates.json');result['multi_axis_source_run']=axis_run
  for name in ('train-A-gradient-lm','train-B-joint-lm','train-anchor-lm','train-full-lm','train-C-gradient-memory','train-D-joint-memory','train-full-memory','train-gradient-staged','train-anchor-memory'):
   p=RAW/name/'summary.json'
   if p.exists():result.setdefault('training',{})[name]=json.loads(p.read_text())
- ca=read('causal-v1/rows.json') if (RAW/'causal-v1/seal.json').exists() else [];result['causal']=[]
+ causal_run='causal-v2' if (RAW/'causal-v2/seal.json').exists() else 'causal-v1'
+ ca=read(causal_run+'/rows.json') if (RAW/causal_run/'seal.json').exists() else [];result['causal']=[];result['causal_acceptance']=read(causal_run+'/summary.json') if ca else {'status':'BLOCKED'}
  for key in sorted({(r['task'],r['role'],r.get('boundary',''),r.get('layer',-1),r.get('group',''),r.get('component','')) for r in ca}):
   task,role,bd,layer,group,component=key;part=[r for r in ca if (r['task'],r['role'],r.get('boundary',''),r.get('layer',-1),r.get('group',''),r.get('component',''))==key];delta=[r['answer_probability']-r['corrupt']['answer_probability'] for r in part];result['causal'].append({'task':task,'role':role,'boundary':bd,'layer':layer,'group':group,'component':component,'probability_gain':estimate(delta),'clean_probability':float(np.mean([r['clean']['answer_probability'] for r in part])),'corrupt_probability':float(np.mean([r['corrupt']['answer_probability'] for r in part])),'scope':'Exploratory per-family descriptive interval, not multiplicity-corrected causal discovery.'})
  result['execution']=[]
@@ -64,6 +66,11 @@ def main():
   tr=read('trained-storage-v1/rows.json')
   for key in sorted({(r['model'],r['task'],r['layer'],r['component']) for r in tr if r['role']=='storage'}):
    model,task,layer,component=key;part=[r for r in tr if r['role']=='storage' and (r['model'],r['task'],r['layer'],r['component'])==key];result['trained_storage'].append({'model':model,'task':task,'layer':layer,'component':component,'gain':estimate([r['probability']-r['corrupt']['probability'] for r in part]),'scope':'Four discovery families/task, common original2Heads, not independent confirmation.'})
+ result['target_write']=[]
+ if (RAW/'target-write-v1/seal.json').exists():
+  tw=read('target-write-v1/rows.json')
+  for key in sorted({(r['task'],r['layer'],r['group'],r['site'],r['kind']) for r in tw}):
+   part=[r for r in tw if (r['task'],r['layer'],r['group'],r['site'],r['kind'])==key];task,layer,group,site,kind=key;result['target_write'].append({'task':task,'layer':layer,'group':group,'site':site,'kind':kind,'gain':estimate([r['gain'] for r in part]),'scope':'Four discovery families; norm-matched control, descriptive only.'})
  result['matmamba']={}
  if (RAW/'matmamba-v1/seal.json').exists():
   rr=read('matmamba-v1/rows.json')
