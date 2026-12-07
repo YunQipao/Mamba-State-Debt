@@ -1,0 +1,6 @@
+{
+  "logical_to_actual": {
+    "aux-joint-mixed-language-1207094": "aux-joint-mixed-language-1207094-v2"
+  },
+  "reason": "Original logical directory was created but critical-source guard stopped before provenance/model/training during a source-sync race; original empty directory and queue error retained. New directory is the first actual training of this fixed seed/recipe, not seed substitution or repeated trained result."
+}

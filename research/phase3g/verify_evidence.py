@@ -29,6 +29,8 @@ def manifest(head,path):return BATCH.lookup(head,path)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--allow-partials',action='store_true');p.add_argument('directories',nargs='+');a=p.parse_args()
  rows=[];cache={}
+ if a.allow_partials and (ROOT/'results/phase3g/failure-ledger-v1/summary.json').exists():
+  ledger=json.loads((ROOT/'results/phase3g/failure-ledger-v1/summary.json').read_text());a.directories=list(dict.fromkeys(a.directories+[r['directory'] for r in ledger['partial_runs']]))
  for directory in a.directories:
   out=ROOT/directory;errors=[]
   try:
