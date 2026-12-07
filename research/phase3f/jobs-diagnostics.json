@@ -1,0 +1,38 @@
+[
+  {
+    "output": "results/phase3f/causal-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/causal.py",
+      "--output",
+      "results/phase3f/causal-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/multi-axis-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/multi_axis.py",
+      "--output",
+      "results/phase3f/multi-axis-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/gradient-ladder-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/gradient_ladder.py",
+      "--output",
+      "results/phase3f/gradient-ladder-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/bf16-fp32-state-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/bf16_state_precision.py",
+      "--output",
+      "results/phase3f/bf16-fp32-state-v1"
+    ]
+  }
+]
