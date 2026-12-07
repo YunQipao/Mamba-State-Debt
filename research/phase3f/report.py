@@ -60,7 +60,7 @@ ls += ['', 'Native/Packed/Shared/Hot对应Native物理子模型交叉门禁（�
 'Hot预打包仅复制一个热宽度的分段输入投影与Conv，out_proj和norm保留共享view，恢复1次GEMM/1次Conv；真实额外副本完整计费。Shared为4GEMM/2Conv，少副本但更多启动/拼接；不声称低成本编译必然自动融合这些分段。未做大规模自定义Kernel、广泛compile搜索或混合会话serving。','',
 '## BF16控制','','旧全部BF16窄4/4失败不变。新控制在128-token BF16 prefill后将SSM缓存转FP32，保留相同量化初态，两路径都如此；这不是全历史FP32 state或全BF16的等价验收。缓存扩大实际计费，无BF16窄性能或训练主张。','',
 '|batch|宽度|新控制128步通过|','|---:|---:|---|']
-for x in r.get('numerics',{}).get('bf16-fp32-state-v1',{}).get('rows',[]):ls.append(f"|{x['batch']}|{x['fraction']:.4f}|{x['pass']}|")
+for x in r.get('numerics',{}).get('bf16-fp32-state-v3',{}).get('rows',[]):ls.append(f"|{x['batch']}|{x['fraction']:.4f}|{x['pass']}|")
 ls += ['', '## 跨块梯度','','原完整24层257输入94/96失败保留。新的长度/深度阶梯与原输入全链FP64诊断逐项保留，不以浅层通过或只更接近真值代替旧完整门禁。未执行动态训练。','',
 '|深度|比较|通过/梯度数|最大relativeL2|','|---:|---|---:|---:|']
 for x in r.get('numerics',{}).get('gradient-ladder-v1',{}).get('rows',[]):
@@ -70,7 +70,7 @@ if fullv:
  ls += ['', '### 原条件全链FP64（新增诊断，原失败不覆盖）', '', '|路径/参考|通过/96|最大relativeL2|', '|---|---:|---:|']
  for row in fullv['rows']:
   gs=row['gradient'];ls.append(f"|{row['variant']}|{sum(g['pass'] for g in gs)}/{len(gs)}|{max(g['relative_l2'] for g in gs):.6g}|")
- ls += ['', '同一原D校准输入、原seed847219、24层257Token，固定Native真实LM输出adjoint；FP64为完整纯PyTorch链，不是局部层真值。峰值与失败/OOM单列，比较更接近不等于绝对通过。']
+ ls += ['', '同一原D校准输入、原seed847219、24层257Token，固定Native真实LM输出adjoint；FP64为完整纯PyTorch链，不是局部层真值。峰值与失败/OOM单列，比较更接近不等于绝对通过。', '', '新增原条件全链压力中，Native/单块各2/96、三块65/96达到原门槛，Native到FP64前向relativeL2约2.92e-6仍通过。这说明不能把原生路径视为全链梯度真值，也不支持只归咎state-passing backward。既有静态实际权重局部VJP通过不等于全链普遍正确；本轮训练仅报告其实际产生的模型与经验质量，新的训练机制需先解释并关闭这个全链数值边界。没有以loss下降放行。']
 ls += ['', '原FP32 forward/.002/.0002/2e-5及梯度/.0002/.001/.0002未放宽，库安装和旧仓库未改。精确输入因果control失败证明容限不能外推所有序列，而非H2的自动反证或新科学效应。详见causal-numerical-v1。','',
 '系统必需缺项：同一个达到质量门槛的训练权重/Adapter接入Shared/Hot，多tier图池和休眠状态全账本、量化Full、独立小模型及真实服务负载。当前不能宣称同质量弹性部署收益。']
 save('SHARED_EXECUTION_VALIDATION.md',ls)
@@ -81,7 +81,7 @@ ls=['# Phase3F 下一步与阶段停止','','本轮停止，等待审核，不�
 '|新的通用混合粒度剪枝算法|NO-GO（当前证据不足）|须超越GHOST/完整BASS+SPAR-R等强state压缩，而不是普通组合或不同预算优势|',
 '|共享/少热tier执行工程|CONDITIONAL GO|真实副本/带宽/Kernel取舍可研究；需同质量已训练模型及量化Full/独立小模型完整部署对照|',
 '|复杂新恢复器/风险调度器|NO-GO|本阶段没有新增其必要收益空间，普通机制不是创新|',
-'|动态兼容训练与普通BF16窄|BLOCKED|旧完整梯度与对应长轨迹门禁未解决前禁止训练/主性能|','',
+'|动态兼容训练与普通BF16窄|BLOCKED|全链FP64压力也未通过，BF16窄控制仍失败；不启动新训练机制或BF16主性能|','',
 '## 优先研究计划','','1. 先审查新的独立质量点与强Full/Anchor控制；若没有语言＋两类记忆同时合格的压缩点，先做新的探索语料/课程机制，不沿用本确认集继续调参。不要把域修复的均值改善当绝对门槛通过。','2. 若结构对未训练数字查询的增量稳定，优先检验低预算跨关系泛化，而不是再造普通梯度加权排序；用新的第三关系、多query自由输出、多seed与第二模型确认。没有强基线增量就停止新算法。','3. 因果研究限定在明确干预对象：本层历史储存、跨层输出传输、当前读出。未来/Full donor只是Oracle；State范数或概率增益不能直接当部署排序。','4. 多粒度优先把官方state子空间/检索保护作为强基础；只有在独立等资源Pareto上出现未被解决的收益才研究新混合机制。','5. 共享工程优先少量热宽度预打包、alias检查与缓存预分配，Full同优化；没有真实同质量端到端收益不投入大型自定义CUDA。','',
 '创新风险高：Romba、Residual Streams Read/Recurrent States Remember、BASS/SPAR-R、GHOST、Input-driven audit、ElastiLM与MatMamba已覆盖许多基础机制。当前不能承诺ICML/ICLR/NeurIPS新方法或MLSys/ASPLOS部署贡献。','',
 '## 资源与可靠性','','原始成功与失败、配置/实际命令/代码Git/源码/权重/输入/执行库SHA及seal保留；仅CPU来源完整性PASS不等于数值或科学通过。']
