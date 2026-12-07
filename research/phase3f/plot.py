@@ -30,8 +30,9 @@ axs[1].legend(bbox_to_anchor=(1.02,1),loc='upper left',fontsize=8);fig.suptitle(
 if r.get('multi_axis_discovery'):
  mq=r['multi_axis_discovery'];g={v['model']:v for v in r['multi_axis_gates'] if v['pass']};fig,axs=plt.subplots(1,2,figsize=(13,4))
  for n,v in mq.items():
-  for ax,key in zip(axs,['cache_bytes','parameter_bytes']):ax.scatter(g[n][key]/2**20,v['nll']['mean'],label=n)
- for ax,title in zip(axs,['Actual active cache MiB','Registered parameter storage MiB']):ax.set(xlabel=title,ylabel='Discovery NLL');ax.grid(alpha=.2)
+  for ax,key in zip(axs,['cache_bytes','parameter_bytes']):
+   bytecount=g[n].get('all_resident_parameter_buffer_bytes',g[n]['parameter_bytes']) if key=='parameter_bytes' else g[n][key];ax.scatter(bytecount/2**20,v['nll']['mean'],label=n)
+ for ax,title in zip(axs,['Actual active cache MiB','All resident model weight/buffer MiB']):ax.set(xlabel=title,ylabel='Discovery NLL');ax.grid(alpha=.2)
  axs[1].legend(bbox_to_anchor=(1.02,1),loc='upper left',fontsize=8);fig.suptitle('Axis discovery only:8 natural documents /16 families; balanced path retains additional full/packed buffers');save('multi_axis_frontier.png')
 if r.get('execution'):
  fig,ax=plt.subplots(figsize=(9,5))
