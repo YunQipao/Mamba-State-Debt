@@ -1,4 +1,4 @@
 [
- {"output":"results/phase3h/static-pilot-v2","command":["research/phase3h/static.py","--output","results/phase3h/static-pilot-v2","--role","discovery"]},
+ {"output":"results/phase3h/static-pilot-v3","command":["research/phase3h/static.py","--output","results/phase3h/static-pilot-v3","--role","discovery"]},
  {"output":"results/phase3h/history-pilot-v1","command":["research/phase3h/history.py","--output","results/phase3h/history-pilot-v1","--role","discovery"]}
 ]
