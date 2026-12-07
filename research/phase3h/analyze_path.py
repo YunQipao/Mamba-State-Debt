@@ -1,6 +1,7 @@
 """Separately registered paired-memory extension statistics, not new primary NLP tests."""
 from hcommon import *
-from analyze import boot
+import importlib.util
+_spec=importlib.util.spec_from_file_location('phase3h_registered_statistics',Path(__file__).with_name('analyze.py'));_stats=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_stats);boot=_stats.boot
 import numpy as np
 
 def main():
