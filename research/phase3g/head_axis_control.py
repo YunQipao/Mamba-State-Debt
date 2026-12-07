@@ -7,6 +7,7 @@ from dynamic import losses,measured
 from gate import compare
 from torch.nn import functional as F
 from mamba_ssm.utils.generation import InferenceParams
+from mamba_ssm.ops.triton.layernorm_gated import rmsnorm_fn
 
 class HeadStateOnly(StateTier):
  def __init__(self,m,heads,compact=True):
