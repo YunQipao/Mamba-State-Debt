@@ -123,7 +123,7 @@ def main():
    p=[r for r in rr if (r['task'],r['site'],r['layer'],r['subspace'],r['kind'])==(task,site,layer,space,kind)]
    result['causal']['cells'].append({'task':task,'site':site,'layer':layer,'subspace':space,'kind':kind,'logit_contrast_gain':estimate([r['logit_contrast']-r['baseline']['logit_contrast'] for r in p]),'answer_nll_gain':estimate([r['baseline']['answer_nll']-r['answer_nll'] for r in p]),'scope':'Four exploratory families/task, uncorrected descriptive CI; no universal role inference.'})
  if (RAW/'auxiliary-eval-v1/seal.json').exists():
-  ar=read('auxiliary-eval-v1/rows.json');result['auxiliary']={'summary':read('auxiliary-eval-v1/summary.json'),'gates':read('auxiliary-eval-v1/gates.json'),'models':static([r for r in read('confirmation-static-v1/rows.json') if r['model']=='full']+ar),'structure_contrasts':[]}
+  quarantined={'aux-gradient-lm-1207094'};ar=[r for r in read('auxiliary-eval-v1/rows.json') if r['model'] not in quarantined];result['auxiliary']={'summary':read('auxiliary-eval-v1/summary.json'),'gates':read('auxiliary-eval-v1/gates.json'),'models':static([r for r in read('confirmation-static-v1/rows.json') if r['model']=='full']+ar),'structure_contrasts':[],'source_quarantined_models':sorted(quarantined),'scope':'Original raw9856 rows retained privately; quarantined seed1 Gradient LM excluded from scientific aggregates. Mixed-objective two-seed comparisons remain strict-source verified.'}
   # Both seeds are separate replicated empirical estimates, never additional document units.
   for seed in (1207094,1207095):
    for objective in ('lm','mixed-total','mixed-language'):

@@ -34,8 +34,24 @@ def main():
  if mem:
   fig,axes=plt.subplots(1,2,figsize=(10,4),layout='constrained')
   for ax,task in zip(axes,('color','direction')):
-   cells=[r for r in mem['cells'] if r['task']==task and r['strategy'] in ('zero_natural','local_exact','full_gap_recompute')];labels=[r['case']+' / '+r['strategy'] for r in cells];ax.barh(labels,[(r['correct']-r['full_correct'])/r['rows']*100 for r in cells]);ax.axvline(-5,color='red',ls='--');ax.set_title(task);ax.set_xlabel('Recall delta vs same-input Full (pp)');ax.tick_params(axis='y',labelsize=7)
+   cells=[r for r in mem['cells'] if r['task']==task and r['strategy'] in ('zero_natural','local_exact','full_gap_recompute')];labels=[r['case']+' / '+r['strategy'] for r in cells];ax.barh(labels,[(r['correct']-r['full_correct'])/r['rows']*100 for r in cells]);ax.axvline(-5,color='red',ls='--');ax.set_title(task+(' [BLOCKED; diagnostic only]' if any(r.get('status')=='BLOCKED' for r in cells) else ' [numeric-accepted families]'));ax.set_xlabel('Recall delta vs same-input Full (pp)');ax.tick_params(axis='y',labelsize=7)
   fig.suptitle('Facts written during reduced state; query after full-rank return');fig.savefig(dest/'memory_history.png');plt.close(fig)
+ gates={r['model']:r for r in a.get('static_confirmation_gates',[])}
+ if gates:
+  fig,ax=plt.subplots(figsize=(9,5),layout='constrained')
+  for j,name in enumerate(('full','ghost2-96','bass-96','ghost2-112','bass-112','sparfull-112','joint-18','gradient-21')):
+   if name not in gates:continue
+   g=gates[name];ax.scatter(g['all_model_and_tier_storage_bytes']/2**20,g['cache_bytes']/2**20);ax.annotate(name,(g['all_model_and_tier_storage_bytes']/2**20,g['cache_bytes']/2**20),xytext=(4,(-1)**j*(8+j%3*7)),textcoords='offset points',fontsize=8)
+  ax.set_xlabel('Model + tier unique tensor storage (MiB; excludes caches)');ax.set_ylabel('Actual Conv + SSM cache (MiB), batch1');ax.set_title('Resource coordinates, not a quality-qualified Pareto frontier');ax.grid(alpha=.2);fig.savefig(dest/'resource_coordinates.png');plt.close(fig)
+ hc=a.get('head_axis_control',{}).get('curves',[])
+ if hc:
+  fig,ax=plt.subplots(figsize=(8,4),layout='constrained');labels=[];values=[]
+  for name in ('bass96-all','head-joint18'):
+   pp=[r for r in a['dynamic'].get('dynamic-weighted-pilot-v1',{}).get('curves',[]) if r['case']==name and r['strategy']=='local_exact' and r['gap']==128 and r['window']==8]
+   if pp:labels.append(name);values.append(pp[0]['delta_nll']['mean'])
+  pp=[r for r in hc if r['strategy']=='local_exact' and r['window']==8]
+  if pp:labels.append('Head-state-only Joint18');values.append(pp[0]['mean_delta_nll'])
+  ax.bar(labels,values);ax.axhline(0,color='grey');ax.set_ylabel('W8 Local minus Full NLL (nats/token)');ax.set_title('Four already-viewed discovery documents; post-hoc confound control');fig.savefig(dest/'head_axis_control.png');plt.close(fig)
  if a.get('execution'):
   fig,axes=plt.subplots(1,3,figsize=(12,4),layout='constrained')
   for ax,batch in zip(axes,(1,16,32)):

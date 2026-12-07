@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2];DEST=ROOT/'research/phase3g'
 def f(v):return f'{v:.5f}'
 def interval(e,scale=1):return f"{e['mean']*scale:.5f} [{e['ci'][0]*scale:.5f}, {e['ci'][1]*scale:.5f}] (n={e['units']})"
 def main():
- a=json.loads((DEST/'analysis.json').read_text());e=json.loads((DEST/'EVIDENCE_SUMMARY.json').read_text());assert e['status']=='PASS';assert e['analysis_sha256']==hashlib.sha256((DEST/'analysis.json').read_bytes()).hexdigest();st=a['static_confirmation'];stamp='证据：`analysis.json` SHA256 `'+e['analysis_sha256']+'`；原始版本、环境、权重及 seal 指纹见 `EVIDENCE_SUMMARY.json`。全部结果为真实执行，未运行不作零值。\n\n';reports={}
+ a=json.loads((DEST/'analysis.json').read_text());e=json.loads((DEST/'EVIDENCE_SUMMARY.json').read_text());assert e['status'] in ('PASS','PASS_WITH_QUARANTINE');assert e['analysis_sha256']==hashlib.sha256((DEST/'analysis.json').read_bytes()).hexdigest();st=a['static_confirmation'];stamp='证据：`analysis.json` SHA256 `'+e['analysis_sha256']+'`；原始版本、环境、权重及 seal 指纹见 `EVIDENCE_SUMMARY.json`。全部结果为真实执行，未运行不作零值。\n\n';reports={}
  table='|配置|ΔNLL 与同时校正区间|颜色 / 数字 / 方向（各256条、128族）|LAMBADA /64|联合门槛|\n|---|---|---|---|---|\n'
  for name in ('full','ghost2-112','ghost2-96','bass-112','bass-96','spar-64','sparr-64','sparr-112','sparfull-112','gradient-18','joint-18','gradient-21'):
   x=st[name];counts=' / '.join(str(x['memory'][t]['correct']) for t in ('color','digit','direction'));table+=f"|{name}|{interval(x['delta_nll_full'])}|{counts}|{x['lambada']['correct']}|{'PASS' if x['joint_usability_pass'] else 'NOT_ESTABLISHED'}|\n"
