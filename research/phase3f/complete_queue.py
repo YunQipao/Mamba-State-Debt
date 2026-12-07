@@ -15,6 +15,7 @@ def main():
  (out/'preceding.json').write_text(json.dumps({'missing':missing,'waited_pid':pid},indent=2));assert not missing,'Independent preceding branch failed; manual review required, no automatic retry'
  names=[]
  if read('results/phase3f/control-v1/decision.json')['continue_mixed']:names.append(('train-anchor-memory',['research/phase3f/train.py','--structure','anchor','--objective','memory']))
+ if read('results/phase3f/control-v1/decision.json')['continue_mixed']:names.append(('trained-storage-v1',['research/phase3f/trained_storage.py']))
  names += [('confirmation-v1',['research/phase3f/quality.py','--role','confirmation']),('matmamba-v1',['research/phase3f/matmamba.py'])]
  pending=[{'output':'results/phase3f/'+n,'resume':False,'command':c+['--output','results/phase3f/'+n]} for n,c in names];(out/'jobs.json').write_text(json.dumps(pending,indent=2));f=(out/'driver.log').open('x');p=subprocess.Popen(['.venv/bin/python','-u','scripts/run_phase3b0_jobs.py','--jobs',str((out/'jobs.json').relative_to(ROOT)),'--log-dir','results/phase3f/queue-confirmation'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,close_fds=True);(out/'driver.json').write_text(json.dumps({'pid':p.pid,'start_unix':time.time()}));print(p.pid)
 if __name__=='__main__':main()
