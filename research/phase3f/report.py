@@ -37,7 +37,7 @@ for x in r.get('causal',[]):
  if (x['role']=='storage' and x['component']=='ssm' and x['boundary']=='prequery') or x['role']=='readout':ls.append(f"|{x['task']}|{x['layer']}|{x['group']}|{x['component']}/{x['boundary']}|{ci(x['probability_gain'])}|")
 ls += ['', '所有facts-end、Conv、联合、其他族状态、无效时刻、残差较大预算Oracle保留原始数据。不将“本层状态作用低”解释为“该Head无历史作用”：它可能此前已经把事实传到下游状态。完整恢复正例不等于可部署恢复算法。严格E有限删除反转0/2仍保留，不能用换成patching后分数不同声称通过原假设。','',
 '## 训练后的状态依赖','','仅4探索族/任务，同一原始坐标交集中的2Heads，比较Gradient/Joint在混合训练前后。局部索引明确映射至原Head，不因裁剪后索引重新命名。probability gain受基线能力/饱和度影响，变化本身不证明训练将信息因果迁移到另一条路径。','',
-'原训练后probe检查了clean正例但缺corrupt no-op，因此追加独立companion gate：同32配对的clean/corrupt各一路，对比Native whole与prefix-step全部logits/cache。两条均通过才进入下表，原效应记录不重跑、不删改；补验结果：'+str(r.get('trained_storage_acceptance',{})), '', '|模型|任务|层|SSM donor替换概率提升区间|','|---|---|---:|---|']
+'原训练后probe检查了clean正例但缺corrupt no-op，因此追加独立companion gate：同32配对的clean/corrupt各一路，对比Native whole与prefix-step末查询logits及全部cache。两条均通过才进入下表，原效应记录不重跑、不删改；补验结果：'+str(r.get('trained_storage_acceptance',{})), '', '|模型|任务|层|SSM donor替换概率提升区间|','|---|---|---:|---|']
 for x in r.get('trained_storage',[]):
  if x['component']=='ssm':ls.append(f"|{x['model']}|{x['task']}|{x['layer']}|{ci(x['gain'])}|")
 ls += ['', 'target-write-v1额外在真正目标答案value Token与facts前无效Token作同2Heads读出替换，并提供同实现范数的随机方向。它不同于all-facts-end位置，不能混称实际写入gate。原始目标位置由序列中唯一目标label解析，不猜测旧offset。','',

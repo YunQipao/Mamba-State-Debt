@@ -1,4 +1,4 @@
-"""Official nested-width comparator on the independently frozen Phase3E texts.
+"""Official nested-width comparator on the independently frozen Phase3F texts.
 
 Adapted StageD loader for a newly frozen independent confirmation. Tokenizers,
 pretraining, and head tying differ; compare task ability, not raw token NLL.
@@ -17,7 +17,7 @@ def main():
  assert json.loads((ROOT/'results/phase3d/matmamba-gate-v1/summary.json').read_text())['status']=='PASS'
  out=ROOT/a.output;out.mkdir(parents=True,exist_ok=False);data='results/phase3f/data-v1/memory-confirmation.jsonl'
  sources=[str(p.relative_to(ROOT)) for p in (ROOT/'third_party/MatMamba/matmamba').rglob('*.py')]
- write(out/'provenance.json',capture({**cfg,**vars(a),'model':name,'reference_model':cfg['model'],'precision':'float32','scope':'Frozen Phase3E independent same-text architecture comparator'},
+ write(out/'provenance.json',capture({**cfg,**vars(a),'model':name,'reference_model':cfg['model'],'precision':'float32','scope':'Frozen Phase3F independent same-text architecture comparator'},
  ['research/phase3f/matmamba.py','research/phase3f/config.json','research/phase3f/PROTOCOL.md',data,'results/phase3d/matmamba-gate-v1/seal.json',*sources],models=[name,'gpt2','gpt-neox-20b']))
  neo=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True);gpt=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt2',local_files_only=True)
  package=types.ModuleType('official_matmamba');package.__path__=[str(ROOT/'third_party/MatMamba/matmamba')];sys.modules['official_matmamba']=package
