@@ -1,0 +1,11 @@
+[
+  {
+    "output": "results/phase3g/head-axis-control-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/head_axis_control.py",
+      "--output",
+      "results/phase3g/head-axis-control-v1"
+    ]
+  }
+]

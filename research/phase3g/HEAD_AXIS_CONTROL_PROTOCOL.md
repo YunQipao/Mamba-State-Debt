@@ -1,0 +1,7 @@
+# Head-state-only control — post-main-confirmation discovery, not confirmation
+
+Motivation: the four frozen primary comparisons show far less natural-language residual error for State96 than for JointHead18, but those actual Head models also remove parameters, D channels and normalization features. This cannot isolate a memory-axis mechanism. Do not alter the original lock, success criteria or formal comparisons.
+
+Use exactly the first four already viewed natural discovery documents, prefix128/gap128/post128, Joint18 mappings. Preserve all Full weights/projections, Full D, Full Conv and Full RMSNorm. Only the SSM recurrent states/updates of18 Heads remain. Compare a compact18-state CUDA execution against a24-state independently masked recurrent readout (same selected Heads, D outside recurrence in both), plus100% identity vsNative and exact fixed-input local recurrence. Original numerical tolerances unchanged. Reject failures without substitution. This is an existing ablation mechanism/control, not a new algorithm or independent causal discovery.
+
+Report Zero/Local/Full-gap quality atW1/8/32/128, actual cache bytes and the weight/computation mismatch of ordinary Head pruning. At most one fixed selector and four documents; no parameter search, no significance/new generalization claim. Stop after this bounded check. It does not repeat the prior large H1/H2 confirmation and does not authorize a next phase.
