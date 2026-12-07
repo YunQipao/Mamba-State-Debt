@@ -1,5 +1,5 @@
 """Standalone scientific figures from sealed paired analysis, no model execution."""
-import json
+import json,hashlib
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -44,5 +44,6 @@ def main():
     if s['batch']==batch:ax.scatter(s['cache_bytes']/2**20,m['request_seconds']['mean']*1000,label=s['engine'])
    ax.set_title(f'batch{batch}');ax.set_xlabel('Actual Conv + SSM cache (MiB)');ax.set_ylabel('Whole128+128 request (ms), warm Graph');ax.legend(fontsize=6)
   fig.savefig(dest/'resource_frontier.png');plt.close(fig)
+ manifest={'analysis_sha256':hashlib.sha256((ROOT/'research/phase3g/analysis.json').read_bytes()).hexdigest(),'plot_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'matplotlib':matplotlib.__version__,'files':{p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in dest.glob('*.png')}};(dest.parent/'figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
  print('Scientific figures written:',*[p.name for p in dest.glob('*.png')])
 if __name__=='__main__':main()
