@@ -87,3 +87,5 @@
 位置之间的实际序列长度与重复次数不同，不能直接把跨位置差异当作纯时间位置因果效应。上述主要识别来自每个位置内部同一实际Token轨迹的策略配对。另外，gap写入的层输入可能重新携带prefix事实，故“prefix-only”指事实文本只在前段出现，不等于所有层gap输入都不含旧信息。结论限于这些关系模板、事实数量、长度和FP32门禁接受范围。
 
 图figures/prefix_gap.png将BLOCKED单元留空，方向both及部分颜色/数字格只代表数值接受条件下的样本。全部拒绝数与策略表保留；次要数量/干扰条件及小样本Oracle详见SUPPLEMENTARY_DIAGNOSTICS.md，不作独立确认或新的scaling结论。
+
+成本勘误：原始通用row对partial32和gap-writes-only Oracle的辅助字段写0，并不代表不需要历史信息。partial32实际需要每层最近35 Token输入（32重放＋3 Conv warmup），130M共2.46094MiB最低环形信息量；当前诊断实际持有全gap trace，并非已实现低驻留环形原型。gap-only Oracle还依赖完整Local状态与prefix互补分量，不能当零成本方案。完整字段/派生成本见private history-costs-v2.json，原预测/记录不改。

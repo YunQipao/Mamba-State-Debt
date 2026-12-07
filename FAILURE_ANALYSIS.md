@@ -120,3 +120,4 @@ Digit dynamic pilot rejects3/8 Native no-ops and stops; direction confirmation r
 - Mac系统Python无Torch，依赖完整实验环境的CPU统计测试在导入前退出；不改变系统环境，原Linux环境6项CPU统计/导入检查PASS。此工具调用失败不是CUDA或模型质量失败。
 - 性能协议原“host token copies included”描述与实际GPU-resident输入不同；在首个H性能输出前追加勘误。实际计时包括Python控制、设备缓冲复制及同步prefill/decode，不含分词、H2D、网络和服务调度。不修改原冻结计时代码，不冒充完整服务请求成本。
 - 所有既有G来源隔离、BF16窄、完整24层跨块梯度失败继续保留。H未加载隔离训练权重、未修改数值补丁或以浅层通过替代旧完整门禁。Full状态Oracle和局部历史输入日志均是收费诊断信息，不等同可部署恢复器。
+- 报告期成本复核发现history.py通用row中的partial32_zero_start.local_input_bytes=0未表达它实际需要最近35个Token逐层输入（32重放＋3 Conv warmup），gap_writes_only_oracle的0辅助字段也不能代表零成本。原字段不改，history-costs-v2独立派生最低2,580,480字节partial输入需求；实际诊断仍持有全gap trace，峰值含全部Oracle。Oracle依赖完整局部checkpoint/输入/前缀互补信息，不作为可部署低成本策略。此问题影响原始row的成本解释，不改变已封存预测或主统计。
