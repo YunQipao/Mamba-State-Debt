@@ -6,7 +6,7 @@ def save(name,ls):(HERE/name).write_text('\n'.join(ls)+'\n')
 def ci(x,scale=1):return f"{x['mean']*scale:.4f} [{x['ci'][0]*scale:.4f}, {x['ci'][1]*scale:.4f}]"
 def pct(x):return f'{100*x:.2f}%'
 names=['full','gradient','joint','anchor','train-A-gradient-lm','train-B-joint-lm','train-C-gradient-memory','train-D-joint-memory','train-anchor-lm','train-anchor-memory','train-gradient-staged','train-full-lm','train-full-memory'];names=[n for n in names if n in q]
-ls=['# Phase3F 语言与记忆质量闭环','','2026-12-07；130M、FP32、一个训练seed。64篇新自然文档，128个新召回族，每族交换两变体、颜色/数字两任务；主要干扰128。两任务共享样本族，不能说有256个独立族。三个延迟/二次查询不是更多独立样本。','',
+ls=['# Phase3F 语言与记忆质量闭环','','2026-12-07；130M、FP32、一个训练seed。WikiText103首train分片内64篇新文档级留出（不是官方test PPL），128个新召回族，每族交换两变体、颜色/数字两任务；主要干扰128。两任务共享样本族，不能说有256个独立族。三个延迟/二次查询不是更多独立样本。','',
 '## 训练域及评价混杂审计','','D为WikiText2 raw，E为经过处理的PTB，含<unk>/标点与新闻域差异；教师是同一原始Full权重。D有grad clip1和.1cosine LR floor，E没有clip且endpoint0，D验证256而E验证短文章256＋查询复合选择。F选WikiText103 raw新文章，保留E优化器/损失/预算，验证512且只按语言选checkpoint。因此F修复了同域训练来源，却不是只改变语料的单变量D复现，不能宣称域差异是唯一原因或纯容量硬限制。','',
 '## 独立确认结果','','|模型|自然NLL|ΔNLL对原Full同时界|颜色/256|数字/256|LAMBADA/64|语言＋两记忆门禁|','|---|---:|---|---:|---:|---:|---|']
 for n in names:
@@ -15,7 +15,7 @@ ls += ['', '可用性不是看均值：Bonferroni预留20模型×3指标的单�
 '|训练|自然预测Token|记忆预测Token|可训练参数|最佳步|实际训练＋验证秒|峰值allocated GiB|','|---|---:|---:|---:|---:|---:|---:|']
 for n,v in r.get('training',{}).items():ls.append(f"|{n}|{v['natural_prediction_tokens']}|{v['memory_prediction_tokens']}|{v['trainable_parameters']}|{v['best_step']}|{v['seconds']:.2f}|{v['peak_allocated_bytes']/2**30:.3f}|")
 ls += ['', '各训练262144预测Token，rank8/alpha16，256updates、batch4；Full可训练参数更多，不伪称同参数量。混合按样本50%颜色：样本损失.5全位置+.5末答案，每位置.5CE+.5Full KL，T1。阶段法128步语言＋128步混合，768自然窗口无重复；训练实际访问ID保留。数字没有参与训练，query2为给定正确首答案后的次要任务，不是自由生成。','',
-'数据独立解析及所有742个WikiText2文章标题审计通过，352新文章没有同标题重叠；历史规范化文章/key/input精确交集0。未证明近重复、词汇模板或预训练污染为0。新memory-calibration未用于重新拟合排序，固定继承旧排序；访问模板的校准池不冒充严格模板外新排序训练。']
+'数据独立解析及所有742个WikiText2文章标题审计通过，352新文章没有同标题重叠；历史规范化文章/key/input精确交集0。候选来自首分片按固定顺序得到的前800篇合格文章再随机分配，不是全语料均匀抽样。未证明近重复、词汇模板或预训练污染为0。新memory-calibration未用于重新拟合排序，固定继承旧排序；访问模板的校准池不冒充严格模板外新排序训练。']
 save('QUALITY_CLOSURE.md',ls)
 ls=['# 结构保护与普通训练的替代边界','','主要效应只按冻结A/B/C/D检验，不根据确认重选Joint/Memory、门槛、预算、LR或延长训练。历史Anchor LM与同预算Anchor混合是强控制，普通任务混合、KD、LoRA和阶段训练均不是新算法。','',
 '|预设比较|语言ΔNLL校正区间|颜色准确率差pp|数字准确率差pp|颜色/数字相对收益门槛|','|---|---|---|---|---|']
@@ -48,7 +48,7 @@ ls=['# 多粒度弹性最小验证','','Head、intra-head channel、SSM state co
 mg={g['model']:g for g in r.get('multi_axis_gates',[])}
 for n,g in mg.items():
  x=r.get('multi_axis_discovery',{}).get(n);times=g.get('eager_decode_seconds_per_token',[]);lat=f'{sum(times)/len(times)*1000:.3f}' if times else '—';ls.append(f"|{n}|{g['pass']}|{g.get('parameter_bytes',0)/2**20:.3f}|{g.get('cache_bytes',0)/2**20:.5f}|{lat}|{x['nll']['mean'] if x else '—'}|{x['memory']['color']['128']['correct'] if x else '—'}|{x['memory']['digit']['128']['correct'] if x else '—'}|")
-ls += ['', '仅8自然文档、16召回族/任务，未训练，非独立确认；计时为batch1 Eager 128prefill后32步的5次热重复，不是同优化Graph部署结果。状态/通道新形状首次Triton编译较慢；channel56state122阶段因冷编译预算主动停止，116/122/30非标准混合形状留作NOT_RUN，未评价质量。v3仅继承已完成5配置、继续标准State32与两个旋转参考；队列墙钟包含编译，热延迟不含。','',
+ls += ['', '通道排序采用同一跨Head通道组的输入x权重能量×输出权重能量代理，不是SparseSSM或最优intra-head算法，失败不能否定所有通道裁剪。仅8自然文档、16召回族/任务，未训练，非独立确认；计时为batch1 Eager 128prefill后32步的5次热重复，不是同优化Graph部署结果。状态/通道新形状首次Triton编译较慢；channel56state122阶段因冷编译预算主动停止，116/122/30非标准混合形状留作NOT_RUN，未评价质量。v3仅继承已完成5配置、继续标准State32与两个旋转参考；队列墙钟包含编译，热延迟不含。','',
 'Head20与State106/部分混合配置近缓存，参数和计算不相同。状态轴单独减少B/C投影，无法达到Head20的大投影权重减少；故另设Channel52、Head21State32、Channel56State30的近权重括号，实际差值以字节为准。不能称严格相等。','',
 'Balanced模型保留完整基座与Packed投影buffer副本；registered parameter bytes没有包括这些额外buffer，其all_resident_parameter_buffer_bytes在analysis.json，不得用表中parameter列冒充真实部署总权重。紧凑state是实存，但峰值还受参考模型/工作区影响；本探索不作部署峰值容量胜出。','',
 '全通道identity、全rank旋转logits/conv/SSM与Native映射、错误状态坐标负例，以及scan-step/cache均在原始门禁。被拒绝配置不评价。各排序校准配方不同：Head/坐标继承旧固定校准，balanced用新8×128语言输入。因此这是配置的实测Pareto，不能将优势全部因果归给压缩粒度。普通粒度组合若不能胜过已有state基线则停止新混合算法；没有量化Full/独立小模型的系统结论缺项继续保留。']
