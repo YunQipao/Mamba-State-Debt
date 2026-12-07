@@ -33,3 +33,7 @@ Stop branches on failure/covered novelty; all success/failed originals, Git/conf
 ### Pre-run source audit clarification
 
 D and E also differ in optimizer details: D clips gradient norm1 and retains a .1 cosine LR floor, E has no clipping and zero cosine endpoint. F intentionally keeps E's fixed AdamW/schedule/loss as written, changes natural corpus and language-only selection; it is not a single-variable causal D reproduction. No claim that a F improvement alone proves PTB was the sole cause. All natural validation/training window lengths are explicitly logged (training256, validation512). D validation256 differs. Each change is fixed before F model prediction.
+
+### Confirmation-before-prediction amendment: strong trained Anchor control
+
+Before any F confirmation, add historical Gradient+Anchor with the exact same mixed objective/token/LoRA budget as C/D. Anchor LM validation improves strongly; an algorithm comparison omitting Anchor mixed would leave a weak baseline. This is a prospective stronger control, no change to A/B/C/D, effect thresholds, data or multiplicity reserve. Nine static trainings total when triggered, each262144 predicted tokens; all models in the final lock including this control remain below20. No new hyperparameter search.
