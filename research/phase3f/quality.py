@@ -19,6 +19,7 @@ def main():
  
  if a.role=='confirmation':
   for required in lock['required_input_gates']:assert (ROOT/required).exists()
+  extra += lock['required_input_gates']
  cfg,out=init(a.output,extra,spec={'role':a.role,'models':names});master=load_model().requires_grad_(False);guard=Guard();records=[];gates=[];docs=rows(data+f'/language-{a.role}.jsonl');memory=rows(data+f'/memory-{a.role}.jsonl');cal=rows(data+'/language-calibration.jsonl')[0]
  for name in names:
   m=master if name=='full' else load_trained(master,name) if name.startswith('train-') else candidate(master,name)
