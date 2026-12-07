@@ -55,12 +55,15 @@ def main():
  torch.save(qs,out/'balanced-bases.pt');write(out/'covariance-reference.json',checks);records=[];gates=[]
  tests=rows(data+'/language-discovery.jsonl')+[r for r in rows(data+'/memory-discovery.jsonl') if r['delay_inserted_tokens']==128]
  # All-state coordinate transforms are an Oracle diagnostic, not trained deployment.
- for name in ('full','head20','state106','channel56','channel56state122','head22state116','balanced128','balanced106'):
+ for name in ('full','head20','state106','channel52','channel56','channel56state122','head22state116','head21state32','channel56state30','balanced128','balanced106'):
   guard.check();rot=name.startswith('balanced')
   if name=='full':m=master
   elif name=='head20':m=candidate(master,'gradient')
   elif name=='state106':m=state_prune(master,coordinates)
+  elif name=='channel52':m=channel_prune(master,52)
   elif name=='channel56':m=channel_prune(master,56)
+  elif name=='channel56state30':m=state_prune(channel_prune(master,56),{i:sorted(json.loads((ROOT/gp).read_text())['ghost_state106']['orders'][i][:30]) for i in range(24)})
+  elif name=='head21state32':m=state_prune(physical_selection(master,{i:sorted(orders('mamba2-130m')[i][:21]) for i in range(24)}),{i:sorted(json.loads((ROOT/gp).read_text())['ghost_state106']['orders'][i][:32]) for i in range(24)})
   elif name=='channel56state122':m=state_prune(channel_prune(master,56),{i:sorted(json.loads((ROOT/gp).read_text())['ghost_state106']['orders'][i][:122]) for i in range(24)})
   elif name=='head22state116':m=state_prune(physical_selection(master,{i:sorted(orders('mamba2-130m')[i][:22]) for i in range(24)}),{i:sorted(json.loads((ROOT/gp).read_text())['ghost_state106']['orders'][i][:116]) for i in range(24)})
   else:m=rotate_model(master,[q[:,:int(name[8:])] for q in qs])
