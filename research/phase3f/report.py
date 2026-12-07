@@ -48,7 +48,7 @@ ls=['# 多粒度弹性最小验证','','Head、intra-head channel、SSM state co
 mg={g['model']:g for g in r.get('multi_axis_gates',[])}
 for n,g in mg.items():
  x=r.get('multi_axis_discovery',{}).get(n);times=g.get('eager_decode_seconds_per_token',[]);lat=f'{sum(times)/len(times)*1000:.3f}' if times else '—';ls.append(f"|{n}|{g['pass']}|{g.get('parameter_bytes',0)/2**20:.3f}|{g.get('cache_bytes',0)/2**20:.5f}|{lat}|{x['nll']['mean'] if x else '—'}|{x['memory']['color']['128']['correct'] if x else '—'}|{x['memory']['digit']['128']['correct'] if x else '—'}|")
-ls += ['', '仅8自然文档、16召回族/任务，未训练，非独立确认；计时为batch1 Eager 128prefill后32步的5次热重复，不是同优化Graph部署结果。状态/通道新形状首次Triton编译较慢，队列墙钟包含编译，热延迟不含。','',
+ls += ['', '仅8自然文档、16召回族/任务，未训练，非独立确认；计时为batch1 Eager 128prefill后32步的5次热重复，不是同优化Graph部署结果。状态/通道新形状首次Triton编译较慢；channel56state122阶段因冷编译预算主动停止，116/122/30非标准混合形状留作NOT_RUN，未评价质量。v3仅继承已完成5配置、继续标准State32与两个旋转参考；队列墙钟包含编译，热延迟不含。','',
 'Head20与State106/部分混合配置近缓存，参数和计算不相同。状态轴单独减少B/C投影，无法达到Head20的大投影权重减少；故另设Channel52、Head21State32、Channel56State30的近权重括号，实际差值以字节为准。不能称严格相等。','',
 'Balanced模型保留完整基座与Packed投影buffer副本；registered parameter bytes没有包括这些额外buffer，其all_resident_parameter_buffer_bytes在analysis.json，不得用表中parameter列冒充真实部署总权重。紧凑state是实存，但峰值还受参考模型/工作区影响；本探索不作部署峰值容量胜出。','',
 '全通道identity、全rank旋转logits/conv/SSM与Native映射、错误状态坐标负例，以及scan-step/cache均在原始门禁。被拒绝配置不评价。各排序校准配方不同：Head/坐标继承旧固定校准，balanced用新8×128语言输入。因此这是配置的实测Pareto，不能将优势全部因果归给压缩粒度。普通粒度组合若不能胜过已有state基线则停止新混合算法；没有量化Full/独立小模型的系统结论缺项继续保留。']

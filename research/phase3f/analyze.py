@@ -44,7 +44,7 @@ def main():
   for task in ('color','digit'):
    x=estimate(paired(subset(rs,a,task,128),subset(rs,b,task,128),'correct'),alpha=.05/9);d[task+'_accuracy_delta']=x;d[task+'_gain_pass']=x['mean']>=.05 and x['ci'][0]>0 and d['nll_delta']['ci'][1]<=.1
   result['comparisons'].append(d)
- axis_run='multi-axis-v2' if (RAW/'multi-axis-v2/seal.json').exists() else 'multi-axis-v1'
+ axis_run=next((n for n in ('multi-axis-v3','multi-axis-v2','multi-axis-v1') if (RAW/n/'seal.json').exists()),'multi-axis-v1')
  if (RAW/axis_run/'seal.json').exists():
   mr=read(axis_run+'/rows.json');result['multi_axis_discovery']=summaries(mr);result['multi_axis_gates']=read(axis_run+'/gates.json');result['multi_axis_source_run']=axis_run
  for name in ('train-A-gradient-lm','train-B-joint-lm','train-anchor-lm','train-full-lm','train-C-gradient-memory','train-D-joint-memory','train-full-memory','train-gradient-staged','train-anchor-memory'):
