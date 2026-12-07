@@ -33,3 +33,6 @@ Static noninferiority: four fixed candidates × (language + three memory tasks) 
 Per-process exclusive wall including CPU/compiler≤6h total; waiting separate; external GPU process causes only our worker to stop. No profiler in deployment timing. Performance only after both compact numerical gates and joint functional gates. Same precision and applicable Eager/Graph optimization for Full. batch1/16,32 only if feasible; weight/basis/Conv+SSM/checkpoint/log/Graph/peak all charged. No theoretical dimension saving advertised as latency. If simple protected-layer BASS solves the quality point, do not invent a new state algorithm.
 
 Seven requested reports, append LOG; original successful/failed data/provenance/seals remain private. Sync Mac/server/working copy, SHA256 verification and local Git commits. **Do not push or start full paper experiments.**
+
+## Initialization correction before any H confirmation
+The first worktree setup mistakenly nested the private results symlink inside the tracked results directory. Initial CPU data could not see old private exclusions and is invalid; preserve it and the validation initialization attempt. Use independently regenerated data-v2 with explicit per-phase private links in a new immutable checkout. No original records are relabelled or overwritten.

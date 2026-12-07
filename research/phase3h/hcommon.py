@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT/'research/phase3g'))
 from common import torch,nn,copy,gc,load_model,orders,physical_selection,stats,unique_bytes,TOL,Guard,write,seal,sha,capture,setup,CAL
 from gate import compare
 def rows(path):return [json.loads(s) for s in (ROOT/path).read_text().splitlines()]
-CFG={'phase':'3H','seed':1207108,'precision':'float32','device':'cuda','budget_seconds':21600,'data':'results/phase3h/data-v1','prefix':128,'gap':128,'post':128,'documents':80,'static_families':512,'history_families':64,'bootstrap':10000,'delta_nll':.1,'recall_margin':.05,'minimum_effect':.02}
+CFG={'phase':'3H','seed':1207108,'precision':'float32','device':'cuda','budget_seconds':21600,'data':'results/phase3h/data-v2','prefix':128,'gap':128,'post':128,'documents':80,'static_families':512,'history_families':64,'bootstrap':10000,'delta_nll':.1,'recall_margin':.05,'minimum_effect':.02}
 def init(output,extra=(),cuda=True,spec=None,model='mamba2-130m'):
  cfg={**CFG,'model':model,**(spec or {})}
  if cuda:setup(cfg,model)
