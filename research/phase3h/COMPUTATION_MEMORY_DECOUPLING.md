@@ -61,3 +61,5 @@ BASS96恢复后自然语言影响很小，却不保证查询记忆无损；静�
 非重叠时间段和Conv/SSM Oracle均是主检验之后的描述性定位：累积W128不能直接称第128步仍有同等损害；堆叠Conv及其向SSM反馈也可能延续影响。Oracle使用不可免费获得的F缓存，不作为可部署策略或新的普遍“储存/传递/读出”分工证据。
 
 完整W1/W8/W32/W128、KL、Top1及固定首/中/尾层Conv/SSM误差表见SUPPLEMENTARY_DIAGNOSTICS.md；全部逐层原始向量指标、余弦与交叉项留在私有state-errors.json。图figures/computation_memory.png对应封存聚合，描述区间与主对比校正区间不混用。
+
+独立64新族记忆扩展已完成，见PATH_MEMORY_RESULTS.md。数字Local的Joint路径保护显著有益，但颜色/方向并非普遍通过；数字Zero与方向Local还出现state-only/BASS的相反优势。因此不得把自然语言两尺度确认扩张为通用长期记忆无损或某一压缩轴的全面优越。
