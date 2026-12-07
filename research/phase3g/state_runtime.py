@@ -8,7 +8,11 @@ from mamba_ssm.utils.generation import InferenceParams
 
 class StateTier(PackedMixer):
  def __init__(self,m,q=None,heads=None):
-  super().__init__(m,list(range(m.nheads)) if heads is None else heads,True);self.original_state_dim=m.d_state;self.original_nheads=m.nheads;self.q=q;self.d_state=m.d_state if q is None else q.shape[-1]
+  super().__init__(m,list(range(m.nheads)) if heads is None else heads,True);self.original_state_dim=m.d_state;self.original_nheads=m.nheads;self.register_buffer('q',q);self.d_state=m.d_state if q is None else q.shape[-1]
+  if self.nheads==m.nheads:
+   self.in_weight=m.in_proj.weight.detach();self.in_bias=m.in_proj.bias;self.conv_weight=m.conv1d.weight[:,0].detach();self.conv_bias=m.conv1d.bias;self.out_weight=m.out_proj.weight.detach();self.norm_weight=m.norm.weight.detach();self.D=m.D.detach();self.dt_bias=m.dt_bias.detach()
+ def share_q(self,q):
+  result=copy.copy(self);result._buffers=self._buffers.copy();result.q=q;result.d_state=self.original_state_dim if q is None else q.shape[-1];return result
  def _split_conv(self,values):
   x,b,c=values.split((self.conv_width,self.bc,self.bc),-1);b=b.reshape(*b.shape[:-1],self.groups,self.original_state_dim);c=c.reshape(*c.shape[:-1],self.groups,self.original_state_dim)
   if self.q is not None:b=b@self.q;c=c@self.q
