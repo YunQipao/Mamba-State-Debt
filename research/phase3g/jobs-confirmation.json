@@ -1,0 +1,35 @@
+[
+  {
+    "output": "results/phase3g/confirmation-static-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/static.py",
+      "--role",
+      "confirmation",
+      "--output",
+      "results/phase3g/confirmation-static-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/confirmation-dynamic-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/dynamic.py",
+      "--role",
+      "confirmation",
+      "--output",
+      "results/phase3g/confirmation-dynamic-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/confirmation-memory-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/memory_dynamic.py",
+      "--role",
+      "confirmation",
+      "--output",
+      "results/phase3g/confirmation-memory-v1"
+    ]
+  }
+]

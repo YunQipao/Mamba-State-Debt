@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/Menezmic21/mamba2_ghost",
+  "commit": "7e58ec7f2bfff8cf3825493e2caa93d72b6e6f0e",
+  "files": {
+    "README.md": {
+      "sha256": "09b0b06ac423872c9336d3b184f474bbbd2b1b02d15fd6c2322c2206d052f09f",
+      "bytes": 19951
+    },
+    "src/compressor/ghost.py": {
+      "sha256": "d0a77ac32011213bff19f3a4ebbd30f5fa0db03fc4f434c486d3854c45fd16bf",
+      "bytes": 15760
+    },
+    "src/compressor/base.py": {
+      "sha256": "8d13b77275f81b535b621eb6a3f79d28fe421cc67ab12f38326993468fb305be",
+      "bytes": 7525
+    },
+    "src/adapter/mamba2.py": {
+      "sha256": "a79ee25bad3f87e532e8469db7e061a5d0dd75df7a99a15140a5a7547dd6054b",
+      "bytes": 18881
+    },
+    "schema/compressor/ghost.py": {
+      "sha256": "3bba293a3f928b026df584ebc26f6af7caf6da60296be0046842f6786db771b6",
+      "bytes": 779
+    },
+    "LICENSE": {
+      "sha256": "c461fec70d19d82614005838bf105287e2bdd02295268b4a5c3766577fdab92d",
+      "bytes": 1095
+    },
+    "src/compressor/ghost2.py": {
+      "sha256": "de6094f02aed607d588a475f250727b91d1049b610172096fdc690a26567cc6f",
+      "bytes": 19052
+    }
+  },
+  "previous_manifest_sha256": "0e586e0cd824943f48ff0bc4407e29c258333c9b760f4893d1207ae044d7dc29"
+}

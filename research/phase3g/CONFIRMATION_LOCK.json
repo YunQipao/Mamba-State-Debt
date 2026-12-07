@@ -1,0 +1,138 @@
+{
+  "phase": "3G",
+  "frozen_before_confirmation": true,
+  "basis_key": "q_dt",
+  "static_models": [
+    "full",
+    "ghost2-112",
+    "ghost2-96",
+    "bass-112",
+    "bass-96",
+    "spar-64",
+    "sparr-64",
+    "sparr-112",
+    "sparfull-112",
+    "gradient-18",
+    "joint-18",
+    "gradient-21"
+  ],
+  "static_documents": 64,
+  "memory_families_per_task": 128,
+  "memory_tasks": [
+    "color",
+    "digit",
+    "direction"
+  ],
+  "main_memory_condition": {
+    "facts": 4,
+    "delay": 128
+  },
+  "full_discovery_competence": {
+    "criterion": "unrestricted accuracy >=.40 and absent-key advantage>=.10",
+    "color": [
+      21,
+      7,
+      32
+    ],
+    "digit": [
+      24,
+      11,
+      32
+    ],
+    "direction": [
+      19,
+      8,
+      32
+    ]
+  },
+  "dynamic_cases": [
+    "bass96-all",
+    "coordinate96-all",
+    "head-gradient18",
+    "head-joint18"
+  ],
+  "dynamic_documents": 64,
+  "dynamic_prefix": 128,
+  "dynamic_gap": 128,
+  "dynamic_observation": 128,
+  "primary_window": 8,
+  "primary_dynamic_contrasts": [
+    {
+      "name": "bass96_missing_gap",
+      "candidate": [
+        "bass96-all",
+        "decay_dormant"
+      ],
+      "reference": [
+        "bass96-all",
+        "local_exact"
+      ],
+      "direction": "greater_than",
+      "minimum_effect": 0.02
+    },
+    {
+      "name": "bass96_trajectory",
+      "candidate": [
+        "bass96-all",
+        "local_exact"
+      ],
+      "reference": "full",
+      "direction": "greater_than",
+      "minimum_effect": 0.02
+    },
+    {
+      "name": "coordinate96_trajectory",
+      "candidate": [
+        "coordinate96-all",
+        "local_exact"
+      ],
+      "reference": "full",
+      "direction": "greater_than",
+      "minimum_effect": 0.02
+    },
+    {
+      "name": "bass96_less_than_headjoint18",
+      "candidate": [
+        "bass96-all",
+        "local_exact"
+      ],
+      "reference": [
+        "head-joint18",
+        "local_exact"
+      ],
+      "direction": "less_than",
+      "maximum_effect": -0.02
+    }
+  ],
+  "statistics": {
+    "bootstrap_draws": 10000,
+    "seed": 1207093,
+    "units": "independent document/family, both paired variants retained",
+    "dynamic_alpha": 0.0125,
+    "static_one_sided_alpha": 0.0010416666666666667,
+    "static_delta_nll_upper": 0.1,
+    "static_memory_delta_lower": -0.05,
+    "numeric_rejection_fraction_blocked_above": 0.25,
+    "secondary_memory_contrasts": 18
+  },
+  "pilot_gate": {
+    "dynamic_checks": 60,
+    "dynamic_failures": 0,
+    "shadow_vs_local": "PASS",
+    "weighted_inherited_gate_count": 13
+  },
+  "source_artifact_sha256": {
+    "results/phase3g/data-v2/seal.json": "38d037ece265ce5ae72501df6635677765c856dbd8f6bf62cfc3f6374a95b15b",
+    "results/phase3g/data-audit-v1/seal.json": "79d3f0cec972a7dd5b2f9dfe18e1e2f18cbcbad63badad8cd9207d75a9c51418",
+    "results/phase3g/probe-data-v1/seal.json": "c2a95faaa1b633daa143bae8e2824c2bc264b25423f317f79d285a0e250ef72a",
+    "results/phase3g/validation-v2/seal.json": "87aaa5254b591c5e83bcc27f54e7b83619b91572285ad228f6c0f70ae5f424b0",
+    "results/phase3g/validation-weighted-v1/seal.json": "f2b4fca6c290d858e498da19a7cc28edb8fa3c5bc341e501c889b0d2b0df54e7",
+    "results/phase3g/ghost2-calibration-v1/seal.json": "ba3dfe369fed8240b130ce7832d56628d41002381b159ac981c2c759ad76b27f",
+    "results/phase3g/spar-weighted64-v1/seal.json": "bd09137a03922957d7c8641d5acef046b9c1272374e445175d0fc86b3eb08c8a",
+    "results/phase3g/spar-weighted112-v1/seal.json": "1d86da43b7d6addb756b98db6fc713001a1b258e67a439004dbf0dbf45b78448",
+    "results/phase3g/discovery-v1/seal.json": "402c46dee0dcb6bba5f0e08441124ac2431a69fdd7d148e11e56f1753ec22aa9",
+    "results/phase3g/discovery-weighted-v1/seal.json": "295ed05f9db2fb0974101620284a749a57449e9e63a55a2507570d8a43e33705",
+    "results/phase3g/dynamic-weighted-pilot-v1/seal.json": "b2e96254920f94581f56c0c1819e6771c945d62d6a8ae2a5622d74ce693a4f44"
+  },
+  "selection_rule": "Algebraic96/128 primary chosen in prospective protocol, not pilot strongest effect. Static12 include primary author GHOST2, uniform and retrieval-protected balanced high-budget controls. Prior pre-delta proxies remain distinct. Memory pilot is pending; confirmation must additionally require its successful seal and <=25% primary-cell rejection, otherwise BLOCKED without replacement. Causal exploratory results cannot tune confirmation."
+}
