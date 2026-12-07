@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "run": "confirmation-dynamic130-v1",
+      "rows": 720,
+      "source_sha256": "f78228f2b476952299bbde5f15f859a79254680b61855aecc5bba355576f7e93",
+      "maximum_squared_vector_identity_residual": 8.399682053549356e-16,
+      "first_layer_maximum_trajectory_relative_l2": 0,
+      "full_capacity_Dcontrol_maximum_local_relative_l2": 0,
+      "status": "PASS",
+      "failures": []
+    },
+    {
+      "run": "confirmation-dynamic370-v1",
+      "rows": 200,
+      "source_sha256": "824aadbf4fb1d39f34e4deb12cc07f8e3a4fbc6da2e82de800a1f0dbf7d65efe",
+      "maximum_squared_vector_identity_residual": 2.1696122922386324e-15,
+      "first_layer_maximum_trajectory_relative_l2": 0,
+      "full_capacity_Dcontrol_maximum_local_relative_l2": 0,
+      "status": "PASS",
+      "failures": []
+    }
+  ],
+  "audit_git": "5c1a3641de6c4b61a0797c3557ba36a3befcc471",
+  "audit_source_sha256": "777214707501ae014aebcfd8ee021134a1a70ac28e1e175b2a558d373d0821d2",
+  "scope": "Double-precision vector identity supplemental arithmetic check1e-10, not a relaxed model tolerance; controlled state invariants use original relativeL2 2e-5."
+}

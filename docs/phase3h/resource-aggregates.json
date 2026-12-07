@@ -1,0 +1,361 @@
+{
+  "resources": {
+    "exclusive_worker_wall_seconds": 8864.73645624239,
+    "worker_attempts": 29,
+    "nonzero_exits": 5,
+    "contention_exits": 0,
+    "budget_timeouts": 0,
+    "recorded_guard_wait_seconds": 164.79544410295784,
+    "sampled_peak_mib": 15779.0,
+    "telemetry_samples": 3925,
+    "telemetry_scope": "H new queue sampling only, partial early legacy queues have no telemetry; not whole-stage GPU active time/energy."
+  },
+  "comparisons": [
+    {
+      "batch": 1,
+      "strongest_full": "state-full",
+      "candidate": "sparfull-112",
+      "mean_request_improvement": -0.14819807378741023,
+      "ci95": [
+        -0.19411659801306635,
+        -0.11820199129083853
+      ],
+      "repeats": 9,
+      "scope": "Matched workload repeat indices, same-process variability only, no cross-process/machine confidence claim.",
+      "cache_bytes_saved": 2359296,
+      "peak_allocated_bytes_saved": 65536,
+      "provisional_time_gate": false
+    },
+    {
+      "batch": 16,
+      "strongest_full": "state-full",
+      "candidate": "sparfull-112",
+      "mean_request_improvement": -0.0646297894930441,
+      "ci95": [
+        -0.06970422540155338,
+        -0.05564008303805923
+      ],
+      "repeats": 9,
+      "scope": "Matched workload repeat indices, same-process variability only, no cross-process/machine confidence claim.",
+      "cache_bytes_saved": 37748736,
+      "peak_allocated_bytes_saved": 20971520,
+      "provisional_time_gate": false
+    },
+    {
+      "batch": 32,
+      "strongest_full": "state-full",
+      "candidate": "sparfull-112",
+      "mean_request_improvement": -0.04368489182322355,
+      "ci95": [
+        -0.05261509080318031,
+        -0.034749758538049576
+      ],
+      "repeats": 9,
+      "scope": "Matched workload repeat indices, same-process variability only, no cross-process/machine confidence claim.",
+      "cache_bytes_saved": 75497472,
+      "peak_allocated_bytes_saved": 44924928,
+      "provisional_time_gate": false
+    }
+  ],
+  "original_resource_aggregate_sha256": "0a5b2fd2d06c5c76c22714a956e482b4eab9cfc3db55212d8797f3a62323e1b9",
+  "scope": "Aggregates only; individual timing repetitions, original input rows and original provenance remain private. Same-process repeat intervals are not independent hardware replications.",
+  "cells": [
+    {
+      "summary": {
+        "engine": "sparfull-112",
+        "batch": 1,
+        "cache_bytes": 17203200,
+        "model_and_tier_unique_storage_bytes": 517685760,
+        "basis_unique_storage_bytes": 1376256,
+        "graph_extra_allocated_bytes": 17242112,
+        "graph_extra_reserved_bytes": 130023424,
+        "first_prefill_in_process_seconds": 7.5168987307697535,
+        "capture_seconds": 0.11358363647013903
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.3253211898522244,
+          "request_seconds_sd": 0.011939602172863793,
+          "tpot_seconds_mean": 0.01767162955042699,
+          "ttft_seconds_mean": 0.03710086861004432,
+          "tokens_per_second": 56.58787703456796,
+          "peak_allocated_bytes": 573389824,
+          "reserved_bytes": 633339904
+        },
+        "graph": {
+          "request_seconds_mean": 0.16506465441650814,
+          "request_seconds_sd": 0.012920778675797944,
+          "tpot_seconds_mean": 0.0009517971969520053,
+          "ttft_seconds_mean": 0.036960494394103684,
+          "tokens_per_second": 1050.6439850866943,
+          "peak_allocated_bytes": 573389824,
+          "reserved_bytes": 633339904
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "sparfull-112",
+        "batch": 16,
+        "cache_bytes": 275251200,
+        "model_and_tier_unique_storage_bytes": 517685760,
+        "basis_unique_storage_bytes": 1376256,
+        "graph_extra_allocated_bytes": 20259328,
+        "graph_extra_reserved_bytes": 1180696576,
+        "first_prefill_in_process_seconds": 8.133167644031346,
+        "capture_seconds": 0.1300503220409155
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.503589893794722,
+          "request_seconds_sd": 0.004835715392159838,
+          "tpot_seconds_mean": 0.019096182639865827,
+          "ttft_seconds_mean": 0.060734189218944974,
+          "tokens_per_second": 837.863792033381,
+          "peak_allocated_bytes": 981065216,
+          "reserved_bytes": 1159725056
+        },
+        "graph": {
+          "request_seconds_mean": 0.30387070692247814,
+          "request_seconds_sd": 0.008736707114056773,
+          "tpot_seconds_mean": 0.0019628385909729535,
+          "ttft_seconds_mean": 0.04904967070453697,
+          "tokens_per_second": 8151.4598671452695,
+          "peak_allocated_bytes": 981065216,
+          "reserved_bytes": 1159725056
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "sparfull-112",
+        "batch": 32,
+        "cache_bytes": 550502400,
+        "model_and_tier_unique_storage_bytes": 517685760,
+        "basis_unique_storage_bytes": 1376256,
+        "graph_extra_allocated_bytes": 23477760,
+        "graph_extra_reserved_bytes": 2554331136,
+        "first_prefill_in_process_seconds": 9.270696479827166,
+        "capture_seconds": 0.10889434348791838
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.4580046580069594,
+          "request_seconds_sd": 0.006576515417750535,
+          "tpot_seconds_mean": 0.018880046638918832,
+          "ttft_seconds_mean": 0.09307751121620338,
+          "tokens_per_second": 1694.9110673294651,
+          "peak_allocated_bytes": 1416886784,
+          "reserved_bytes": 1470103552
+        },
+        "graph": {
+          "request_seconds_mean": 0.4086355016463333,
+          "request_seconds_sd": 0.003922579263522789,
+          "tpot_seconds_mean": 0.0024521373011844438,
+          "ttft_seconds_mean": 0.09254040786375602,
+          "tokens_per_second": 13049.840228988482,
+          "peak_allocated_bytes": 1416886784,
+          "reserved_bytes": 1470103552
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "native",
+        "batch": 1,
+        "cache_bytes": 19562496,
+        "model_and_tier_unique_storage_bytes": 515958528,
+        "basis_unique_storage_bytes": 0,
+        "graph_extra_allocated_bytes": 17242112,
+        "graph_extra_reserved_bytes": 136314880,
+        "first_prefill_in_process_seconds": 7.060240862891078,
+        "capture_seconds": 0.11982173565775156
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.3851286861010723,
+          "request_seconds_sd": 0.015449402466158769,
+          "tpot_seconds_mean": 0.018234922375995666,
+          "ttft_seconds_mean": 0.0343153304937813,
+          "tokens_per_second": 54.839827632959576,
+          "peak_allocated_bytes": 571182592,
+          "reserved_bytes": 633339904
+        },
+        "graph": {
+          "request_seconds_mean": 0.15780458889073795,
+          "request_seconds_sd": 0.010994997365879488,
+          "tpot_seconds_mean": 0.000922672447308691,
+          "ttft_seconds_mean": 0.034166702379783,
+          "tokens_per_second": 1083.8082386841213,
+          "peak_allocated_bytes": 571182592,
+          "reserved_bytes": 633339904
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "native",
+        "batch": 16,
+        "cache_bytes": 312999936,
+        "model_and_tier_unique_storage_bytes": 515958528,
+        "basis_unique_storage_bytes": 0,
+        "graph_extra_allocated_bytes": 20259328,
+        "graph_extra_reserved_bytes": 1306525696,
+        "first_prefill_in_process_seconds": 7.980435504578054,
+        "capture_seconds": 0.10979710891842842
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.4568459818967514,
+          "request_seconds_sd": 0.013574417027565292,
+          "tpot_seconds_mean": 0.018835147108701576,
+          "ttft_seconds_mean": 0.05477963967455758,
+          "tokens_per_second": 849.4757119581096,
+          "peak_allocated_bytes": 971194368,
+          "reserved_bytes": 1142947840
+        },
+        "graph": {
+          "request_seconds_mean": 0.2917966515653663,
+          "request_seconds_sd": 0.0086531616969314,
+          "tpot_seconds_mean": 0.0019052787425203456,
+          "ttft_seconds_mean": 0.04380854084673855,
+          "tokens_per_second": 8397.721363770028,
+          "peak_allocated_bytes": 971194368,
+          "reserved_bytes": 1142947840
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "native",
+        "batch": 32,
+        "cache_bytes": 625999872,
+        "model_and_tier_unique_storage_bytes": 515958528,
+        "basis_unique_storage_bytes": 0,
+        "graph_extra_allocated_bytes": 23477760,
+        "graph_extra_reserved_bytes": 2770337792,
+        "first_prefill_in_process_seconds": 9.700230886228383,
+        "capture_seconds": 0.12510793842375278
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.4871090719890265,
+          "request_seconds_sd": 0.0449366799671329,
+          "tpot_seconds_mean": 0.01891925402257281,
+          "ttft_seconds_mean": 0.08642162982788351,
+          "tokens_per_second": 1691.3986123247976,
+          "peak_allocated_bytes": 1397873664,
+          "reserved_bytes": 1472200704
+        },
+        "graph": {
+          "request_seconds_mean": 0.3941349663461248,
+          "request_seconds_sd": 0.004223753851862954,
+          "tpot_seconds_mean": 0.002406174818234932,
+          "ttft_seconds_mean": 0.08376751053664419,
+          "tokens_per_second": 13299.116821226582,
+          "peak_allocated_bytes": 1397873664,
+          "reserved_bytes": 1472200704
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "state-full",
+        "batch": 1,
+        "cache_bytes": 19562496,
+        "model_and_tier_unique_storage_bytes": 516309504,
+        "basis_unique_storage_bytes": 0,
+        "graph_extra_allocated_bytes": 17242112,
+        "graph_extra_reserved_bytes": 136314880,
+        "first_prefill_in_process_seconds": 6.660725033842027,
+        "capture_seconds": 0.1228600274771452
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.1944952478839292,
+          "request_seconds_sd": 0.011837390180534528,
+          "tpot_seconds_mean": 0.01675993266204993,
+          "ttft_seconds_mean": 0.0338721831018726,
+          "tokens_per_second": 59.666110846873096,
+          "peak_allocated_bytes": 573455360,
+          "reserved_bytes": 633339904
+        },
+        "graph": {
+          "request_seconds_mean": 0.1437597381364968,
+          "request_seconds_sd": 0.01200071929371552,
+          "tpot_seconds_mean": 0.0008334832188362876,
+          "ttft_seconds_mean": 0.03323261263883776,
+          "tokens_per_second": 1199.7842036894322,
+          "peak_allocated_bytes": 573455360,
+          "reserved_bytes": 633339904
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "state-full",
+        "batch": 16,
+        "cache_bytes": 312999936,
+        "model_and_tier_unique_storage_bytes": 516309504,
+        "basis_unique_storage_bytes": 0,
+        "graph_extra_allocated_bytes": 20259328,
+        "graph_extra_reserved_bytes": 1310720000,
+        "first_prefill_in_process_seconds": 7.997541284188628,
+        "capture_seconds": 0.12983120698481798
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.366532558989194,
+          "request_seconds_sd": 0.022322957579864924,
+          "tpot_seconds_mean": 0.01794244141395514,
+          "ttft_seconds_mean": 0.05807268826497926,
+          "tokens_per_second": 891.7404064953856,
+          "peak_allocated_bytes": 1002036736,
+          "reserved_bytes": 1134559232
+        },
+        "graph": {
+          "request_seconds_mean": 0.2854238251845042,
+          "request_seconds_sd": 0.008168223696418037,
+          "tpot_seconds_mean": 0.0018274112274715055,
+          "ttft_seconds_mean": 0.04680546228256491,
+          "tokens_per_second": 8755.555268278817,
+          "peak_allocated_bytes": 1002036736,
+          "reserved_bytes": 1134559232
+        }
+      }
+    },
+    {
+      "summary": {
+        "engine": "state-full",
+        "batch": 32,
+        "cache_bytes": 625999872,
+        "model_and_tier_unique_storage_bytes": 516309504,
+        "basis_unique_storage_bytes": 0,
+        "graph_extra_allocated_bytes": 23477760,
+        "graph_extra_reserved_bytes": 2720006144,
+        "first_prefill_in_process_seconds": 9.199951912276447,
+        "capture_seconds": 0.17182781640440226
+      },
+      "modes": {
+        "eager": {
+          "request_seconds_mean": 2.3112851943199835,
+          "request_seconds_sd": 0.00841007947821496,
+          "tpot_seconds_mean": 0.017603445730249707,
+          "ttft_seconds_mean": 0.08899240288883448,
+          "tokens_per_second": 1817.8259239900572,
+          "peak_allocated_bytes": 1461811712,
+          "reserved_bytes": 1522532352
+        },
+        "graph": {
+          "request_seconds_mean": 0.3915314908242888,
+          "request_seconds_sd": 0.0037873498970202066,
+          "tpot_seconds_mean": 0.0023490077647794452,
+          "ttft_seconds_mean": 0.08876435738056898,
+          "tokens_per_second": 13622.773189515006,
+          "peak_allocated_bytes": 1461811712,
+          "reserved_bytes": 1522532352
+        }
+      }
+    }
+  ]
+}

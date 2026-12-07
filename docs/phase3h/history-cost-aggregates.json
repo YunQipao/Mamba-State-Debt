@@ -1,0 +1,475 @@
+{
+  "runs": [
+    {
+      "run": "confirmation-history-v1",
+      "rows": 13328,
+      "unique_inputs": 952,
+      "source_sha256": "c86398edc4f58cf8c441f4ba6190e854b4fc95c705f85fcd2c2df55c82bf9ba2",
+      "timers": {
+        "diagnostic_checkpoint_clone_seconds": {
+          "median_seconds": 0.0004341062158346176,
+          "mean_seconds": 0.0004378229148779847,
+          "unique_measured_sum_seconds": 0.41680741496384144,
+          "min_seconds": 0.0004063565284013748,
+          "max_seconds": 0.001417115330696106
+        },
+        "diagnostic_full_gap_scan_seconds": {
+          "median_seconds": 0.03468630090355873,
+          "mean_seconds": 0.03487465522025062,
+          "unique_measured_sum_seconds": 33.20067176967859,
+          "min_seconds": 0.033844102174043655,
+          "max_seconds": 0.056848494336009026
+        },
+        "diagnostic_local_replay_seconds": {
+          "median_seconds": 0.029199759010225534,
+          "mean_seconds": 0.02937361870367988,
+          "unique_measured_sum_seconds": 27.963685005903244,
+          "min_seconds": 0.028403294272720814,
+          "max_seconds": 0.10028944909572601
+        }
+      },
+      "storage_by_strategy": {
+        "decay_dormant": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 4718592,
+            "max": 4718592
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "freeze_dormant": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 4718592,
+            "max": 4718592
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "full_gap_recompute": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 19562496,
+            "max": 19562496
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 1024,
+            "max": 1432
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "gap_writes_only_oracle": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "local_exact": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 19562496,
+            "max": 19562496
+          },
+          "local_input_bytes": {
+            "min": 9437184,
+            "max": 13197312
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "partial32_zero_start": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "zero_natural": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        }
+      },
+      "corrected_information_requirements": {
+        "partial32_zero_start": {
+          "minimum_recent_layer_input_bytes": {
+            "min": 2580480,
+            "max": 2580480
+          },
+          "actual_diagnostic_kept_full_trace": true,
+          "raw_zero_local_input_field_incomplete": true,
+          "initial_ssm": "zero after3-token Conv warmup, not an exact recovery"
+        },
+        "gap_writes_only_oracle": {
+          "raw_zero_auxiliary_fields_are_not_a_cost_measurement": true,
+          "needs": [
+            "Full local checkpoint",
+            "actual per-layer gap input trace",
+            "exact local replay",
+            "prefix complement and decay information"
+          ],
+          "deployable_zero_cost": false
+        }
+      }
+    },
+    {
+      "run": "secondary-history-v1",
+      "rows": 2590,
+      "unique_inputs": 185,
+      "source_sha256": "3f42db379d1d0521c43bd8810a4031ba22e11e0963a7c96098d7a9edba247501",
+      "timers": {
+        "diagnostic_checkpoint_clone_seconds": {
+          "median_seconds": 0.00043025705963373184,
+          "mean_seconds": 0.000543319368483247,
+          "unique_measured_sum_seconds": 0.10051408316940069,
+          "min_seconds": 0.0004140706732869148,
+          "max_seconds": 0.01892867498099804
+        },
+        "diagnostic_full_gap_scan_seconds": {
+          "median_seconds": 0.03459366876631975,
+          "mean_seconds": 0.03479930949774948,
+          "unique_measured_sum_seconds": 6.437872257083654,
+          "min_seconds": 0.03344456013292074,
+          "max_seconds": 0.06516523379832506
+        },
+        "diagnostic_local_replay_seconds": {
+          "median_seconds": 0.029008268378674984,
+          "mean_seconds": 0.029172265962571713,
+          "unique_measured_sum_seconds": 5.396869203075767,
+          "min_seconds": 0.02850104495882988,
+          "max_seconds": 0.03610830567777157
+        }
+      },
+      "storage_by_strategy": {
+        "decay_dormant": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 4718592,
+            "max": 4718592
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "freeze_dormant": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 4718592,
+            "max": 4718592
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "full_gap_recompute": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 19562496,
+            "max": 19562496
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 448,
+            "max": 1808
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "gap_writes_only_oracle": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "local_exact": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 19562496,
+            "max": 19562496
+          },
+          "local_input_bytes": {
+            "min": 4128768,
+            "max": 16662528
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "partial32_zero_start": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        },
+        "zero_natural": {
+          "active_cache_bytes": {
+            "min": 14843904,
+            "max": 14843904
+          },
+          "dormant_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "checkpoint_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "local_input_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "token_log_bytes": {
+            "min": 0,
+            "max": 0
+          },
+          "fixed_full_basis_bytes": {
+            "min": 1572864,
+            "max": 1572864
+          }
+        }
+      },
+      "corrected_information_requirements": {
+        "partial32_zero_start": {
+          "minimum_recent_layer_input_bytes": {
+            "min": 2580480,
+            "max": 2580480
+          },
+          "actual_diagnostic_kept_full_trace": true,
+          "raw_zero_local_input_field_incomplete": true,
+          "initial_ssm": "zero after3-token Conv warmup, not an exact recovery"
+        },
+        "gap_writes_only_oracle": {
+          "raw_zero_auxiliary_fields_are_not_a_cost_measurement": true,
+          "needs": [
+            "Full local checkpoint",
+            "actual per-layer gap input trace",
+            "exact local replay",
+            "prefix complement and decay information"
+          ],
+          "deployable_zero_cost": false
+        }
+      }
+    }
+  ],
+  "audit_source_sha256": "71a5d6f5643d5ff7cefb15eaba304e2776f94055363100d6ab5ec746eecc6853",
+  "audit_git": "63d36369ac665f331b141211a4070e037a0bd07d",
+  "scope": "Repeated strategy/query copies of each diagnostic timer counted once per actual input. No deployment E2E/tokens-per-second estimate: full Oracle/trace/readout work differs from optimized serving; diagnostic process peak separately includes all references. Active cache is during gap; lifted Full query cache, conversion peak, model/Q and workspace must be counted separately. Dormant retains all memory, checkpoint and logs are additional."
+}

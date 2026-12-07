@@ -157,3 +157,5 @@ See [stage summary](research/phase3g/RESULTS_SUMMARY.md), [frozen protocol](rese
 ### Phase 3H: computation paths, recurrent capacity, and historical loss
 
 The private-stage review starts at [Phase 3H summary](research/phase3h/RESULTS_SUMMARY.md). It contains the frozen protocol, new two-model path controls, independent memory counterexamples, compact nonuniform state validation, actual FP32/Eager/Graph resource comparisons and branch-specific stop decisions. Raw successes, rejected inputs and ended partials remain private under `results/phase3h/`; models and reference-source assets remain excluded from Git. This stage authorizes local commits and verified Mac/server synchronization only: **no push and no automatic full-paper experiments**.
+
+Phase3H publication follow-up: the owner subsequently authorized this public export. The original no-push statements remain historical; this release contains reviewed code, reports and aggregate metadata, while private evidence stays private. See [publication scope and source mapping](docs/phase3h/PUBLICATION.md). No further experiments were started.
