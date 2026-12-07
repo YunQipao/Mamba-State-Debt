@@ -141,3 +141,11 @@ Phase 3B-0 发布需单独审核。研究结论基于冻结模型干预，端到
 本轮总体PARTIAL。此前Phase3D主要为统一Gradient宽度，未使用Anchor；本轮补齐等480Heads的Anchor/记忆/联合与状态轴机制基线、独立128召回族、2×2静态训练及真实storage别名审计。结构与普通记忆任务训练均有效，但新结构未在强混合基线上提高主召回，窄模型语言质量仍未达标；共享参数减少副本，实际窄请求更慢。动态梯度与BF16窄门禁仍BLOCKED。
 
 从[阶段入口](research/phase3e/README.md)阅读冻结协议、八份报告、图表与完整来源说明。原始证据及Adapter在被忽略的results/phase3e，PTB原文在被忽略的assets；不进入公开Git。本轮只同步与本地提交，不push，不自动进入完整论文实验。
+
+## Phase 3F: functional boundaries and multiple compression axes
+
+The bounded study is in `research/phase3f/`. Start with `PROTOCOL.md` and `CONFIRMATION_LOCK.json`, then `QUALITY_CLOSURE.md`, `STRUCTURE_TRAINING_BOUNDARY.md`, `CAUSAL_MEMORY_ANALYSIS.md`, `MULTI_AXIS_RESULTS.md`, `SHARED_EXECUTION_VALIDATION.md`, and `NEXT_RESEARCH_PLAN.md`. `LITERATURE_UPDATE.md` records existing mechanisms and novelty risks. The study stops for review; it does not authorize full-paper experiments.
+
+The public release contains exact mapped source revisions, aggregate statistics and scientific figures, not model/Adapter weights, raw copyrighted text, private operational history or machine logs. Original source identities and success/failure seals remain in the private project. `docs/phase3f/source-map.json` in the public export maps execution commits to public source history. The per-file export check and private original-evidence audit are distinct from numerical and scientific acceptance.
+
+The accepted evaluation scope is Mamba2-130M, FP32. BF16 narrow, full-chain cross-block gradients and the newly rejected Shared83% path remain blocked. No relaxed tolerance, substituted random seed or old timing fills those gaps. Existing Full/Packed optimization applies equally to Full and narrow comparisons. Static untrained timing is never combined with another trained mapping's quality to claim a deployable point.

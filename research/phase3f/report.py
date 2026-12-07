@@ -28,7 +28,7 @@ ls += ['', '每个条件分母256，但统计单位仍128族；这些次要条�
 '## 官方训练架构参考','','|任务|干扰|MatMamba Full正确/256|MatMamba50%正确/256|','|---|---:|---:|---:|']
 for task,ds in r.get('matmamba',{}).items():
  for d,v in ds.items():ls.append(f"|{task}|{d}|{v['1']['correct']}|{v['2']['correct']}|")
-ls += ['', '官方权重采用相同提示/答案字符串、自身tokenizer，原生已验收路径；预训练、结构和Head维度不同，不比较原始跨tokenizer NLL或声称同训练预算。完整均值、概率、方差及区间保留analysis.json。']
+ls += ['', '原始matmamba-v1的scope字符串沿用模板误写Phase3E；实际读取的明确路径、输入SHA、provenance依赖与冻结族均为Phase3F，原记录保留，不重写历史metadata。', '', '官方权重采用相同提示/答案字符串、自身tokenizer，原生已验收路径；预训练、结构和Head维度不同，不比较原始跨tokenizer NLL或声称同训练预算。完整均值、概率、方差及区间保留analysis.json。']
 save('STRUCTURE_TRAINING_BOUNDARY.md',ls)
 ls=['# 储存、传递与读出：受控但有限的因果诊断','','全部Clean/Corrupted交换事实、固定强度1。Full反事实donor只作离线Oracle，不进入可部署排序。SSM、Conv、post-norm Head输出、残差对象严格区分。SSM2Heads替换16384值，Head输出替换128值；不将不同对象的绝对效应直接当同预算排名。','',
 '## 数值门禁与失败','','causal-v1保留11个完整有效配对后的失败；数字family11在block/no-op对Native完整路径relativeL2约3.53e-5，超过原2e-5。精确输入追加探针显示Native prefix+step也有超阈值条件，不能单独断言block实现错。原始失败和全部layer/cache误差均保留，未改阈值、未用历史重算冒充Native验收。','',f"causal-v2继承已完成有效记录并只处理未完成输入；先检验两个边界no-op/clean全状态正例，再做干预。实际有效配对：{r.get('causal_acceptance',{}).get('valid_pairs_by_task',{})}，拒绝数{len(r.get('causal_acceptance',{}).get('rejections',[]))}。区间是条件于通过数值门禁的探索区间，不是完整随机样本的正式因果确认。",'',
@@ -37,7 +37,7 @@ for x in r.get('causal',[]):
  if (x['role']=='storage' and x['component']=='ssm' and x['boundary']=='prequery') or x['role']=='readout':ls.append(f"|{x['task']}|{x['layer']}|{x['group']}|{x['component']}/{x['boundary']}|{ci(x['probability_gain'])}|")
 ls += ['', '所有facts-end、Conv、联合、其他族状态、无效时刻、残差较大预算Oracle保留原始数据。不将“本层状态作用低”解释为“该Head无历史作用”：它可能此前已经把事实传到下游状态。完整恢复正例不等于可部署恢复算法。严格E有限删除反转0/2仍保留，不能用换成patching后分数不同声称通过原假设。','',
 '## 训练后的状态依赖','','仅4探索族/任务，同一原始坐标交集中的2Heads，比较Gradient/Joint在混合训练前后。局部索引明确映射至原Head，不因裁剪后索引重新命名。probability gain受基线能力/饱和度影响，变化本身不证明训练将信息因果迁移到另一条路径。','',
-'|模型|任务|层|SSM donor替换概率提升区间|','|---|---|---:|---|']
+'原训练后probe检查了clean正例但缺corrupt no-op，因此追加独立companion gate：同32配对的clean/corrupt各一路，对比Native whole与prefix-step全部logits/cache。两条均通过才进入下表，原效应记录不重跑、不删改；补验结果：'+str(r.get('trained_storage_acceptance',{})), '', '|模型|任务|层|SSM donor替换概率提升区间|','|---|---|---:|---|']
 for x in r.get('trained_storage',[]):
  if x['component']=='ssm':ls.append(f"|{x['model']}|{x['task']}|{x['layer']}|{ci(x['gain'])}|")
 ls += ['', 'target-write-v1额外在真正目标答案value Token与facts前无效Token作同2Heads读出替换，并提供同实现范数的随机方向。它不同于all-facts-end位置，不能混称实际写入gate。原始目标位置由序列中唯一目标label解析，不猜测旧offset。','',
@@ -59,7 +59,7 @@ for x in r.get('execution',[]):ls.append(f"|{x['engine']}|{x['heads']}|{ci(x['gr
 ls += ['', '|路径|Heads|热TTFT ms|Graph TPOT ms|Graph稳态tokens/s|峰值reserved GiB|', '|---|---:|---|---|---:|---:|']
 for x in r.get('execution',[]):ls.append(f"|{x['engine']}|{x['heads']}|{ci(x['warm_ttft_ms'])}|{ci(x['graph_tpot_ms'])}|{x['batch']*1000/x['graph_tpot_ms']['mean']:.1f}|{x['peak_reserved_bytes']/2**30:.3f}|")
 ls += ['', '吞吐为batch/实测稳态TPOT，不是完整请求吞吐；TTFT含prefill与相应缓存准备，未混入首次编译。完整请求时间、Eager TPOT、冷启动和capture在原始记录与analysis中分别保留。', '', '只有通过对应Native物理子模型交叉门禁（适用时）、全部128步Graph/Eager整请求和最终cache的配置才计时。共享83%在新校准输入relativeL2=2.000865e-5、maxabs=.0035095时被拒绝，原阈值2e-5不放宽；其空白是拒绝而非慢/快结果。不能拿旧E的共享83%速度补当前表。计时前释放参考张量；Graph池仍驻留于Eager计时，不能称Eager-only峰值。冷启动/首次gate/捕获另存，不把诊断Oracle计入主请求，也不把缓存后的首进程调用称从未编译过的冷系统。','',
-'Hot预打包仅复制一个热宽度的分段输入投影与Conv，out_proj和norm保留共享view，恢复1次GEMM/1次Conv；真实额外副本完整计费。Shared为4GEMM/2Conv，少副本但更多启动/拼接；不声称低成本编译必然自动融合这些分段。未做大规模自定义Kernel、广泛compile搜索或混合会话serving。','',
+'重复计时区间仅刻画这9次同进程热运行，不能代替跨进程/不同机器的性能稳定性确认；峰值reserved是分配器保留，不等于allocated或全部设备占用。', '', 'Hot预打包仅复制一个热宽度的分段输入投影与Conv，out_proj和norm保留共享view，恢复1次GEMM/1次Conv；真实额外副本完整计费。Shared为4GEMM/2Conv，少副本但更多启动/拼接；不声称低成本编译必然自动融合这些分段。未做大规模自定义Kernel、广泛compile搜索或混合会话serving。','',
 '## BF16控制','','旧全部BF16窄4/4失败不变。新控制在128-token BF16 prefill后将SSM缓存转FP32，保留相同量化初态，两路径都如此；这不是全历史FP32 state或全BF16的等价验收。缓存扩大实际计费，无BF16窄性能或训练主张。','',
 '|batch|宽度|新控制128步通过|','|---:|---:|---|']
 for x in r.get('numerics',{}).get('bf16-fp32-state-v3',{}).get('rows',[]):ls.append(f"|{x['batch']}|{x['fraction']:.4f}|{x['pass']}|")

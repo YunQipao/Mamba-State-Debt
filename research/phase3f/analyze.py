@@ -64,6 +64,9 @@ def main():
  result['trained_storage']=[]
  if (RAW/'trained-storage-v1/seal.json').exists():
   tr=read('trained-storage-v1/rows.json')
+  if (RAW/'trained-storage-gate-v1/seal.json').exists():
+   gr=read('trained-storage-gate-v1/rows.json');bad={(x['model'],x['task'],x['family_id']) for x in gr if not x['pass']};result['trained_storage_acceptance']={**read('trained-storage-gate-v1/summary.json'),'rejected_pairs':[list(x) for x in sorted(bad)]};tr=[x for x in tr if (x['model'],x['task'],x['family_id']) not in bad]
+  else:result['trained_storage_acceptance']={'status':'BLOCKED','scope':'Missing both-trajectory companion gate'};tr=[]
   for key in sorted({(r['model'],r['task'],r['layer'],r['component']) for r in tr if r['role']=='storage'}):
    model,task,layer,component=key;part=[r for r in tr if r['role']=='storage' and (r['model'],r['task'],r['layer'],r['component'])==key];result['trained_storage'].append({'model':model,'task':task,'layer':layer,'component':component,'gain':estimate([r['probability']-r['corrupt']['probability'] for r in part]),'scope':'Four discovery families/task, common original2Heads, not independent confirmation.'})
  result['target_write']=[]
