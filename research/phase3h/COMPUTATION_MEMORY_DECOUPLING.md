@@ -63,3 +63,5 @@ BASS96恢复后自然语言影响很小，却不保证查询记忆无损；静�
 完整W1/W8/W32/W128、KL、Top1及固定首/中/尾层Conv/SSM误差表见SUPPLEMENTARY_DIAGNOSTICS.md；全部逐层原始向量指标、余弦与交叉项留在私有state-errors.json。图figures/computation_memory.png对应封存聚合，描述区间与主对比校正区间不混用。
 
 独立64新族记忆扩展已完成，见PATH_MEMORY_RESULTS.md。数字Local的Joint路径保护显著有益，但颜色/方向并非普遍通过；数字Zero与方向Local还出现state-only/BASS的相反优势。因此不得把自然语言两尺度确认扩张为通用长期记忆无损或某一压缩轴的全面优越。
+
+跨模型样本说明：370M使用这80篇新确认文档中预先固定的前40篇，便于固定输入比较；不是额外40篇、不能将两模型合并成120个独立文档或跨模型独立随机重复。独立性指相对旧A–G及H校准/Discovery的隔离，各尺度文档内配对估计单独报告。
