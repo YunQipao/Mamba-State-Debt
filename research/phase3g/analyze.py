@@ -1,5 +1,5 @@
 """CPU-only frozen paired statistics; original source revisions define proxy labels."""
-import collections,hashlib,json,math,subprocess,sys
+import argparse,collections,hashlib,json,math,subprocess,sys
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2];RAW=ROOT/'results/phase3g';sys.path.insert(0,str(ROOT/'research/phase3e'))
@@ -73,7 +73,7 @@ def memory_dynamic(run):
  return out
 
 def main():
- out=RAW/'analysis-v1';assert not out.exists();out.mkdir();result={'static_discovery':{},'dynamic':{},'memory_dynamic':{}}
+ p=argparse.ArgumentParser();p.add_argument('--output',default='analysis-v1');a=p.parse_args();out=RAW/a.output;assert not out.exists();out.mkdir();result={'static_discovery':{},'dynamic':{},'memory_dynamic':{}}
  full=[r for r in read('discovery-v1/rows.json') if r['model']=='full']
  for run in ('discovery-v1','discovery-strong-v1','discovery-highbudget-v1','discovery-weighted-v1'):
   if not (RAW/run/'seal.json').exists():continue
@@ -90,6 +90,13 @@ def main():
    p=[r for r in rr if (r['task'],r['site'],r['layer'],r['subspace'],r['kind'])==(task,site,layer,space,kind)]
    result['causal']['cells'].append({'task':task,'site':site,'layer':layer,'subspace':space,'kind':kind,'logit_contrast_gain':estimate([r['logit_contrast']-r['baseline']['logit_contrast'] for r in p]),'answer_nll_gain':estimate([r['baseline']['answer_nll']-r['answer_nll'] for r in p]),'scope':'Four exploratory families/task, uncorrected descriptive CI; no universal role inference.'})
  events=[json.loads(l) for p in RAW.glob('queue-*/events.jsonl') for l in p.read_text().splitlines()];ex=[r for r in events if r['event']=='exit'];te=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()];te=[r for r in te if 'utilization_percent' in r];result['resources']={'exclusive_process_wall_seconds':sum(r['seconds'] for r in ex),'completed_processes':len(ex),'nonzero_exits':sum(r['returncode']!=0 for r in ex),'contention_exits':sum(r['contention'] for r in ex),'guard_wait_seconds':sum(r['wait_seconds'] for r in events if r['event']=='start'),'telemetry_samples':len(te),'sampled_peak_mib':max([r['memory_used_mib'] for r in te],default=0),'partial_utilization_integral_seconds':sum((b['unix_time']-a['unix_time'])*a['utilization_percent']/100 for a,b in zip(te,te[1:]) if b['unix_time']-a['unix_time']<5),'raw_bytes':sum(p.stat().st_size for p in RAW.rglob('*') if p.is_file()),'scope':'Process wall includes CPU/compiler. Queue guard waits include mandatory5s idle checks, not all external waiting. Telemetry excludes earliest calibration; no extrapolated total active time.'}
+ result['execution']=[]
+ for ep in RAW.glob('execution-*/summary.json'):
+  if not (ep.parent/'seal.json').exists():continue
+  summary=json.loads(ep.read_text());rr=json.loads((ep.parent/'rows.json').read_text());entry={'run':ep.parent.name,'summary':summary,'modes':{}}
+  for mode in ('eager','graph'):
+   part=[r for r in rr if r['mode']==mode];entry['modes'][mode]={key:estimate([r[key] for r in part]) for key in ('request_seconds','tpot_seconds','ttft_seconds')};entry['modes'][mode]['peak_allocated_bytes']=max(r['peak_allocated_bytes'] for r in part);entry['modes'][mode]['reserved_bytes']=max(r['reserved_bytes'] for r in part)
+  result['execution'].append(entry)
  result['provenance']={'git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'input_json_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.rglob('*.json') if out not in p.parents},'numpy':np.__version__,'bootstrap_draws':10000,'seed':1207093}
  text=json.dumps(result,indent=2,allow_nan=False)+'\n';(out/'analysis.json').write_text(text);(ROOT/'research/phase3g/analysis.json').write_text(text);(out/'summary.json').write_text(json.dumps({'status':'PASS','scope':'CPU statistics only; raw numerical rejection remains a rejection.'}));files={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in out.iterdir()};(out/'seal.json').write_text(json.dumps({'files':files},indent=2));print('G paired analysis complete')
 if __name__=='__main__':main()
