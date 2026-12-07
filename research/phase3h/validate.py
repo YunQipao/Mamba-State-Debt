@@ -5,7 +5,7 @@ from h_runtime import *
 from mamba_ssm.utils.generation import InferenceParams
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--model',default='mamba2-130m');a=p.parse_args();cfg,out=init(a.output,[CFG['data']+'/language-calibration.jsonl','results/phase3g/calibration-v1/bases.pt','results/phase3g/spar-weighted112-v1/summary.json','results/phase3g/ghost2-calibration-v1/mappings.json','results/phase3e/mappings-v2/mappings.json'],model=a.model);master=load_model(a.model).requires_grad_(False);model=attach_state(master);full=make_tiers(model);ids=torch.tensor(rows(CFG['data']+'/language-calibration.jsonl')[0]['tokens'][:385],device='cuda')[None];records=[]
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--model',default='mamba2-130m');a=p.parse_args();cfg,out=init(a.output,[CFG['data']+'/language-calibration.jsonl','results/phase3g/calibration-v1/bases.pt','results/phase3g/spar-weighted112-v1/summary.json','results/phase3g/ghost2-calibration-v1/mappings.json','results/phase3e/mappings-v2/mappings.json']+(['results/phase3h/basis-370-v1/bases.pt'] if a.model=='mamba2-370m' else []),model=a.model);master=load_model(a.model).requires_grad_(False);model=attach_state(master);full=make_tiers(model);ids=torch.tensor(rows(CFG['data']+'/language-calibration.jsonl')[0]['tokens'][:385],device='cuda')[None];records=[]
  def save(name,checks,negative=False):
   ok=all(c['pass'] for c in checks);records.append({'test':name,'pass':not ok if negative else ok,'negative':negative,'checks':checks});write(out/'gates.json',records);print(name,records[-1]['pass'],flush=True)
  nc=InferenceParams(4096,1);truth=master(ids[:,:384],inference_params=nc).logits;s=StateSession(full);got=s.feed(model,ids[:,:384]);nref=StateSession(full);nref.params.key_value_memory_dict=nc.key_value_memory_dict;save('identity_native_full',[compare(got,truth,TOL),*check_pairs(s,nref)])
@@ -29,6 +29,15 @@ def main():
    cy=cs.feed(m,ids[:,256:257]);ry=ps.feed(m,ids[:,256:257]);checks.append(compare(cy,ry,TOL))
    for i,r in enumerate(desc['effective_ranks']):checks.extend([compare(cs.cache[i][0],ps.cache[i][0],TOL),compare(cs.cache[i][1],ps.cache[i][1][...,:r],TOL)])
    save(name+'_compact_padding_scan_step',checks);write(out/(name+'-layout.json'),{'description':desc,'compact_bytes':cache_bytes(cs),'padded_bytes':cache_bytes(ps),'basis_bytes':sum(t.q.numel()*t.q.element_size() for t in compact if t.q is not None),'actual_shapes':[list(ss.shape) for cv,ss in cs.cache.values()]});del m,compact,padded,cs,ps;gc.collect();torch.cuda.empty_cache()
+ if a.model=='mamba2-370m':
+  from calibrate import coefficients
+  base=torch.load(ROOT/'results/phase3h/basis-370-v1/bases.pt',map_location='cpu',weights_only=False);qs=[q.to('cuda') for q in base['q_dt']];rot=make_tiers(model,qs);ss=StateSession(rot);yy=ss.feed(model,ids[:,:256]);nr=InferenceParams(4096,1);nt=master(ids[:,:256],inference_params=nr).logits;cc=[compare(yy,nt,TOL)]+[compare(ss.cache[i][1],nr.key_value_memory_dict[i][1]@qs[i],TOL) for i in ss.cache];save('370_full_rank_balanced_native',cc)
+  capture_inputs={};hooks=[master.backbone.layers[i].mixer.register_forward_pre_hook(lambda mod,args,i=i:capture_inputs.update({i:args[0].detach().clone()})) for i in (0,24,47)];master(ids[:,:256])
+  for h in hooks:h.remove()
+  for i in (0,24,47):
+   h=capture_inputs[i];mm=master.backbone.layers[i].mixer;x,b,c,dt=coefficients(mm,h);state=torch.zeros(1,mm.nheads,mm.headdim,128,device='cuda',dtype=torch.float64)
+   for tt in range(h.shape[1]):state=state*torch.exp(dt[:,tt].double()*(-mm.A_log.double().exp()))[:,:,None,None]+(dt[:,tt,:,None,None].double()*x[:,tt].double().unsqueeze(-1))*b[:,tt,None,None,:].double()
+   tier=full[i].share_q(qs[i][:,:96]);cv,st=tier.allocate(h);tier.scan(h,cv,st);save('370_local_fp64_layer'+str(i),[compare(st,state@qs[i][:,:96].double(),TOL)])
  bad=s.branch();bad.cache[0][1].copy_(s.cache[0][1].roll(1,1));save('wrong_state_index',check_pairs(bad,s),True);bad=s.branch();bad.cache[0][0].zero_();save('omitted_conv_history',check_pairs(bad,s),True)
  finish(out,{'status':'PASS' if all(r['pass'] for r in records) else 'BLOCKED','tests':len(records),'passed':sum(r['pass'] for r in records),'scope':'Original FP32 thresholds, new compact per-layer shapes and instantaneous controls; no tolerance relaxation.'})
 if __name__=='__main__':main()
