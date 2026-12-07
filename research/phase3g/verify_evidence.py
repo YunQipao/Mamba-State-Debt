@@ -52,8 +52,8 @@ def main():
      if path not in cache:cache[path]=(sha(ROOT/path),(ROOT/path).stat().st_size)
      actual,size=cache[path]
     if actual!=m['sha256'] or size!=m['bytes']:
-     assert quarantine and path==quarantine['mismatched_unused_artifact']['path'],path
-     q=quarantine['mismatched_unused_artifact'];assert head==quarantine['recorded_git'] and m['sha256']==q['captured_sha256'];alternate=manifest(q['matching_alternative_git'],path);assert alternate==(m['sha256'],m['bytes']);assert sha(out/'provenance.json')==quarantine['original_provenance_sha256'] and sha(out/'seal.json')==quarantine['original_seal_sha256'];mixed.append(q)
+     assert quarantine and path in {q['path'] for q in quarantine['mismatched_unused_artifacts']},path
+     q=next(q for q in quarantine['mismatched_unused_artifacts'] if q['path']==path);assert head==quarantine['recorded_git'] and m['sha256']==q['captured_sha256'];alternate=manifest(q['matching_alternative_git'],path);assert alternate==(m['sha256'],m['bytes']);assert sha(out/'provenance.json')==quarantine['original_provenance_sha256'] and sha(out/'seal.json')==quarantine['original_seal_sha256'];mixed.append(q)
    for name,m in rec['executing_modules'].items():
     key='module:'+name
     if key not in cache:cache[key]=sha(importlib.import_module(name).__file__)

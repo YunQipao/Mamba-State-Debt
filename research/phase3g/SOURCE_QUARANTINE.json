@@ -5,13 +5,20 @@
       "recorded_git": "4e69b6718c13e785a5608923fd30101a06703c3d",
       "original_provenance_sha256": "c0af90ad372a40688cdcb1e4c58fda8aca59efd121274e9afe0b1c3f44468e38",
       "original_seal_sha256": "68898f4a0b55f6b7eb5151b97d87b920916c0b081a78a051bd75070ef478fa51",
-      "mismatched_unused_artifact": {
-        "path": "research/phase3g/analyze.py",
-        "captured_sha256": "6f7c2e2d9c839e931587cfb86719a288c486dbe32be2d117a6e1497096968af8",
-        "matching_alternative_git": "fb78133d17f3b82000e54a691f436906fbcc76a2"
-      },
-      "disposition": "SOURCE_QUARANTINED: exclude logical aux-gradient-lm-1207094 from final scientific training/quality comparisons. Preserve original evidence and original failed strict audit. Only a non-imported CPU reporting script is mixed; no single-snapshot PASS claim.",
-      "cause": "Source sync occurred during prospective capture. Critical/training/runtime/weights/data otherwise match recorded commit; full original source snapshot is not atomic."
+      "disposition": "SOURCE_QUARANTINED: exclude logical aux-gradient-lm-1207094 from final scientific training/quality comparisons. Preserve original evidence and original failed strict audit. Only the two enumerated non-imported CPU analysis/report scripts are mixed; no single-snapshot PASS claim.",
+      "cause": "Source sync occurred during prospective capture. Critical/training/runtime/weights/data otherwise match recorded commit; full original source snapshot is not atomic.",
+      "mismatched_unused_artifacts": [
+        {
+          "path": "research/phase3g/analyze.py",
+          "captured_sha256": "6f7c2e2d9c839e931587cfb86719a288c486dbe32be2d117a6e1497096968af8",
+          "matching_alternative_git": "fb78133d17f3b82000e54a691f436906fbcc76a2"
+        },
+        {
+          "path": "research/phase3g/report.py",
+          "captured_sha256": "756fbbd2dfc027a970c62edf31febd41f00f7f07801fc5b48fc10cc66b7bdae3",
+          "matching_alternative_git": "fb78133d17f3b82000e54a691f436906fbcc76a2"
+        }
+      ]
     }
   },
   "scope": "Forensic exception registry, not a repair or waiver to call the original run source-clean. No GPU rerun; no threshold or hypothesis changes."
