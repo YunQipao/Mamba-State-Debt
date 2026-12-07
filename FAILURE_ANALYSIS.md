@@ -107,3 +107,16 @@ Retain data-v1 empty-helper failure, validation-v1 tuple-assignment failure, pre
 Strict integrity-v1 FAIL is retained; exhaustive follow-up identifies two non-runtime analysis/report files from another committed revision in one Gradient-LM seed1 snapshot. The original run is SOURCE_QUARANTINED and excluded from final scientific aggregates. integrity-v4 covers44 records:38 strict PASS,4 partial integrity-only,1 no-provenance forensic-only,1 quarantined. Earlier failed/subset audits are retained too. No provenance was retroactively repaired. Future research-source/HEAD checks and an operator rule prohibit syncing a live checkout.
 
 Digit dynamic pilot rejects3/8 Native no-ops and stops; direction confirmation retains89/128 complete paired families and is BLOCKED. Color111/128 is conditional on numerical acceptance. Scalar-transition exact local projection does not imply Full counterfactual trajectory; absence of a practical NLP loss does not imply no lost memory. New causal controls support recoverable facts but not universal storage/transmission/readout roles. All BF16/full-chain gradient historical failures remain unresolved and were not rerun.
+
+## Phase 3H — retained failures and boundaries (2026-12-07)
+
+- 初始results整体软链接与tracked results/public冲突，旧私有排除数据未进入首批CPU生成；该初始化无效，原目录保留为initial-layout-*，不用于确认。改为每个私有phase单独软链接，新data-v2独立排除/解析/源Token回放PASS。Git bundle按main读取的初次失败无实验结果，后续读取其实际HEAD。
+- 130M校准文档的Full分段no-op在原逐元素allclose失败（relativeL2虽小），14/15集合保留唯一失败；不放宽原.002/.0002/2e-5阈值。静态要求对应整段Native/紧凑布局门禁，动态仍每个输入独立检查。主自然130M800/800、370M240/240通过不能改写该校准失败。
+- static-pilot-v1错误将不适用的分段校准失败作为静态全局前置，在预测前停止；v2因queue.py遮蔽标准库，在Torch导入前失败。分别保留原provenance/日志；新冻结checkout修正接口/文件名，不修改运行中的源码。
+- 非均匀原生scan冷ptxas编译在static-pilot-v3未完成候选中耗时，451.655秒主动终止自己的worker；已完成216行候选不重跑，未补造原completion seal，另取证ledger。剩余候选v4使用新逐层紧凑持久缓存＋128维scan临时workspace，不能宣称scan计算也已缩减。
+- 正式主控制器在前三项完成后未继续，其SSH/控制器中止根因不明。原结果与事件留存；确认GPU空闲后，同一个冻结checkout/job清单恢复，跳过已有seal。handoff receipt单列空档，不把它伪装为GPU计算或外部任务等待。
+- 历史方向prefix在pilot即因完整族不足阻塞；方向gap确认46/64不足75%而BLOCKED。其他通过数量门槛但有拒绝的颜色/数字/方向单元仅在接受样本条件下解释，不静默删除失败族、不回收校正名额。
+- 次要2/8事实输入的null_tokens辅助字段继承父4事实值，但history.py不使用该字段；独立audit验证真实tokens/target/位置/标签交换，192条原输入均不改。不能据此报告null对照或无条件能力。
+- Mac系统Python无Torch，依赖完整实验环境的CPU统计测试在导入前退出；不改变系统环境，原Linux环境6项CPU统计/导入检查PASS。此工具调用失败不是CUDA或模型质量失败。
+- 性能协议原“host token copies included”描述与实际GPU-resident输入不同；在首个H性能输出前追加勘误。实际计时包括Python控制、设备缓冲复制及同步prefill/decode，不含分词、H2D、网络和服务调度。不修改原冻结计时代码，不冒充完整服务请求成本。
+- 所有既有G来源隔离、BF16窄、完整24层跨块梯度失败继续保留。H未加载隔离训练权重、未修改数值补丁或以浅层通过替代旧完整门禁。Full状态Oracle和局部历史输入日志均是收费诊断信息，不等同可部署恢复器。
