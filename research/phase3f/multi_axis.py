@@ -78,7 +78,7 @@ def main():
     native_cache=InferenceParams(4096,1);master(ids,inference_params=native_cache)
     for i,pair in fullcache.cache.items():
      vals.append(assert_close(pair[0],native_cache.key_value_memory_dict[i][0],TOL));expected_state=native_cache.key_value_memory_dict[i][1]@qs[i];vals.append(assert_close(pair[1],expected_state,TOL))
-    wrong=errors(fullcache.cache[0][1].roll(1,-1),expected_state if False else native_cache.key_value_memory_dict[0][1]@qs[0]);assert wrong['relative_l2']>TOL['relative_l2'],'Wrong coordinate negative not detected'
+    wrong=errors(fullcache.cache[0][1].roll(1,-1),native_cache.key_value_memory_dict[0][1]@qs[0]);assert wrong['relative_l2']>TOL['relative_l2'],'Wrong coordinate negative not detected'
     del native_cache
    g={'pass':ok,'checks':vals,'cache_bytes':sum(t.numel()*t.element_size() for pair in cache.cache.values() for t in pair),'parameter_bytes':unique_bytes(list(m.parameters())),'all_resident_parameter_buffer_bytes':unique_bytes(list(m.parameters())+list(m.buffers()))}
   if g['pass']:
