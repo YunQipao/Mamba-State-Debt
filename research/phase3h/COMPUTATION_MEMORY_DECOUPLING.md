@@ -59,3 +59,5 @@
 BASS96恢复后自然语言影响很小，却不保证查询记忆无损；静态及历史目标词评测单独判定。370M的简单Coordinate96未做作者GHOST排序，gap质量显著更差；这与130M作者坐标控制不是纯规模对照。两尺度BASS校准量分别继承4096与新增2048源Token，不把差异全部归于模型大小或压缩轴。
 
 非重叠时间段和Conv/SSM Oracle均是主检验之后的描述性定位：累积W128不能直接称第128步仍有同等损害；堆叠Conv及其向SSM反馈也可能延续影响。Oracle使用不可免费获得的F缓存，不作为可部署策略或新的普遍“储存/传递/读出”分工证据。
+
+完整W1/W8/W32/W128、KL、Top1及固定首/中/尾层Conv/SSM误差表见SUPPLEMENTARY_DIAGNOSTICS.md；全部逐层原始向量指标、余弦与交叉项留在私有state-errors.json。图figures/computation_memory.png对应封存聚合，描述区间与主对比校正区间不混用。
