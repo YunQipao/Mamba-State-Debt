@@ -50,7 +50,9 @@ def covariances(master,docs):
  return qs,checks
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3f/data-v1';gp='results/phase3e/ghost-calibration-v1/mappings.json';cfg,out=init(a.output,[data+'/language-calibration.jsonl',data+'/language-discovery.jsonl',data+'/memory-discovery.jsonl',gp]);master=load_model().requires_grad_(False);guard=Guard();coordinates={int(k):v for k,v in json.loads((ROOT/gp).read_text())['ghost_state106']['state_coordinates'].items()};qs,checks=covariances(master,rows(data+'/language-calibration.jsonl'));torch.save(qs,out/'balanced-bases.pt');write(out/'covariance-reference.json',checks);records=[];gates=[]
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3f/data-v1';gp='results/phase3e/ghost-calibration-v1/mappings.json';cfg,out=init(a.output,[data+'/language-calibration.jsonl',data+'/language-discovery.jsonl',data+'/memory-discovery.jsonl',gp]);master=load_model().requires_grad_(False);guard=Guard();coordinates={int(k):v for k,v in json.loads((ROOT/gp).read_text())['ghost_state106']['state_coordinates'].items()};qs,checks=covariances(master,rows(data+'/language-calibration.jsonl'));
+ ident=channel_prune(master,64);identity_ids=torch.tensor(rows(data+'/language-calibration.jsonl')[0]['tokens'][:160],device='cuda')[None];identity_gate=assert_close(ident(identity_ids).logits,master(identity_ids).logits,TOL);write(out/'channel-identity.json',identity_gate);del ident;
+ torch.save(qs,out/'balanced-bases.pt');write(out/'covariance-reference.json',checks);records=[];gates=[]
  tests=rows(data+'/language-discovery.jsonl')+[r for r in rows(data+'/memory-discovery.jsonl') if r['delay_inserted_tokens']==128]
  # All-state coordinate transforms are an Oracle diagnostic, not trained deployment.
  for name in ('full','head20','state106','channel56','channel56state122','head22state116','balanced128','balanced106'):
@@ -73,6 +75,11 @@ def main():
      e=errors(t,fullcache.cache[i][j]);ok=ok and bool(torch.allclose(t,fullcache.cache[i][j],atol=TOL['atol'],rtol=TOL['rtol'])) and e['relative_l2']<=TOL['relative_l2'];vals.append(e)
    if name=='balanced128':
     vals.append(assert_close(yb,master(ids).logits,TOL))
+    native_cache=InferenceParams(4096,1);master(ids,inference_params=native_cache)
+    for i,pair in fullcache.cache.items():
+     vals.append(assert_close(pair[0],native_cache.key_value_memory_dict[i][0],TOL));expected_state=native_cache.key_value_memory_dict[i][1]@qs[i];vals.append(assert_close(pair[1],expected_state,TOL))
+    wrong=errors(fullcache.cache[0][1].roll(1,-1),expected_state if False else native_cache.key_value_memory_dict[0][1]@qs[0]);assert wrong['relative_l2']>TOL['relative_l2'],'Wrong coordinate negative not detected'
+    del native_cache
    g={'pass':ok,'checks':vals,'cache_bytes':sum(t.numel()*t.element_size() for pair in cache.cache.values() for t in pair),'parameter_bytes':unique_bytes(list(m.parameters())),'all_resident_parameter_buffer_bytes':unique_bytes(list(m.parameters())+list(m.buffers()))}
   if g['pass']:
    # Diagnostic steady Eager microbenchmark only; not whole-request/serving benefit.
