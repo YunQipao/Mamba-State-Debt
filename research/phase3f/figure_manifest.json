@@ -1,0 +1,15 @@
+{
+  "source_git": "6c7b64698c1f58feef2e83c4edf796235ef787c2",
+  "script_sha256": "15c3e13ed65c359a84c6d854f1e985b2406c1093050fd2e869b8c665048f327d",
+  "analysis_sha256": "b8dfa7f442fe70fc48d903c3a528d3c5d37378d3325e42c6912d4fca8b5320fa",
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.4",
+  "files": {
+    "quality_boundary.png": "0b372e30bac360f95dcdcfff6300851cae76aa625b83ac91532dcfce7df652af",
+    "paired_training_effects.png": "602a81c4217bf99279367152ec485232cf45c9f15e3c024c7d10e1489f36edea",
+    "validation_curves.png": "a4c44211c93129bd8c98e830ea9627878bf90b2f895f6e2c52cc9b2e575807ab",
+    "multi_axis_frontier.png": "984222a331aac25fd542874b7cc778ea828baff5e9dd9dfeff229efd2291a981",
+    "execution_frontier.png": "5e3e3e46984c0351be045cff42a10da1e65ec72b432386b08762264d5170c9c4",
+    "causal_roles.png": "58c74d163bbae0a7355380eba778e31ce3beef7c68b56bc2cc6a1ac73ab9998f"
+  }
+}
