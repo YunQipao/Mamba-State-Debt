@@ -37,6 +37,9 @@ def main():
   del t,pt,lt,y,ce,kl,per,loss
  ck=torch.load(out/'best.pt',map_location='cpu',weights_only=False);restore_trainable(student,ck['trainable']);ids=torch.tensor(valid[0]['tokens'],device='cuda')[None]
  with torch.no_grad():
-  before=student(ids).logits;merge(student);merge_check=assert_close(student(ids).logits,before,TOL);gate=gate_native(student,cal)
- write(out/'summary.json',{'status':'PASS' if gate['pass'] else 'NUMERICAL_REJECTED','structure':a.structure,'objective':a.objective,'seed':a.seed,'prediction_tokens':len(samples)*256,'natural_prediction_tokens':sum(r['natural_tokens'] for r in trace),'memory_prediction_tokens':sum(r['memory_tokens'] for r in trace),'steps':steps,'best_step':beststep,'best_validation_nll':best,'trainable_parameters':sum(p.numel() for p in parameters),'seconds':time.monotonic()-started,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'merge':merge_check,'gate':gate,'scope':'Two-seed static ordinary CE/KD ablation, color only synthetic training, digit/direction tasks held out. Fixed language mixed has50% extra tokens/steps, not equal total compute. Full-chain numerical gradient qualification remains unresolved; no new training method claim.'});seal(out)
+  before=student(ids).logits;merge(student);after=student(ids).logits
+  try:merge_check={**assert_close(after,before,TOL),'pass':True}
+  except AssertionError:merge_check={**errors(after,before),'pass':False}
+  gate=gate_native(student,cal)
+ write(out/'summary.json',{'status':'PASS' if gate['pass'] and merge_check['pass'] else 'NUMERICAL_REJECTED','structure':a.structure,'objective':a.objective,'seed':a.seed,'prediction_tokens':len(samples)*256,'natural_prediction_tokens':sum(r['natural_tokens'] for r in trace),'memory_prediction_tokens':sum(r['memory_tokens'] for r in trace),'steps':steps,'best_step':beststep,'best_validation_nll':best,'trainable_parameters':sum(p.numel() for p in parameters),'seconds':time.monotonic()-started,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'merge':merge_check,'gate':gate,'scope':'Two-seed static ordinary CE/KD ablation, color only synthetic training, digit/direction tasks held out. Fixed language mixed has50% extra tokens/steps, not equal total compute. Full-chain numerical gradient qualification remains unresolved; no new training method claim.'});seal(out)
 if __name__=='__main__':main()
