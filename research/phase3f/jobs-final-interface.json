@@ -1,0 +1,167 @@
+[
+  {
+    "output": "results/phase3f/bf16-fp32-state-v3",
+    "resume": false,
+    "command": [
+      "research/phase3f/bf16_state_precision_final.py",
+      "--output",
+      "results/phase3f/bf16-fp32-state-v3"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-native-24",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "native",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-native-24"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-packed-24",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "packed",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-packed-24"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-packed-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "packed",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-packed-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-shared-24",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "24",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-shared-24"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-shared-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "shared",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-shared-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-hot-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "hot",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-hot-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/execution-physical-20",
+    "resume": false,
+    "command": [
+      "research/phase3f/execution.py",
+      "--engine",
+      "physical",
+      "--heads",
+      "20",
+      "--batch",
+      "16",
+      "--output",
+      "results/phase3f/execution-physical-20"
+    ]
+  },
+  {
+    "output": "results/phase3f/train-anchor-memory",
+    "resume": false,
+    "command": [
+      "research/phase3f/train.py",
+      "--structure",
+      "anchor",
+      "--objective",
+      "memory",
+      "--output",
+      "results/phase3f/train-anchor-memory"
+    ]
+  },
+  {
+    "output": "results/phase3f/trained-storage-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/trained_storage.py",
+      "--output",
+      "results/phase3f/trained-storage-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/target-write-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/target_write_probe.py",
+      "--output",
+      "results/phase3f/target-write-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/confirmation-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/quality.py",
+      "--role",
+      "confirmation",
+      "--output",
+      "results/phase3f/confirmation-v1"
+    ]
+  },
+  {
+    "output": "results/phase3f/matmamba-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/matmamba.py",
+      "--output",
+      "results/phase3f/matmamba-v1"
+    ]
+  }
+]
