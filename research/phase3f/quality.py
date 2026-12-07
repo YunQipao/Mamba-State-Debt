@@ -15,7 +15,10 @@ def gate_native(m,row):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--role',choices=['discovery','confirmation'],default='discovery');a=p.parse_args();data='results/phase3f/data-v1';extra=[data+f'/{n}-{a.role}.jsonl' for n in ('language','memory')]+[data+'/language-calibration.jsonl','results/phase3e/mappings-v2/mappings.json'];names=['full','gradient','joint','anchor']
  if a.role=='confirmation':
-  lock=json.loads((ROOT/'research/phase3f/CONFIRMATION_LOCK.json').read_text());names=lock['models'];extra+=['research/phase3f/CONFIRMATION_LOCK.json',data+'/lambada-confirmation.jsonl']+[f'results/phase3f/{n}/best.pt' for n in names if n.startswith('train-')]
+  lock=json.loads((ROOT/'research/phase3f/CONFIRMATION_LOCK.json').read_text());names=[n for n in lock['models'] if not n.startswith('train-') or (ROOT/'results/phase3f'/n/'seal.json').exists()];extra+=['research/phase3f/CONFIRMATION_LOCK.json',data+'/lambada-confirmation.jsonl']+[f'results/phase3f/{n}/best.pt' for n in names if n.startswith('train-')]
+ 
+ if a.role=='confirmation':
+  for required in lock['required_input_gates']:assert (ROOT/required).exists()
  cfg,out=init(a.output,extra,spec={'role':a.role,'models':names});master=load_model().requires_grad_(False);guard=Guard();records=[];gates=[];docs=rows(data+f'/language-{a.role}.jsonl');memory=rows(data+f'/memory-{a.role}.jsonl');cal=rows(data+'/language-calibration.jsonl')[0]
  for name in names:
   m=master if name=='full' else load_trained(master,name) if name.startswith('train-') else candidate(master,name)

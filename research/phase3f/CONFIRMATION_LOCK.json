@@ -1,0 +1,14 @@
+{
+ "frozen_before_any_confirmation_forward":true,
+ "models":["full","gradient","joint","anchor","train-A-gradient-lm","train-B-joint-lm","train-anchor-lm","train-full-lm","train-C-gradient-memory","train-D-joint-memory","train-full-memory","train-gradient-staged"],
+ "natural_documents":64,"families_per_task":128,"tasks":["color","digit"],"variants":2,"delays":[32,128,512],"primary_delay":128,"primary_query":1,"secondary_query":2,"lambada":64,
+ "primary_pairs":[["train-B-joint-lm","train-A-gradient-lm"],["train-C-gradient-memory","train-A-gradient-lm"],["train-D-joint-memory","train-C-gradient-memory"]],
+ "primary_familywise_alpha":0.05,"primary_comparisons":9,"full_quality_metrics":3,"full_quality_reserved_models":20,
+ "absolute_delta_nll_upper":0.1,"absolute_accuracy_lower":-0.05,"structure_mean_gain":0.05,
+ "bootstrap_seed":1072031,"bootstrap_draws":10000,
+ "required_input_gates":["results/phase3f/data-v1/seal.json","results/phase3f/data-audit-v1/seal.json","results/phase3f/title-audit-v1/seal.json"],
+ "failed_or_unavailable_models":"Retain rejection and skip, never replace with another seed/mapping; no confirmation-derived training or selection.",
+ "conditional_training_missing":"If validation continuation trigger fails, mixed/staged entries are marked NOT_RUN rather than fabricated. Quality runner requires actual completed seal.",
+ "multi_axis":"Discovery-only fixed8 configuration reference, no independent confirmation claim or novel superiority from it. No confirm-driven rank choice.",
+ "matmamba":"Official Full/50% same strings, own tokenizer architecture comparator; no cross-tokenizer NLL or equal-training claim."
+}
