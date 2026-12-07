@@ -56,7 +56,7 @@ save('MULTI_AXIS_RESULTS.md',ls)
 ls=['# 共享执行与有限数值修复','','## 同权重/同输入/同精度/同优化比较','','130M原Gradient，FP32 batch16，128prefill+128decode，9次热请求；Full适用同样CUDA Graph/Packed优化。未训练映射的速度不能拼接训练后Joint/Anchor质量。','',
 '|路径|Heads|请求ms（重复区间）|所有唯一参数＋buffer MiB|cache MiB|峰值allocated GiB|','|---|---:|---|---:|---:|---:|']
 for x in r.get('execution',[]):ls.append(f"|{x['engine']}|{x['heads']}|{ci(x['graph_request_ms'])}|{x['storage']['all_unique_storage_bytes']/2**20:.3f}|{x['cache_bytes']/2**20:.3f}|{x['peak_allocated_bytes']/2**30:.3f}|")
-ls += ['', 'Native/Packed/Shared/Hot对应Native物理子模型交叉门禁（适用时）、全部128步Graph/Eager整请求和最终cache必须通过才计时。计时前释放参考张量；Graph池仍驻留于Eager计时，不能称Eager-only峰值。冷启动/首次gate/捕获另存，不把诊断Oracle计入主请求，也不把缓存后的首进程调用称从未编译过的冷系统。','',
+ls += ['', '只有通过对应Native物理子模型交叉门禁（适用时）、全部128步Graph/Eager整请求和最终cache的配置才计时。共享83%在新校准输入relativeL2=2.000865e-5、maxabs=.0035095时被拒绝，原阈值2e-5不放宽；其空白是拒绝而非慢/快结果。不能拿旧E的共享83%速度补当前表。计时前释放参考张量；Graph池仍驻留于Eager计时，不能称Eager-only峰值。冷启动/首次gate/捕获另存，不把诊断Oracle计入主请求，也不把缓存后的首进程调用称从未编译过的冷系统。','',
 'Hot预打包仅复制一个热宽度的分段输入投影与Conv，out_proj和norm保留共享view，恢复1次GEMM/1次Conv；真实额外副本完整计费。Shared为4GEMM/2Conv，少副本但更多启动/拼接；不声称低成本编译必然自动融合这些分段。未做大规模自定义Kernel、广泛compile搜索或混合会话serving。','',
 '## BF16控制','','旧全部BF16窄4/4失败不变。新控制在128-token BF16 prefill后将SSM缓存转FP32，保留相同量化初态，两路径都如此；这不是全历史FP32 state或全BF16的等价验收。缓存扩大实际计费，无BF16窄性能或训练主张。','',
 '|batch|宽度|新控制128步通过|','|---:|---:|---|']
@@ -79,7 +79,7 @@ ls=['# Phase3F 下一步与阶段停止','','本轮停止，等待审核，不�
 '|结构保护与普通训练边界|CONDITIONAL GO|跨任务有用性须优于普通混合/阶段法/历史Anchor，多个训练seed及新关系模板；当前一seed不构成普遍算法|',
 '|储存/传递/读出机制|CONDITIONAL GO，部分数值输入BLOCKED|严格相同对象/预算、更多独立族，解决被拒绝输入的精度边界；与已有因果追踪和carrier研究有实质区别|',
 '|新的通用混合粒度剪枝算法|NO-GO（当前证据不足）|须超越GHOST/完整BASS+SPAR-R等强state压缩，而不是普通组合或不同预算优势|',
-'|共享/少热tier执行工程|CONDITIONAL GO|真实副本/带宽/Kernel取舍可研究；需同质量已训练模型及量化Full/独立小模型完整部署对照|',
+'|共享/少热tier执行工程|PARTIAL / CONDITIONAL GO；共享83%当前BLOCKED|Full共享和既有Packed点有效；共享窄Native门禁失败，不计时；仍需同质量训练模型和量化/小模型对照|',
 '|复杂新恢复器/风险调度器|NO-GO|本阶段没有新增其必要收益空间，普通机制不是创新|',
 '|动态兼容训练与普通BF16窄|BLOCKED|全链FP64压力也未通过，BF16窄控制仍失败；不启动新训练机制或BF16主性能|','',
 '## 优先研究计划','','1. 先审查新的独立质量点与强Full/Anchor控制；若没有语言＋两类记忆同时合格的压缩点，先做新的探索语料/课程机制，不沿用本确认集继续调参。不要把域修复的均值改善当绝对门槛通过。','2. 若结构对未训练数字查询的增量稳定，优先检验低预算跨关系泛化，而不是再造普通梯度加权排序；用新的第三关系、多query自由输出、多seed与第二模型确认。没有强基线增量就停止新算法。','3. 因果研究限定在明确干预对象：本层历史储存、跨层输出传输、当前读出。未来/Full donor只是Oracle；State范数或概率增益不能直接当部署排序。','4. 多粒度优先把官方state子空间/检索保护作为强基础；只有在独立等资源Pareto上出现未被解决的收益才研究新混合机制。','5. 共享工程优先少量热宽度预打包、alias检查与缓存预分配，Full同优化；没有真实同质量端到端收益不投入大型自定义CUDA。','',
