@@ -74,6 +74,17 @@ def main():
    if name=='balanced128':
     vals.append(assert_close(yb,master(ids).logits,TOL))
    g={'pass':ok,'checks':vals,'cache_bytes':sum(t.numel()*t.element_size() for pair in cache.cache.values() for t in pair),'parameter_bytes':unique_bytes(list(m.parameters())),'all_resident_parameter_buffer_bytes':unique_bytes(list(m.parameters())+list(m.buffers()))}
+  if g['pass']:
+   # Diagnostic steady Eager microbenchmark only; not whole-request/serving benefit.
+   from phase3b0_run import measure
+   ids=torch.tensor(cal['tokens'][:160],device='cuda')[None];timing=[]
+   for repeat in range(6):
+    cs=PackedSession(4096,make_plan(m)) if rot else InferenceParams(4096,1);params=cs.params if rot else cs;m(ids[:,:128],inference_params=params);params.seqlen_offset=128
+    def steps():
+     for t in ids[:,128:].split(1,1):m(t,inference_params=params,num_last_tokens=1);params.seqlen_offset+=1
+    _,elapsed=measure(steps)
+    if repeat:timing.append(elapsed['wall_seconds']/32)
+   g['eager_decode_seconds_per_token']=timing
   gates.append({'model':name,**g});write(out/'gates.json',gates)
   if g['pass']:
    for r in tests:
