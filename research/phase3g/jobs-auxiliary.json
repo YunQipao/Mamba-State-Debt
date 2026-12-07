@@ -1,0 +1,200 @@
+[
+  {
+    "output": "results/phase3g/aux-gradient-lm-1207094",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "lm",
+      "--seed",
+      "1207094",
+      "--output",
+      "results/phase3g/aux-gradient-lm-1207094"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-joint-lm-1207094",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "lm",
+      "--seed",
+      "1207094",
+      "--output",
+      "results/phase3g/aux-joint-lm-1207094"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-gradient-mixed-total-1207094",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "mixed-total",
+      "--seed",
+      "1207094",
+      "--output",
+      "results/phase3g/aux-gradient-mixed-total-1207094"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-joint-mixed-total-1207094",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "mixed-total",
+      "--seed",
+      "1207094",
+      "--output",
+      "results/phase3g/aux-joint-mixed-total-1207094"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-gradient-mixed-language-1207094",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "mixed-language",
+      "--seed",
+      "1207094",
+      "--output",
+      "results/phase3g/aux-gradient-mixed-language-1207094"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-joint-mixed-language-1207094",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "mixed-language",
+      "--seed",
+      "1207094",
+      "--output",
+      "results/phase3g/aux-joint-mixed-language-1207094"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-gradient-lm-1207095",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "lm",
+      "--seed",
+      "1207095",
+      "--output",
+      "results/phase3g/aux-gradient-lm-1207095"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-joint-lm-1207095",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "lm",
+      "--seed",
+      "1207095",
+      "--output",
+      "results/phase3g/aux-joint-lm-1207095"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-gradient-mixed-total-1207095",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "mixed-total",
+      "--seed",
+      "1207095",
+      "--output",
+      "results/phase3g/aux-gradient-mixed-total-1207095"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-joint-mixed-total-1207095",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "mixed-total",
+      "--seed",
+      "1207095",
+      "--output",
+      "results/phase3g/aux-joint-mixed-total-1207095"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-gradient-mixed-language-1207095",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "gradient",
+      "--objective",
+      "mixed-language",
+      "--seed",
+      "1207095",
+      "--output",
+      "results/phase3g/aux-gradient-mixed-language-1207095"
+    ]
+  },
+  {
+    "output": "results/phase3g/aux-joint-mixed-language-1207095",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary.py",
+      "--structure",
+      "joint",
+      "--objective",
+      "mixed-language",
+      "--seed",
+      "1207095",
+      "--output",
+      "results/phase3g/aux-joint-mixed-language-1207095"
+    ]
+  },
+  {
+    "output": "results/phase3g/auxiliary-eval-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/auxiliary_eval.py",
+      "--output",
+      "results/phase3g/auxiliary-eval-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/causal-controls-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/causal_controls.py",
+      "--output",
+      "results/phase3g/causal-controls-v1"
+    ]
+  }
+]
