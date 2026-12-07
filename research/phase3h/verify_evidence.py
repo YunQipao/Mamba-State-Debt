@@ -9,7 +9,10 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();base=ROOT/'results/phase3h';ledger={};results=[];cache={}
  for lp in sorted(base.glob('failure-ledger-v*/ledger.json')):
-  for name,value in json.loads(lp.read_text())['files'].items():
+  lr=json.loads(lp.read_text());ls=json.loads((lp.parent/'seal.json').read_text())['files']
+  for path,metric in ls.items():assert (sha(lp.parent/path),(lp.parent/path).stat().st_size)==(metric['sha256'],metric['bytes'])
+  if 'audit_source_path' in lr:assert gverify.manifest(lr['audit_git'],lr['audit_source_path'])[0]==lr['audit_source_sha256']
+  for name,value in lr['files'].items():
    assert name not in ledger or ledger[name]==value,'Conflicting forensic hash: '+name
    ledger[name]=value
  for directory in sorted(base.rglob('provenance.json')):
