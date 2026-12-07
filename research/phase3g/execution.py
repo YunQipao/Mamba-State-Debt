@@ -9,23 +9,32 @@ from performance import NativeSession
 from phase3b0_run import measure
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--engine',choices=['native','state-full','sparfull-112'],required=True);p.add_argument('--batch',type=int,choices=[1,16,32],required=True);a=p.parse_args();data='results/phase3g/data-v2/language-calibration.jsonl';extra=[data,'research/phase3g/CONFIRMATION_LOCK.json','results/phase3g/analysis-v1/seal.json','results/phase3g/confirmation-static-v1/seal.json','results/phase3g/spar-weighted112-v1/seal.json','results/phase3g/calibration-v1/bases.pt','research/phase3c/efficiency.py','research/phase3d/performance.py'];cfg,out=init(a.output,extra,spec={'engine':a.engine,'batch':a.batch,'prefix':128,'decode':128,'timing_steps':32,'repeats':9,'precision':'float32','condition':'sparfull-112 must pass frozen simultaneous static language+three-memory usability'});analysis=json.loads((ROOT/'results/phase3g/analysis-v1/analysis.json').read_text());assert analysis['static_confirmation']['sparfull-112']['joint_usability_pass'],'No quality-qualified deployment point: stop performance expansion';master=load_model(cfg['model']).requires_grad_(False);ids=torch.tensor([r['tokens'][:256] for r in rows(data) for _ in range(8)][:a.batch],device='cuda');assert ids.shape==(a.batch,256)
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--engine',choices=['native','state-full','bass-112','sparr-112','sparfull-112'],required=True);p.add_argument('--batch',type=int,choices=[1,16,32],required=True);a=p.parse_args();data='results/phase3g/data-v2/language-calibration.jsonl';extra=[data,'research/phase3g/CONFIRMATION_LOCK.json','results/phase3g/analysis-v1/seal.json','results/phase3g/confirmation-static-v1/seal.json','results/phase3g/spar-weighted112-v1/seal.json','results/phase3g/calibration-v1/bases.pt','research/phase3c/efficiency.py','research/phase3d/performance.py'];cfg,out=init(a.output,extra,spec={'engine':a.engine,'batch':a.batch,'prefix':128,'decode':128,'timing_steps':32,'repeats':9,'precision':'float32','condition':'Selected compressed candidate must pass frozen simultaneous static language+three-memory usability'});analysis=json.loads((ROOT/'results/phase3g/analysis-v1/analysis.json').read_text());qualified=[n for n in ('bass-112','sparr-112','sparfull-112') if analysis['static_confirmation'][n]['joint_usability_pass']];assert qualified and (a.engine in ('native','state-full') or a.engine==qualified[0]),'No quality-qualified deployment point, or candidate violates fixed priority';master=load_model(cfg['model']).requires_grad_(False);ids=torch.tensor([r['tokens'][:256] for r in rows(data) for _ in range(8)][:a.batch],device='cuda');assert ids.shape==(a.batch,256)
  if a.engine=='native':model=master;tiers=None;session=NativeSession(a.batch)
  elif a.engine=='state-full':model=attach_state(master);tiers=make_tiers(model);session=StateSession(tiers,a.batch)
  else:
   model,padded,description=build(master,a.engine);tiers=[t.share_q(t.q[:,:r].contiguous()) for t,r in zip(padded,description['effective_ranks'])];session=StateSession(tiers,a.batch)
  torch.cuda.synchronize();t0=time.monotonic();y=call(model,session,ids[:,:128]);session.params.seqlen_offset=128;torch.cuda.synchronize();first_prefill=time.monotonic()-t0;checks=[]
- if a.engine=='sparfull-112':reference=StateSession(padded,a.batch)
+ if a.engine not in ('native','state-full'):reference=StateSession(padded,a.batch)
  else:reference=NativeSession(a.batch)
- call(master if a.engine!='sparfull-112' else model,reference,ids[:,:128]);reference.params.seqlen_offset=128
- for k in range(128,160):checks.append(assert_close(call(model,session,ids[:,k:k+1]),call(master if a.engine!='sparfull-112' else model,reference,ids[:,k:k+1]),TOL))
+ call(master if a.engine in ('native','state-full') else model,reference,ids[:,:128]);reference.params.seqlen_offset=128
+ for k in range(128,160):
+  got=call(model,session,ids[:,k:k+1]);checks.append(assert_close(got,call(master if a.engine in ('native','state-full') else model,reference,ids[:,k:k+1]),TOL))
  for i,pair in session.cache.items():
   for j,t in enumerate(pair):
    expected=reference.cache[i][j]
-   if a.engine=='sparfull-112' and j==1:expected=expected[...,:tiers[i].d_state]
+   if a.engine not in ('native','state-full') and j==1:expected=expected[...,:tiers[i].d_state]
    checks.append(assert_close(t,expected,TOL))
+ whole=StateSession(tiers,a.batch) if tiers else NativeSession(a.batch);wy=call(model,whole,ids[:,:160]);checks.append(assert_close(got,wy,TOL))
+ for i,pair in session.cache.items():
+  for j,t in enumerate(pair):checks.append(assert_close(t,whole.cache[i][j],TOL))
+ for index in sorted({0,a.batch-1}):
+  one=StateSession(tiers,1) if tiers else NativeSession(1);oy=call(model,one,ids[index:index+1,:160]);checks.append(assert_close(oy,wy[index:index+1],TOL))
+  for i,pair in one.cache.items():
+   for j,t in enumerate(pair):checks.append(assert_close(t,whole.cache[i][j][index:index+1],TOL))
+ del whole,wy,one,oy,got
  write(out/'batch-gate.json',{'status':'PASS','checks':checks,'scope':'Compact vs padded accepted quality reference, or same-batch Native. Original tolerance unchanged.'});del reference,y
- if a.engine=='sparfull-112':del padded
+ if a.engine not in ('native','state-full'):del padded
  if model is not master:del master
  gc.collect();torch.cuda.empty_cache();guard=Guard()
  def prefill():
