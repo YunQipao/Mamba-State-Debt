@@ -87,3 +87,15 @@ H2 pilot 两条全层条件中，缺失 head 恢复与所有 head 恢复的质�
 工程未解决：BF16四个窄配置长轨迹失败，完整24层跨块96项梯度94项失败依旧。浅层通过不代替完整门禁。新共享布局无投影权重副本，但窄视图算子拆分更慢，动态缓存仍双buffer。正式性能前发现Graph缓存指针失效入口，改为copy至捕获缓存后重新通过整个请求门禁才计时；未使用错误路径结果。旧审计程序逐文件fork慢，两个CPU审计结果最终均完整PASS，未更改核验标准。
 
 证据完整性PASS仅表示原文件、原提交和SHA相符，不将科学失败、数值失败或无原provenance的取证记录转为实验成功。动态训练继续BLOCKED，阶段停在3E，未push。
+
+## Phase 3F — failures retained, 2026-12-07
+
+- 原causal-v1完成11配对后数值门禁失败，原始partial不补seal；续跑只处理未完成配对。独立探针显示Native prefix-step也可能超阈值。causal-v2最终颜色8、数字5有效，数字11/13/15三族拒绝，不解释为新记忆效应。
+- trained-storage原探针缺corrupt no-op补验。新增64路径中62通过，joint/color/family0与train-C/digit/family0整对剔除；各模型有效族不完全一致，不将未配对均值差认定训练改变路径。
+- multi-axis-v1在init前导入错误（E/F同名quality遮蔽）退出，没有伪造原provenance；修复stage-first导入。v2非标准State122形状PTXAS冷编译预算停止，只终止本项目已验证PID/进程组；v3继承5个已完成配置，追加3个未运行配置。122/116/30混合形状NOT_RUN，非质量失败也非成功。
+- Shared20对Native门禁relativeL2=2.000865e-5失败，不放宽2e-5，不计时。新的hot/packed/native对照均独立通过整请求/cache门禁，不能填补shared20空缺。
+- BF16+FP32 decode-state控制前两版被缓存dtype/错误prefill验证器拒绝；仅接口控制修复，不改数学或阈值。v3 Full B1/B16通过，83% B1/B16均失败；原BF16窄4/4失败仍保留，无BF16主性能。
+- 原24层257输入跨块94/96失败保留。新原条件固定adjoint全链FP64：Native2/96、单块2/96、三块65/96通过；原生不是全链真值。另以同一实际输入/adjoint逐层FP64比较24层120/120局部通过，只定位边界，不覆盖全链失败或授权动态训练。
+- 两次CPU report直接运行出现UTF8源码识别错误，字节解码/compile独立通过；一次stdin解释修改也在执行前被拒绝。显式UTF8 cookie后报告成功。失败post-hoc取证存report-render-failures.json，不重跑模型或统计。
+
+37个原provenance目录：32个原始seal完整PASS、5个partial仅来源/完整性核验；早期import的driver traceback另存forensic ledger，不伪造原始身份。CPU5项统计正负检查通过。来源完整性PASS不代表数值、质量或科学主张PASS。没有隐去语言/记忆未达标或D−C校正区间跨0的结果。

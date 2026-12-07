@@ -208,3 +208,13 @@ Packed83%含437.633MiB物理权重、290.517MiB额外tier、batch16 active cache
 动态Full128→Narrow32→Full32使用compact active加保留Full dormant，所有buffer实际计费；不是精确恢复checkpoint，亦不声称总状态减少。额外Graph缓存、临时prefill/copy、冷启动与热运行单列。所有新性能为原Gradient未训练权重，不能拼接新Joint训练质量。量化Full、独立小模型、多tier图池同时驻留、Adapter共享与真实serving未测，是部署结论缺项。
 
 六静态训练各262144预测Token；执行队列保守墙钟1.474h，非CUDA kernel活跃计费。详见阶段资源报告；遥测仅后半段，不能将1175.05秒利用率积分作为完整阶段活跃时间。有限共享存储机制验证成立，同质量速度/容量闭环尚未成立。
+
+## Phase 3F — 2026-12-07
+
+130M、FP32、batch16，128prefill+128decode，同优化Native/Packed/Shared Full与相同原Gradient Head20。9次热请求均值：Native Full291.711ms、Packed Full287.469ms、Shared Full284.461ms、Packed20 267.667ms、Hot20 266.994ms、独立物理20 304.208ms。Hot相对最快适用Full约6.14%，但只是同进程未训练固定宽度点；不是动态/同质量收益，不能拼接Joint训练质量。Shared20在Native交叉门禁relativeL2=2.000865e-5超2e-5，被拒绝计时。
+
+Hot20全部唯一权重/buffer692.457MiB、B16活跃cache249MiB、allocated峰值1.317GiB；Shared Full492.396MiB、cache298.5MiB、峰值1.237GiB；Native Full峰值.904GiB。少量热tier部分缓解Packed副本，不同时胜出内存和时间。完整权重、热tier、Graph池和reserved均报告。未运行新动态恢复请求，未声称支持更多会话。训练权重接入、量化Full、独立预训练小模型和serving负载仍是部署结论必要缺项。
+
+State106的实存cache15.5464MiB对Full18.65625MiB，近Head20 15.5625MiB，但参数/延迟不等价。其探索NLL3.1265接近Full3.1128，记忆21/32、24/32低于Full26/32、29/32。Balanced106原型还持有完整基座及Packed buffer，registered参数不能冒充全部驻留成本。混合Head21State32降低cache但未胜过强state基线；未训练且仅探索。
+
+GPU队列独占进程墙钟5739.12s（1.594h，含编译/CPU），安全检查等待180.25s，无争用退出。遥测仅覆盖部分阶段，6059样本积分1530.93s，采样峰值23611MiB，不补估完整kernel-active时间/全阶段峰值。冷编译停止及失败开销均计入。九训练各262144预测Token，总2359296，Full适配参数更多；自然/记忆实际Token、最佳步和训练峰值见QUALITY_CLOSURE。

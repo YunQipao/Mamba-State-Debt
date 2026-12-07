@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Render F tables from immutable derived analysis; interpretations reviewed separately."""
 import json,math
 from pathlib import Path
@@ -21,7 +22,7 @@ ls=['# 结构保护与普通训练的替代边界','','主要效应只按冻结A
 '|预设比较|语言ΔNLL校正区间|颜色准确率差pp|数字准确率差pp|颜色/数字相对收益门槛|','|---|---|---|---|---|']
 for x in r['comparisons']:ls.append(f"|{x['candidate']}−{x['reference']}|{ci(x['nll_delta'])}|{ci(x['color_accuracy_delta'],100)}|{ci(x['digit_accuracy_delta'],100)}|{x['color_gain_pass']} / {x['digit_gain_pass']}|")
 ls += ['', '9比较Bonferroni、10000次配对bootstrap，文档/族为单位，seed1072031。未显著不证明等效；同一个seed不覆盖训练随机方差。相对C的收益不自动证明优于Anchor混合或状态轴强基线。','',
-'## 跨任务与距离边界','','|模型|颜色32/128/512|数字32/128/512|颜色第二查询128|数字第二查询128|','|---|---|---|---|---|']
+'## 本轮判定', '', 'B−A在相同语言训练下，颜色+24.22pp（校正区间+11.33到+36.72），数字+32.81pp（+22.27到+43.36），语言差+.00629（−.01812到+.02845）。说明结构保护在该低预算LM条件下有独立作用，但普通记忆混合C仍是必要强基线。', '', 'D−C数字均值+11.33pp，但校正区间−.39到+23.05，未通过预定正下界；颜色+1.95pp也未过5pp门槛。D语言比C改善.03389 nats，却仍比原Full差约.1604。不能将这一seed的均值趋势认定为新结构算法超越普通混合训练。C−A记忆提高的同时语言上界超过.1相对门槛，属于质量取舍，非所有功能同时修复。', '', 'Gradient阶段法平均ΔNLL约.094接近语言目标，但数字123/256，未达共同质量门禁；Anchor LM语言优于原Full但颜色74/256、数字63/256，说明语言修复不自动等于功能修复。Full混合控制语言NLL2.74935、颜色256/256、数字248/256，优于所有压缩模型；不能忽略可训练参数更多的这个强控制而宣称总体容量已经充分。', '', '这些结果支持有条件的结构×训练互补研究，不支持普通rank-sum排序/任务混合作为已成立新方法；替代关系不是严格等效证明。', '', '## 跨任务与距离边界','','|模型|颜色32/128/512|数字32/128/512|颜色第二查询128|数字第二查询128|','|---|---|---|---|---|']
 for n in names:
  x=q[n];cell=lambda t:'/'.join(str(x['memory'][t][str(d)]['correct']) for d in (32,128,512));second=lambda t:str(x['memory'][t].get('query2-128',{}).get('correct','—'));ls.append(f"|{n}|{cell('color')}|{cell('digit')}|{second('color')}|{second('digit')}|")
 ls += ['', '每个条件分母256，但统计单位仍128族；这些次要条件仅描述性，不能通过挑延迟替换主任务。LAMBADA64题同样是小样本次要证据；不据单个次要分数推翻主检验。颜色和数字虽然目标不同，仍共享简单四事实关联模板，不能扩大为普遍长期记忆。','',
@@ -37,11 +38,11 @@ for x in r.get('causal',[]):
  if (x['role']=='storage' and x['component']=='ssm' and x['boundary']=='prequery') or x['role']=='readout':ls.append(f"|{x['task']}|{x['layer']}|{x['group']}|{x['component']}/{x['boundary']}|{ci(x['probability_gain'])}|")
 ls += ['', '所有facts-end、Conv、联合、其他族状态、无效时刻、残差较大预算Oracle保留原始数据。不将“本层状态作用低”解释为“该Head无历史作用”：它可能此前已经把事实传到下游状态。完整恢复正例不等于可部署恢复算法。严格E有限删除反转0/2仍保留，不能用换成patching后分数不同声称通过原假设。','',
 '## 训练后的状态依赖','','仅4探索族/任务，同一原始坐标交集中的2Heads，比较Gradient/Joint在混合训练前后。局部索引明确映射至原Head，不因裁剪后索引重新命名。probability gain受基线能力/饱和度影响，变化本身不证明训练将信息因果迁移到另一条路径。','',
-'原训练后probe检查了clean正例但缺corrupt no-op，因此追加独立companion gate：同32配对的clean/corrupt各一路，对比Native whole与prefix-step末查询logits及全部cache。两条均通过才进入下表，原效应记录不重跑、不删改；补验结果：'+str(r.get('trained_storage_acceptance',{})), '', '|模型|任务|层|SSM donor替换概率提升区间|','|---|---|---:|---|']
+'原训练后probe检查了clean正例但缺corrupt no-op，因此追加独立companion gate：同32配对的clean/corrupt各一路，对比Native whole与prefix-step末查询logits及全部cache。两条均通过才进入下表，原效应记录不重跑、不删改；补验结果：'+str(r.get('trained_storage_acceptance',{})), '', '|模型|任务|层|有效族|SSM donor替换概率提升区间|','|---|---|---:|---:|---|']
 for x in r.get('trained_storage',[]):
- if x['component']=='ssm':ls.append(f"|{x['model']}|{x['task']}|{x['layer']}|{ci(x['gain'])}|")
-ls += ['', 'target-write-v1额外在真正目标答案value Token与facts前无效Token作同2Heads读出替换，并提供同实现范数的随机方向。它不同于all-facts-end位置，不能混称实际写入gate。原始目标位置由序列中唯一目标label解析，不猜测旧offset。','',
-'创新风险：COLM2024 Romba、Residual Streams Read/Recurrent States Remember、Input-driven state audit已覆盖因果追踪及不同carrier功能。当前小样本/数值拒绝的证据不足以宣称新普遍机制，因此不扩370M或正式因果确认。']
+ if x['component']=='ssm':ls.append(f"|{x['model']}|{x['task']}|{x['layer']}|{x['gain']['units']}|{ci(x['gain'])}|")
+ls += ['', 'target-write-v1额外在真正目标答案value Token与facts前无效Token作同2Heads读出替换，并提供同实现范数的随机方向。不同模型若被数值门禁拒绝不同族，则表格不是完全配对训练前后效应，不能以均值差证明路径迁移。它不同于all-facts-end位置，不能混称实际写入gate。原始目标位置由序列中唯一目标label解析，不猜测旧offset。','',
+'三种干预定义可清楚区分，尚未得到跨任务、跨模型稳定的储存/传递/读出因果分工。选定2Heads的SSM donor影响多数很小，不能证明它们没有储存事实：冗余/分布式编码、时间窗口与干预覆盖不足都是未排除解释。查询Head输出替换和残差Oracle并非相同对象/预算，不能凭二者差值证明角色反转。继承E的严格反转0/2失败仍不被本探索覆盖。', '', '创新风险：COLM2024 Romba、Residual Streams Read/Recurrent States Remember、Input-driven state audit已覆盖因果追踪及不同carrier功能。当前小样本/数值拒绝的证据不足以宣称新普遍机制，因此不扩370M或正式因果确认。']
 save('CAUSAL_MEMORY_ANALYSIS.md',ls)
 ls=['# 多粒度弹性最小验证','','Head、intra-head channel、SSM state coordinate和旋转state subspace是不同轴。GHOST沿旧固定语言校准坐标；BASS-style只按本轮8×128输入估计联合经验Gramians并正交化，runtime在Conv/SiLU后投影B/C，未做官方完整SPAR/SPAR-R或顺序校准。不能当原论文完整复现或新混合算法。','',
 '## 实际预算与质量（探索集）','','|配置|门禁|参数MiB|模型全部权重/buffer MiB|活跃缓存MiB|Eager单步ms|NLL|颜色/32|数字/32|','|---|---|---:|---:|---:|---:|---:|---:|---:|']
@@ -63,7 +64,7 @@ ls += ['', '吞吐为batch/实测稳态TPOT，不是完整请求吞吐；TTFT含
 '## BF16控制','','旧全部BF16窄4/4失败不变。新控制在128-token BF16 prefill后将SSM缓存转FP32，保留相同量化初态，两路径都如此；这不是全历史FP32 state或全BF16的等价验收。缓存扩大实际计费，无BF16窄性能或训练主张。','',
 '|batch|宽度|新控制128步通过|','|---:|---:|---|']
 for x in r.get('numerics',{}).get('bf16-fp32-state-v3',{}).get('rows',[]):ls.append(f"|{x['batch']}|{x['fraction']:.4f}|{x['pass']}|")
-ls += ['', '## 跨块梯度','','原完整24层257输入94/96失败保留。新的长度/深度阶梯与原输入全链FP64诊断逐项保留，不以浅层通过或只更接近真值代替旧完整门禁。未执行动态训练。','',
+ls += ['', '## 跨块梯度','','原完整24层257输入94/96失败保留。新的长度/深度阶梯与原输入全链FP64诊断逐项保留，不以浅层通过或只更接近真值代替旧完整门禁。未执行动态训练。局部120/120通过与全链失败并存，只支持缩小定位范围，不足以证明唯一根因是浮点条件数或某个state-passing Kernel。','',
 '|深度|比较|通过/梯度数|最大relativeL2|','|---:|---|---:|---:|']
 for x in r.get('numerics',{}).get('gradient-ladder-v1',{}).get('rows',[]):
  gs=x['gradient'];ls.append(f"|{x['depth']}|{x['variant']}|{sum(g['pass'] for g in gs)}/{len(gs)}|{max(g['relative_l2'] for g in gs):.6g}|")
@@ -87,10 +88,10 @@ ls=['# Phase3F 下一步与阶段停止','','本轮停止，等待审核，不�
 '|共享/少热tier执行工程|PARTIAL / CONDITIONAL GO；共享83%当前BLOCKED|Full共享和既有Packed点有效；共享窄Native门禁失败，不计时；仍需同质量训练模型和量化/小模型对照|',
 '|复杂新恢复器/风险调度器|NO-GO|本阶段没有新增其必要收益空间，普通机制不是创新|',
 '|动态兼容训练与普通BF16窄|BLOCKED|全链FP64压力也未通过，BF16窄控制仍失败；不启动新训练机制或BF16主性能|','',
-'## 优先研究计划','','1. 先审查新的独立质量点与强Full/Anchor控制；若没有语言＋两类记忆同时合格的压缩点，先做新的探索语料/课程机制，不沿用本确认集继续调参。不要把域修复的均值改善当绝对门槛通过。','2. 若结构对未训练数字查询的增量稳定，优先检验低预算跨关系泛化，而不是再造普通梯度加权排序；用新的第三关系、多query自由输出、多seed与第二模型确认。没有强基线增量就停止新算法。','3. 因果研究限定在明确干预对象：本层历史储存、跨层输出传输、当前读出。未来/Full donor只是Oracle；State范数或概率增益不能直接当部署排序。','4. 多粒度优先把官方state子空间/检索保护作为强基础；只有在独立等资源Pareto上出现未被解决的收益才研究新混合机制。','5. 共享工程优先少量热宽度预打包、alias检查与缓存预分配，Full同优化；没有真实同质量端到端收益不投入大型自定义CUDA。','',
+'没有任何压缩配置通过语言＋两类记忆同时门槛。新结构相对普通混合的主检验未成立，因此完整论文实验及新复杂方法当前NO-GO；机制问题可以有限继续，不能把CONDITIONAL GO理解为已经具有新算法或系统贡献。', '', '## 优先研究计划','','1. 先审查新的独立质量点与强Full/Anchor控制；若没有语言＋两类记忆同时合格的压缩点，先做新的探索语料/课程机制，不沿用本确认集继续调参。不要把域修复的均值改善当绝对门槛通过。','2. 若结构对未训练数字查询的增量稳定，优先检验低预算跨关系泛化，而不是再造普通梯度加权排序；用新的第三关系、多query自由输出、多seed与第二模型确认。没有强基线增量就停止新算法。','3. 因果研究限定在明确干预对象：本层历史储存、跨层输出传输、当前读出。未来/Full donor只是Oracle；State范数或概率增益不能直接当部署排序。','4. 多粒度优先把官方state子空间/检索保护作为强基础；只有在独立等资源Pareto上出现未被解决的收益才研究新混合机制。','5. 共享工程优先少量热宽度预打包、alias检查与缓存预分配，Full同优化；没有真实同质量端到端收益不投入大型自定义CUDA。','',
 '创新风险高：Romba、Residual Streams Read/Recurrent States Remember、BASS/SPAR-R、GHOST、Input-driven audit、ElastiLM与MatMamba已覆盖许多基础机制。当前不能承诺ICML/ICLR/NeurIPS新方法或MLSys/ASPLOS部署贡献。','',
 '## 资源与可靠性','','原始成功与失败、配置/实际命令/代码Git/源码/权重/输入/执行库SHA及seal保留；仅CPU来源完整性PASS不等于数值或科学通过。']
-s=r['resources'];ls += ['',f"独占GPU队列进程墙钟{s['exclusive_process_wall_seconds']:.2f}s={s['exclusive_process_wall_seconds']/3600:.3f}h（含编译/CPU），门禁等待{s['guard_wait_seconds']:.2f}s，争用退出{s['contention_exits']}。失败退出{s['nonzero_exits']}均保留。",'',f"遥测{s['telemetry_samples']}样本，覆盖段利用率积分{s['partial_covered_utilization_integral_seconds']:.2f}s，观测峰值{s['sampled_peak_mib']:.0f}MiB；缺失最早发现/部分gate，不能补估完整GPU活跃或峰值。",'',
+s=r['resources'];ls += ['',f"独占GPU队列进程墙钟{s['exclusive_process_wall_seconds']:.2f}s={s['exclusive_process_wall_seconds']/3600:.3f}h（含编译/CPU），门禁等待{s['guard_wait_seconds']:.2f}s，争用退出{s['contention_exits']}。失败退出{s['nonzero_exits']}均保留。",'',f"遥测{s['telemetry_samples']}样本，覆盖段利用率积分{s['partial_covered_utilization_integral_seconds']:.2f}s，观测峰值{s['sampled_peak_mib']:.0f}MiB；缺失最早发现/部分gate，且在末次配对companion gate前结束，不能补估完整GPU活跃或峰值。",'',
 f"原始执行来源/seal审计共{len(integrity['runs'])}项："+str({v:sum(x['status']==v for x in integrity['runs']) for v in sorted({x['status'] for x in integrity['runs']})})+'。Partial完整性验证不等于实验完成。', '', '完整8小时只是上限，不是必须消耗的预算。没有重复旧H1/H2大矩阵，没有370M扩展、大规模预训练或复杂恢复算法。训练不提供optimizer/RNG等价断点续训，本轮无中断训练重启宣称。']
 save('NEXT_RESEARCH_PLAN.md',ls)
 print('Rendered6 result reports, plus prospective protocol/literature=8 requested documents')

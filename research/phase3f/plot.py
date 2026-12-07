@@ -11,7 +11,7 @@ q=r['confirmation'];names=['full','gradient','joint','anchor','train-A-gradient-
 fig,ax=plt.subplots(1,2,figsize=(13,5))
 for j,task in enumerate(('color','digit')):
  for i,n in enumerate(names):
-  x=q[n]['delta_nll_full']['mean'];y=q[n]['memory'][task]['128']['accuracy']['mean']*100;ax[j].scatter(x,y,label=labels[n],s=50 if n!='full' else 100,marker='*' if n=='full' else 'o')
+  x=q[n]['delta_nll_full']['mean'];y=q[n]['memory'][task]['128']['accuracy']['mean']*100;ax[j].scatter(x,y,color=plt.cm.tab20(i),label=labels[n],s=50 if n!='full' else 100,marker='*' if n=='full' else 'o')
  ax[j].axvline(.1,c='black',ls='--',lw=1);ax[j].axhline(q['full']['memory'][task]['128']['accuracy']['mean']*100-5,c='gray',ls=':',lw=1);ax[j].set(xlabel='NLL minus original Full (nats/token)',ylabel='Unrestricted next-answer accuracy (%)',title=task+' retrieval, inserted128');ax[j].grid(alpha=.2)
 ax[1].legend(bbox_to_anchor=(1.02,1),loc='upper left',fontsize=8);fig.suptitle('Independent F confirmation:64 documents /128 paired families per task; means are not acceptance CIs');save('quality_boundary.png')
 fig,axs=plt.subplots(1,3,figsize=(13,4));pairs=r['comparisons'];x=np.arange(len(pairs));plabels=['B minus A','C minus A','D minus C'][:len(pairs)]
@@ -51,5 +51,5 @@ if r.get('causal'):
      v=next(v for v in r['causal'] if v['task']==task and v['role']==role and v['layer']==layer and v['group']==group and v['boundary']==('prequery' if role=='storage' else 'query') and v['component']==('ssm' if role=='storage' else 'postnorm-head'))['probability_gain'];vals.append(v['mean']);low.append(v['mean']-v['ci'][0]);high.append(v['ci'][1]-v['mean'])
     ax.errorbar(xx+offset,vals,yerr=[low,high],fmt='o',capsize=3,label=group)
    ax.axhline(0,c='gray',ls='--');ax.set_xticks(xx,['L0','L12','L23']);ax.set_title(task+': '+('prequery SSM patch (16384 values)' if role=='storage' else 'query Head readout patch (128 values)'));ax.set_ylabel('Clean-target probability gain');ax.grid(alpha=.2)
- axs[0,1].legend();fig.suptitle('Oracle causal discovery: valid pairs '+str(r['causal_acceptance'].get('valid_pairs_by_task',{}))+'; distinct budgets, descriptive intervals');save('causal_roles.png')
+ axs[0,1].legend();fig.subplots_adjust(hspace=.48,top=.88);fig.suptitle('Oracle causal discovery: valid pairs '+str(r['causal_acceptance'].get('valid_pairs_by_task',{}))+'; distinct budgets, descriptive intervals');save('causal_roles.png')
 manifest={'source_git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD']).decode().strip(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'analysis_sha256':hashlib.sha256((HERE/'analysis.json').read_bytes()).hexdigest(),'numpy':np.__version__,'matplotlib':matplotlib.__version__,'files':{n:hashlib.sha256((out/n).read_bytes()).hexdigest() for n in files}};(HERE/'figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print('figures',len(files))
