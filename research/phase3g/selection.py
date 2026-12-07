@@ -4,8 +4,8 @@ from common import *
 from state_runtime import attach_state,make_tiers,StateSession
 from ghost_control import state_prune
 
-def allocation(spectra,average,protected=(),floor=2):
- n=len(spectra);counts=[average if i in protected else floor for i in range(n)];heap=[]
+def allocation(spectra,average,protected=(),floor=2,protected_rank=None):
+ n=len(spectra);counts=[(average if protected_rank is None else protected_rank) if i in protected else floor for i in range(n)];heap=[]
  for i,s in enumerate(spectra):
   if i not in protected:heapq.heappush(heap,(-float(s[counts[i]]**2),i))
  for _ in range(n*average-sum(counts)):
@@ -35,10 +35,11 @@ def build(master,name,bases=None):
    seed=int(name.split('-')[2]);rng=random.Random(seed);coords=[sorted(rng.sample(range(128),rank)) for _ in range(24)]
   return state_prune(master,{i:c for i,c in enumerate(coords)}),None,{'family':'native_coordinate','coordinates':coords,'effective_ranks':[rank]*24}
  qs=bases['q_dt'] if kind=='bassdt' else bases['q'];ranks=[rank]*24;padded=False
- if kind in ('spar','sparr'):
+ if kind in ('spar','sparr','sparfull'):
   protected=[]
-  if kind=='sparr':protected=json.loads((ROOT/'results/phase3g/spar-probe-v1/summary.json').read_text())['protected_layers']
-  ranks=allocation(bases['singular_values'],rank,protected);padded=True
+  if kind in ('sparr','sparfull'):
+   probe='spar-probe-v1' if rank==64 else 'spar-probe112-v1';protected=json.loads((ROOT/'results/phase3g'/probe/'summary.json').read_text())['protected_layers']
+  ranks=allocation(bases['singular_values'],rank,protected,protected_rank=128 if kind=='sparfull' else None);padded=True
  model=attach_state(master);sub=[]
  for q,r in zip(qs,ranks):
   value=q[:,:r].to('cuda')

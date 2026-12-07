@@ -21,6 +21,9 @@ def main():
  if (ROOT/'results/phase3g/ghost2-calibration-v1/seal.json').exists():
   extra+=['results/phase3g/ghost2-calibration-v1/seal.json','results/phase3g/ghost2-calibration-v1/mappings.json']
   if a.role=='discovery':names+=['ghost2-112','ghost2-96','ghost2-64','ghost2-32']
+ if (ROOT/'results/phase3g/spar-probe112-v1/seal.json').exists():
+  extra+=['results/phase3g/spar-probe112-v1/seal.json']
+  if a.role=='discovery':names+=['sparr-112','sparfull-112']
  if a.models:
   assert a.role=='discovery' and set(a.models)<=set(names);names=a.models
  if a.inherit_full:extra+=[a.inherit_full+'/seal.json',a.inherit_full+'/rows.json']

@@ -1,0 +1,45 @@
+[
+  {
+    "output": "results/phase3g/random-diagnostic-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/random_check.py",
+      "--output",
+      "results/phase3g/random-diagnostic-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/spar-probe112-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/spar_probe.py",
+      "--average-rank",
+      "112",
+      "--output",
+      "results/phase3g/spar-probe112-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/discovery-highbudget-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/static.py",
+      "--models",
+      "sparr-112",
+      "sparfull-112",
+      "--inherit-full",
+      "results/phase3g/discovery-v1",
+      "--output",
+      "results/phase3g/discovery-highbudget-v1"
+    ]
+  },
+  {
+    "output": "results/phase3g/dynamic-pilot-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/dynamic.py",
+      "--output",
+      "results/phase3g/dynamic-pilot-v1"
+    ]
+  }
+]
