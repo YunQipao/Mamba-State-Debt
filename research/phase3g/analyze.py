@@ -89,6 +89,18 @@ def main():
   for task,site,layer,space,kind in keys:
    p=[r for r in rr if (r['task'],r['site'],r['layer'],r['subspace'],r['kind'])==(task,site,layer,space,kind)]
    result['causal']['cells'].append({'task':task,'site':site,'layer':layer,'subspace':space,'kind':kind,'logit_contrast_gain':estimate([r['logit_contrast']-r['baseline']['logit_contrast'] for r in p]),'answer_nll_gain':estimate([r['baseline']['answer_nll']-r['answer_nll'] for r in p]),'scope':'Four exploratory families/task, uncorrected descriptive CI; no universal role inference.'})
+ if (RAW/'auxiliary-eval-v1/seal.json').exists():
+  ar=read('auxiliary-eval-v1/rows.json');result['auxiliary']={'summary':read('auxiliary-eval-v1/summary.json'),'gates':read('auxiliary-eval-v1/gates.json'),'models':static([r for r in read('confirmation-static-v1/rows.json') if r['model']=='full']+ar),'structure_contrasts':[]}
+  # Both seeds are separate replicated empirical estimates, never additional document units.
+  for seed in (1207094,1207095):
+   for objective in ('lm','mixed-total','mixed-language'):
+    a=f'aux-joint-{objective}-{seed}';b=f'aux-gradient-{objective}-{seed}';entry={'seed':seed,'objective':objective,'candidate':a,'reference':b}
+    for task,key,main in [('wiki','nll',False),('color','correct',True),('digit','correct',True),('direction','correct',True)]:
+     x=sub(ar,a,task,main);y=sub(ar,b,task,main)
+     if x and y:entry[task]=estimate(paired(x,y,key),alpha=.05/24)
+    result['auxiliary']['structure_contrasts'].append(entry)
+  result['auxiliary']['training']={p.parent.name:json.loads(p.read_text()) for p in RAW.glob('aux-*/summary.json')}
+ if (RAW/'causal-controls-v1/seal.json').exists():result['causal_controls']={'summary':read('causal-controls-v1/summary.json'),'rows':read('causal-controls-v1/rows.json')}
  events=[json.loads(l) for p in RAW.glob('queue-*/events.jsonl') for l in p.read_text().splitlines()];ex=[r for r in events if r['event']=='exit'];te=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()];te=[r for r in te if 'utilization_percent' in r];result['resources']={'exclusive_process_wall_seconds':sum(r['seconds'] for r in ex),'completed_processes':len(ex),'nonzero_exits':sum(r['returncode']!=0 for r in ex),'contention_exits':sum(r['contention'] for r in ex),'guard_wait_seconds':sum(r['wait_seconds'] for r in events if r['event']=='start'),'telemetry_samples':len(te),'sampled_peak_mib':max([r['memory_used_mib'] for r in te],default=0),'partial_utilization_integral_seconds':sum((b['unix_time']-a['unix_time'])*a['utilization_percent']/100 for a,b in zip(te,te[1:]) if b['unix_time']-a['unix_time']<5),'raw_bytes':sum(p.stat().st_size for p in RAW.rglob('*') if p.is_file()),'scope':'Process wall includes CPU/compiler. Queue guard waits include mandatory5s idle checks, not all external waiting. Telemetry excludes earliest calibration; no extrapolated total active time.'}
  result['execution']=[]
  for ep in RAW.glob('execution-*/summary.json'):

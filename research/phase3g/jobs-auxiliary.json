@@ -196,5 +196,14 @@
       "--output",
       "results/phase3g/causal-controls-v1"
     ]
+  },
+  {
+    "output": "results/phase3g/causal-joint-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/causal_joint.py",
+      "--output",
+      "results/phase3g/causal-joint-v1"
+    ]
   }
 ]
