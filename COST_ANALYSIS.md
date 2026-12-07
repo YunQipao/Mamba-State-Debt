@@ -222,3 +222,13 @@ GPU队列独占进程墙钟5739.12s（1.594h，含编译/CPU），安全检查�
 ## Phase 3G — 2026-12-07
 
 Actual exclusive experiment subprocess wall 8267.668s (2.297h), including CPU/compiler; guard waits 200.649s include fixed idle checks. No contention exits observed. Partial NVML peak 15911MiB is not a deployment peak or complete active-time measurement. Formal State Dimension candidates did not meet all frozen joint quality bounds, so new deployment timing is NOT_RUN. Full gap scan median34.94ms over64 unique references is diagnostic, not strongest optimized request timing. See research/phase3g/RESOURCE_PARETO.md; true cache and parameter storage are separate. No mixed-width speed/quality composition or theoretical-FLOPs speed claim.
+
+## Phase 3H — compact state is real, deployment improvement is not established
+
+固定继承关键层保护112在80新文档/三任务各512族通过预设语言及逐任务记忆非劣性。真实持久Conv+SSM由18.65625降至16.40625MiB/b1（−12.06%），逐层实际秩见H报告；Q/model storage与128临时scan workspace另计，非scan计算同比裁剪。
+
+同FP32/A100、相同128-prefill+128-fixed-Token decode、Eager/Graph及Native/更强state-runtime Full对照，9个有效配置全部过原数值与整请求门禁。最快Full Graph请求b1/16/32为143.760/285.424/391.531ms，紧凑点165.065/303.871/408.636ms；慢14.82%/6.46%/4.37%，重复级区间均不支持加速。该微基准Token预驻GPU，不含分词/H2D/网络/服务调度；9重复非9次独立硬件复验。Native Full热allocated峰值三batch均更低；不能用活跃缓存降幅领取总峰值或并发收益。
+
+主历史诊断952个独立实际输入的checkpoint clone、Full gap scan、local replay中位0.434/34.686/29.200ms，14策略/查询复制行只计一次。不是ReplaySSM优化serving实现或完整E2E。Dormant4.5MiB＋active14.15625=Full18.65625；精确局部需Full checkpoint18.65625＋9–12.58594MiB层输入，full-gap需checkpoint＋1–1.39844KiB Token日志。Partial32最低2.46094MiB近期层输入且当前诊断留全trace；原通用row的0历史字段不代表零成本。恢复Full查询再占Full尺寸缓存，所有Oracle/基矩阵和转换峰值另计。
+
+本轮29 worker尝试含5个非零退出，进程独占墙钟8864.736秒（2.462h，含CPU/编译/验收），低于6小时；guard等待164.795秒含固定安全间隔，无争用退出。部分遥测3925样本峰值15779MiB，不推算全阶段GPU活跃/能耗。新恢复/普通压缩算法及当前延迟闭环NO-GO；有限机制研究与持久缓存表示分别评估，详H资源及下一步报告。
