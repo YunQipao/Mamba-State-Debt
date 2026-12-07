@@ -1,7 +1,7 @@
 """Render F tables from immutable derived analysis; interpretations reviewed separately."""
 import json,math
 from pathlib import Path
-HERE=Path(__file__).parent;ROOT=HERE.parents[1];RAW=ROOT/'results/phase3f';r=json.loads((HERE/'analysis.json').read_text());q=r['confirmation']
+HERE=Path(__file__).parent;ROOT=HERE.parents[1];RAW=ROOT/'results/phase3f';r=json.loads((HERE/'analysis.json').read_text());q=r['confirmation'];integrity=json.loads((RAW/'integrity-v1.json').read_text());assert integrity['status']=='PASS'
 def save(name,ls):(HERE/name).write_text('\n'.join(ls)+'\n')
 def ci(x,scale=1):return f"{x['mean']*scale:.4f} [{x['ci'][0]*scale:.4f}, {x['ci'][1]*scale:.4f}]"
 def pct(x):return f'{100*x:.2f}%'
@@ -71,6 +71,9 @@ if fullv:
  for row in fullv['rows']:
   gs=row['gradient'];ls.append(f"|{row['variant']}|{sum(g['pass'] for g in gs)}/{len(gs)}|{max(g['relative_l2'] for g in gs):.6g}|")
  ls += ['', '同一原D校准输入、原seed847219、24层257Token，固定Native真实LM输出adjoint；FP64为完整纯PyTorch链，不是局部层真值。峰值与失败/OOM单列，比较更接近不等于绝对通过。', '', '新增原条件全链压力中，Native/单块各2/96、三块65/96达到原门槛，Native到FP64前向relativeL2约2.92e-6仍通过。这说明不能把原生路径视为全链梯度真值，也不支持只归咎state-passing backward。既有静态实际权重局部VJP通过不等于全链普遍正确；本轮训练仅报告其实际产生的模型与经验质量，新的训练机制需先解释并关闭这个全链数值边界。没有以loss下降放行。']
+local=r.get('numerics',{}).get('local-all-vjp-v1',{})
+if local:
+ ls += ['', '### 同一实际局部输入/adjoint的24层定位', '', f"逐层固定Native真实输入及LM adjoint、独立FP64完整mixer，梯度通过{local['summary']['passed_gradient_checks']}/{local['summary']['total_gradient_checks']}。此测试只定位局部算子与全链传播的区别，不覆盖全链失败、不授权动态训练。"]
 ls += ['', '原FP32 forward/.002/.0002/2e-5及梯度/.0002/.001/.0002未放宽，库安装和旧仓库未改。精确输入因果control失败证明容限不能外推所有序列，而非H2的自动反证或新科学效应。详见causal-numerical-v1。','',
 '系统必需缺项：同一个达到质量门槛的训练权重/Adapter接入Shared/Hot，多tier图池和休眠状态全账本、量化Full、独立小模型及真实服务负载。当前不能宣称同质量弹性部署收益。']
 save('SHARED_EXECUTION_VALIDATION.md',ls)
@@ -86,6 +89,6 @@ ls=['# Phase3F 下一步与阶段停止','','本轮停止，等待审核，不�
 '创新风险高：Romba、Residual Streams Read/Recurrent States Remember、BASS/SPAR-R、GHOST、Input-driven audit、ElastiLM与MatMamba已覆盖许多基础机制。当前不能承诺ICML/ICLR/NeurIPS新方法或MLSys/ASPLOS部署贡献。','',
 '## 资源与可靠性','','原始成功与失败、配置/实际命令/代码Git/源码/权重/输入/执行库SHA及seal保留；仅CPU来源完整性PASS不等于数值或科学通过。']
 s=r['resources'];ls += ['',f"独占GPU队列进程墙钟{s['exclusive_process_wall_seconds']:.2f}s={s['exclusive_process_wall_seconds']/3600:.3f}h（含编译/CPU），门禁等待{s['guard_wait_seconds']:.2f}s，争用退出{s['contention_exits']}。失败退出{s['nonzero_exits']}均保留。",'',f"遥测{s['telemetry_samples']}样本，覆盖段利用率积分{s['partial_covered_utilization_integral_seconds']:.2f}s，观测峰值{s['sampled_peak_mib']:.0f}MiB；缺失最早发现/部分gate，不能补估完整GPU活跃或峰值。",'',
-'完整8小时只是上限，不是必须消耗的预算。没有重复旧H1/H2大矩阵，没有370M扩展、大规模预训练或复杂恢复算法。训练不提供optimizer/RNG等价断点续训，本轮无中断训练重启宣称。']
+f"原始执行来源/seal审计共{len(integrity['runs'])}项："+str({v:sum(x['status']==v for x in integrity['runs']) for v in sorted({x['status'] for x in integrity['runs']})})+'。Partial完整性验证不等于实验完成。', '', '完整8小时只是上限，不是必须消耗的预算。没有重复旧H1/H2大矩阵，没有370M扩展、大规模预训练或复杂恢复算法。训练不提供optimizer/RNG等价断点续训，本轮无中断训练重启宣称。']
 save('NEXT_RESEARCH_PLAN.md',ls)
 print('Rendered6 result reports, plus prospective protocol/literature=8 requested documents')

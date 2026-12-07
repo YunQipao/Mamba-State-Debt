@@ -37,7 +37,7 @@ def summaries(rs):
  return result
 
 def main():
- out=RAW/'analysis-v1';out.mkdir(exist_ok=False);rs=read('confirmation-v1/rows.json');result={'confirmation':summaries(rs),'comparisons':[]}
+ assert read('integrity-v1.json')['status']=='PASS','Original source/seal audit required';out=RAW/'analysis-v1';out.mkdir(exist_ok=False);rs=read('confirmation-v1/rows.json');result={'confirmation':summaries(rs),'comparisons':[]}
  for a,b in [('train-B-joint-lm','train-A-gradient-lm'),('train-C-gradient-memory','train-A-gradient-lm'),('train-D-joint-memory','train-C-gradient-memory')]:
   if not subset(rs,a,'wiki') or not subset(rs,b,'wiki'):continue
   d={'candidate':a,'reference':b,'nll_delta':estimate(paired(subset(rs,a,'wiki'),subset(rs,b,'wiki'),'nll'),alpha=.05/9)}
@@ -58,7 +58,7 @@ def main():
  for p in RAW.glob('execution-*/summary.json'):
   s=json.loads(p.read_text());rr=json.loads((p.parent/'rows.json').read_text());result['execution'].append({k:s[k] for k in ('engine','heads','batch','storage','cache_bytes','cold_prefill_seconds','capture_seconds','peak_allocated_bytes')}|{'graph_request_ms':estimate([r['request_seconds']*1000 for r in rr if r['mode']=='graph']),'eager_request_ms':estimate([r['request_seconds']*1000 for r in rr if r['mode']=='eager'])})
  result['numerics']={}
- for name in ('gradient-ladder-v1','bf16-fp32-state-v3','full-fp64-vjp-v1','causal-numerical-v1'):
+ for name in ('gradient-ladder-v1','bf16-fp32-state-v3','full-fp64-vjp-v1','local-all-vjp-v1','causal-numerical-v1'):
   if (RAW/name/'summary.json').exists():result['numerics'][name]={'summary':read(name+'/summary.json'),'rows':read(name+'/rows.json')}
  ev=[json.loads(s) for p in RAW.glob('queue-*/events.jsonl') for s in p.read_text().splitlines()];exits=[r for r in ev if r['event']=='exit'];te=[json.loads(s) for s in (RAW/'telemetry.jsonl').read_text().splitlines()];te=[r for r in te if 'utilization_percent' in r];result['resources']={'exclusive_process_wall_seconds':sum(r['seconds'] for r in exits),'queue_exits':len(exits),'nonzero_exits':sum(r['returncode']!=0 for r in exits),'contention_exits':sum(r['contention'] for r in exits),'guard_wait_seconds':sum(r['wait_seconds'] for r in ev if r['event']=='start'),'telemetry_samples':len(te),'partial_covered_utilization_integral_seconds':sum((b['unix_time']-a['unix_time'])*a['utilization_percent']/100 for a,b in zip(te,te[1:]) if b['unix_time']-a['unix_time']<5),'sampled_peak_mib':max(r['memory_used_mib'] for r in te),'scope':'Process wall includes compile/CPU; telemetry starts after discovery/part of gate, never extrapolated to complete GPU active time.'}
  result['trained_storage']=[]
