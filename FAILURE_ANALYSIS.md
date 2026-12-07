@@ -99,3 +99,11 @@ H2 pilot 两条全层条件中，缺失 head 恢复与所有 head 恢复的质�
 - 两次CPU report直接运行出现UTF8源码识别错误，字节解码/compile独立通过；一次stdin解释修改也在执行前被拒绝。显式UTF8 cookie后报告成功。失败post-hoc取证存report-render-failures.json，不重跑模型或统计。
 
 37个原provenance目录：32个原始seal完整PASS、5个partial仅来源/完整性核验；早期import的driver traceback另存forensic ledger，不伪造原始身份。CPU5项统计正负检查通过。来源完整性PASS不代表数值、质量或科学主张PASS。没有隐去语言/记忆未达标或D−C校正区间跨0的结果。
+
+## Phase 3G — 2026-12-07
+
+Retain data-v1 empty-helper failure, validation-v1 tuple-assignment failure, pre-delta dynamic-pilot Path/tuple failure, completed Joint-LM seed1 merge rejection, and source-guard initialization failure with no provenance/model execution. Only missing controls/unrun training were continued, without overwriting originals or retraining completed checkpoints. A companion reproduces the merge rejection at unchanged tolerance.
+
+Strict integrity-v1 FAIL is retained; exhaustive follow-up identifies two non-runtime analysis/report files from another committed revision in one Gradient-LM seed1 snapshot. The original run is SOURCE_QUARANTINED and excluded from final scientific aggregates. integrity-v4 covers44 records:38 strict PASS,4 partial integrity-only,1 no-provenance forensic-only,1 quarantined. Earlier failed/subset audits are retained too. No provenance was retroactively repaired. Future research-source/HEAD checks and an operator rule prohibit syncing a live checkout.
+
+Digit dynamic pilot rejects3/8 Native no-ops and stops; direction confirmation retains89/128 complete paired families and is BLOCKED. Color111/128 is conditional on numerical acceptance. Scalar-transition exact local projection does not imply Full counterfactual trajectory; absence of a practical NLP loss does not imply no lost memory. New causal controls support recoverable facts but not universal storage/transmission/readout roles. All BF16/full-chain gradient historical failures remain unresolved and were not rerun.

@@ -1,0 +1,28 @@
+{
+  "git_commit": "26a34946560e98727111a2f4801526f8a438a14e",
+  "analysis_sha256": "ee04bf91683fb2e4baadd466091669f65c21f9851d86ac8ae8cba981d26e6cd0",
+  "plot_source_sha256": "3235d5c494f8978bd3eb4abcce934abe5fda213de6ed5120e25f730f361e5d1d",
+  "matplotlib": "3.9.4",
+  "files": {
+    "memory_history.png": {
+      "sha256": "2d6ec1ed50fcb77a6ac96783f1992be686bbd9b03b0bc4d304d89a9147691bcb",
+      "bytes": 64484
+    },
+    "static_boundary.png": {
+      "sha256": "2d0dc4a244abccbb3ab81654fbe15f2974e3f7b3f82248889fb8336917253bad",
+      "bytes": 92558
+    },
+    "resource_coordinates.png": {
+      "sha256": "4bb2c7d36a27b6be7d5d1b862be8b40e07428bdd64c091df6b0e800612aec50e",
+      "bytes": 52183
+    },
+    "head_axis_control.png": {
+      "sha256": "c68e3d20d2e45e35eba334278b8c62a6a686bdc873769b43c55c6d77cbd40037",
+      "bytes": 33342
+    },
+    "dynamic_debt.png": {
+      "sha256": "684753171e0846885c9ed21f61c3350d6c6f48b6df03d37a8dd55f4ff16d0793",
+      "bytes": 124446
+    }
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "status": "PASS_WITH_QUARANTINE",
+  "integrity_file": "results/phase3g/integrity-v4.json",
+  "original_failed_audit_sha256": "00747bc8643d4956aa6f8d1d67cc7d500af23ce9f68622ff5f3c029dfe0e1cd5",
+  "scope": "Whitelisted aggregate source/environment/model fingerprints only. Raw inputs, predictions, checkpoints, operational logs and host information stay private. Integrity proves source/file identity, not scientific correctness.",
+  "integrity_sha256": "9282b30795e479fa5482590d2b57b7e19b74155fb72868f77f0e573f6a17011c",
+  "analysis_sha256": "ee04bf91683fb2e4baadd466091669f65c21f9851d86ac8ae8cba981d26e6cd0",
+  "runs": [
+    {
+      "directory": "results/phase3g/aux-gradient-lm-1207094",
+      "source_git": "4e69b6718c13e785a5608923fd30101a06703c3d",
+      "config_sha256": "0339dc7ba26d320a9d7d1ff7f70f1ae46e348baffcabc03bd35cc4b29f84a833",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "c0af90ad372a40688cdcb1e4c58fda8aca59efd121274e9afe0b1c3f44468e38",
+      "original_completion_seal_sha256": "68898f4a0b55f6b7eb5151b97d87b920916c0b081a78a051bd75070ef478fa51",
+      "integrity_status": "SOURCE_QUARANTINED",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-lm-1207095",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "26c51b31b10eac6d44dc6fd63a01717fd54a1357d633e3924c35b8163c60bd94",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "8618d80e0a40d672645d560724b018576fa6861ee17330eda566caed1e0126e5",
+      "original_completion_seal_sha256": "65d70cd954a958db216e1f8bf40a75d6f8c89e1597052d437d5d49655597a317",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-language-1207094",
+      "source_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "config_sha256": "6a674aa77f6888ecf22ee4a9bfc6b1339b340bbea84bcea9cc247d01f6699f3b",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "33a0954d5ca0994c8dfa4cfca00a1ee03af41c2a0766a9626222fbb738ac05b9",
+      "original_completion_seal_sha256": "6abe7a13fd696f67362fba46226c33e1fc705f3ab30e6109555c0f51568b38cb",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-language-1207095",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "61195b82a42b0e9ecac5f907870af332eb16b027377f7afab072013ce2c489c8",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "eaecc3075e21587550edc4e512422a48180fbba42e6e96716c66fcfa8a0529a5",
+      "original_completion_seal_sha256": "d0eb6b1391914b1ade7aef4557015c98dc6fc0838c89dc219d95cab91a85f379",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-total-1207094",
+      "source_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "config_sha256": "842a6179453d7a9b5f735b8164bd20d26300e770baf8fc08d81d343d009c2dc6",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "79ed5a47a87e35d1444bd52bc07ca290eaa6cee7e984915640e11fe1d8055c40",
+      "original_completion_seal_sha256": "8710dc54d9967bd9b9a28c50d7bba9ac499b57c90b139cf2784bce8b517120e8",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-total-1207095",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "f49b73f8c138779567528a4e3c516e7f4c9ccfc442f86e61179bcf458184fecf",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "2efebd6681c0f908f9838083e29dbd2073e3cbca637b582c0a13ed874fbce4cc",
+      "original_completion_seal_sha256": "f709b381a6b4b79fb1e5da0428edda8868ec2b9a77f79ddc34e5877b60b4aee1",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-lm-1207094",
+      "source_git": "fb78133d17f3b82000e54a691f436906fbcc76a2",
+      "config_sha256": "912f09dd9feba87785e2649c214938afb6fe27c552ced8ebbaaa6e3db089a5ab",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "09f0766d544fe4e9ba176fbbba277845c263d7174cedd690950066e3e8dfaf90",
+      "original_completion_seal_sha256": null,
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-lm-1207095",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "1a235faa6380d17d936da15f0b94aac9300fcbb5eabe368e6080ff53f72b9712",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "d98244bf4fe9f8258fe1ebfe9ddabe10a051ac2e5d551361f464c7f56cbbd864",
+      "original_completion_seal_sha256": "285f7db69b8c727f13414a007d19871a686b016cd1639d98da6dddfbabe79afe",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-language-1207094-v2",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "ac850eebf4a6c5cc4dac7060f67051a1070af69dc92bb6e494137577dcc5b1db",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "6dcf67f19ee21757370942e07730e66683bb46310e5e44b14af6e69c31a08acc",
+      "original_completion_seal_sha256": "3f769240360ee6a55fcc53fc11cce42a33b9e91e0c822377b1f8a33524afa81c",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-language-1207095",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "1a2a223a20e4976b8003c859cf7cfa7cfb94fe317cede7898387bd1d3095b78e",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "39b508be83ccfa0ee6a6111988e5103c16b3749cad1dc2f0d98a8780d972019e",
+      "original_completion_seal_sha256": "79315a6d707a25bcc01dd3afdcc3dbe13d0897261ff4ddc7bc3c12afd888d16a",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-total-1207094",
+      "source_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "config_sha256": "34cf380de8e431d193e563d19ea9eec84cd338f490f42fdee6c4c43aeaea8e34",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "80fdc79bdd82ef389233d7bbecbfb8670cab7b6b31f150c11c44368b8089bacb",
+      "original_completion_seal_sha256": "2f6de5c050e906ca11f3f372baf376f5edabd660b25f2bfcb80e292d6e47e85e",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-total-1207095",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "9fdb73e5f22afe49329d130dbafac7b488e358a1a6d7c728dac0bf41d027030f",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "e1a07bdc9b710a3f8014f003b62fa065be6d442b89e7c539f26cee8e31630d46",
+      "original_completion_seal_sha256": "a26c37d304d2ef4c942ea032ad35090a1134487ca741fd053bed84200deb7851",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/auxiliary-eval-v1",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "eb1ff2732bef871c469d59dd4f19cbb5bb8803b04c719caf04a46cc1279dfcc5",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "62b361128b5f1180223349142849499c01fe0b606c1e37cc68b869106e4fd9aa",
+      "original_completion_seal_sha256": "73e6143fa6198afecc4e76671bcd7ab2a38dfc35fa223eeabc36498471dbd8bb",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/auxiliary-review-v1",
+      "source_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "config_sha256": "9e5fc952227b5dc8d11dfecbd47b852da6b52210c3c14be3b026a5c90ec0b7a1",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "5c8586c18e180398ed458d2e3203730aa030d13e798216521da8172f946a2f21",
+      "original_completion_seal_sha256": "998b167379b6f8cdee9f7dbeb9032fb8241a62a2cdd3bc301eeb37259cb0c1f7",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/calibration-v1",
+      "source_git": "9dfd86977a0c9fbb0f7ce4f36648b2e7237912c7",
+      "config_sha256": "445444c40cc872c4d4f3c77a5a00d739ac0d939600915af126d50e1f9061ebe7",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "572865a0e5c89e1983ded906dbb899ce1b2efe26bda36688b0ac703061355172",
+      "original_completion_seal_sha256": "c686210445b60cc0aab48e99f93ed92455178029cef5d300e35762404605b360",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/causal-controls-v1",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "f14916f96a47cce398a3410091bbb55b6bd0af748699da967d63f29f65dd5708",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "dd99a383413cdcb8d89bfe3cc4de186f8913f4421b9a78ec80d64258fee75daf",
+      "original_completion_seal_sha256": "d9d9d6bb7e201bd6fe85055e5d72ccf8b1d87ee78818bb90f2b15f2e99a715ab",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/causal-joint-v1",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "582cc808059b8228cbcb9d55ef8abf5e494fe99fe7a8392ac2cfa161001a8d43",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "a3a8204a7e6bae7c10b80ac6699fe8bf539496920a5a50c3a3b8a27030abd45c",
+      "original_completion_seal_sha256": "565dca41aa6d4a820804acfc5f4803640c5af8e7ad82c82c635961cb38f5599a",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/causal-pilot-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "987d93b82c03ddac4199e3c57fc0d19fa342e504218fa77aedf5b26e20ef448c",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "3441b7b4e11a4d9c213d40673c1716da84dd702efc8d8c81c8285cdb6b2624ba",
+      "original_completion_seal_sha256": "eaade2ad1b44fcaf7b703a28ebbc30c4e934097a4e8a1b28454e5241fdb5ed4c",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/confirmation-dynamic-v1",
+      "source_git": "c34958ca649c0944f722ba807769d0ecabfd09be",
+      "config_sha256": "e7a32e1c4be9ecbb107cd584742be0a12df19e2745132bfba751897b98fc2dff",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "2fcd088e41005481beda5a3e72833a39e54f2339ed5b2d01ecbcc3c9b7c1c3b6",
+      "original_completion_seal_sha256": "11262d6e3cd858753b499c8968340ad711d806907b23fd055031c59d37960720",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/confirmation-memory-v1",
+      "source_git": "c34958ca649c0944f722ba807769d0ecabfd09be",
+      "config_sha256": "b86f063b5441e1035b2a9f2e5666c4eeef47342abda0176a96656789f202e011",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "c8759bf92cd3e502a7e286a12852554eb9c78ef8f507aa9d94be2ec4e648261e",
+      "original_completion_seal_sha256": "d169a873a8cf7f5e88086ff34e8e28f51b75f1015c1cb7cb52254c3048d6ef59",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/confirmation-static-v1",
+      "source_git": "98893446ca0c952618aba13ce4d7e26ccc144bb4",
+      "config_sha256": "14abe57270fa080a71c2901cdeed08149c83ef50fa17a7276111fed8855f6eb1",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "abfc93ec78f5b4ff475f9f4590c2651f9228abe08f54a91617832a652a3fe8d4",
+      "original_completion_seal_sha256": "0baf8ff7596d680eefacf9e2bbb7e5aafbbd3ee3adf6d85ae04799386f6f38ff",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/data-audit-v1",
+      "source_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "config_sha256": "9aa37594d5e0812c1bb30cb5ff29d40374b5e4a0502de084eec781256e90bca5",
+      "environment_sha256": "7c286a3eb1ac980e358723bb5c937064460ec88050a6623d7b490afbfbbafa2b",
+      "original_provenance_sha256": "275b809f5fcef7104624b8b53b476059b3e721614daf3afefea6554a9d8fa649",
+      "original_completion_seal_sha256": "79d3f0cec972a7dd5b2f9dfe18e1e2f18cbcbad63badad8cd9207d75a9c51418",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/data-v1",
+      "source_git": "49ea351c7ee13d924a043922d580b1aee3943521",
+      "config_sha256": "4f991500b0098ce3244c9cf9f84c2f9e4e702be43e89236d98656f1e5815e3b8",
+      "environment_sha256": "7c286a3eb1ac980e358723bb5c937064460ec88050a6623d7b490afbfbbafa2b",
+      "original_provenance_sha256": "98fe6007c8dd7e8cdaf9840d1fd8a4a370127ff5e00260751beeef1e6645e03f",
+      "original_completion_seal_sha256": null,
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/data-v2",
+      "source_git": "9dfd86977a0c9fbb0f7ce4f36648b2e7237912c7",
+      "config_sha256": "b9cd6e584c7788d9f4048a880916183d736165a8aec1fba6da720c5142e03e06",
+      "environment_sha256": "7c286a3eb1ac980e358723bb5c937064460ec88050a6623d7b490afbfbbafa2b",
+      "original_provenance_sha256": "3276f29897f259ea8019ab82b79228fcfdd55b2863dc40a38bfba05cfd9be312",
+      "original_completion_seal_sha256": "38d037ece265ce5ae72501df6635677765c856dbd8f6bf62cfc3f6374a95b15b",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/discovery-highbudget-v1",
+      "source_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "config_sha256": "de320e541bc6815113a15f4f3f8c5d9403a96f59dc67c0e2e90f8da3106cfcdd",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "16fe793c91aa55238677c2f9d93ce401757040e4e11b5a6e150dbfcee48d30af",
+      "original_completion_seal_sha256": "2c18a585b7a8ef850b7fd5f3895a8019c66f35050136304d8efb982de67d3842",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/discovery-strong-v1",
+      "source_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "config_sha256": "7e1c70019ae94073fc77447b100bfc600fa8436fdaf20946bee905acdcfa2729",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "7e248bde218f7a1d0ba83e10e2940ca14931810151909631da1b9f7ce4fa310a",
+      "original_completion_seal_sha256": "d00394ea70d2643e5bd62e0ca643b17ea0569c805ff6c8e8ffe73dc42a80008c",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/discovery-v1",
+      "source_git": "3f78615b869b17a869a8f560d79a9ce929526676",
+      "config_sha256": "b1b624f3c90b811b2a8e6b09189ff8847bd27752de10747e844c119e5dff9625",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "db4a889f056e1132e9ee68ef30ec9bfff4b22fe900f8445043d0867ab0754c66",
+      "original_completion_seal_sha256": "402c46dee0dcb6bba5f0e08441124ac2431a69fdd7d148e11e56f1753ec22aa9",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/discovery-weighted-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "5c84ef03752c4f44db358bc4a98f6685efbac5ed6881a82dffd76d3700da3833",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "46ca6a6d9b40daa7fcbeee601e67c396d21ba4c89060afad8dccf0c337f26b69",
+      "original_completion_seal_sha256": "295ed05f9db2fb0974101620284a749a57449e9e63a55a2507570d8a43e33705",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/dynamic-pilot-v1",
+      "source_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "config_sha256": "a4f8eb9a1c86074c74af845f48caab784000a6e439b7b694c32fcc7858dba969",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "13cf30686d42a2e20b199047b85eca122439587c33efa13094d3289671e5cab0",
+      "original_completion_seal_sha256": null,
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/dynamic-weighted-pilot-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "0fbc11a4f1ecf5213bebf3683feb466b3da75ecdb7099e7c2962e47861d6d9c4",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "68bede8fccdbe5dc9f729f1e5f5a218bcbb10d99ca5a29a41886e97136aef30e",
+      "original_completion_seal_sha256": "b2e96254920f94581f56c0c1819e6771c945d62d6a8ae2a5622d74ce693a4f44",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/ghost2-calibration-v1",
+      "source_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "config_sha256": "b86e75fdec1e83c6eda0e308f6bdfd6106b96d58a3172ceaa595b4e9d5aa7b1b",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "0f7a04584a68a78f17e64a5d2a4e235f02c41563a90246aad67ff84e05b9ed3f",
+      "original_completion_seal_sha256": "ba3dfe369fed8240b130ce7832d56628d41002381b159ac981c2c759ad76b27f",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/head-axis-control-v1",
+      "source_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "config_sha256": "b8ef5427ba9278fe67cd873e03692115d0077efc0e994fca0cc4b2ed30fa679d",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "6282a21cb57bd2d3b9396737b3177e5b31c8d019e99ca4a5c1787c8a09bc032e",
+      "original_completion_seal_sha256": "c6193c5e45637ffac99542bc76a1f960e949c0731e92b8bbfd5b273c0deb0c9f",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/memory-dynamic-pilot-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "89ceb3982402c7f75fcbb26c8cddfd126c655a5d29f8691bce6249833deee029",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "f06aaf0bcb5db5e73c5ea2c4ee86c308eb89ae4a12d3253ad4fdd2f9757f8eb5",
+      "original_completion_seal_sha256": "e6592632828f1a61a2f496b11c6e35d3d84f38d2c3d9f030a5d1424b902798d4",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/probe-data-v1",
+      "source_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "config_sha256": "ae2e33f069ae2517d90963334e35ed0ebd739ad066c807bf3d3ea0cae45cc143",
+      "environment_sha256": "7c286a3eb1ac980e358723bb5c937064460ec88050a6623d7b490afbfbbafa2b",
+      "original_provenance_sha256": "1e24e2329b5531aec72437bd8c75d6a8267d041d18f5a3e0cf9641b4386757b4",
+      "original_completion_seal_sha256": "c2a95faaa1b633daa143bae8e2824c2bc264b25423f317f79d285a0e250ef72a",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/random-diagnostic-v1",
+      "source_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "config_sha256": "7e3144b701404b2a551d8a274c95e289d30514947844ba967a8ac8889b22a914",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "5d894451b2a68dffc807fc0b570d1a588abc6519bd9aa5b8dcf8ffc7a6b5280e",
+      "original_completion_seal_sha256": "5cee54186c89c8f2a0c4e7bc5a0db1b9d8f2077fb2626d580927ee41d305b9f8",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/reproduced-data-v1",
+      "source_git": "cd3ef3ac5176885bc494309734e376e33db074b8",
+      "config_sha256": "6a6341f09de4f7257538a385670b0181734e112f8d9fe092c9f24dc6592ff652",
+      "environment_sha256": "7c286a3eb1ac980e358723bb5c937064460ec88050a6623d7b490afbfbbafa2b",
+      "original_provenance_sha256": "09c0657cc5b54d9fdff1f1e33abf1642ba072e9bc4fad5da7d1396688e47187c",
+      "original_completion_seal_sha256": "40572ecfa0b7b3fa3fc0cf8fb1eb74623dbbebd0417d507d6b65e40cfe1febd3",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/spar-probe-v1",
+      "source_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "config_sha256": "35ed2d5e167286518b3bd5149e9bd01c1c906074d1bb2cee5a73d377f04a16b2",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "de4698198e9f1253120431e241f027945a50da139c60d21166cc3df1b32719e7",
+      "original_completion_seal_sha256": "dd2c5672966e8af0a8e0aabfbddb8e42dd402acaa125f3015d6598685b1f54d5",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/spar-probe112-v1",
+      "source_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "config_sha256": "dfacb45260dc42d2bda9d71d65360c4dca6066c6d2653004b352bac84681c82b",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "8de200c342511030dd5dfe66c0fa78c21b01d674c2e496e40fc012627d7bc530",
+      "original_completion_seal_sha256": "0ca7f2c30ba090c0904786baf1047b83e7ae1e0d37b431c65979181c293a3e9a",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/spar-weighted112-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "2bfb33386e37d9499aa9c70c3c502ee5b5092080034a61f517744838b93fce9b",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "86e8bd02acb1e093a6fbfa29b47278a36a509703f9301f7fd9923ac8d1bae0d4",
+      "original_completion_seal_sha256": "1d86da43b7d6addb756b98db6fc713001a1b258e67a439004dbf0dbf45b78448",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/spar-weighted64-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "bc8af882aba029b636afafeaf250507df78d111ff0a903eabe615fea311f8afd",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "190df916a2f1573a4b48628c22da8414c27ad54bfbcd5ceeefee276d3971e7ca",
+      "original_completion_seal_sha256": "bd09137a03922957d7c8641d5acef046b9c1272374e445175d0fc86b3eb08c8a",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/validation-v1",
+      "source_git": "6a4a66f305010d163406af354361549fc82f3710",
+      "config_sha256": "91f3ee5d23d14961a6d256bed7f7b9306f032900cf77f2b678423dc7f3403302",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "ba448eca4a04e8d8519db3fcd70f799f8367a18a6c8eeba57b047b977354e153",
+      "original_completion_seal_sha256": null,
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/validation-v2",
+      "source_git": "3f78615b869b17a869a8f560d79a9ce929526676",
+      "config_sha256": "36a0efe53045355388f8c787425cd1c22f7be0d2b30f909ccceb8cbe768abd6d",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "06f03de29fb9432631edbe9c184c5df3b4e6aee5237d7ef0ba209592c5cffd93",
+      "original_completion_seal_sha256": "87aaa5254b591c5e83bcc27f54e7b83619b91572285ad228f6c0f70ae5f424b0",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/validation-weighted-v1",
+      "source_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "config_sha256": "9712fb3a12486dae2181445cef278322de75f3a0698c265889de7056a48a4d0e",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "4b9362ac8e726968e3eae819d6d14e76b89d2b88ca3c69d56f4a40e3bb692c49",
+      "original_completion_seal_sha256": "f2b4fca6c290d858e498da19a7cc28edb8fa3c5bc341e501c889b0d2b0df54e7",
+      "integrity_status": "PASS",
+      "scope": "Original identities retained; missing completion seal is not repaired."
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-language-1207094",
+      "source_git": null,
+      "integrity_status": "NO_ORIGINAL_PROVENANCE_FORENSIC_ONLY",
+      "original_provenance_sha256": null,
+      "original_completion_seal_sha256": null,
+      "scope": "Initialization stopped before original provenance/model execution; forensic queue record only, no invented source identity."
+    }
+  ],
+  "environments": {
+    "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c": {
+      "distribution_versions": {
+        "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+        "mamba-ssm": "2.3.2.post1",
+        "causal-conv1d": "1.6.0",
+        "triton": "3.3.1",
+        "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "1.26.4",
+        "einops": "0.8.1",
+        "huggingface-hub": "0.36.0"
+      },
+      "executing_modules": {
+        "torch": {
+          "file_name": "__init__.py",
+          "sha256": "7b96ecdde5debf92152ca008f3981d97bfe5bd5ae08160c96c81bf771c64d172",
+          "loaded_version": "2.7.0a0+7c8ec84dab.nv25.03"
+        },
+        "triton": {
+          "file_name": "__init__.py",
+          "sha256": "dd2410cadfa8cb04016107ee6dab2cdcdba3d3ca3c46a3ea9a58ba20f62d870c",
+          "loaded_version": "3.3.1"
+        },
+        "causal_conv1d_cuda": {
+          "file_name": "causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "544f0c66dd6dabde1760e1851f862ce4a04ad5d60c5313f16ff961cd57fdb3da",
+          "loaded_version": null
+        },
+        "causal_conv1d.causal_conv1d_interface": {
+          "file_name": "causal_conv1d_interface.py",
+          "sha256": "221f41aa963a8f84683d9c6b2b4bf448692feb963fefcd778fa1b4ed2688c859",
+          "loaded_version": null
+        },
+        "mamba_ssm.modules.mamba2": {
+          "file_name": "mamba2.py",
+          "sha256": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_combined": {
+          "file_name": "ssd_combined.py",
+          "sha256": "39c19c1e4c8e36982847079bc12b4f07ed3af03ac68f6a6653200ef80df5515d",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_chunk_state": {
+          "file_name": "ssd_chunk_state.py",
+          "sha256": "6d82771b2f62a7bf84c381c8ef8e4b579a95e0352021d117507a1072e4d71dcd",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_chunk_scan": {
+          "file_name": "ssd_chunk_scan.py",
+          "sha256": "055b5ce4cb0f30c84c3e031d775f218227fa0b793359254a2465777097b224f9",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_state_passing": {
+          "file_name": "ssd_state_passing.py",
+          "sha256": "ae1fab6c680cb5312ef746862a2cf8e74157033c80878490cc64fa1f24f88b70",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.layernorm_gated": {
+          "file_name": "layernorm_gated.py",
+          "sha256": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f",
+          "loaded_version": null
+        }
+      },
+      "active_combined_forward_bindings": {
+        "_chunk_cumsum_fwd": {
+          "module": "ssd_precision_cuda",
+          "name": "_chunk_cumsum_fwd"
+        },
+        "_chunk_state_fwd": {
+          "module": "ssd_precision_cuda",
+          "name": "_chunk_state_fwd"
+        },
+        "_chunk_scan_fwd": {
+          "module": "ssd_precision_cuda",
+          "name": "_chunk_scan_fwd"
+        }
+      },
+      "torch_loaded_version": "2.7.0a0+7c8ec84dab.nv25.03",
+      "triton_loaded_version": "3.3.1",
+      "cuda_runtime": "12.8",
+      "cuda_device": "NVIDIA A100-SXM4-40GB",
+      "precision_profile": "fp64_cumsum",
+      "triton_f32_default": "ieee",
+      "declared_precision_environment": "fp64_cumsum"
+    },
+    "7c286a3eb1ac980e358723bb5c937064460ec88050a6623d7b490afbfbbafa2b": {
+      "distribution_versions": {
+        "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+        "mamba-ssm": "2.3.2.post1",
+        "causal-conv1d": "1.6.0",
+        "triton": "3.3.1",
+        "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "1.26.4",
+        "einops": "0.8.1",
+        "huggingface-hub": "0.36.0"
+      },
+      "executing_modules": {
+        "numpy": {
+          "file_name": "__init__.py",
+          "sha256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+          "loaded_version": "1.26.4"
+        },
+        "transformers": {
+          "file_name": "__init__.py",
+          "sha256": "7eb0743ed843f24c1d4e8b8daf4b18249cb81403b4571a70c00be0a4c0a67bd4",
+          "loaded_version": "4.57.3"
+        },
+        "tokenizers": {
+          "file_name": "__init__.py",
+          "sha256": "148ecb122f3fee03be9abb1fe213dd85fbc691bf2ad2b437ff531533781a6a3a",
+          "loaded_version": "0.22.2"
+        },
+        "tokenizers.tokenizers": {
+          "file_name": "tokenizers.abi3.so",
+          "sha256": "c116fcf1e80d461ce0a35c332974f25949e8359416f50b3d53371810d2ce1ccc",
+          "loaded_version": "0.22.2"
+        }
+      },
+      "active_combined_forward_bindings": {},
+      "torch_loaded_version": null,
+      "triton_loaded_version": null,
+      "cuda_runtime": null,
+      "cuda_device": null,
+      "precision_profile": "CPU_ONLY_OR_CONTROLLED_BINDINGS",
+      "triton_f32_default": null,
+      "declared_precision_environment": null
+    }
+  },
+  "model_file_fingerprints": {
+    "assets/models/mamba2-130m/pytorch_model.bin": {
+      "sha256": "f786aff903d8b6f2cef67ff2b1db06a9f44e7780340e6ea6d3dead16b52fc501",
+      "bytes": 258059314
+    },
+    "assets/models/mamba2-130m/config.json": {
+      "sha256": "b4ff95783684446fdaa9633244f7d2f8f9b3809a29f70f24ddb0803f344bc561",
+      "bytes": 330
+    },
+    "assets/models/gpt-neox-20b/tokenizer_config.json": {
+      "sha256": "6c50f7b37042a059c71a347be27bc53cc4fcb0f6c8166b00712f3937c91e6bc7",
+      "bytes": 156
+    },
+    "assets/models/gpt-neox-20b/special_tokens_map.json": {
+      "sha256": "c0b3c279b6ecdb71996a86ffb4d4ab94dfdb5df95f00bac9515688faef2ff5dd",
+      "bytes": 90
+    },
+    "assets/models/gpt-neox-20b/tokenizer.json": {
+      "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "bytes": 2113710
+    }
+  },
+  "source_row_index_sha256": "5ecba0d0d61e86ee7cbbddd7de84e30fa7139a3fa7ad21446873ebf5df4ec01d",
+  "source_lock_sha256": "fc325ee7e5b41ef749387937952af5c95b0f9e8e0d944c65f9ce9ec832faef22"
+}

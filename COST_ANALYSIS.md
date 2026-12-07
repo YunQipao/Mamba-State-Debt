@@ -218,3 +218,7 @@ Hot20全部唯一权重/buffer692.457MiB、B16活跃cache249MiB、allocated峰�
 State106的实存cache15.5464MiB对Full18.65625MiB，近Head20 15.5625MiB，但参数/延迟不等价。其探索NLL3.1265接近Full3.1128，记忆21/32、24/32低于Full26/32、29/32。Balanced106原型还持有完整基座及Packed buffer，registered参数不能冒充全部驻留成本。混合Head21State32降低cache但未胜过强state基线；未训练且仅探索。
 
 GPU队列独占进程墙钟5739.12s（1.594h，含编译/CPU），安全检查等待180.25s，无争用退出。遥测仅覆盖部分阶段，6059样本积分1530.93s，采样峰值23611MiB，不补估完整kernel-active时间/全阶段峰值。冷编译停止及失败开销均计入。九训练各262144预测Token，总2359296，Full适配参数更多；自然/记忆实际Token、最佳步和训练峰值见QUALITY_CLOSURE。
+
+## Phase 3G — 2026-12-07
+
+Actual exclusive experiment subprocess wall 8267.668s (2.297h), including CPU/compiler; guard waits 200.649s include fixed idle checks. No contention exits observed. Partial NVML peak 15911MiB is not a deployment peak or complete active-time measurement. Formal State Dimension candidates did not meet all frozen joint quality bounds, so new deployment timing is NOT_RUN. Full gap scan median34.94ms over64 unique references is diagnostic, not strongest optimized request timing. See research/phase3g/RESOURCE_PARETO.md; true cache and parameter storage are separate. No mixed-width speed/quality composition or theoretical-FLOPs speed claim.
