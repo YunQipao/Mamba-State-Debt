@@ -1,0 +1,7 @@
+"""Forensic companion for ended partials; never add an original completion seal."""
+from hcommon import *
+def main():
+ directories=['initial-layout-phase3h-wave1','initial-layout-phase3h-wave2','static-pilot-v1','static-pilot-v3'];extra=[]
+ for d in directories:extra.extend(str(p.relative_to(ROOT)) for p in (ROOT/'results/phase3h'/d).rglob('*') if p.is_file())
+ cfg,out=init('results/phase3h/failure-ledger-v1',extra+['results/phase3h/COMPILE_STOP.json','results/phase3h/INITIAL_LAYOUT_FAILURE.json'],cuda=False);files={str(p.relative_to(ROOT)):{'sha256':sha(p),'bytes':p.stat().st_size} for d in directories for p in (ROOT/'results/phase3h'/d).rglob('*') if p.is_file()};rr=json.loads((ROOT/'results/phase3h/static-pilot-v3/rows.json').read_text());counts={name:sum(r['candidate']==name for r in rr) for name in ('full','full-null','ghost2-112','bass-112')};assert counts=={'full':56,'full-null':48,'ghost2-112':56,'bass-112':56};write(out/'ledger.json',{'files':files,'complete_static_subsets':counts,'scope':'Partial original run remains partial; these full-sized candidate subsets are preserved for discovery ability/planning only. No completion seal added to original directory. Initial data-v1 invalid for every scientific claim; import-failed static-v2 has only queue log and no run directory.'});finish(out,{'status':'PASS','scope':'Forensic companion integrity, not scientific/numerical success.'})
+if __name__=='__main__':main()

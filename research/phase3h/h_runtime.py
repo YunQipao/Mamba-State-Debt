@@ -38,10 +38,21 @@ def plans(model,name,model_name='mamba2-130m'):
   rank=int(name[4:]);base=calibration() if model_name=='mamba2-130m' else torch.load(ROOT/'results/phase3h/basis-370-v1/bases.pt',weights_only=False,map_location='cpu');return [t.share_q(q[:,:rank].to('cuda')) for t,q in zip(full,base['q_dt'])]
  raise ValueError(name)
 
+class CompactScanWorkspace(StateTier):
+ """Compact persistent cache, native128 transient scan workspace; exact zero padding."""
+ def scan(self,hidden,conv,state):
+  from causal_conv1d import causal_conv1d_fn
+  from mamba_ssm.ops.triton.ssd_combined import mamba_chunk_scan_combined
+  z,raw,dt=self._project(hidden);history=torch.cat((conv,raw.transpose(1,2)),dim=-1).contiguous();values=causal_conv1d_fn(history,self.conv_weight,self.conv_bias,activation=self.activation)[...,self.d_conv:].transpose(1,2);conv.copy_(history[...,-self.d_conv:]);x,b,c=self._split_conv(values);n=self.d_state
+  y,end=mamba_chunk_scan_combined(x.contiguous(),dt.contiguous(),self.A,F.pad(b,(0,128-n)).contiguous(),F.pad(c,(0,128-n)).contiguous(),chunk_size=256,D=self.D,dt_bias=self.dt_bias,dt_softplus=True,initial_states=F.pad(state,(0,128-n)).contiguous(),return_final_states=True);state.copy_(end[...,:n]);return self._readout(y.flatten(-2),z)
+
 def compact_build(master,name):
  model,padded,description=build(master,name)
  if padded is None:return model,None,None,description
- ranks=description['effective_ranks'];compact=[t.share_q(t.q[:,:r].contiguous()) for t,r in zip(padded,ranks)];description={**description,'physical_ranks':ranks,'scope':'Original fixed G bases and ranks; genuinely compact per-layer state; Full Conv/projections retained, Q padding removed.'};return model,compact,padded,description
+ ranks=description['effective_ranks'];compact=[t.share_q(t.q[:,:r].contiguous()) for t,r in zip(padded,ranks)]
+ if len(set(ranks))>1:
+  for t in compact:t.__class__=CompactScanWorkspace
+ description={**description,'physical_ranks':ranks,'scan_workspace_rank':128 if len(set(ranks))>1 else ranks[0],'persistent_state_compact':True,'scope':'Original fixed G bases and ranks; genuinely compact per-layer state; Full Conv/projections retained, Q padding removed.'};return model,compact,padded,description
 
 def check_pairs(a,b,project=None):
  checks=[]

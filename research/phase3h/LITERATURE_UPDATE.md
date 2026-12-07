@@ -18,3 +18,5 @@
 可保留的是严格等实际Token/状态预算下，区分“即时读出路径变化”和“递归容量变化”的**定量、跨模型反事实边界**，以及prefix/gap不同信息条件的功能证据。它仍需本轮独立确认，不能用G四篇探索当确认，也不能把局部精确等同于全轨迹精确。
 
 须淘汰：普通低秩、保留D、固定层保护、紧凑内存、checkpoint+replay或其简单组合的新颖性主张。若已存在的保护层BASS满足质量/资源点，本轮以强基线复核结束，不再提出新状态压缩方法。没有同质量测量时，机制证据与系统收益分别判定。
+
+官方代码HEAD只读核查：GHOST仍为7e58ec7f2bfff8cf3825493e2caa93d72b6e6f0e；ReplaySSM官方仓库[Johnny-Liou/ReplaySSM](https://github.com/Johnny-Liou/ReplaySSM)为73a9592e9d8a2268620e8883a82f5cec7442ed36；Mamba官方HEAD为e9594ce1c732d97440f0332fdc43170a2294dbfa。本轮不升级执行库，实际2.3.2.post1与执行模块/补丁SHA以各run provenance为准，官方最新HEAD不是本轮运行来源。ReplaySSM不是只在验证后重放：其checkpoint+buffer本身就是状态表示、非flush输出不写全部状态；H诊断的记录层输入+完整局部扫描不能冒充其高效serving实现或成本。

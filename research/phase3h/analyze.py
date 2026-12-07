@@ -38,24 +38,23 @@ def static(directory):
 def history(directory):
  p=ROOT/directory
  if not (p/'seal.json').exists():return {'status':'NOT_RUN'}
- rr=json.loads((p/'rows.json').read_text());gg=json.loads((p/'gates.json').read_text());complete={};cells=[];contrasts=[]
+ rr=json.loads((p/'rows.json').read_text());gg=json.loads((p/'gates.json').read_text());lock=json.loads((ROOT/'research/phase3h/CONFIRMATION_LOCK.json').read_text());allowed={tuple(x) for x in lock['history_confirmed_cells']};complete={};cells=[];contrasts=[]
  for task in ('color','digit','direction'):
-  requested={r['family_id'] for r in rows(CFG['data']+'/memory-history-confirmation.jsonl') if r['task']==task};accepted=[]
-  for fam in requested:
-   subset=[r for r in rr if r['task']==task and r['family_id']==fam];keys={(r['placement'],r['variant'],r['query'],r['strategy']) for r in subset};needed={(p,v,q,s) for p in ('prefix','gap','both') for v in (0,1) for q in ('after','during') for s in ('zero_natural','decay_dormant','local_exact','full_gap_recompute')}
-   if needed<=keys:accepted.append(fam)
-  complete[task]={'requested':len(requested),'accepted':len(accepted),'status':'BLOCKED' if len(accepted)<.75*len(requested) else 'CONDITIONAL_ON_NUMERIC_ACCEPTANCE' if len(accepted)<len(requested) else 'PASS'};source=[r for r in rr if r['task']==task and r['family_id'] in accepted]
   for place in ('prefix','gap','both'):
-   idx={(r['family_id'],r['variant'],r['query'],r['strategy']):r for r in source if r['placement']==place}
+   key=task+'/'+place;requested={r['family_id'] for r in rows(CFG['data']+'/memory-history-confirmation.jsonl') if r['task']==task and r['placement']==place};accepted=[]
+   for fam in requested:
+    subset=[r for r in rr if r['task']==task and r['placement']==place and r['family_id']==fam];have={(r['variant'],r['query'],r['strategy']) for r in subset};need={(v,q,s) for v in (0,1) for q in ('after','during') for s in ('zero_natural','decay_dormant','local_exact','full_gap_recompute')}
+    if need<=have:accepted.append(fam)
+   status='BLOCKED_PILOT' if (task,place) not in allowed else 'BLOCKED' if len(accepted)<.75*len(requested) else 'CONDITIONAL_ON_NUMERIC_ACCEPTANCE' if len(accepted)<len(requested) else 'PASS';complete[key]={'requested':len(requested),'accepted':len(accepted),'status':status};source=[r for r in rr if r['task']==task and r['placement']==place and r['family_id'] in accepted];idx={(r['family_id'],r['variant'],r['query'],r['strategy']):r for r in source}
    for when in ('after','during'):
     for strategy in sorted({r['strategy'] for r in source}):
-     sub=[r for r in source if r['placement']==place and r['query']==when and r['strategy']==strategy];vals={};nll={};logits={}
+     sub=[r for r in source if r['query']==when and r['strategy']==strategy];vals={};nll={};logits={}
      for r in sub:
       vals.setdefault(r['family_id'],[]).append(r['correct']-r['full']['correct']);nll.setdefault(r['family_id'],[]).append(r['answer_nll']-r['full']['answer_nll']);logits.setdefault(r['family_id'],[]).append(r['logit_contrast']-r['full']['logit_contrast'])
-     if sub:cells.append({'task':task,'placement':place,'query':when,'strategy':strategy,'correct':sum(r['correct'] for r in sub),'full_correct':sum(r['full']['correct'] for r in sub),'rows':len(sub),'families':len(vals),'status':complete[task]['status'],'delta_accuracy':boot([np.mean(v) for v in vals.values()],.05/126),'delta_answer_nll':boot([np.mean(v) for v in nll.values()],.05/126),'delta_logit_contrast':boot([np.mean(v) for v in logits.values()],.05/126)})
+     if sub:cells.append({'task':task,'placement':place,'query':when,'strategy':strategy,'correct':sum(r['correct'] for r in sub),'full_correct':sum(r['full']['correct'] for r in sub),'rows':len(sub),'families':len(vals),'status':status,'delta_accuracy':boot([np.mean(v) for v in vals.values()],.05/126),'delta_answer_nll':boot([np.mean(v) for v in nll.values()],.05/126),'delta_logit_contrast':boot([np.mean(v) for v in logits.values()],.05/126)})
    for label,aa,bb in [('prefix_drop','zero_natural','decay_dormant'),('gap_writes','decay_dormant','local_exact')]:
-    vals=[np.mean([idx[f,v,'after',aa]['correct']-idx[f,v,'after',bb]['correct'] for v in (0,1)]) for f in accepted];contrasts.append({'task':task,'placement':place,'contrast':label,'status':complete[task]['status'],'effect':boot(vals,.05/18) if vals else None})
- return {'completeness':complete,'gate_counts':dict(collections.Counter(str((g['task'],g['kind'],g['pass'])) for g in gg)),'cells':cells,'contrasts':contrasts}
+    vals=[np.mean([idx[f,v,'after',aa]['correct']-idx[f,v,'after',bb]['correct'] for v in (0,1)]) for f in accepted];contrasts.append({'task':task,'placement':place,'contrast':label,'status':status,'effect':boot(vals,.05/18) if vals else None})
+ return {'completeness':complete,'gate_counts':dict(collections.Counter(str((g['task'],g['kind'],g['pass'])) for g in gg)),'cells':cells,'contrasts':contrasts,'scope':'Family completeness per predeclared task/write-location primary cell. Different placements are not pooled or treated as independent families.'}
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();extras=['research/phase3h/CONFIRMATION_LOCK.json']

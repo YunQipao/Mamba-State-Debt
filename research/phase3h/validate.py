@@ -28,6 +28,8 @@ def main():
    # Native Triton update supports per-layer non-power-of-two state; check actual token step.
    cy=cs.feed(m,ids[:,256:257]);ry=ps.feed(m,ids[:,256:257]);checks.append(compare(cy,ry,TOL))
    for i,r in enumerate(desc['effective_ranks']):checks.extend([compare(cs.cache[i][0],ps.cache[i][0],TOL),compare(cs.cache[i][1],ps.cache[i][1][...,:r],TOL)])
+   longids=torch.tensor(rows(CFG['data']+'/language-calibration.jsonl')[0]['tokens'],device='cuda')[None];lc=StateSession(compact);lp=StateSession(padded);checks.append(compare(lc.feed(m,longids),lp.feed(m,longids),TOL))
+   for i,r in enumerate(desc['effective_ranks']):checks.extend([compare(lc.cache[i][0],lp.cache[i][0],TOL),compare(lc.cache[i][1],lp.cache[i][1][...,:r],TOL)])
    save(name+'_compact_padding_scan_step',checks);write(out/(name+'-layout.json'),{'description':desc,'compact_bytes':cache_bytes(cs),'padded_bytes':cache_bytes(ps),'basis_bytes':sum(t.q.numel()*t.q.element_size() for t in compact if t.q is not None),'actual_shapes':[list(ss.shape) for cv,ss in cs.cache.values()]});del m,compact,padded,cs,ps;gc.collect();torch.cuda.empty_cache()
  if a.model=='mamba2-370m':
   from calibrate import coefficients

@@ -13,6 +13,8 @@ def main():
  if a.role=='confirmation':extra+=['research/phase3h/CONFIRMATION_LOCK.json']
  cfg,out=init(a.output,extra,spec={'role':a.role,'rank':96,'strategy_scope':'Full D/projection/Conv/norm BASS96; preserve vs discard prefix complement and update vs skip gap writes.'});master=load_model(cfg['model']).requires_grad_(False);model=attach_state(master);full=make_tiers(model);reduced=plans(model,'bass96');basis=calibration()['q_dt'];comp=[q[:,96:].to('cuda') for q in basis];rr=rows(data);records=[];gates=[];guard=Guard()
  if a.role=='discovery':rr=[r for r in rr if int(r['family_id'].rsplit('/',1)[1])<4]
+ else:
+  lock=json.loads((ROOT/'research/phase3h/CONFIRMATION_LOCK.json').read_text());allowed={tuple(x) for x in lock['history_confirmed_cells']};rr=[r for r in rr if (r['task'],r['placement']) in allowed]
  for r in rr:
   guard.check();ids=torch.tensor(r['tokens'],device='cuda')[None];start,end=r['prefix_end'],r['query_start'];prefix=StateSession(full);prefix.feed(model,ids[:,:start]);fend=prefix.branch();fend.feed(model,ids[:,start:end]);fpost=fend.branch();fy=fpost.feed(model,ids[:,end:]);native=InferenceParams(4096,1);truth=master(ids,inference_params=native).logits[:,-1:];nref=StateSession(full);nref.params.key_value_memory_dict=native.key_value_memory_dict;checks=[compare(fy[:,-1:],truth,TOL),*check_pairs(fpost,nref)];gates.append({'id':r['id'],'family_id':r['family_id'],'task':r['task'],'placement':r['placement'],'kind':'native_scan_noop','pass':all(c['pass'] for c in checks),'checks':checks});write(out/'gates.json',gates)
   if not gates[-1]['pass']:

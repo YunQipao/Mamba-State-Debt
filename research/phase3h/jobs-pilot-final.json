@@ -1,0 +1,5 @@
+[
+ {"output":"results/phase3h/validation-workspace-v1","command":["research/phase3h/validate.py","--output","results/phase3h/validation-workspace-v1"]},
+ {"output":"results/phase3h/static-pilot-v4","command":["research/phase3h/static.py","--output","results/phase3h/static-pilot-v4","--role","discovery","--candidates","sparr-112","sparfull-112"]},
+ {"output":"results/phase3h/history-pilot-v1","command":["research/phase3h/history.py","--output","results/phase3h/history-pilot-v1","--role","discovery"]}
+]
