@@ -3,7 +3,7 @@
   "plot_source_sha256": "1c7955acca3747156853a4d7544ed5c9f32d291e9613f5754cb7194f80512036",
   "matplotlib_version": "3.9.4",
   "numpy_version": "2.0.2",
-  "render_git": "3d033aeddaedb5fea7ea55f045375441d0dd6147",
+  "render_git": "671dfff0effed71aa928c4785f54bacaa48493c0",
   "files": {
     "prefix_gap.png": {
       "sha256": "ff431a8f53e6213ce0364a41f23f0d165d8bd2a2506b96a3af9c9f9eee5d6943",
