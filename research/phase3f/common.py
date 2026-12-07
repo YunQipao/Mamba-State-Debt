@@ -10,6 +10,8 @@ for _name in ('torch','nn','load_model','orders','physical_selection','stats','u
 def rows(path):return [json.loads(s) for s in (ROOT/path).read_text().splitlines()]
 def init(output,extra=(),cuda=True,spec=None):
  cfg=json.loads((ROOT/'research/phase3f/config.json').read_text())
+ assert cfg['model']=='mamba2-130m','F runtime is accepted only for130M; do not relabel default130M loads as another model'
+ assert (cfg['batch'],cfg['length'],cfg['steps'],cfg['rank'],cfg['alpha'],cfg['seed'])==(4,256,256,8,16,1072031),'Frozen F training/config contract changed; make a new prospective protocol and runner, not misleading metadata'
  if cuda:setup(cfg,cfg['model'])
  out=ROOT/output;out.mkdir(parents=True,exist_ok=False)
  files=['research/phase3f/config.json','research/phase3f/PROTOCOL.md',CAL[cfg['model']]]
