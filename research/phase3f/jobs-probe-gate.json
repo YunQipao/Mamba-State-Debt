@@ -1,0 +1,11 @@
+[
+  {
+    "output": "results/phase3f/trained-storage-gate-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/trained_storage_gate.py",
+      "--output",
+      "results/phase3f/trained-storage-gate-v1"
+    ]
+  }
+]
