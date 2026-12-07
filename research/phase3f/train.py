@@ -18,7 +18,12 @@ def main():
   return {'language_nll':sum(nl)/len(nl),'query_nll':sum(query)/len(query),'selection_score':sum(nl)/len(nl)}
  initial=validation();write(out/'initial.json',initial)
  for step in range(256):
-  guard.check();t=time.monotonic();mixed=a.objective=='memory' or (a.objective=='staged' and step>=128);sample=lang[4*step:4*step+4] if not mixed else lang[2*step:2*step+2]+mem[2*step:2*step+2];assert len(sample)==4;ids=torch.tensor([r['tokens'] for r in sample],device='cuda');opt.zero_grad(set_to_none=True)
+  guard.check();t=time.monotonic();mixed=a.objective=='memory' or (a.objective=='staged' and step>=128)
+  if not mixed:sample=lang[4*step:4*step+4]
+  elif a.objective=='staged':
+   j=step-128;sample=lang[512+2*j:514+2*j]+mem[2*j:2*j+2]
+  else:sample=lang[2*step:2*step+2]+mem[2*step:2*step+2]
+  assert len(sample)==4;ids=torch.tensor([r['tokens'] for r in sample],device='cuda');opt.zero_grad(set_to_none=True)
   with torch.no_grad():teacher=master(ids).logits[:,:-1].float();pteacher=teacher.softmax(-1);logteacher=teacher.log_softmax(-1)
   y=student(ids).logits[:,:-1].float();ce=nn.functional.cross_entropy(y.flatten(0,1),ids[:,1:].flatten(),reduction='none').reshape(4,256);kl=(pteacher*(logteacher-y.log_softmax(-1))).sum(-1);per=.5*ce+.5*kl;per_sample=per.mean(-1)
   if mixed:per_sample=torch.cat((per_sample[:2],.5*per_sample[2:]+.5*per[2:,-1]))

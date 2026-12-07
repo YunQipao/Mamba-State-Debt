@@ -37,3 +37,5 @@ D and E also differ in optimizer details: D clips gradient norm1 and retains a .
 ### Confirmation-before-prediction amendment: strong trained Anchor control
 
 Before any F confirmation, add historical Gradient+Anchor with the exact same mixed objective/token/LoRA budget as C/D. Anchor LM validation improves strongly; an algorithm comparison omitting Anchor mixed would leave a weak baseline. This is a prospective stronger control, no change to A/B/C/D, effect thresholds, data or multiplicity reserve. Nine static trainings total when triggered, each262144 predicted tokens; all models in the final lock including this control remain below20. No new hyperparameter search.
+
+Pre-staged-execution implementation clarification: staged first128 steps use natural rows0:512; mixed last128 use fresh natural512:768 and memory0:256 after the same seeded shuffle. Avoid unintended reuse of natural256:512. Prediction budget remains196608 natural+65536 memory, versus131072+131072 in mixed and262144+0 in LM. This correction was committed before staged started; existing A/B/C/D source records remain tied to their original Git.
