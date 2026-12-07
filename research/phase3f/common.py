@@ -21,3 +21,6 @@ def selection(name):
  m=json.loads((ROOT/'results/phase3e/mappings-v2/mappings.json').read_text());name='gradient_legacy_anchor' if name=='anchor' else name
  return {i:list(range(24)) for i in range(24)} if name=='full' else {int(k):v for k,v in m[name]['selection'].items()}
 def candidate(master,name):return copy.deepcopy(master) if name=='full' else physical_selection(master,selection(name))
+# Historical helper modules prepend their own search paths. Restore THIS stage
+# first so `quality` resolves F's gated loader, never E's unrelated CLI module.
+sys.path.insert(0,str(ROOT/'research/phase3f'))
