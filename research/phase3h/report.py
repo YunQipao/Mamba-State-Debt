@@ -13,7 +13,7 @@ def main():
   for name,r in d.get('cases',{}).items():text+=f"|{name}|{r['accepted']}/{d['requested']}|{ci(r['strategies']['local_exact'].get('8'))}|{ci(r.get('gap_delta_nll'))}|\n"
   text+='\n|冻结主对比|W8效应与多重校正区间|判定|\n|---|---|---|\n'
   for r in d.get('contrasts',[]):text+=f"|{r['name']}|{ci(r['effect'])}|{r['status']}|\n"
- text+='\n主对比130M四槽、370M三槽分别校正，不宣称全七槽统一FWER。所有恢复后的策略使用相同完整宽度、权重和实际Token。L按窄执行已产生的逐层输入独立更新，不允许修复输出改写过去输入；Full反事实不是所有任务的质量最优上界。W1/32/128、KL、agreement和逐层Conv/SSM分解见原始记录。\n\n普通Head与state-only之差可定位组合的即时路径/归一化影响，不能把全部差值命名为某一个D参数的独立贡献。BASS与Head选择的校准/子空间不同，等缓存不证明一种轴普遍优越。370M用24/32 Heads与96/128维；其Coordinate96是固定原坐标前缀，不是130M作者GHOST坐标的跨模型移植。\n'
+ text+='\n`full-noD`实际保持全部SSM状态，只将Gradient75%选择之外的D通道置零；并非把所有D清零。`joint-selectedD`则在Joint-state-only基础上抑制Joint未选Heads的D，其后`joint-selectednorm`再使用窄Norm。\n\n主对比130M四槽、370M三槽分别校正，不宣称全七槽统一FWER。所有恢复后的策略使用相同完整宽度、权重和实际Token。L按窄执行已产生的逐层输入独立更新，不允许修复输出改写过去输入；Full反事实不是所有任务的质量最优上界。W1/32/128、KL、agreement和逐层Conv/SSM分解见原始记录。\n\n普通Head与state-only之差可定位组合的即时路径/归一化影响，不能把全部差值命名为某一个D参数的独立贡献。BASS与Head选择的校准/子空间不同，等缓存不证明一种轴普遍优越。370M用24/32 Heads与96/128维；其Coordinate96是固定原坐标前缀，不是130M作者GHOST坐标的跨模型移植。\n'
  (D/'COMPUTATION_MEMORY_DECOUPLING.md').write_text(text)
  st=a['static'];layout={r['candidate']:r for r in json.loads((ROOT/'results/phase3h/confirmation-static-v1/layouts.json').read_text())};text='# 紧凑非均匀State Dimension与功能保持\n\n'+stamp+'固定继承G的基、GHOST坐标、SPAR-R六个保护层及Full保护floor，不用H确认结果重新选层。主确认80篇文档、各任务512族/1024变体；任务共享族身份。16个单侧非劣性名额，语言上界≤.1、逐项记忆下界≥−5pp。\n\n|配置|ΔNLL同时界|颜色/数字/方向正确（各1024）|联合非劣性|实存Conv+SSM MiB/b1|\n|---|---|---|---|---:|\n'
  for name in ('full','ghost2-112','bass-112','sparr-112','sparfull-112'):
