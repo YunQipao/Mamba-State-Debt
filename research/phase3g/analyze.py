@@ -49,6 +49,15 @@ def dynamics(run,formal=False):
   if keys:
    e=estimate([x[k]-y[k] for k in keys],alpha=.05/4);row['effect']=e;row['supports_practical_effect']=e['ci'][0]>.02 if direction==1 else e['ci'][1]<-.02
   out['contrasts'].append(row)
+ out['boundary_state_errors']=[];sr=read(run+'/state-errors.json')
+ for case,gap in sorted({(r['case'],r['gap']) for r in sr}):
+  part=[r for r in sr if r['case']==case and r['gap']==gap]
+  for layer in range(24):
+   for component in ('conv','ssm'):
+    metrics={}
+    for key in part[0]['layers'][layer][component]:
+     v=np.array([r['layers'][layer][component][key] for r in part]);metrics[key]={'mean':float(v.mean()),'sd':float(v.std(ddof=1)) if len(v)>1 else 0.,'min':float(v.min()),'max':float(v.max())}
+    out['boundary_state_errors'].append({'case':case,'gap':gap,'layer':layer,'component':component,'documents':len(part),'metrics':metrics,'scope':'Boundary before recovery only, A is zero-lift; local term includes prefix loss. Descriptive state norms, not future quality or formal causal effect.'})
  out['recovery_costs']=read(run+'/recovery-costs.json');return out
 
 def memory_dynamic(run):
