@@ -1,0 +1,11 @@
+[
+  {
+    "output": "results/phase3g/calibration-v1",
+    "resume": false,
+    "command": [
+      "research/phase3g/calibrate.py",
+      "--output",
+      "results/phase3g/calibration-v1"
+    ]
+  }
+]

@@ -6,7 +6,7 @@ from datasets import Dataset
 from prepare_phase3a_data import articles,token_hash,make_recall
 
 def main():
- cfg,out=init('results/phase3g/data-v1',[json.loads((ROOT/'research/phase3g/config.json').read_text())['source']],cuda=False);tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True);known=set();oldinputs=set();oldrec=[];manifests={}
+ cfg,out=init('results/phase3g/data-v2',[json.loads((ROOT/'research/phase3g/config.json').read_text())['source']],cuda=False);tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True);known=set();oldinputs=set();oldrec=[];manifests={}
  for top in ('assets/data','assets/recall_review_v1',*[f'results/phase3{s}' for s in ('a','b0','c','d','e','f')]):
   for p in (ROOT/top).rglob('*.jsonl'):
    if p.name.startswith('._') or p.stat().st_size>100000000:continue
@@ -38,7 +38,7 @@ def main():
    r['tokens']=r['tokens'][:1025 if role in ('calibration','train') else 513];r['input_sha256']=token_hash(r['tokens']);assert token_hash(r['tokens'][:257]) not in oldinputs
   (out/f'language-{role}.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rr))
  assert all(not docsets[a]&docsets[b] for a,b in itertools.combinations(docsets,2))
- roles=[('calibration',8),('probe',16),('discovery',16),('confirmation',128),('train',128)];total=sum(c for _,c in roles);rc={'recall_seed':cfg['seed']+13,'recall_prefix':128,'recall_gap':128,'recall_terminal_context':128,'discovery_families':2*total,'confirmation_families':0};base=make_recall(rc,tok,oldrec);filler=tok.encode(' A visitor checked the timetable and closed the office window.',add_special_tokens=False);pad=lambda n:(filler*((n+len(filler)-1)//len(filler)))[:n];offset=0;newkeys=set();allids=set();rolekeys={};parserchecks=0
+ roles=[('calibration',8),('probe',16),('discovery',16),('confirmation',128),('train',128)];total=sum(c for _,c in roles);rc={'recall_seed':cfg['seed']+13,'recall_prefix':128,'recall_gap':128,'recall_terminal_context':128,'discovery_families':2*total,'confirmation_families':4};base=make_recall(rc,tok,oldrec);filler=tok.encode(' A visitor checked the timetable and closed the office window.',add_special_tokens=False);pad=lambda n:(filler*((n+len(filler)-1)//len(filler)))[:n];offset=0;newkeys=set();allids=set();rolekeys={};parserchecks=0
  for role,count in roles:
   result=[];rolekeys[role]=set()
   for fam in range(count):

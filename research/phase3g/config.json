@@ -1,1 +1,31 @@
-{"seed":1207093,"model":"mamba2-130m","source":"assets/data/phase3f/wiki103-train0.parquet","calibration_documents":4,"discovery_documents":8,"confirmation_documents":64,"memory_calibration_families":8,"memory_probe_families":16,"memory_discovery_families":16,"memory_confirmation_families":128,"ranks":[128,112,96,64,32],"primary_rank":96,"primary_gap":128,"prefix":128,"post":128,"bootstrap":10000,"delta_nll":0.1,"recall_margin":0.05,"minimum_effect":0.02,"budget_seconds":36000}
+{
+  "seed": 1207093,
+  "model": "mamba2-130m",
+  "source": "assets/data/phase3f/wiki103-train0.parquet",
+  "calibration_documents": 4,
+  "discovery_documents": 8,
+  "confirmation_documents": 64,
+  "memory_calibration_families": 8,
+  "memory_probe_families": 16,
+  "memory_discovery_families": 16,
+  "memory_confirmation_families": 128,
+  "ranks": [
+    128,
+    112,
+    96,
+    64,
+    32
+  ],
+  "primary_rank": 96,
+  "primary_gap": 128,
+  "prefix": 128,
+  "post": 128,
+  "bootstrap": 10000,
+  "delta_nll": 0.1,
+  "recall_margin": 0.05,
+  "minimum_effect": 0.02,
+  "budget_seconds": 36000,
+  "data": "results/phase3g/data-v2",
+  "precision": "float32",
+  "device": "cuda"
+}
