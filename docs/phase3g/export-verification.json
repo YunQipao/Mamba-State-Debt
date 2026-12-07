@@ -1,0 +1,275 @@
+{
+  "status": "EXACT_EXPORT_WITH_SOURCE_QUARANTINE",
+  "underlying_integrity_status": "PASS_WITH_QUARANTINE",
+  "exact_revision_file_checks": 1779,
+  "mapped_revisions": 40,
+  "original_integrity_sha256": "9282b30795e479fa5482590d2b57b7e19b74155fb72868f77f0e573f6a17011c",
+  "original_integrity_counts": {
+    "NO_ORIGINAL_PROVENANCE_FORENSIC_ONLY": 1,
+    "PARTIAL_INTEGRITY_VERIFIED": 4,
+    "PASS": 38,
+    "SOURCE_QUARANTINED": 1
+  },
+  "original_runs": [
+    {
+      "directory": "results/phase3g/aux-gradient-lm-1207094",
+      "private_git": "4e69b6718c13e785a5608923fd30101a06703c3d",
+      "public_git": "99310b6ac994087036f87cabdb14c4258fe39a65",
+      "integrity_status": "SOURCE_QUARANTINED"
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-lm-1207095",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-language-1207094",
+      "private_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "public_git": "50156c9ac9be3910fe0059469e0db47ecb89fea1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-language-1207095",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-total-1207094",
+      "private_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "public_git": "50156c9ac9be3910fe0059469e0db47ecb89fea1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-gradient-mixed-total-1207095",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-joint-lm-1207094",
+      "private_git": "fb78133d17f3b82000e54a691f436906fbcc76a2",
+      "public_git": "dce1cb391a66e097867a6fa21292cec82311ef1f",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3g/aux-joint-lm-1207095",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-language-1207094-v2",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-language-1207095",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-total-1207094",
+      "private_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "public_git": "50156c9ac9be3910fe0059469e0db47ecb89fea1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/aux-joint-mixed-total-1207095",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/auxiliary-eval-v1",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/auxiliary-review-v1",
+      "private_git": "0bec765a6654e1470b0230f23689be100521b8f2",
+      "public_git": "50156c9ac9be3910fe0059469e0db47ecb89fea1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/calibration-v1",
+      "private_git": "9dfd86977a0c9fbb0f7ce4f36648b2e7237912c7",
+      "public_git": "df5be161c83bfe9772b0c35f7c2c0005f1503fb1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/causal-controls-v1",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/causal-joint-v1",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/causal-pilot-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/confirmation-dynamic-v1",
+      "private_git": "c34958ca649c0944f722ba807769d0ecabfd09be",
+      "public_git": "cf51cc4ed5979d3dda76ed6b5bd8b87a97e73922",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/confirmation-memory-v1",
+      "private_git": "c34958ca649c0944f722ba807769d0ecabfd09be",
+      "public_git": "cf51cc4ed5979d3dda76ed6b5bd8b87a97e73922",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/confirmation-static-v1",
+      "private_git": "98893446ca0c952618aba13ce4d7e26ccc144bb4",
+      "public_git": "0187c6494e5d8b822960e210f97a91dd3e5c8c07",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/data-audit-v1",
+      "private_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "public_git": "179b851b0ea0daa381ea829aac9d32f29044466f",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/data-v1",
+      "private_git": "49ea351c7ee13d924a043922d580b1aee3943521",
+      "public_git": "977292bf148ffe99eb60f5a8ff4436bd2b42e053",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3g/data-v2",
+      "private_git": "9dfd86977a0c9fbb0f7ce4f36648b2e7237912c7",
+      "public_git": "df5be161c83bfe9772b0c35f7c2c0005f1503fb1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/discovery-highbudget-v1",
+      "private_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "public_git": "cfc38a4121b2c98a72e936e273263d6995e39ecf",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/discovery-strong-v1",
+      "private_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "public_git": "179b851b0ea0daa381ea829aac9d32f29044466f",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/discovery-v1",
+      "private_git": "3f78615b869b17a869a8f560d79a9ce929526676",
+      "public_git": "9bbbcdee97ff4769bdca5e773f0fa4925edd853e",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/discovery-weighted-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/dynamic-pilot-v1",
+      "private_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "public_git": "cfc38a4121b2c98a72e936e273263d6995e39ecf",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3g/dynamic-weighted-pilot-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/ghost2-calibration-v1",
+      "private_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "public_git": "179b851b0ea0daa381ea829aac9d32f29044466f",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/head-axis-control-v1",
+      "private_git": "3d8e6867d28bf948e8bffcebfa27f7ec88246429",
+      "public_git": "fec3bc5ba2cd216f0cada05b6553f74d5429bdb5",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/memory-dynamic-pilot-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/probe-data-v1",
+      "private_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "public_git": "179b851b0ea0daa381ea829aac9d32f29044466f",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/random-diagnostic-v1",
+      "private_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "public_git": "cfc38a4121b2c98a72e936e273263d6995e39ecf",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/reproduced-data-v1",
+      "private_git": "cd3ef3ac5176885bc494309734e376e33db074b8",
+      "public_git": "057012f3e6436587396eccefde49a6e21ccdadfb",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/spar-probe-v1",
+      "private_git": "e253809ce537df0c88d0fb64388b35e55ec65597",
+      "public_git": "179b851b0ea0daa381ea829aac9d32f29044466f",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/spar-probe112-v1",
+      "private_git": "ac9e1b0b2dc5269b148904b26206c1f9a110ad4f",
+      "public_git": "cfc38a4121b2c98a72e936e273263d6995e39ecf",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/spar-weighted112-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/spar-weighted64-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/validation-v1",
+      "private_git": "6a4a66f305010d163406af354361549fc82f3710",
+      "public_git": "be32e72c452ea0d74829fc6ae107affe1169f897",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3g/validation-v2",
+      "private_git": "3f78615b869b17a869a8f560d79a9ce929526676",
+      "public_git": "9bbbcdee97ff4769bdca5e773f0fa4925edd853e",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3g/validation-weighted-v1",
+      "private_git": "1e89a389ae27e222501fdae7aa1f6598e0364609",
+      "public_git": "61cc185e1d594da2c2b63a5d652844a4e225ca0a",
+      "integrity_status": "PASS"
+    }
+  ],
+  "source_tree_checks_sha256": "2c78211a4f7228cb8a39be5168e4516db137ab24a13649aa17c095e271d03b74",
+  "scope": "Exact G executable/protocol/source history and final aggregate files. Original private source/seal audit remains separate; public intentionally omits private raw evidence; numerical/scientific failures remain failures."
+}

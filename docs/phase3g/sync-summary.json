@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "head": "18de756df8ee35dd85fe96ed4212826fd242f685",
+  "files": 1147,
+  "tracked_files": 764,
+  "raw_files": 362,
+  "raw_directories": 61,
+  "raw_bytes": 170172383,
+  "inventory_sha256": "17934eabd5d4ce2edf61930d23073e3e7970cd8be99d549b64dea5b344267249",
+  "all_three_equal": true,
+  "used_model_tokenizer_source_assets_included": true,
+  "scope": "All tracked repository files, all Phase3G raw including partials/logs and fixed WikiText103 source parquet; used model/tokenizer/source Arrow included; derived HF/compiler caches excluded. Self-referential sync receipts excluded; historical phase raw left intact."
+}
