@@ -8,8 +8,14 @@ for _name in ('torch','nn','copy','gc','time','load_model','orders','physical_se
 import gc,time,copy
 sys.path.insert(0,str(ROOT/'research/phase3g'))
 def rows(path):return [json.loads(x) for x in (ROOT/path).read_text().splitlines()]
+def frozen_config(cfg):
+ expected={'model':'mamba2-130m','precision':'float32','device':'cuda','seed':1207093,'primary_rank':96,'primary_gap':128,'prefix':128,'post':128,'confirmation_documents':64,'memory_confirmation_families':128,'bootstrap':10000,'delta_nll':.1,'recall_margin':.05,'minimum_effect':.02,'data':'results/phase3g/data-v2'}
+ assert all(cfg[k]==v for k,v in expected.items()),'Frozen G runtime/data identity changed; create a new prospective protocol and runner, do not relabel130M FP32 fixed loops'
+ assert 0<cfg['budget_seconds']<=36000,'G budget exceeds10h'
+ return cfg
+
 def init(output,extra=(),cuda=True,spec=None):
- cfg=json.loads((ROOT/'research/phase3g/config.json').read_text());assert cfg['model']=='mamba2-130m','First G protocol is130M only; new model requires a new frozen protocol'
+ cfg=frozen_config(json.loads((ROOT/'research/phase3g/config.json').read_text()))
  if cuda:setup(cfg,cfg['model'])
  out=ROOT/output;out.mkdir(parents=True,exist_ok=False)
  files=['research/phase3g/config.json','research/phase3g/PROTOCOL.md',CAL[cfg['model']]]+[str(p.relative_to(ROOT)) for stage in ('phase3d','phase3e','phase3f','phase3g') for p in (ROOT/'research'/stage).glob('*.py')]+list(extra)
