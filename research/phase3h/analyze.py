@@ -60,5 +60,9 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();extras=['research/phase3h/CONFIRMATION_LOCK.json']
  for name in ('confirmation-static-v1','confirmation-dynamic130-v1','confirmation-dynamic370-v1','confirmation-history-v1'):
   if (ROOT/'results/phase3h'/name/'seal.json').exists():extras.append('results/phase3h/'+name+'/seal.json')
- cfg,out=init(a.output,extras,cuda=False);data={'static':static('results/phase3h/confirmation-static-v1'),'dynamic':{m:dynamic('results/phase3h/confirmation-dynamic'+n+'-v1',m) for m,n in [('mamba2-130m','130'),('mamba2-370m','370')]},'history':history('results/phase3h/confirmation-history-v1')};write(out/'analysis.json',data);finish(out,{'status':'PASS','scope':'CPU statistics from sealed records only; numerical failures remain failures; missing branches NOT_RUN; no adaptive stopping/threshold changes.'})
+ for seal_path in extras:
+  if seal_path.endswith('/seal.json'):
+   folder=(ROOT/seal_path).parent
+   for name,m in json.loads((ROOT/seal_path).read_text())['files'].items():assert sha(folder/name)==m['sha256'],str(folder/name)
+ cfg,out=init(a.output,extras,cuda=False,spec={'models_analyzed':['mamba2-130m','mamba2-370m'],'scope':'CPU-only aggregation; config.model is the inherited tokenizer/calibration contract, no model is loaded; completed inputs bound by their seals.'});data={'static':static('results/phase3h/confirmation-static-v1'),'dynamic':{m:dynamic('results/phase3h/confirmation-dynamic'+n+'-v1',m) for m,n in [('mamba2-130m','130'),('mamba2-370m','370')]},'history':history('results/phase3h/confirmation-history-v1')};write(out/'analysis.json',data);finish(out,{'status':'PASS','scope':'CPU statistics from sealed records only; numerical failures remain failures; missing branches NOT_RUN; no adaptive stopping/threshold changes.'})
 if __name__=='__main__':main()
