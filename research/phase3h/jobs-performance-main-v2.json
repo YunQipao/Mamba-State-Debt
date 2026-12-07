@@ -1,0 +1,74 @@
+[
+  {
+    "output": "results/phase3h/performance-native-b1-v2",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-native-b1-v2",
+      "--engine",
+      "native",
+      "--batch",
+      "1"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-state-full-b1-v2",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-state-full-b1-v2",
+      "--engine",
+      "state-full",
+      "--batch",
+      "1"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-auto-b1-v2",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-auto-b1-v2",
+      "--engine",
+      "auto",
+      "--batch",
+      "1"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-native-b16-v2",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-native-b16-v2",
+      "--engine",
+      "native",
+      "--batch",
+      "16"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-state-full-b16-v2",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-state-full-b16-v2",
+      "--engine",
+      "state-full",
+      "--batch",
+      "16"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-auto-b16-v2",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-auto-b16-v2",
+      "--engine",
+      "auto",
+      "--batch",
+      "16"
+    ]
+  }
+]

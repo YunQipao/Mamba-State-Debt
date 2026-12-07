@@ -7,7 +7,11 @@ _spec=importlib.util.spec_from_file_location('g_evidence_git_helpers',ROOT/'rese
 # This file is executed as __main__, so the imported module is G's GitBatch helper.
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();base=ROOT/'results/phase3h';ledger=json.loads((base/'failure-ledger-v1/ledger.json').read_text())['files'];results=[];cache={}
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();base=ROOT/'results/phase3h';ledger={};results=[];cache={}
+ for lp in sorted(base.glob('failure-ledger-v*/ledger.json')):
+  for name,value in json.loads(lp.read_text())['files'].items():
+   assert name not in ledger or ledger[name]==value,'Conflicting forensic hash: '+name
+   ledger[name]=value
  for directory in sorted(base.rglob('provenance.json')):
   parent=directory.parent
   if 'sync' in parent.parts:continue

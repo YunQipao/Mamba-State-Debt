@@ -13,7 +13,7 @@ def main():
  for p in base.glob('queue-*/telemetry.jsonl'):
   telemetry.extend(json.loads(line) for line in p.read_text().splitlines())
  exits=[r for r in events.values() if r['event']=='exit'];starts=[r for r in events.values() if r['event']=='start'];wall=sum(r['seconds'] for r in exits);assert wall<=21600,'Exceeded six-hour worker budget';bench=[];failed=[]
- for p in sorted(base.glob('performance-*-v1')):
+ for p in sorted(base.glob('performance-*-v[0-9]*')):
   if not (p/'seal.json').exists():failed.append({'directory':str(p.relative_to(ROOT)),'status':'INCOMPLETE_OR_NUMERICAL_REJECTED','files':[x.name for x in p.iterdir()]});continue
   summary=json.loads((p/'summary.json').read_text());rows=json.loads((p/'rows.json').read_text());modes={}
   for mode in ('eager','graph'):

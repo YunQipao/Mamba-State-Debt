@@ -8,6 +8,7 @@ sys.path.insert(0,str(ROOT/'research/phase3c'))
 from efficiency import graph_gate,call,copied
 from performance import NativeSession
 from phase3b0_run import measure
+from runtime import assert_close
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--engine',choices=['native','state-full','auto','bass-112','sparr-112','sparfull-112'],required=True);p.add_argument('--batch',type=int,choices=[1,16,32],required=True);a=p.parse_args();data=CFG['data']+'/language-calibration.jsonl';extra=[data,'research/phase3h/CONFIRMATION_LOCK.json','research/phase3h/PERFORMANCE_PROTOCOL.md','results/phase3h/analysis-v1/seal.json','results/phase3h/confirmation-static-v1/seal.json','results/phase3h/validation-workspace-v1/seal.json','results/phase3g/spar-weighted112-v1/seal.json','results/phase3g/calibration-v1/bases.pt','research/phase3c/efficiency.py','research/phase3d/performance.py'];cfg,out=init(a.output,extra,spec={'engine':a.engine,'batch':a.batch,'prefix':128,'decode':128,'timing_steps':32,'repeats':9,'precision':'float32','condition':'H frozen simultaneous static language+three-memory usability'});analysis=json.loads((ROOT/'results/phase3h/analysis-v1/analysis.json').read_text());qualified=[n for n in ('sparfull-112','sparr-112','bass-112') if analysis['static'][n]['joint_usability_pass']];assert qualified,'No H quality-qualified deployment point'
