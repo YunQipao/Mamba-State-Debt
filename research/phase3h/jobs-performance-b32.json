@@ -1,0 +1,38 @@
+[
+  {
+    "output": "results/phase3h/performance-native-b32-v1",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-native-b32-v1",
+      "--engine",
+      "native",
+      "--batch",
+      "32"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-state-full-b32-v1",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-state-full-b32-v1",
+      "--engine",
+      "state-full",
+      "--batch",
+      "32"
+    ]
+  },
+  {
+    "output": "results/phase3h/performance-auto-b32-v1",
+    "command": [
+      "research/phase3h/execution.py",
+      "--output",
+      "results/phase3h/performance-auto-b32-v1",
+      "--engine",
+      "auto",
+      "--batch",
+      "32"
+    ]
+  }
+]
