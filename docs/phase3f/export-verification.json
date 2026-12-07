@@ -1,0 +1,236 @@
+{
+  "status": "PASS",
+  "exact_revision_file_checks": 1728,
+  "mapped_revisions": 53,
+  "original_integrity_sha256": "867cef09109733d30648213f0459fc639dc8a0f91303860e45ebd463883e5d2a",
+  "original_integrity_counts": {
+    "PARTIAL_INTEGRITY_VERIFIED": 5,
+    "PASS": 32
+  },
+  "original_runs": [
+    {
+      "directory": "results/phase3f/bf16-fp32-state-v1",
+      "private_git": "8622fe56ec59445642698c3896d3027e56688804",
+      "public_git": "4273103871e87d6347287ed52306ffd932493199",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3f/bf16-fp32-state-v2",
+      "private_git": "661b7d5bbaaba71b44555c353e050cd3a927b8d3",
+      "public_git": "26ab441808bee073483b723790e46182d794e02f",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3f/bf16-fp32-state-v3",
+      "private_git": "04d142ef3bd0a47fd127e059add6be7cd181a795",
+      "public_git": "26a272a24970ee343c8ac77fb403b48cd920d849",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/causal-numerical-v1",
+      "private_git": "6dbc0f7860defdff13f4435c8107476a4ff1e190",
+      "public_git": "a9c0a8c3ad885b1a4313e9edcb4bae1836b57fa8",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/causal-v1",
+      "private_git": "5ef0186561c178a274caa5065997fedf39c5fa59",
+      "public_git": "b2e1f3a98d254618c9aae3fda9f359ca820c383e",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3f/causal-v2",
+      "private_git": "f87bc62f73666b379d0a03af617de2713d5ff90d",
+      "public_git": "88ebb89837501c672a07dcae9daa09085fbb920d",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/confirmation-v1",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/data-audit-v1",
+      "private_git": "03fff9212af83e7f231e602b2d041d62ac949a52",
+      "public_git": "658d89cd8eaf71f70143042a056bc68b112683ce",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/data-v1",
+      "private_git": "276d45f01982871d984069d791b282fbee1b3a96",
+      "public_git": "da7e85ea5163215592119639a00963fd73360116",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/discovery-v1",
+      "private_git": "889381698e9ffcbe7a2aa23d47dfc5aff0aada85",
+      "public_git": "628ef6cdc7fd29db6e0546b21fd1f033479e228d",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/execution-hot-20",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/execution-native-24",
+      "private_git": "04d142ef3bd0a47fd127e059add6be7cd181a795",
+      "public_git": "26a272a24970ee343c8ac77fb403b48cd920d849",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/execution-packed-20",
+      "private_git": "04d142ef3bd0a47fd127e059add6be7cd181a795",
+      "public_git": "26a272a24970ee343c8ac77fb403b48cd920d849",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/execution-packed-24",
+      "private_git": "04d142ef3bd0a47fd127e059add6be7cd181a795",
+      "public_git": "26a272a24970ee343c8ac77fb403b48cd920d849",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/execution-physical-20",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/execution-shared-20",
+      "private_git": "04d142ef3bd0a47fd127e059add6be7cd181a795",
+      "public_git": "26a272a24970ee343c8ac77fb403b48cd920d849",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3f/execution-shared-24",
+      "private_git": "04d142ef3bd0a47fd127e059add6be7cd181a795",
+      "public_git": "26a272a24970ee343c8ac77fb403b48cd920d849",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/full-fp64-vjp-v1",
+      "private_git": "8622fe56ec59445642698c3896d3027e56688804",
+      "public_git": "4273103871e87d6347287ed52306ffd932493199",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/gradient-ladder-v1",
+      "private_git": "8622fe56ec59445642698c3896d3027e56688804",
+      "public_git": "4273103871e87d6347287ed52306ffd932493199",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/local-all-vjp-v1",
+      "private_git": "7a4866284477f271c6cb5763ac4cb33b56416dcd",
+      "public_git": "6a29787cdf08dc8cfb62a2f3a8f29b59374b9d0c",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/matmamba-v1",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/multi-axis-v2",
+      "private_git": "f87bc62f73666b379d0a03af617de2713d5ff90d",
+      "public_git": "88ebb89837501c672a07dcae9daa09085fbb920d",
+      "integrity_status": "PARTIAL_INTEGRITY_VERIFIED"
+    },
+    {
+      "directory": "results/phase3f/multi-axis-v3",
+      "private_git": "8622fe56ec59445642698c3896d3027e56688804",
+      "public_git": "4273103871e87d6347287ed52306ffd932493199",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/target-write-v1",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/title-audit-v1",
+      "private_git": "ca96bc554a9fcffd03287cdf7f22e6a84764bdc1",
+      "public_git": "6521971f41422f06a8de83a51c278abd2d4bb8c0",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-A-gradient-lm",
+      "private_git": "889381698e9ffcbe7a2aa23d47dfc5aff0aada85",
+      "public_git": "628ef6cdc7fd29db6e0546b21fd1f033479e228d",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-B-joint-lm",
+      "private_git": "1434665974e12f55cc396fbe21255b428793191d",
+      "public_git": "5c7095402a23440ded0c548bef833f018bbd8d22",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-C-gradient-memory",
+      "private_git": "ddd4651998104b0e50476835dfeb630e819c6d35",
+      "public_git": "929a405621c49f87721900cdfc6955ab9696eee1",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-D-joint-memory",
+      "private_git": "bed384f4e86952567f7e47cc945be66bddd43c50",
+      "public_git": "a71e20c4565882683349fc6d3bcbc45361805236",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-anchor-lm",
+      "private_git": "ee008a0475b1a8f460c4cbfdd47d8453c2b25e33",
+      "public_git": "c6194fc9ddaf6779038441fd72e362a42d2e0045",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-anchor-memory",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-full-lm",
+      "private_git": "0f6b4566429b9b5d5e1ae3d5781c7b46e6d7351d",
+      "public_git": "08a28e8786acf6663edb1f25def88f1756521b7e",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-full-memory",
+      "private_git": "1b01d01abea59bc0d417276f5b39f29816c1a5b4",
+      "public_git": "653a14ef07f8dda6e113f96c7d2d1d62c9916aec",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/train-gradient-staged",
+      "private_git": "5ef0186561c178a274caa5065997fedf39c5fa59",
+      "public_git": "b2e1f3a98d254618c9aae3fda9f359ca820c383e",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/trained-storage-gate-v1",
+      "private_git": "66212e05525bb9ba5930f269731e664abd516a18",
+      "public_git": "fd7803e96d67081b42f4dbde97aa46f0233ba6cf",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/trained-storage-v1",
+      "private_git": "ce5717b6f1353d8ace824706612b3ca60398a4b3",
+      "public_git": "d2a994da8521a8bffc4681439eb605c529a27c13",
+      "integrity_status": "PASS"
+    },
+    {
+      "directory": "results/phase3f/training-gate-v1",
+      "private_git": "889381698e9ffcbe7a2aa23d47dfc5aff0aada85",
+      "public_git": "628ef6cdc7fd29db6e0546b21fd1f033479e228d",
+      "integrity_status": "PASS"
+    }
+  ],
+  "source_tree_checks_sha256": "7e783152875041ed02c9d27b3947d57a0572c19f930c2f471f4d153f640cf5e1",
+  "scope": "Exact F executable/protocol/source history and final aggregate files. Original private source/seal audit remains separate; public intentionally omits private raw evidence; numerical/scientific failures remain failures."
+}
