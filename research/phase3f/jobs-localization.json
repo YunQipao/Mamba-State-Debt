@@ -1,0 +1,11 @@
+[
+  {
+    "output": "results/phase3f/local-all-vjp-v1",
+    "resume": false,
+    "command": [
+      "research/phase3f/local_all_layers_vjp.py",
+      "--output",
+      "results/phase3f/local-all-vjp-v1"
+    ]
+  }
+]
