@@ -9,7 +9,7 @@ def main():
  a=json.loads((D/'analysis.json').read_text());stamp='数据来自已封存H原始记录；聚合SHA256 `'+hashlib.sha256((D/'analysis.json').read_bytes()).hexdigest()+'`。门禁失败保留，未运行不填零。\n\n';text='# 计算路径与递归记忆解耦：独立确认\n\n'+stamp
  text+='每个Head的局部递归为 `H_t = a_t H_(t−1) + Δ_t x_t B_t^T`，读出包含 `H_t C_t + D x_t`，其后还有Gate、RMSNorm与输出投影。D绕过SSM State，但依赖Conv历史及上游递归输入，不能称无历史通路。普通Head裁剪同时改变这些对象；state-only Head保留完整即时路径，只减少SSM状态。\n\n'
  for model,d in a['dynamic'].items():
-  text+='## '+model+'\n\n|路径|接受文档|W8 Local−Full ΔNLL（描述区间）|gap ΔNLL|\n|---|---:|---|---|\n'
+  text+='\n## '+model+'\n\n|路径|接受文档|W8 Local−Full ΔNLL（描述区间）|gap ΔNLL|\n|---|---:|---|---|\n'
   for name,r in d.get('cases',{}).items():text+=f"|{name}|{r['accepted']}/{d['requested']}|{ci(r['strategies']['local_exact'].get('8'))}|{ci(r.get('gap_delta_nll'))}|\n"
   text+='\n|冻结主对比|W8效应与多重校正区间|判定|\n|---|---|---|\n'
   for r in d.get('contrasts',[]):text+=f"|{r['name']}|{ci(r['effect'])}|{r['status']}|\n"
