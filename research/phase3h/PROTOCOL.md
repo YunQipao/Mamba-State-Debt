@@ -36,3 +36,7 @@ Seven requested reports, append LOG; original successful/failed data/provenance/
 
 ## Initialization correction before any H confirmation
 The first worktree setup mistakenly nested the private results symlink inside the tracked results directory. Initial CPU data could not see old private exclusions and is invalid; preserve it and the validation initialization attempt. Use independently regenerated data-v2 with explicit per-phase private links in a new immutable checkout. No original records are relabelled or overwritten.
+
+## Relevant numerical scopes (before confirmation)
+
+The first new calibration document's segmented Full no-op fails elementwise allclose (relativeL2≈3.03e−6, maxabs≈.0021534); the original rejection stands. Static whole-forward and compact-vs-padding gates are separately applicable; static evaluation requires Native identity, each relevant compact gate and negatives, not a segmented trajectory assertion it never uses. Dynamic interpretation always requires its own per-document Native no-op. Confirmation only proceeds if each pilot primary cell retains≥75% of requested documents, with no sample replacement. No threshold or failed result is changed. Formal numerical-selection limitations remain in reports.

@@ -9,6 +9,7 @@ def rows(path):return [json.loads(s) for s in (ROOT/path).read_text().splitlines
 CFG={'phase':'3H','seed':1207108,'precision':'float32','device':'cuda','budget_seconds':21600,'data':'results/phase3h/data-v2','prefix':128,'gap':128,'post':128,'documents':80,'static_families':512,'history_families':64,'bootstrap':10000,'delta_nll':.1,'recall_margin':.05,'minimum_effect':.02}
 def init(output,extra=(),cuda=True,spec=None,model='mamba2-130m'):
  cfg={**CFG,'model':model,**(spec or {})}
+ for required in (*extra,CAL[model]):assert (ROOT/required).is_file(),'Missing required private input: '+str(required)
  if cuda:setup(cfg,model)
  out=ROOT/output;out.mkdir(parents=True,exist_ok=False)
  files=['research/phase3h/PROTOCOL.md',CAL[model]]+[str(p.relative_to(ROOT)) for phase in ('phase3d','phase3e','phase3f','phase3g','phase3h') for p in (ROOT/'research'/phase).glob('*') if p.is_file() and p.suffix in ('.py','.json','.md')]+list(extra)
