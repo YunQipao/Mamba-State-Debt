@@ -1,0 +1,239 @@
+{
+  "base_private": "18de756df8ee35dd85fe96ed4212826fd242f685",
+  "base_public": "3d8235a293f556da4038bf1c119799f71615279b",
+  "reviewed_reports": {
+    "PHASE3A_RESULTS.md": {
+      "sha256": "4401134a711014cc2855e7d9df9222d858e4c8c853f9e2fbb0e8a48420669a4c",
+      "bytes": 8956
+    },
+    "PHASE3B0_RESULTS.md": {
+      "sha256": "c56280e745fda2b61d1e673521ffce5a476fdb535e9723f0b2f554240808e608",
+      "bytes": 6414
+    },
+    "PHASE3B0R_RESULTS.md": {
+      "sha256": "6dac5367584677ef6b3055e33c1ba86bf315b8f63b62fe491c2463059aa9fba4",
+      "bytes": 5238
+    },
+    "RECOVERABILITY_ANALYSIS.md": {
+      "sha256": "082eb2e87f462c897379d1eb84215afef6bcffd96a01a80bb037d4f13bc63eb7",
+      "bytes": 7834
+    },
+    "COST_ANALYSIS.md": {
+      "sha256": "2cc25eac880976a6f275628f919ce6c4770fdb2d7c91ed5819270b5997547a79",
+      "bytes": 21749
+    },
+    "PROFILE_ANALYSIS.md": {
+      "sha256": "c6ed54ece8b6bf06fa8d05506feaa1077d03562571394cac261ecd9fd1157455",
+      "bytes": 5544
+    },
+    "research/phase3c/EXPLORATION_RESULTS.md": {
+      "sha256": "1dbcee4edc3a42b144e024c35c893d5154fc4d5700c6290cb7f27e943a005329",
+      "bytes": 10146
+    },
+    "research/phase3c/DYNAMIC_PROTOCOL.md": {
+      "sha256": "ce7991b06feb2334d0a38cdbfd8dd3701e0635a0feb6daacefb7e4172abfa59e",
+      "bytes": 1008
+    },
+    "research/phase3c/RESEARCH_PIVOT.md": {
+      "sha256": "714a00f038f35eb75056fa7183b31897c703d63ea49d9e469b28ad9b30bd7e80",
+      "bytes": 2663
+    },
+    "research/phase3c/NEXT_RESEARCH_PLAN.md": {
+      "sha256": "d0fc8a30cece4288c3e99676205ecec396a9b89d3bbdd396640df213b10e2399",
+      "bytes": 6245
+    },
+    "research/phase3c/RANDOM_PROTOCOL.md": {
+      "sha256": "cc2b07ce8eb5d44307b5e9ad0093168130b07e67c739f9954610732aed0913fb",
+      "bytes": 683
+    },
+    "research/phase3c/DERIVED_IDEAS.md": {
+      "sha256": "15485ab5dc64e0f549c910c1a1f5a2fa6105f3414d122d4740680a42b2f7f3e4",
+      "bytes": 7934
+    },
+    "research/phase3c/EFFICIENCY_BOUNDARY.md": {
+      "sha256": "1b280f3e06e6427017116eb553d89558a4d112ef97ab2fd968095eb9d5d89d70",
+      "bytes": 6565
+    },
+    "research/phase3c/LITERATURE_UPDATE.md": {
+      "sha256": "1fab0baa99b61408d127f7a8b817513bad6991a37f90fad10f1ae50b1a6b8d85",
+      "bytes": 8437
+    },
+    "research/phase3c/PROTOCOL.md": {
+      "sha256": "b8489e0f8cccd583f1b86f63801a1b87986611acb455d8d3e30d74e4eca3c4bf",
+      "bytes": 3992
+    },
+    "research/phase3d/EVALUATION_PLAN.md": {
+      "sha256": "79eb7f7182bc1f2bc6b286d8cda53a9b2b8d4493fb0fd813caf630a752067c90",
+      "bytes": 3355
+    },
+    "research/phase3d/TRAINING_PROTOCOL.md": {
+      "sha256": "4da48445014f061ff3e95dab8bc1e40cb32b1f5c91ec554df376b9decbb21d53",
+      "bytes": 4225
+    },
+    "research/phase3d/D2_STOP_DECISION.md": {
+      "sha256": "adc8fd93ac29a0210db87ef12d28c192432c058b5b9d5e917f0975bca632f762",
+      "bytes": 2611
+    },
+    "research/phase3d/QUALITY_RECOVERY_RESULTS.md": {
+      "sha256": "348a9bf1e5ac5d3fefe6592b207ab7a357e957568096090a055bab95f3bfb949",
+      "bytes": 6243
+    },
+    "research/phase3d/D2_PROTOCOL.md": {
+      "sha256": "5e4d9248cd71b15135f625442b1f5534907ba32fb4c5b316208d8cbfa1bf3619",
+      "bytes": 3098
+    },
+    "research/phase3d/NEXT_RESEARCH_PLAN.md": {
+      "sha256": "267ac48aa6965b43fb7d7df2d7818a73d1df3147015f91830587a331cba300f1",
+      "bytes": 6120
+    },
+    "research/phase3d/LITERATURE.md": {
+      "sha256": "0f4bf20914b9067fa6003fd13868a0fc0bb8028af5380e945bc54fea904beb5e",
+      "bytes": 6749
+    },
+    "research/phase3d/README.md": {
+      "sha256": "6dde5abc33d66f49292e548e52c4847c31b6f80874f59f23b41403e2f99bc66b",
+      "bytes": 3788
+    },
+    "research/phase3d/SCENARIO_ANALYSIS.md": {
+      "sha256": "37d02891074c06fa6f8bb48f991e50f29560dc657507a848a5559a37c560b0c9",
+      "bytes": 3960
+    },
+    "research/phase3d/STATE_COMPATIBILITY.md": {
+      "sha256": "8b5c9c39d3840ded794589f77fa91814d8219844a607ea8a52bc8d34cd99993d",
+      "bytes": 5587
+    },
+    "research/phase3d/RESOURCE_PARETO.md": {
+      "sha256": "aac704240c56ec21b6257001df1b55deed8ff862a43840bfb28cb83ddec5bf71",
+      "bytes": 6954
+    },
+    "research/phase3e/TRAINING_PROTOCOL.md": {
+      "sha256": "0370e6dbd453f34f23c150b2a336179323e6bfa7b44d0d9798962ed066cd33b5",
+      "bytes": 3034
+    },
+    "research/phase3e/CONFIRMATION_PROTOCOL.md": {
+      "sha256": "39b6d16768bc9e0c15005341d2f165b4140d1c3e42b4d14da832f96bb9922b93",
+      "bytes": 4312
+    },
+    "research/phase3e/MEMORY_RECOVERY_RESULTS.md": {
+      "sha256": "c160548a415cef8b8571c0be65f90cfa2fe6202166d0c27a1d268933646abf2f",
+      "bytes": 3352
+    },
+    "research/phase3e/NEXT_RESEARCH_PLAN.md": {
+      "sha256": "9c34716d96680dcca92cb2f2719a99eff573d5b0e68b551d4249f427be6d266a",
+      "bytes": 4032
+    },
+    "research/phase3e/README.md": {
+      "sha256": "001680326b289c5bf38019c7309d430bf6825349bb2e6e2713ba942ab19ce8c5",
+      "bytes": 4550
+    },
+    "research/phase3e/NUMERICAL_VALIDATION.md": {
+      "sha256": "ece7e6d4174a23237d5258d9bdfa616ba3689d33a6db5552d074ce86c984ddef",
+      "bytes": 3318
+    },
+    "research/phase3e/SHARED_LAYOUT_ANALYSIS.md": {
+      "sha256": "0c39dabc961dd977bb19200bb489aff4e7d9aedde545c6b86c266549922a17d0",
+      "bytes": 4389
+    },
+    "research/phase3e/LITERATURE_UPDATE.md": {
+      "sha256": "62b2a3a44158cffac6adbb4e20a1846f963a40e47e79d6db4f2aae16bbb4e2bc",
+      "bytes": 5639
+    },
+    "research/phase3e/DISCOVERY_DIAGNOSTICS.md": {
+      "sha256": "88f39c76377638e80bd369e6cae3701408bc42fdcff1aaff047d6920f451637a",
+      "bytes": 1086
+    },
+    "research/phase3e/ALLOCATION_RESULTS.md": {
+      "sha256": "35c9ad7a4e208635eae7f881e7bf1bffc26d935ff2d56b568cf4e0856303fab3",
+      "bytes": 3285
+    },
+    "research/phase3e/IMPORTANCE_ANALYSIS.md": {
+      "sha256": "25884ab3c7f74c9316cb3972a27f6e80cc04afa289bca8d743fe683321d8a8e5",
+      "bytes": 5213
+    },
+    "research/phase3e/PROTOCOL.md": {
+      "sha256": "238b5139c2e80e8be00134ddef7bfaffa77e183e97202968a2c923ac30c09051",
+      "bytes": 3762
+    },
+    "research/phase3f/QUALITY_CLOSURE.md": {
+      "sha256": "ae9356d15c74646ac596e7a163a29fc6d86bdb0d564290ac4004982c9f918cfe",
+      "bytes": 3751
+    },
+    "research/phase3f/NEXT_RESEARCH_PLAN.md": {
+      "sha256": "21270a743e4d14ac22033c70d529f581fee692f79fbff5d5f9bd3e91352a7d6e",
+      "bytes": 3779
+    },
+    "research/phase3f/CAUSAL_MEMORY_ANALYSIS.md": {
+      "sha256": "ad2a71f6c76c5848b042d0973f0ae121378cf399554495923640140476ce8d51",
+      "bytes": 6577
+    },
+    "research/phase3f/README.md": {
+      "sha256": "510cb1b07bc50fed93c160ddc5d656a2b2f8336ca8d57f0e28065791551b31e8",
+      "bytes": 3144
+    },
+    "research/phase3f/MULTI_AXIS_RESULTS.md": {
+      "sha256": "df7343c11801a6b65d67a89a282056378de3bc147259104649172a90ca17e548",
+      "bytes": 2890
+    },
+    "research/phase3f/LITERATURE_UPDATE.md": {
+      "sha256": "f52c65257c0e72975a0ba6dc175450fa8e73833ec76d919c49beac234225a2b0",
+      "bytes": 3983
+    },
+    "research/phase3f/STRUCTURE_TRAINING_BOUNDARY.md": {
+      "sha256": "549105628aecb5ac3806710d17991df681cb68b37761ffb88c00987f6053e410",
+      "bytes": 4031
+    },
+    "research/phase3f/SHARED_EXECUTION_VALIDATION.md": {
+      "sha256": "62422f5ca1b05205b160e18c02387adfaddda2cd2e545819d2eaa15d7bc38074",
+      "bytes": 5453
+    },
+    "research/phase3f/PROTOCOL.md": {
+      "sha256": "6fd98528212a15a3ed5e2eb5e261da14a73f5e6c75b78f35c68672fe68ff7d3a",
+      "bytes": 10146
+    },
+    "research/phase3g/STATE_DIMENSION_BASELINES.md": {
+      "sha256": "0664b4537a062e1e4192820ca39c24db68f467252dc23672999bad16eb49f588",
+      "bytes": 4983
+    },
+    "research/phase3g/HEAD_AXIS_CONTROL_PROTOCOL.md": {
+      "sha256": "8bd7b1432746557170d8eb2be0abb652005ea74ea492eb18ac070c1fd8af4c50",
+      "bytes": 1429
+    },
+    "research/phase3g/NEXT_RESEARCH_PLAN.md": {
+      "sha256": "74520288be867c8c839c4eba4a1a4c2fc81b91e500260f596b1f58c248108aa1",
+      "bytes": 7970
+    },
+    "research/phase3g/AUXILIARY_PROTOCOL.md": {
+      "sha256": "4cb4bbe5e73165ae90f52584436e9f442443c24021e2094006029ca5cb58825f",
+      "bytes": 2900
+    },
+    "research/phase3g/README.md": {
+      "sha256": "a839ba22e4fac463fadd2314b1c26c238cde58c40eeb9a2a35fcd5dcf77419e7",
+      "bytes": 4921
+    },
+    "research/phase3g/STATE_DEBT_BY_DIMENSION.md": {
+      "sha256": "48002339275d7fa6e39efe902e3728cdc253611a1d9cf5a195ac4723e48290dd",
+      "bytes": 7262
+    },
+    "research/phase3g/RESULTS_SUMMARY.md": {
+      "sha256": "e40b4b7921d1aeddd4aa07ec1920532a2c6ec841d4a5be939b222af1b9570713",
+      "bytes": 3700
+    },
+    "research/phase3g/LITERATURE_UPDATE.md": {
+      "sha256": "0ef32a3fce293a5cf1456352c203381e0efe6c933e5cfb421caf55fef75cb1af",
+      "bytes": 6297
+    },
+    "research/phase3g/SUBSPACE_CAUSAL_ANALYSIS.md": {
+      "sha256": "4c9b7250b4b90026f88e71a4474901f8d1ac6bad9d66e0c0bc18d6e68acc421e",
+      "bytes": 3891
+    },
+    "research/phase3g/RESOURCE_PARETO.md": {
+      "sha256": "b5e2ccc285701d53d6fc00df64827eb67af1f5673d6b96f1c841fb202667fa0f",
+      "bytes": 4063
+    },
+    "research/phase3g/PROTOCOL.md": {
+      "sha256": "af394cf5543ea207928dcf89c91d5c5bbc8f93bc95904952510065a3def2e4ab",
+      "bytes": 8671
+    }
+  },
+  "scope": "Inherited reports read/reconciled for protocol design. This index is not a new audit attestation for every historical run; source quarantine and numerical failures in G remain unchanged."
+}

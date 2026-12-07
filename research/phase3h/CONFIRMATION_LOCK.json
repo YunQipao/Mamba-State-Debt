@@ -1,0 +1,198 @@
+{
+  "phase": "3H",
+  "frozen_before_confirmation": true,
+  "data": "results/phase3h/data-v2",
+  "source_seal_sha256": {
+    "results/phase3h/data-v2/seal.json": "26ca91fecdd6b94890dc2fd7faedd76d16195467ae8c0d04dd584130c23d55f2",
+    "results/phase3h/data-audit-v1/seal.json": "8b483999256d8e3113d782b2a7c797b6da68d277cf11ce7bf8bf19eca9766ef5",
+    "results/phase3h/validation-v1/seal.json": "49949f39a9795ae933dc9a18ca1225f0ee07c50ffd167e15de8fdd4abe88ea6a",
+    "results/phase3h/dynamic-pilot-v1/seal.json": "eb2d15974ede8d917eb6a9295dbbf3ecbfe7936b506af498de39f3326f9ea3f3",
+    "results/phase3h/failure-ledger-v1/seal.json": "7de1b6c7b5c74fd0027706b0bbb002c05072de282911211d68ab6627bdc2d15a",
+    "results/phase3h/validation-workspace-v1/seal.json": "3a52085772f3ee6b12cc614b17caeddd414d358b1c17abbc01bf801db9849569",
+    "results/phase3h/static-pilot-v4/seal.json": "7132c4e259e3e2b17c2f2ff26e4cbd22bbf0e0e7ed7a9f0596e26468e7c30d2c",
+    "results/phase3h/history-pilot-v1/seal.json": "bf868c159e659c0415f3651b55d252bec1b6116f12d0b043a0afb040d65fd0e6"
+  },
+  "seed": 1207108,
+  "primary_rank": 96,
+  "prefix": 128,
+  "gap": 128,
+  "post": 128,
+  "dynamic_cases": {
+    "mamba2-130m": [
+      "head-joint",
+      "stateonly-joint",
+      "head-gradient",
+      "stateonly-gradient",
+      "bass96",
+      "coordinate96",
+      "full-noD",
+      "joint-selectedD",
+      "joint-selectednorm"
+    ],
+    "mamba2-370m": [
+      "head-gradient",
+      "stateonly-gradient",
+      "bass96",
+      "coordinate96",
+      "full-noD"
+    ]
+  },
+  "documents": {
+    "mamba2-130m": 80,
+    "mamba2-370m": 40
+  },
+  "static_candidates": [
+    "full",
+    "ghost2-112",
+    "bass-112",
+    "sparr-112",
+    "sparfull-112"
+  ],
+  "static_families_per_task": 512,
+  "static_full_competence": {
+    "color": {
+      "full": 0.75,
+      "null": 0.1875,
+      "rows": 16,
+      "pass": true
+    },
+    "digit": {
+      "full": 1,
+      "null": 0.3125,
+      "rows": 16,
+      "pass": true
+    },
+    "direction": {
+      "full": 0.6875,
+      "null": 0.375,
+      "rows": 16,
+      "pass": true
+    }
+  },
+  "history_families": 64,
+  "history_pilot_cells": {
+    "color": {
+      "prefix": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      },
+      "gap": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      },
+      "both": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      }
+    },
+    "digit": {
+      "prefix": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      },
+      "gap": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      },
+      "both": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      }
+    },
+    "direction": {
+      "prefix": {
+        "requested_families": 4,
+        "complete_families": 1,
+        "native_rejected_rows": 4,
+        "native_rows": 8,
+        "pass": false
+      },
+      "gap": {
+        "requested_families": 4,
+        "complete_families": 3,
+        "native_rejected_rows": 1,
+        "native_rows": 8,
+        "pass": true
+      },
+      "both": {
+        "requested_families": 4,
+        "complete_families": 4,
+        "native_rejected_rows": 0,
+        "native_rows": 8,
+        "pass": true
+      }
+    }
+  },
+  "history_confirmed_cells": [
+    [
+      "color",
+      "prefix"
+    ],
+    [
+      "color",
+      "gap"
+    ],
+    [
+      "color",
+      "both"
+    ],
+    [
+      "digit",
+      "prefix"
+    ],
+    [
+      "digit",
+      "gap"
+    ],
+    [
+      "digit",
+      "both"
+    ],
+    [
+      "direction",
+      "gap"
+    ],
+    [
+      "direction",
+      "both"
+    ]
+  ],
+  "history_primary_slots": 18,
+  "blocked_history_slots_not_reclaimed": true,
+  "statistics": {
+    "bootstrap_draws": 10000,
+    "dynamic130_two_sided_alpha": 0.0125,
+    "dynamic370_two_sided_alpha": 0.016666666666666666,
+    "scope": "Separate predeclared model-specific families; no pooled7-comparison FWER claim",
+    "static_one_sided_alpha": 0.003125,
+    "history_two_sided_alpha": 0.002777777777777778,
+    "delta_nll_upper": 0.1,
+    "memory_difference_lower": -0.05,
+    "minimum_history_effect": 0.02,
+    "maximum_numeric_family_rejection": 0.25
+  },
+  "static_candidate_selection": "Existing G rankings, bases and protected layers fixed. No new H score selection. Performance priority protected-Full112 then SPAR-R112 then BASS112.",
+  "pilot_scalar_effects_used_for_selection": false,
+  "original_partial_static_rows_sha256": "c46d189ce43309d32be58e3c5e659bd881e2fa1f6e8d85c082d1cc2de0bc8e73",
+  "scope": "Natural independent confirmation n80 proceeds after4/4 pilot Native and36/36 local gates. Static all four candidates are evaluated even if discovery weak; inability-marked task cannot certify usability. History cells failing pilot are not run, slots remain blocked. Native whole-scan no-op original tolerance remains required per evaluated cell. New370M only after its own calibration and relevant Native/local gates and budget.",
+  "mandatory_new_decay_reference_gate": "results/phase3h/decay-gate-v1/seal.json",
+  "decay_gate_condition": "At least one passing fixed-local-input dormant-decay FP64 check per color/digit/direction task; no failed decay checks. No new quality tuning or old pilot repeat."
+}

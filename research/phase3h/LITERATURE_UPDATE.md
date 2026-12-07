@@ -20,3 +20,5 @@
 须淘汰：普通低秩、保留D、固定层保护、紧凑内存、checkpoint+replay或其简单组合的新颖性主张。若已存在的保护层BASS满足质量/资源点，本轮以强基线复核结束，不再提出新状态压缩方法。没有同质量测量时，机制证据与系统收益分别判定。
 
 官方代码HEAD只读核查：GHOST仍为7e58ec7f2bfff8cf3825493e2caa93d72b6e6f0e；ReplaySSM官方仓库[Johnny-Liou/ReplaySSM](https://github.com/Johnny-Liou/ReplaySSM)为73a9592e9d8a2268620e8883a82f5cec7442ed36；Mamba官方HEAD为e9594ce1c732d97440f0332fdc43170a2294dbfa。本轮不升级执行库，实际2.3.2.post1与执行模块/补丁SHA以各run provenance为准，官方最新HEAD不是本轮运行来源。ReplaySSM不是只在验证后重放：其checkpoint+buffer本身就是状态表示、非flush输出不写全部状态；H诊断的记录层输入+完整局部扫描不能冒充其高效serving实现或成本。
+
+已逐文件检查上述ReplaySSM提交的emulation/mamba2_replay.py、replayssm_config.py、output-only Triton kernel及standard-decode测试；SHA见REPLAY_SOURCE_LOCK.json。原实现分别读取checkpoint和缓存x/dt/B，在flush才重写状态，并按硬件选择tile。H的Full层输入日志重放不是该kernel，不把Python诊断成本当其强serving基线；未安装该vLLM fork或报告其复现成绩。

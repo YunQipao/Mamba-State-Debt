@@ -1,0 +1,5 @@
+[
+ {"output":"results/phase3h/decay-gate-v1","command":["research/phase3h/history.py","--output","results/phase3h/decay-gate-v1","--role","discovery","--decay-gate-only"]},
+ {"output":"results/phase3h/basis-370-v1","command":["research/phase3h/basis370.py"]},
+ {"output":"results/phase3h/validation-370-v1","command":["research/phase3h/validate.py","--output","results/phase3h/validation-370-v1","--model","mamba2-370m"]}
+]
