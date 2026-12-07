@@ -1,0 +1,22 @@
+{
+  "analysis_sha256": "46ff9b49daafe7807caf4dabf2eda8c7cfa6c693d884ffc5c10f12b2babb5ca3",
+  "plot_source_sha256": "1c7955acca3747156853a4d7544ed5c9f32d291e9613f5754cb7194f80512036",
+  "matplotlib_version": "3.9.4",
+  "numpy_version": "2.0.2",
+  "render_git": "3d033aeddaedb5fea7ea55f045375441d0dd6147",
+  "files": {
+    "prefix_gap.png": {
+      "sha256": "ff431a8f53e6213ce0364a41f23f0d165d8bd2a2506b96a3af9c9f9eee5d6943",
+      "bytes": 72506
+    },
+    "computation_memory.png": {
+      "sha256": "314ada3241142fc80b4d9ac01fa707d88b7e47baca435319b2912dd41bb0b7de",
+      "bytes": 75909
+    },
+    "compact_function.png": {
+      "sha256": "c8ea6e88a0f6562d7a0185fb45b8b1b6a5cd86715ffbba60735508ed60029d8f",
+      "bytes": 88996
+    }
+  },
+  "scope": "Actual sealed statistics; cache x axis excludes model/Q/workspace and is not a latency claim. Blocked cells are not plotted as valid effects."
+}

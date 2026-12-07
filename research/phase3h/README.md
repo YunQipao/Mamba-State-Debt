@@ -1,0 +1,11 @@
+# Phase 3H evidence guide
+
+Read PROTOCOL.md and CONFIRMATION_LOCK.json before results. The fixed primary decisions are summarized in COMPUTATION_MEMORY_DECOUPLING.md, COMPACT_STATE_VALIDATION.md and HISTORICAL_LOSS_ANALYSIS.md; RESOURCE_PARETO.md separates real persistence from execution cost, and NEXT_RESEARCH_PLAN.md records branch-specific stop decisions.
+
+All raw successful, numerically rejected and incomplete attempts remain private under results/phase3h/. Their original per-run provenance identifies the detached execution commit, complete research source hashes, inputs, weights, executing environment, accepted numerical patch and command. Never synchronize code into an active checkout. H CPU-derived analyses are independently sealed, do not rewrite original predictions, and preserve invalid initial data and stopped pilots as failures. analysis.json is the selected sealed primary aggregate; figure_manifest.json binds plots to its hash. Figures do not establish serving speed or general memory losslessness.
+
+Reproduction uses the inherited accepted FP32 environment and existing assets, without upgrading global libraries. Set PYTHONPATH=src, TRITON_F32_DEFAULT=ieee and STATE_DEBT_SCAN_PRECISION=fp64_cumsum. Review job files and use hqueue.py only in an immutable detached worktree with correct per-phase private results links. Never rerun an output with a valid matching completion seal. Numerical gates retain the inherited tolerances; a numerical reject is not repaired by relaxing them. Data generation/audit, confirmation lock, validation and quality qualification precede their respective experiment jobs.
+
+Performance is conditional on the frozen static joint-quality gate; b32 is further conditional on b16 gates and measured device capacity. PATH_MEMORY_PROTOCOL.md is a separately prospective secondary extension registered after primary NLP, not another independent primary family. ORACLE_DIAGNOSTIC_PROTOCOL.md is discovery-only. Neither can redefine the primary decision.
+
+Private/public baseline mapping is in INHERITANCE_REVIEW.json. H commits have no public counterpart. **No push is authorized for H.** Raw evidence, model/data assets, server identifiers and access information must remain private. This stage ends at local commit and verified Mac/server synchronization.
