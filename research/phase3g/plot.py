@@ -37,9 +37,12 @@ def main():
    cells=[r for r in mem['cells'] if r['task']==task and r['strategy'] in ('zero_natural','local_exact','full_gap_recompute')];labels=[r['case']+' / '+r['strategy'] for r in cells];ax.barh(labels,[(r['correct']-r['full_correct'])/r['rows']*100 for r in cells]);ax.axvline(-5,color='red',ls='--');ax.set_title(task);ax.set_xlabel('Recall delta vs same-input Full (pp)');ax.tick_params(axis='y',labelsize=7)
   fig.suptitle('Facts written during reduced state; query after full-rank return');fig.savefig(dest/'memory_history.png');plt.close(fig)
  if a.get('execution'):
-  fig,ax=plt.subplots(figsize=(7,4),layout='constrained')
-  for e in a['execution']:
-   s=e['summary'];m=e['modes']['graph'];ax.scatter(s['cache_bytes']/2**20,m['request_seconds']['mean']*1000,label=f"{s['engine']} / batch{s['batch']}")
-  ax.set_xlabel('Actual Conv + SSM cache (MiB)');ax.set_ylabel('Whole128+128 request (ms), warm Graph');ax.legend(fontsize=7);fig.savefig(dest/'resource_frontier.png');plt.close(fig)
+  fig,axes=plt.subplots(1,3,figsize=(12,4),layout='constrained')
+  for ax,batch in zip(axes,(1,16,32)):
+   for e in a['execution']:
+    s=e['summary'];m=e['modes']['graph']
+    if s['batch']==batch:ax.scatter(s['cache_bytes']/2**20,m['request_seconds']['mean']*1000,label=s['engine'])
+   ax.set_title(f'batch{batch}');ax.set_xlabel('Actual Conv + SSM cache (MiB)');ax.set_ylabel('Whole128+128 request (ms), warm Graph');ax.legend(fontsize=6)
+  fig.savefig(dest/'resource_frontier.png');plt.close(fig)
  print('Scientific figures written:',*[p.name for p in dest.glob('*.png')])
 if __name__=='__main__':main()
