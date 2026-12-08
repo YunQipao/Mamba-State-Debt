@@ -1,0 +1,8 @@
+[
+  {
+    "output": "results/private/evidence-driven-redesign/gpu-sharedB-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_shared_b.py"
+    ]
+  }
+]
