@@ -1,0 +1,14 @@
+[
+  {
+    "output": "results/private/evidence-driven-redesign/factor-offset-gate-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_factor_gate.py"
+    ]
+  },
+  {
+    "output": "results/private/evidence-driven-redesign/gpu-graph-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_graph_bucket.py"
+    ]
+  }
+]
