@@ -129,6 +129,20 @@
           "sha256": "c357fca4f1aaf0a8150fece3354a81145110baed05c9d1e471fadf30b766bfd8",
           "bytes": 2230
         }
+      },
+      "additional_mamba_specific_files": {
+        "src/experiments/knockout/mamba/mamba2/minimal_mamba2.py": {
+          "sha256": "c209bdad660acbdf23fb66b12678afbc6d37b8f873ac3adcad09fe29b293ba7e",
+          "bytes": 21633
+        },
+        "src/experiments/knockout/mamba/mamba1/helpers/knockout_scan.py": {
+          "sha256": "b5c77a4d56ce7c0c0e5a1a9db6a98a3490482240387033795ad145a1e5796a6d",
+          "bytes": 5190
+        },
+        "src/experiments/knockout/mamba/mamba1/helpers/ssm_interfere.py": {
+          "sha256": "f97e0e3649f421d85d4c05dc5836563dcc1d00f0d073523690548252b661db99",
+          "bytes": 2329
+        }
       }
     },
     "arnab-api/romba": {
@@ -166,6 +180,12 @@
         "mamba/mamba_ssm/ops/triton/__init__.py": {
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "bytes": 0
+        }
+      },
+      "additional_mamba_specific_files": {
+        "src/hooking/mamba.py": {
+          "sha256": "da5e766ee2e29f892c113fb65f527d2c84620ce56478f2a8d4410621ca5fd2ef",
+          "bytes": 11546
         }
       }
     },
