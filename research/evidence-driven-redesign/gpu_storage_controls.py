@@ -1,5 +1,5 @@
 """Simple offload/INT8 strong controls; NLL proxy is not memory noninferiority."""
-import sys,signal
+import sys,signal,argparse
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];sys.path.insert(0,str(ROOT/'research/phase3i'))
 from icommon import *
@@ -7,7 +7,7 @@ from iruntime import *
 from gpu_pilot import tm
 
 def main():
- signal.alarm(900);data='results/phase3i/data-v1/language-confirmation370.jsonl';extra=[str(p.relative_to(ROOT)) for p in HERE.iterdir() if p.is_file() and p.suffix in ('.md','.py','.json')]+[data];cfg,out=init('results/private/evidence-driven-redesign/storage-controls-v1',extra,spec={'phase':'evidence-driven-redesign','scope':'strong mechanism controls, not Quamba2 reproduction or task quality qualification'});master=load_model('mamba2-130m').requires_grad_(False);model=attach_state(master);tiers=make_tiers(model);bank=rows(data);s=StateSession(tiers);ids=torch.tensor([bank[0]['tokens'][:128]+bank[1]['tokens'][128:153]],device='cuda');s.feed(model,ids[:,:144]);base=s.branch();full=base.feed(model,ids[:,144:152]);payload={};host={}
+ signal.alarm(900);parser=argparse.ArgumentParser();parser.add_argument('--output',default='results/private/evidence-driven-redesign/storage-controls-v1');args=parser.parse_args();data='results/phase3i/data-v1/language-confirmation370.jsonl';extra=[str(p.relative_to(ROOT)) for p in HERE.iterdir() if p.is_file() and p.suffix in ('.md','.py','.json')]+[data];cfg,out=init(args.output,extra,spec={'phase':'evidence-driven-redesign','scope':'strong mechanism controls, not Quamba2 reproduction or task quality qualification'});master=load_model('mamba2-130m').requires_grad_(False);model=attach_state(master);tiers=make_tiers(model);bank=rows(data);s=StateSession(tiers);ids=torch.tensor([bank[0]['tokens'][:128]+bank[1]['tokens'][128:153]],device='cuda');s.feed(model,ids[:,:144]);base=s.branch();full=base.feed(model,ids[:,144:152]);payload={};host={}
  for i,(c,v) in s.cache.items():
   scale=v.abs().amax(-1,keepdim=True).clamp_min(1e-12)/127;q=(v/scale).round().clamp(-127,127).to(torch.int8);payload[i]=(c.clone(),q,scale);host[i]=tuple(t.detach().to('cpu').pin_memory() for t in (c,v))
  def quant():

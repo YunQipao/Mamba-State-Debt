@@ -1,0 +1,126 @@
+{
+  "official_sources": {
+    "spare": {
+      "url": "https://arxiv.org/html/2611.07552v1",
+      "sha256": "d13163001cd251d4d3fe9ed24dbf8a342d495c066fbbf992d6e29226c6e92090",
+      "bytes": 186207,
+      "status": "DOWNLOADED"
+    },
+    "sketch": {
+      "url": "https://arxiv.org/html/2609.33051v2",
+      "sha256": "463961a49e3b631e6a09276b355ee00dd43ed44a8bacd41fa767e9067b308d83",
+      "bytes": 690999,
+      "status": "DOWNLOADED"
+    },
+    "specla": {
+      "url": "https://arxiv.org/html/2607.16673v1",
+      "sha256": "084c7dd1c9ba5af4354ec2d739ed8f3db8dfa6021d77672a75e0fe0d71937b02",
+      "bytes": 244106,
+      "status": "DOWNLOADED"
+    },
+    "marconi": {
+      "url": "https://arxiv.org/html/2411.19379v1",
+      "sha256": "ad3c7e699dcd39172a2efb03bcfe0a846775c47aa65bff4e25617a362c92676a",
+      "bytes": 180593,
+      "status": "DOWNLOADED"
+    },
+    "sinkstate": {
+      "url": "https://arxiv.org/html/2611.14246v1",
+      "sha256": "2306bb7e2407d31ccac7c30422efd69d0de474c314b956638887bdb35a395763",
+      "bytes": 291135,
+      "status": "DOWNLOADED"
+    },
+    "bass": {
+      "url": "https://arxiv.org/html/2610.36617v2",
+      "sha256": "215a0db832e83602eebdd36c1bc39e71de89fa01a826504a2b45a118d66506ad",
+      "bytes": 733477,
+      "status": "DOWNLOADED"
+    },
+    "replay": {
+      "url": "https://arxiv.org/html/2610.13778v1",
+      "sha256": "e1ccefd070ed1086157e1c9360b307bc514eb684aeeb4d185d1c25a31927aa28",
+      "bytes": 774299,
+      "status": "DOWNLOADED"
+    },
+    "halp": {
+      "url": "https://arxiv.org/html/2110.10811",
+      "sha256": "b446357007119a048b943667092a26973aabff69cc1f6c4bffb48b477af2e543",
+      "bytes": 387090,
+      "status": "DOWNLOADED"
+    },
+    "matmamba": {
+      "url": "https://arxiv.org/html/2410.06718",
+      "sha256": "e8a138216b39948a41d2a849656e45b987dbc8a756a7ce9bd0bfdcdb5cf15c63",
+      "bytes": 240139,
+      "status": "DOWNLOADED"
+    },
+    "pools": {
+      "url": "https://arxiv.org/html/2610.15755v2",
+      "sha256": "dd6a9348db023b60fd244fe061e9673be2aa85d16e6c6de2a32555b650503f34",
+      "bytes": 210219,
+      "status": "DOWNLOADED"
+    },
+    "fork-policy": {
+      "url": "https://arxiv.org/html/2611.35172v1",
+      "sha256": "1c63eecdfce06bf0213b2113f6e3f2209e93bd9162bc856b23b8a2e776490f99",
+      "bytes": 195989,
+      "status": "DOWNLOADED"
+    },
+    "spare-rfc": {
+      "url": "https://api.github.com/repos/vllm-project/vllm/issues/69854",
+      "status": "ACCESS_FAILED",
+      "error": "HTTP Error 403: rate limit exceeded"
+    },
+    "vllm-head": {
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/main",
+      "status": "ACCESS_FAILED",
+      "error": "HTTP Error 403: rate limit exceeded"
+    },
+    "vllm-prefix": {
+      "url": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+      "sha256": "1150377fc362cc940dbb97c5ce9c723de3fcac4fbf7303591cd5372a852fd970",
+      "bytes": 129394,
+      "status": "DOWNLOADED"
+    },
+    "ghost": {
+      "url": "https://proceedings.mlr.press/v306/menezes26a.html",
+      "sha256": "724ab3db1b54d14efef404901f4014e880932ec23196e680e57ad498e65086b6",
+      "bytes": 15733,
+      "status": "DOWNLOADED"
+    },
+    "quamba": {
+      "url": "https://proceedings.mlr.press/v267/chiang25a.html",
+      "sha256": "fdc7501c84e1e3d1d08c373f53f316fd656e9665dc06fbcae53fa3837304dc06",
+      "bytes": 17964,
+      "status": "DOWNLOADED"
+    },
+    "vllm-head-git": {
+      "url": "https://github.com/vllm-project/vllm.git",
+      "git_ls_remote_HEAD": "f3f8f016d7b1830127b03bf77dcc6294577a914a",
+      "scope": "Git identity resolved; API failed; two raw official files retrieved per separate manifest."
+    }
+  },
+  "vllm_code": {
+    "commit": "f3f8f016d7b1830127b03bf77dcc6294577a914a",
+    "files": {
+      "vllm/model_executor/layers/mamba/ops/selective_state_update.py": {
+        "status": "ACCESS_FAILED",
+        "error": "HTTP Error 404: Not Found",
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f3f8f016d7b1830127b03bf77dcc6294577a914a/vllm/model_executor/layers/mamba/ops/selective_state_update.py"
+      },
+      "vllm/model_executor/layers/mamba/ops/ssd_combined.py": {
+        "status": "DOWNLOADED",
+        "sha256": "703dc458b56f0d85e6fd4b4d6337d9e8bc739dfb3a43f04fea0c8dedfdc2fccf",
+        "bytes": 8352,
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f3f8f016d7b1830127b03bf77dcc6294577a914a/vllm/model_executor/layers/mamba/ops/ssd_combined.py"
+      },
+      "vllm/v1/core/single_type_kv_cache_manager.py": {
+        "status": "DOWNLOADED",
+        "sha256": "9e770094f7690f684cf2e02ba13cbae85eab1b344583360acf858fabe36b5525",
+        "bytes": 148401,
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f3f8f016d7b1830127b03bf77dcc6294577a914a/vllm/v1/core/single_type_kv_cache_manager.py"
+      }
+    }
+  },
+  "prior_official_code": "research/phase3i/LITERATURE_SOURCE_LOCK.json; actual source snapshots remain private"
+}
