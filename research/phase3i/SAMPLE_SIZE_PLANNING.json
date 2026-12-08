@@ -1,0 +1,17 @@
+{
+  "historical_only": true,
+  "pairs": {
+    "head-joint-stateonly-joint": {
+      "n": 80,
+      "paired_sd": 0.2111306616863609,
+      "normal_planning_n_detect_.08_vs_.02": 130
+    },
+    "head-gradient-stateonly-gradient": {
+      "n": 80,
+      "paired_sd": 0.21264284800272334,
+      "normal_planning_n_detect_.08_vs_.02": 132
+    }
+  },
+  "chosen_n130": 160,
+  "scope": "H variance proxy, target effect .08 above .02 practical boundary, family3 planning. Not an assertion of 80% power for .02 or a new observed matched effect. Quality matching variance may be different; unmatched/uncertain outcomes retained."
+}
