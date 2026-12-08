@@ -1,0 +1,18 @@
+{
+  "audit_execution": {
+    "git_commit": "947c4f32953d2a5a12e7820907629d7d4565fcba",
+    "executed_audit_source_sha256": {
+      "scripts/audit_public.py": "982fd79b5a7fc41d1f487374975f8c5c027e5b4b9a3a6dcec36cc309054c31a1",
+      "scripts/review_audit_metadata.py": "84d384c4f0994bbe7040c87dc4e638d7f1d17e1daf228c505ced77c7e5c4ca15"
+    },
+    "python_version": "3.9.6 (default, Apr 17 2026, 18:15:52) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "scope": "This new CPU audit execution only; not retrospective primary-run attestation."
+  },
+  "status": "PASS",
+  "private_literal_rules": 2,
+  "tracked_files_scanned": 1049,
+  "reachable_objects_scanned": 2933,
+  "issues": [],
+  "gitignore_checks": "PASS",
+  "scope": "Known host/key/token patterns, tracked asset exclusion, file-size check, reachable Git history, including decompressed gzip metric records. Not proof against every possible secret. No public push performed."
+}
