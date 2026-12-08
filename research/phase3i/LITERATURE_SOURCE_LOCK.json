@@ -1,0 +1,285 @@
+{
+  "official_html": {
+    "knockout": {
+      "requested_url": "https://arxiv.org/html/2505.24244",
+      "final_url": "https://arxiv.org/html/2505.24244",
+      "sha256": "1b0736ef92d18e755abfe101806ede6da26ef81bb57b08906e3a25444ee5a3ec",
+      "bytes": 167901,
+      "version_mentions": [
+        "2505.24244v1",
+        "arXiv:2505.24244v1"
+      ]
+    },
+    "editing": {
+      "requested_url": "https://arxiv.org/html/2404.03646",
+      "final_url": "https://arxiv.org/html/2404.03646",
+      "sha256": "6c29d50ae86d065ec5cd65c0c9eca5027b2a0ff366dd0426a158eedb1b0e6025",
+      "bytes": 280859,
+      "version_mentions": [
+        "2404.03646v2",
+        "arXiv:2404.03646v2"
+      ]
+    },
+    "ssd": {
+      "requested_url": "https://arxiv.org/html/2405.21060",
+      "final_url": "https://arxiv.org/html/2405.21060",
+      "sha256": "f487448c3a43118f76e1026001cfb2c0367b6a61bdf5d9b3554b9fc015ac52c6",
+      "bytes": 1148568,
+      "version_mentions": [
+        "2405.21060v1",
+        "arXiv:2405.21060v1"
+      ]
+    },
+    "ghost": {
+      "requested_url": "https://proceedings.mlr.press/v306/menezes26a.html",
+      "final_url": "https://proceedings.mlr.press/v306/menezes26a.html",
+      "sha256": "724ab3db1b54d14efef404901f4014e880932ec23196e680e57ad498e65086b6",
+      "bytes": 15733,
+      "version_mentions": []
+    },
+    "bass": {
+      "requested_url": "https://arxiv.org/html/2610.36617",
+      "final_url": "https://arxiv.org/html/2610.36617",
+      "sha256": "215a0db832e83602eebdd36c1bc39e71de89fa01a826504a2b45a118d66506ad",
+      "bytes": 733477,
+      "version_mentions": [
+        "2610.36617v2",
+        "arXiv:2610.36617v2"
+      ]
+    },
+    "sinkstate": {
+      "requested_url": "https://arxiv.org/html/2611.14246",
+      "final_url": "https://arxiv.org/html/2611.14246",
+      "sha256": "2306bb7e2407d31ccac7c30422efd69d0de474c314b956638887bdb35a395763",
+      "bytes": 291135,
+      "version_mentions": [
+        "2611.14246v1",
+        "arXiv:2611.14246v1"
+      ]
+    },
+    "replay": {
+      "requested_url": "https://arxiv.org/html/2610.13778",
+      "final_url": "https://arxiv.org/html/2610.13778",
+      "sha256": "e1ccefd070ed1086157e1c9360b307bc514eb684aeeb4d185d1c25a31927aa28",
+      "bytes": 774299,
+      "version_mentions": [
+        "2610.13778v1",
+        "arXiv:2610.13778v1"
+      ]
+    },
+    "migration": {
+      "requested_url": "https://arxiv.org/html/2607.11796",
+      "final_url": "https://arxiv.org/html/2607.11796",
+      "sha256": "0195ee2e47e0d2d183ddd8974e093c3024f1a519d831ba960465273222b2460c",
+      "bytes": 203043,
+      "version_mentions": [
+        "2607.11796v2",
+        "arXiv:2607.11796v2"
+      ]
+    },
+    "residual": {
+      "requested_url": "https://arxiv.org/html/2609.32102",
+      "final_url": "https://arxiv.org/html/2609.32102",
+      "sha256": "ac8f75a5da08be7b3b8ab22b3f858db3992f15c9252d69a0380fe16fa28acac6",
+      "bytes": 788207,
+      "version_mentions": [
+        "2609.32102v1",
+        "arXiv:2609.32102v1"
+      ]
+    }
+  },
+  "official_code": {
+    "nirendy/mamba-knockout": {
+      "commit": "cf8f74190e2aae295f5d8a77b99fd85b56e8497a",
+      "tree_sha256": "4dbccb0a00309bf6309db34a35757202a6ed1b5603a36281d7721e955f5edaab",
+      "files": {
+        "LICENSE": {
+          "sha256": "5412922c0b48e488e572c1101335709b8e8e4749b7393528c1b1f742edbde59c",
+          "bytes": 1060
+        },
+        "README.md": {
+          "sha256": "0fb30e3fb8cf03a3419d57f14ca6e4154aeebd3dac85acaa13afc8fde6f04e4f",
+          "bytes": 11618
+        },
+        "src/experiments/knockout/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "src/experiments/knockout/gpt/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "src/experiments/knockout/gpt/gpt2/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "src/experiments/knockout/gpt/gpt2/gpt2_knockout_utils.py": {
+          "sha256": "2d6992bb888707b91da5b99e82b089adaa2c0e5b23fb55fd25bfab7e16b506cd",
+          "bytes": 2118
+        },
+        "src/experiments/knockout/llama/___init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "src/experiments/knockout/llama/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "src/experiments/knockout/llama/interfere_hook.py": {
+          "sha256": "c357fca4f1aaf0a8150fece3354a81145110baed05c9d1e471fadf30b766bfd8",
+          "bytes": 2230
+        }
+      }
+    },
+    "arnab-api/romba": {
+      "commit": "dfc09d453edeb6926cbe76084bf05a1b8a45e3b3",
+      "tree_sha256": "ae773969f231ec1900c77989175659abbcf4e7fd9ff3bdf9b141dbdd020bd8ce",
+      "files": {
+        "readme.md": {
+          "sha256": "323509bc04581c67a5f5b6d66d278e50821a0fd501a7181c6ebbe39d547af105",
+          "bytes": 1906
+        },
+        "mamba/mamba_ssm/__init__.py": {
+          "sha256": "01300e678aa52911f9a53846a30d5ada9a8f1efb59eb255872d98aa96bbf8422",
+          "bytes": 461
+        },
+        "mamba/mamba_ssm/modules/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "mamba/mamba_ssm/modules/mamba_simple.py": {
+          "sha256": "d1d3ab5da9c14a5e9301beba1abf41b2a67585d9a3dfccaebf516dee16bb31b9",
+          "bytes": 15598
+        },
+        "mamba/mamba_ssm/ops/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "mamba/mamba_ssm/ops/patch_avoid_triton.py": {
+          "sha256": "5661a18f8f98a2041ad6ed2eba28f1cce9183338a2290eaeb2a7598b3237f6f8",
+          "bytes": 434
+        },
+        "mamba/mamba_ssm/ops/selective_scan_interface.py": {
+          "sha256": "d33a512991076c9127fa9cf9fb5302a49776f17eaa6b1ee92669df190489e7b2",
+          "bytes": 16293
+        },
+        "mamba/mamba_ssm/ops/triton/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    "isrlab/selective-layer-audit": {
+      "commit": "9c77aabf470c514a531bd8b714f1ae7f36f70049",
+      "tree_sha256": "245da961fe77c6838f6758706e062abb1b650e6c2416a36c88b56854c2adaa3b",
+      "files": {
+        "LICENSE": {
+          "sha256": "650f809b7dfa816bb44d81eec1896ae1ece32e4c8ab91e4a9047ea7aa2c6d853",
+          "bytes": 1076
+        },
+        "README.md": {
+          "sha256": "fa237c037da112e11f4d2002fe8c0e681f7016064f3b79da583fda486c06706d",
+          "bytes": 3221
+        },
+        "audit/mamba2_check.py": {
+          "sha256": "dbdb072dd6a29659769ea733f07ebf260c0e3ab78490633159638a14e60c6e65",
+          "bytes": 13038
+        },
+        "audit/mamba2_mechanism.py": {
+          "sha256": "40be9699eb52062195ce0e588d1afa45e07bde3b5c3e7b8f8ed9117c4a6e416b",
+          "bytes": 8001
+        },
+        "audit/mamba2_prune.py": {
+          "sha256": "09a2f9657c4848bd4f010737cb1f9a2b52ad51ec8646c2284546bbcb43f63a0c",
+          "bytes": 7863
+        }
+      }
+    },
+    "Menezmic21/mamba2_ghost": {
+      "commit": "7e58ec7f2bfff8cf3825493e2caa93d72b6e6f0e",
+      "tree_sha256": "85567ce9138308f1a01d07a7a87e58d1c754bdb3ccf7bccab0433fe5d7ad2d15",
+      "files": {
+        "LICENSE": {
+          "sha256": "c461fec70d19d82614005838bf105287e2bdd02295268b4a5c3766577fdab92d",
+          "bytes": 1095
+        },
+        "README.md": {
+          "sha256": "09b0b06ac423872c9336d3b184f474bbbd2b1b02d15fd6c2322c2206d052f09f",
+          "bytes": 19951
+        },
+        "notebook/util/compile_ghost2_hard_pruning_mamba2_sweep_results.py": {
+          "sha256": "098289165ca842a087b886807baac0c3eb48c47f8f4495cbf1cf4b167da4c9ca",
+          "bytes": 2680
+        },
+        "notebook/util/compile_ghost2_mamba2_sweep_results.py": {
+          "sha256": "6c754fc55c475b3e9dacd7cf501b7648b81662917fe0703c4e2ca31c0715e0b6",
+          "bytes": 2421
+        },
+        "notebook/util/compile_hard_pruning_mamba2_sweep_results.py": {
+          "sha256": "21613dbf75e0fe5168235a3d96142c70c74d7b2b86abade7159e9604013c6eb1",
+          "bytes": 2673
+        },
+        "notebook/util/compile_mamba2_sweep_results.py": {
+          "sha256": "d8fb425e03fc3decc27b3103f97f09c34a1eeabf62362294dac7a17b0310f2a4",
+          "bytes": 2414
+        },
+        "schema/model/mamba2_schema.py": {
+          "sha256": "ee8159789d2ed201c71c079381ba6960ceae560944d6befc1cd53ddaa0f0817f",
+          "bytes": 205
+        },
+        "src/adapter/mamba2.py": {
+          "sha256": "a79ee25bad3f87e532e8469db7e061a5d0dd75df7a99a15140a5a7547dd6054b",
+          "bytes": 18881
+        },
+        "src/model/mamba2.py": {
+          "sha256": "b8128c0d861dad9c03450aa01c552864cffce6eee12d298fb0fca25c444570a2",
+          "bytes": 8623
+        }
+      }
+    },
+    "Johnny-Liou/ReplaySSM": {
+      "commit": "73a9592e9d8a2268620e8883a82f5cec7442ed36",
+      "tree_sha256": "10dfd0472c6229fbd0eb50ba0ce90efca12f0ce1cf7e9ba7740c05d58210ed76",
+      "files": {
+        "LICENSE": {
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "README.md": {
+          "sha256": "6e2aeb54cafb40ec60e5f3742ba554618b9e7c205e8f1cf469e97027a40a8071",
+          "bytes": 7381
+        },
+        "benchmarks/replayssm/e2e_decode_speedup.py": {
+          "sha256": "2b974278d8e3cc6b723a915863b5d9b24fb48d41f482b6d9b580afc92301cbd1",
+          "bytes": 10225
+        },
+        "benchmarks/replayssm/e2e_spec_decode_throughput.py": {
+          "sha256": "571ef6a462d4c4c42ac0688a571a3b0d0a19a74caf9d9e767b5816714785e2aa",
+          "bytes": 11441
+        },
+        "emulation/mamba2_replay.py": {
+          "sha256": "cd0bbeb6d1140987619bb32ea016a52fc297d2d02bec1f51a82f1feb7c5d9027",
+          "bytes": 8809
+        },
+        "low_precision/mamba2/__init__.py": {
+          "sha256": "6c6ec57de9f82ef42d82760f144a4571cb16b3cd6de33aaa7aa9fd65e8ab1fa1",
+          "bytes": 38
+        },
+        "low_precision/mamba2/fp16.py": {
+          "sha256": "827b56af975f72b0aa4a20cdda643d4506c195149e0bc23ea494af69a9079796",
+          "bytes": 30442
+        },
+        "low_precision/mamba2/fp32.py": {
+          "sha256": "e6eba3257b3064750a05df578f05704b83eaded596b74796e1ca870cbf1fac7f",
+          "bytes": 17834
+        },
+        "low_precision/mamba2/fp8_flush.py": {
+          "sha256": "7449921f7d4ec39ecdd478eaf72b20941c7a99e1f68afdf3d6174fdb6bd1a446",
+          "bytes": 31622
+        }
+      }
+    }
+  },
+  "openreview_revision_access": "Official forum browser verification and official API403; arXiv v1 independently read, newer mirror claims not accepted as verified primary evidence.",
+  "scope": "Reference-source locking only, no author execution replication or runtime/library upgrades."
+}
