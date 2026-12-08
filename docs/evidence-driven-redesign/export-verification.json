@@ -73,5 +73,6 @@
     }
   ],
   "private_raw_published": false,
-  "scope": "Exact tracked redesign tree at mapped private revisions. Mapping does not replace original execution identity. Private LOG, raw rows, papers, models and operational receipts excluded."
+  "scope": "Exact tracked redesign tree at mapped private revisions. Mapping does not replace original execution identity. Private LOG, raw rows, papers, models and operational receipts excluded.",
+  "python_dependency_checks": 390
 }
