@@ -1,0 +1,8 @@
+[
+  {
+    "output": "results/private/evidence-driven-redesign/storage-controls-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_storage_controls.py"
+    ]
+  }
+]
