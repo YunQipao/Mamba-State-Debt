@@ -34,3 +34,7 @@ D已有[ChronoMem v2](https://arxiv.org/abs/2607.27773)、[Dependency-Guided Rol
 vLLM官方Git HEAD经ls-remote核实为f3f8f016d7b1830127b03bf77dcc6294577a914a，读取两份锁定文件：ssd_combined.py接受实际dstate形状并显式检查B/C/initial-state维度；single_type_kv_cache_manager.py已有shared-prefix、copy-on-write和边界offload记账。selective_state_update路径访问失败保留；不能把两文件阅读当完整vLLM复现。API失败与Git身份核实是不同事实。
 
 后续已取得上述线索原文：[What Breaks and What Comes Back](https://arxiv.org/html/2611.00877)已经研究功能恢复曲线/小pilot分配，并指出计入pilot成本后更长均匀训练很强；[Pre/Post-Recovery Selection v2](https://arxiv.org/html/2611.35558)已比较恢复前后结构选择信号和短恢复代理。因此恢复成本、短pilot代理或结构选型本身不新，C的创新风险上调，最终排在B之后。必须加入“短恢复后的验证功能”选择、均匀更长训练且计入全部pilot成本，而非只与原静态Gradient比较。该结论来自原文，替代前面仅搜索线索的不确定状态。
+
+## 交付前版本复核
+
+[SPARE最新v3（2026-11-30）](https://arxiv.org/html/2611.07552v3)已直接核读：固定状态统计PCA、层/Head异构与统一秩、紧凑空间直接读写，实验为两个混合模型。此前保留的v1快照不改写；v3进一步强化A的普通投影/分配/执行组合已有重叠的判断。本轮未复现其吞吐数字，亦不把混合架构数字与纯Mamba2 pilot直接比较。[SpecLA原文](https://arxiv.org/abs/2607.16673)仍为v1，已包含compact factors和接受状态恢复；B新贡献必须来自长期分支/SLO缺口，而非该因子机制。
