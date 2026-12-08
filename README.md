@@ -167,3 +167,7 @@ Read [the evidence guide](research/phase3i/README.md), [quality-matched results]
 ### Phase 3I publication
 
 The [authorized public release](docs/phase3i/PUBLICATION.md) follows the closed private stage. It includes exact mapped source history, reports, figures, aggregate-only evidence and source/environment fingerprints. Earlier no-push statements remain historical execution constraints. Raw inputs, predictions, model assets and private operational/synchronization records stay private. Publication does not start a subsequent experiment phase.
+
+## Evidence-driven research redesign
+
+See [research decisions](research/evidence-driven-redesign/RESEARCH_DECISION.md), [actual pilots](research/evidence-driven-redesign/PILOT_EXPERIMENTS.md), and [next plan](research/evidence-driven-redesign/NEXT_RESEARCH_PLAN.md). Prior statistical outcomes are preserved. B paused-branch storage and C functional recovery cost are conditional research priorities, not established new algorithms. INT8/Offload controls have no results due external GPU contention; numerical rejects and workload limits are explicit. Source revision mapping is in docs/evidence-driven-redesign. Raw private evidence/models are excluded. No full-paper experiments are started by this release.

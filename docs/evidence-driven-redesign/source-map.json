@@ -1,0 +1,21 @@
+{
+  "private_to_public": {
+    "c9f936180e2f6d8bb8734b3ff6cc8fe0de0866f2": "5e55dbdf2adf9635aeb805336bc555c4e9aff6fe",
+    "651003d694a6f47586e62399c98fae5fd5431f3c": "a2f86fdbdc912c5320bd26ff5aa57f3f98b35e33",
+    "ac19963fc14ad23ac537f4aac5e1016bf12a1015": "b2933ec4dd0fcdeb2a08c4611ff3d28f83c18ff3",
+    "5eeb361aea29d7279eb10ec390f58a56c300b05f": "c32b7c9e4204619a4bddb4accc5fd6c1e0601b7f",
+    "9075259eda6de080cb925ff62b4c37c6ae4de70a": "45095d96d8f18303b469c554850617d775113245",
+    "e491ba7428ff608e68e3ffa16f7d92822e5e924e": "f598b9df28dc53a34f154e78ab9b325088c0d37f",
+    "113fb9f7e2e85ac09765899b3feec1e2f1f33582": "144a7b58cab0547a056f0f2c0ffe8b676cb470ec",
+    "9b86b322d4f29cc8b6f14e68ad6eae984d68023a": "0740331ba5d097dbe5cc0ba18b58d819aff3cd2b",
+    "8f44c265f0053a6cca040566652313e2f34abe37": "136fec48ea8c3ed10ff87e0f0e82f4a5be666410",
+    "a0d6c6a0d04537d4c772e2538f54f9ffe632f0a0": "6c53d25101b10b2558cadd1a1fb475bee05d9e5f",
+    "ffbfaa3edac9bab53d556a0826d97044af0c8ca5": "993a22941c5bcdbdb9986b564393e4defdb119a2",
+    "71b92f07408d3c868650fbf09d73b7429bdebee0": "30fb6fd0c4e405db3eff7f799aa88c62d903b6b6",
+    "872ad8a479a76928f0d0af728a49711f6a33b822": "e137d5bb9ebffe990fc5b044cca843c238fed0ed",
+    "ce955a31139f94e6f69337ca4408b96d0a599bf7": "447d6aae38745a446cc4e3b29a705881fdc0e42a"
+  },
+  "private_final": "ce955a31139f94e6f69337ca4408b96d0a599bf7",
+  "public_base": "5e55dbdf2adf9635aeb805336bc555c4e9aff6fe",
+  "scope": "Exact redesign executable/protocol history and safe append-only shared documents. Original execution identity unchanged; private operational history is not pushed. Public-only evidence/export additions follow these mapped commits."
+}

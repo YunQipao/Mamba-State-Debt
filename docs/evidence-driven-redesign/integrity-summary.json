@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "run": "factor-offset-gate-v1",
+      "git": "9b86b322d4f29cc8b6f14e68ad6eae984d68023a",
+      "status": "SEALED_INTEGRITY_PASS",
+      "scientific_status": "PASS"
+    },
+    {
+      "run": "gpu-A-v1",
+      "git": "9075259eda6de080cb925ff62b4c37c6ae4de70a",
+      "status": "SEALED_INTEGRITY_PASS",
+      "scientific_status": "PASS"
+    },
+    {
+      "run": "gpu-B-v1",
+      "git": "9075259eda6de080cb925ff62b4c37c6ae4de70a",
+      "status": "SEALED_INTEGRITY_PASS",
+      "scientific_status": "PASS"
+    },
+    {
+      "run": "gpu-graph-v1",
+      "git": "9b86b322d4f29cc8b6f14e68ad6eae984d68023a",
+      "status": "SEALED_INTEGRITY_PASS",
+      "scientific_status": "PASS"
+    },
+    {
+      "run": "gpu-sharedB-v1",
+      "git": "e491ba7428ff608e68e3ffa16f7d92822e5e924e",
+      "status": "SEALED_INTEGRITY_PASS",
+      "scientific_status": "COMPLETE_WITH_REJECTIONS"
+    },
+    {
+      "run": "cpu-pilot-v1",
+      "git": "651003d694a6f47586e62399c98fae5fd5431f3c",
+      "status": "CPU_SOURCE_AND_SEAL_PASS",
+      "scientific_status": "SYNTHETIC_ONLY"
+    },
+    {
+      "run": "branch-store-v1",
+      "git": "ac19963fc14ad23ac537f4aac5e1016bf12a1015",
+      "status": "CPU_SOURCE_AND_SEAL_PASS",
+      "scientific_status": "SYNTHETIC_ONLY"
+    }
+  ],
+  "gpu_worker_wall_seconds": 690.1689702626318,
+  "guard_wait_seconds": 472.80787562578917,
+  "worker_count": 7,
+  "nonzero_exits": 2,
+  "sampled_peak_mib": 22065.0,
+  "source_git": "ffbfaa3edac9bab53d556a0826d97044af0c8ca5",
+  "source_sha256": "967185dba144d83d51e057f5d6da44529ac55bcfd39f04499be047c8aec29282",
+  "scope": "No source/number rewrite; Native rejects and approximate INT8 unqualified status remain. Worker wall includes loading/compilation, not CUDA-active time."
+}
