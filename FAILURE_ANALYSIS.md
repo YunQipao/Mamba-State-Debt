@@ -124,3 +124,13 @@ Digit dynamic pilot rejects3/8 Native no-ops and stops; direction confirmation r
 
 - 已封存path-memory之后的CPU聚合首次在导入前失败：继承helper改变sys.path使通用模块名analyze指向Phase3D，没有boot符号，未创建分析目录/未产生统计。新CPU checkout改为按明确H文件路径加载同一冻结统计公式；GPU源码、预测、门槛和原始seal不变。
 - 性能首个Native batch1 v1在prefill后、首个数值比较前因assert_close未显式导入而NameError，未产生有效计时或门禁PASS；队列停止。原provenance/日志保留。修复为显式导入既有runtime.assert_close，容限和计时算法不变；新输出v2、独立冻结checkout及CPU导入检查，不能覆盖v1或将其记为成功。
+
+## Phase 3I — retain negative, unsupported and unavailable evidence (2026-12-08)
+
+- Primary practical-effect gates failed despite mean gap-NLL matching; this is statistical/scientific non-support, not a numeric reject. The quality-only point is outside.02 but its corrected interval is not; it must not be relabeled successful. D/gain has no common support. No replacement doses/documents.
+- Mechanistic ridge fails the strongest-reference frozen increment; do not remove the configuration-mean reference or reinterpret<5% State gain as success.370M and full memory Confirmation stopped prospectively under these decisions.
+- Four-fact shipping Full4/16 is ability-blocked; preserve all inputs. Independent pre-frozen two-fact generation is a different task, not a replacement confirmation. Original directions/BF16/full cross-block-gradient failures remain unchanged and were not rerun.
+- Discovery128-label gap window contained one boundary target; separate internal127-only audit before matching preserves old files, fixes selection window and retains all CUDA costs. See research/phase3i/GAP_WINDOW_AUDIT.md.
+- One CPU-only secondary v1 derivation carries an uncommitted-source hash; retained unused. v2 after source commit is selected; raw predictions/gates unchanged. Source audit explicitly distinguishes these derivations. Mac FPU warnings were checked by independent Linux fits/statistics, not suppressed to obtain a scientific pass.
+- Residual Streams paper's potentially newer OpenReview revision could not be independently obtained (official verification/API403). arXiv v1 reviewed, latest coverage uncertain. No novelty assertion based on third-party mirror or absence from search.
+- No GPU-worker nonzero exit, numerical reject, contention or timeout in this stage. This does not turn failed scientific/ability gates into completion claims.

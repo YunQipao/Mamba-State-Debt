@@ -1,0 +1,48 @@
+{
+  "phase": "3I",
+  "decision": "NO-GO",
+  "scope": "Current strong quality-matched independent-mechanism/predictive-theory/new-algorithm claim, not universal absence of history effects. No complete-paper expansion or push.",
+  "source_runs_passed": 8,
+  "source_runs_total": 8,
+  "executing_module_hashes": 14,
+  "raw_execution_git": {
+    "confirmation130-v1": "151f1439fd95e10334990c80cfbc8319d538afb9",
+    "discovery-v1": "6e7a78f5f03cd6303d8ecf51443285e83b09a26a",
+    "generation-v1": "03dfc95c910be9365fda4a2bbf91e5ebe9f406c2",
+    "memory-pilot-v1": "599267a96f1af69eed70f76739c7ea31862cce7e",
+    "data-v1": "294caa857dfaf574093594cc890f688033c5caac",
+    "validation-v1": "6e7a78f5f03cd6303d8ecf51443285e83b09a26a",
+    "gap-audit-v1": "bc50d55dfcee2db53f04643fa67c01257bbc458d",
+    "data-audit-v1": "294caa857dfaf574093594cc890f688033c5caac"
+  },
+  "resources": {
+    "exclusive_worker_wall_seconds": 2391.426940578036,
+    "wait_seconds": 233.92852553445846,
+    "attempts": 6,
+    "failed_attempts": 0,
+    "contention_exits": 0,
+    "sampled_peak_mib": 13167.0,
+    "raw_bytes_at_collection": 59717017
+  },
+  "selected_analysis_sha256": {
+    "primary-analysis-v1.json": "4488580006c44094f1c68de6c585ee2f4a2f66b763d237efe6fb3d09cb3bbc74",
+    "primary-analysis-linux-v1.json": "1843ea7e4b0b3294d3510b09619f193ffba6ee73cae42c63bd23efab5f12306b",
+    "memory-pilot-analysis-v2.json": "318737258113b015b2994191c753381596be145f11612b67e7b4a46200c28059",
+    "generation-analysis-v1.json": "60b093bd0a37ccda1e65f0491a135b1440a0898cb2dbacd29a13cc73fc5116d4",
+    "derived-audit-v1.json": "7051fa031fc4459ab98c9ea02adb73bb3d5c05ab82d45d51655598ada2fc986c",
+    "source-audit-v1.json": "c080ba91e355205642462cd681cf21da076da3a1915dee346bd9811ab818a11a",
+    "runtime-audit-v1.json": "68c95cd6847827da1a85755a39ea3232fcf97c2892fb2ef0839ed07281225acf",
+    "resource-audit-v1.json": "51412a27083bd5835623da52e8b9d479c905350bfb975ae944827cfc31aa53c0"
+  },
+  "retained_unused_derivation": "memory-pilot-analysis-v1.json, source not committed at derivation; selected v2 after commit, same values",
+  "not_executed": [
+    "370M Discovery8/Confirmation80 (primary stop)",
+    "memory Confirmation384 (primary stop)",
+    "optional multi-session system branch",
+    "BF16/full cross-block-gradient retries"
+  ],
+  "public_commit": null,
+  "prior_public_baseline": "e952e1c7b033115a14d641d750f3a3240d0de01f",
+  "synchronization_receipts": "private results/phase3i/sync/; exact completed state is recorded there, outside tracked scope",
+  "source_audit_label_note": "v1 per-run8/8 PASS; inherited top-level text mentioned old partials even though none present. v2 corrects label only; original v1 retained."
+}

@@ -1,0 +1,10 @@
+{
+  "data_sha256": "4488580006c44094f1c68de6c585ee2f4a2f66b763d237efe6fb3d09cb3bbc74",
+  "source_sha256": "deb28c7937fd9c2ff8df51dbaf0fcdc9a432574e26431d549fde9ed99a101349",
+  "source_git": "27a3b3cefe402544e92a3a5be820acd510116f6c",
+  "figures": {
+    "research/phase3i/figures/primary-boundaries.svg": "eb9fe617835657be99cb0d3f1165622484ffee7e8747404f3fd3fd4b5059bd26",
+    "research/phase3i/figures/primary-boundaries.png": "08168484e4d8f0fd5cc21704f0afb2f9a874405b28013349e2440432e152eab0"
+  },
+  "scope": "Corrected document-bootstrap intervals. Same-cache pair a=head75,b=stateonly75-D0; quality-only a=stateonly87.5,b=BASS32. No causal identification from NLL matching alone."
+}
