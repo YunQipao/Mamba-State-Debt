@@ -24,3 +24,13 @@
 A潜在增量只可能是受独立功能约束的执行/持久表示联合设计并超过SPARE/GHOST/BASS；本轮bucket不是它。B潜在增量是跨分支生命周期、祖先保留成本、尾延迟约束下的表示切换，须与框架共享checkpoint、SpecLA/Replay和Marconi对照，不能只声称新因子恒等式。C需要证明功能恢复**成本曲线**和跨任务不可替代性，普通单预算分数没有贡献充分性。D须先排除追加权威纠错、结构账本/RAG、编辑后重算已全部解决。
 
 工程重叠不等于问题解决：例如SPARE有相关机制但不自动满足本项目的保护层/三类记忆/长暂停分支约束。反过来，没有已运行竞争系统时，也不能声称这些约束是对方未覆盖的实测缺口。当前新颖性均为条件判断。
+
+## 补充针对C/D的近邻核查
+
+[Pruning Laws v2](https://arxiv.org/html/2504.04342)已含任务/方法特定退化与恢复分析；[Cost-Normalized Post-Compression Adjustment v2](https://arxiv.org/html/2609.06076)已比较MoE剪枝后LM/KD、参数范围和GPU成本。因此C不能把“剪枝后要恢复”“画预算曲线”或换成SSM本身当贡献。候选增量须涉及即时计算结构与递归子空间在功能保留/重新学习中的不同限制，并且不被初始质量或普通任务配比解释。
+
+D已有[ChronoMem v2](https://arxiv.org/abs/2607.27773)、[Dependency-Guided Rollback Repair v2](https://arxiv.org/abs/2608.10502)、[Execution-State Unlearning](https://arxiv.org/abs/2609.04875)，分别覆盖版本回滚、依赖追踪选择重放及跨提示/记忆/cache状态清理。故普通权威纠错+回滚/重放不够新；只有纯SSM不可裁切状态、实际成本与依赖条件形成新缺口才可能重开算法。一个第三方搜索结果描述“recoverability-aware healing”，未取得对应原文，**仅列未完成查重风险，不将其机制当已核实事实**。不因相近工作直接否定问题，但新方案须逐项对照。
+
+vLLM官方Git HEAD经ls-remote核实为f3f8f016d7b1830127b03bf77dcc6294577a914a，读取两份锁定文件：ssd_combined.py接受实际dstate形状并显式检查B/C/initial-state维度；single_type_kv_cache_manager.py已有shared-prefix、copy-on-write和边界offload记账。selective_state_update路径访问失败保留；不能把两文件阅读当完整vLLM复现。API失败与Git身份核实是不同事实。
+
+后续已取得上述线索原文：[What Breaks and What Comes Back](https://arxiv.org/html/2611.00877)已经研究功能恢复曲线/小pilot分配，并指出计入pilot成本后更长均匀训练很强；[Pre/Post-Recovery Selection v2](https://arxiv.org/html/2611.35558)已比较恢复前后结构选择信号和短恢复代理。因此恢复成本、短pilot代理或结构选型本身不新，C的创新风险上调，最终排在B之后。必须加入“短恢复后的验证功能”选择、均匀更长训练且计入全部pilot成本，而非只与原静态Gradient比较。该结论来自原文，替代前面仅搜索线索的不确定状态。
