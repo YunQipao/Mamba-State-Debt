@@ -1,0 +1,14 @@
+[
+  {
+    "output": "results/phase3i/memory-pilot-v1",
+    "command": [
+      "research/phase3i/functional.py",
+      "--mode",
+      "memory",
+      "--role",
+      "discovery",
+      "--output",
+      "results/phase3i/memory-pilot-v1"
+    ]
+  }
+]

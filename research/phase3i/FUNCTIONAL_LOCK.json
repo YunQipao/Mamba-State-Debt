@@ -1,0 +1,15 @@
+{
+  "frozen_before_functional_outputs": true,
+  "model": "mamba2-130m",
+  "cases": ["head-0.75-all", "stateonly-.75-D0", "bass96"],
+  "selection": "First gap-matched family by prospective family priority, regardless of Confirmation future outcomes, plus preset BASS96 reference.",
+  "memory_role": "confirmation",
+  "memory_families": 32,
+  "generation_families": 16,
+  "generated_tokens_per_answer": 4,
+  "generation_stop": "Exactly four tokens, no output-dependent shortening or sample replacement.",
+  "full_competence": 0.4,
+  "minimum_complete_numeric_families_fraction": 0.75,
+  "memory_scope": "Three frozen templates, prefix/gap facts, query during reduced execution or after Full restoration. No expansion if Full fails.",
+  "generation_scope": "Two facts, first answer reduced, second answer after restoration; compare actual-history recompute with Full's own generated history. Parsed answer category, not string identity."
+}
