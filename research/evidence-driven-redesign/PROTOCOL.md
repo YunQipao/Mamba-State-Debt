@@ -1,0 +1,11 @@
+# Exploration protocol, 2026-12-08
+
+New authorization reopens problem-directed exploration, not old confirmations. Private starting HEAD c9f9361 (includes two later closeout commits beyond user c8937c3); public5e55dbd. No push, no old repository edits.12h exclusive GPU worker maximum, not a target. Do not change running checkout.
+
+100 connection currently times out;233 reachable but100 port probe fails. No GPU use on download-only233 without authorization. CPU-only new pilots are explicitly synthetic fixed-local Mamba2 recurrence interfaces, not trained-model inference or CUDA qualification. Seed12082026; H24/P64/N128, FP32 factors and independent FP64 scalar recurrence; old .002/.0002/2e-5 criteria, wrong-branch negative. Branch lengths4/16/32/64/128/512, forks4/16/64. Record all cells, actual array bytes and CPU repeated median time. No quality or GPU acceleration claim.
+
+A iteration1: preserve fixed H SPARFull112 bases/effective ranks, reduce execution workspace from128 to power-of-two buckets; iteration2: separate persistent rank from reusable execution scratch. Numerical zero-padding identity test on controlled inputs. No new rank-selection algorithm or joint-quality claim. CUDA direct scan/step and actual memory/latency remain required.
+
+B iteration1: common ancestor plus exact per-branch decay and write factors, no cross-branch trace mixing. Identity S=a*S0+UV is known, not novelty. Iteration2: materialize already-long paused branches instead of retaining unbounded factors; count ancestor, Conv, input logs, allocation/copy and dense workspace. This is a simple baseline policy, not a new scheduler. Future workload value is long-lived sleeping branches with varied resume frequencies; short speculative paths already covered by SpecLA/ReplaySSM. No LLM/Agent quality claim from local recurrence tests.
+
+No Confirmation is run in this round. CPU proposal screening cannot reopen an old passed/failed statistical test. Full trained-model/SSM kernels, strong baselines and new actual branching traces are needed before scientific/system acceptance. If network remains unavailable, preserve runnable next steps and explicitly report server receipt, GPU pilots and remote sync BLOCKED rather than claim delivery.
