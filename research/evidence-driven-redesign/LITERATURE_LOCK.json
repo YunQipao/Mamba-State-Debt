@@ -122,5 +122,49 @@
       }
     }
   },
-  "prior_official_code": "research/phase3i/LITERATURE_SOURCE_LOCK.json; actual source snapshots remain private"
+  "prior_official_code": "research/phase3i/LITERATURE_SOURCE_LOCK.json; actual source snapshots remain private",
+  "extra_primary_sources": {
+    "pruning-laws": {
+      "url": "https://arxiv.org/html/2504.04342v2",
+      "sha256": "d3b81f114ae73beb0011f30c79541e652ae94b111c02d1d0705dd2dc26ddf71b",
+      "bytes": 405975,
+      "status": "DOWNLOADED"
+    },
+    "moe-cost": {
+      "url": "https://arxiv.org/html/2609.06076v2",
+      "sha256": "f523ca4bf49a415e721626bd2f7f793ff764bd8f65ff1b6e862372db4bb1eeb7",
+      "bytes": 716166,
+      "status": "DOWNLOADED"
+    },
+    "healing": {
+      "url": "https://arxiv.org/html/2611.00877v1",
+      "sha256": "20e66dc74cebec8149f6bcd974b8ab8cc579d9a0ffb877bdad2dd4f70e5e5df3",
+      "bytes": 272234,
+      "status": "DOWNLOADED"
+    },
+    "selection": {
+      "url": "https://arxiv.org/html/2611.35558v2",
+      "sha256": "86a74bcebff2498dd5ab283697bb50d11d2a31d92ae94e4fc796a53609deacba",
+      "bytes": 504503,
+      "status": "DOWNLOADED"
+    },
+    "chronomem": {
+      "url": "https://arxiv.org/html/2607.27773v2",
+      "sha256": "3cbfba37637b63a66553ddad481900c0b57b7c143ccab7707eb508e6bfbac807",
+      "bytes": 236606,
+      "status": "DOWNLOADED"
+    },
+    "rollback-repair": {
+      "url": "https://arxiv.org/html/2608.10502v2",
+      "sha256": "97c96aa29b62f2ae196d333ba2cee78e3be350d1ce3a535ae51842f27a2e9b78",
+      "bytes": 413840,
+      "status": "DOWNLOADED"
+    },
+    "execution-unlearn": {
+      "url": "https://arxiv.org/html/2609.04875v1",
+      "sha256": "eff5c28654b85b96d582647b007f33f85541884ec3c6a47a6489831038177863",
+      "bytes": 242340,
+      "status": "DOWNLOADED"
+    }
+  }
 }

@@ -1,0 +1,7 @@
+{
+  "input_sha256": "eba7e4df67509b21e1e4f1cefe59446da89e8594ca814a87b612bcdba156cfb1",
+  "figure_sha256": "8b89eee165181d0508489c113283b0014e8b65a4c4482dddd5d5e10036650e03",
+  "source_sha256": "f5da22c899d60b6d52b6874c45278f4be7f232f4bbfcc6f832217fdf13e37f97",
+  "git": "ffbfaa3edac9bab53d556a0826d97044af0c8ca5",
+  "scope": "Historical validation, different initial memory quality. Not new training/independent test or proof of faster learning."
+}
