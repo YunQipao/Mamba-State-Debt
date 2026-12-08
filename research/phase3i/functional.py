@@ -51,6 +51,11 @@ def main():
      dormant_buffers.append(missing);dormant_bytes+=missing.numel()*missing.element_size();hidden=torch.cat(trace[i],1);_,_,_,_,_,factor,_=local_signals(full[i],hidden,prefix.cache[i]);freeze.cache[i][1].add_(missing);decay.cache[i][1].add_(missing*factor.float()[:,:,None,None]);expected=lift.cache[i][1].double()+missing.double()*factor[:,:,None,None];checks.append(compare(decay.cache[i][1],expected,TOL))
     gates.append({'id':r['id'],'family_id':r['family_id'],'task':r['task'],'case':name,'kind':'decay_fp64_reference','pass':all(c['pass'] for c in checks),'checks':checks});write(out/'gates.json',gates)
     if not gates[-1]['pass']:continue
+    decomposition=[]
+    for i in range(len(full)):
+     z,d,l,f=[s.cache[i][1].double() for s in (lift,decay,local,fend)];den=f.norm().clamp_min(1e-30);prefix_missing=d-z;writes_missing=l-d;trajectory=l-f;local_missing=l-z
+     decomposition.append({'layer':i,'prefix_complement_l2':float(prefix_missing.norm()/den),'missing_gap_write_l2':float(writes_missing.norm()/den),'local_missing_l2':float(local_missing.norm()/den),'cross_layer_trajectory_l2':float(trajectory.norm()/den),'prefix_write_cross_term':float(2*(prefix_missing*writes_missing).sum()/den.square()),'local_trajectory_cross_term':float(-2*(local_missing*trajectory).sum()/den.square()),'identity_residual':float((local_missing-prefix_missing-writes_missing).norm()/den)})
+    info['state_decomposition']=decomposition
     for method,state in [('zero_natural',lift),('freeze_dormant',freeze),('decay_dormant',decay),('local_exact',local),('full_gap_recompute',fend)]:
      b=state.branch();y=b.feed(model,ids[:,end:]);records.append({**info,'query':'after','strategy':method,'full':fm,**answer(y,r),'dormant_buffer_bytes':dormant_bytes if 'dormant' in method else 0})
     during=ac.branch();y=during.feed(model,ids[:,end:]);records.append({**info,'query':'during','strategy':'actual_reduced','full':fm,**answer(y,r),'dormant_buffer_bytes':0})
