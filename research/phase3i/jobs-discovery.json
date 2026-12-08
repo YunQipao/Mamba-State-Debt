@@ -1,0 +1,4 @@
+[
+ {"output":"results/phase3i/validation-v1","command":["research/phase3i/validate.py"]},
+ {"output":"results/phase3i/discovery-v1","command":["research/phase3i/run.py","--output","results/phase3i/discovery-v1","--role","discovery","--feature-reference"]}
+]
