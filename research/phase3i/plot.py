@@ -15,5 +15,6 @@ def main():
   v=100*m['relative_RMSE_improvement'];lo,hi=[100*x for x in m['ci']];ax[1].errorbar(v,i,xerr=[[v-lo],[hi-v]],fmt='o',capsize=4,color='#3A765C' if m['pass'] else '#AA5050')
  ax[1].axvline(0,color='k',lw=.7);ax[1].axvline(5,color='#777',ls='--');ax[1].set_yticks(range(4),['Observed','Gap damage Oracle','State Oracle','Configuration mean']);ax[1].invert_yaxis();ax[1].set_xlabel('Mechanistic Oracle RMSE improvement (%)');ax[1].set_title('Fails strongest-reference increment gate')
  for ext in ('png','svg'):fig.savefig(out/('primary-boundaries.'+ext),dpi=180)
+ svg=out/'primary-boundaries.svg';svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
  plt.close(fig);manifest={'data_sha256':hashlib.sha256(data.read_bytes()).hexdigest(),'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'source_git':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),'figures':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file()},'scope':'Corrected document-bootstrap intervals. Same-cache pair a=head75,b=stateonly75-D0; quality-only a=stateonly87.5,b=BASS32. No causal identification from NLL matching alone.'};(ROOT/'research/phase3i/figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 if __name__=='__main__':main()
