@@ -1,0 +1,8 @@
+[
+  {
+    "output": "results/private/evidence-driven-redesign/factor-offset-gate-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_factor_gate.py"
+    ]
+  }
+]

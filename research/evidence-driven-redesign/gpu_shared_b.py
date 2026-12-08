@@ -50,5 +50,6 @@ def main():
 def restore(prefix,tiers,factors):
  s=prefix.branch()
  for i,(u,b,d,conv) in factors.items():s.cache[i][1].copy_(prefix.cache[i][1]*d[:,:,None,None]+torch.einsum('bhpl,bln->bhpn',u,b));s.cache[i][0].copy_(conv)
+ s.params.seqlen_offset=prefix.offset+next(iter(factors.values()))[0].shape[-1]
  return s
 if __name__=='__main__':main()
