@@ -1,0 +1,22 @@
+[
+  {
+    "output": "results/private/evidence-driven-redesign/gpu-B-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_pilot.py",
+      "--mode",
+      "B",
+      "--output",
+      "results/private/evidence-driven-redesign/gpu-B-v1"
+    ]
+  },
+  {
+    "output": "results/private/evidence-driven-redesign/gpu-A-v1",
+    "command": [
+      "research/evidence-driven-redesign/gpu_pilot.py",
+      "--mode",
+      "A",
+      "--output",
+      "results/private/evidence-driven-redesign/gpu-A-v1"
+    ]
+  }
+]

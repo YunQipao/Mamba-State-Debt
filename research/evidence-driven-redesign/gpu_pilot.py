@@ -1,5 +1,5 @@
 """Frozen FP32 engineering pilots; no new quality confirmation or novel algorithm claim."""
-import argparse,sys,time
+import argparse,sys,time,signal
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];sys.path.insert(0,str(ROOT/'research/phase3i'))
 from icommon import *
@@ -12,6 +12,7 @@ def tm(fn):
  torch.cuda.synchronize();start=time.perf_counter();v=fn();torch.cuda.synchronize();return v,time.perf_counter()-start
 
 def main():
+ signal.alarm(900)
  p=argparse.ArgumentParser();p.add_argument('--mode',choices=['A','B'],required=True);p.add_argument('--output',required=True);a=p.parse_args();data='results/phase3i/data-v1/language-confirmation370.jsonl';extra=[str(p.relative_to(ROOT)) for p in HERE.iterdir() if p.is_file() and p.suffix in ('.md','.py','.json')]+[data,'results/phase3g/calibration-v1/bases.pt','results/phase3g/spar-weighted112-v1/summary.json'];cfg,out=init(a.output,extra,spec={**vars(a),'phase':'evidence-driven-redesign','scope':'FP32 engineering Discovery only, inherited inputs reused, not new Confirmation'});master=load_model('mamba2-130m').requires_grad_(False);bank=rows(data);results=[];gates=[];guard=Guard()
  if a.mode=='A':
   model,compact,padded,desc=compact_build(master,'sparfull-112');full=make_tiers(model);bucket=[]
@@ -42,10 +43,12 @@ def main():
   model=attach_state(master);full=make_tiers(model);prefix=StateSession(full);pid=torch.tensor([bank[0]['tokens'][:128]],device='cuda');prefix.feed(model,pid)
   for length in (16,128,384):
    for count in (4,16):
-    guard.check();pool=[];logs=[];build=[]
+    guard.check();pool=[];logs=[];build=[];native_checks=[]
     for k in range(count):
-     tokens=torch.tensor([bank[k+1]['tokens'][128:128+length]],device='cuda');logs.append(tokens);s=prefix.branch();_,seconds=tm(lambda:s.feed(model,tokens));pool.append(s);build.append(seconds)
-    clone_times=[];replay_times=[];cc=[]
+     tokens=torch.tensor([bank[k+1]['tokens'][128:128+length]],device='cuda');logs.append(tokens);s=prefix.branch();got,seconds=tm(lambda:s.feed(model,tokens));pool.append(s);build.append(seconds)
+     if k==0:
+      ni=InferenceParams(4096,1);ny=master(torch.cat((pid,tokens),1),inference_params=ni).logits;nr=StateSession(full);nr.params.key_value_memory_dict=ni.key_value_memory_dict;native_checks=[compare(got[:,-1:],ny[:,-1:],TOL),*check_pairs(s,nr)]
+    clone_times=[];replay_times=[];cc=list(native_checks)
     for k in range(count):
      z,ct=tm(pool[k].branch);clone_times.append(ct);re,rt=tm(lambda:replay(model,prefix,logs[k]));replay_times.append(rt);cc.extend(check_pairs(z,re));del z,re
     gates.append({'length':length,'forks':count,'pass':all(x['pass'] for x in cc),'checks':cc});write(out/'gates.json',gates)
