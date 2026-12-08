@@ -1,0 +1,211 @@
+[
+  {
+    "id": "head-0.75-all",
+    "kind": "head",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 1.0
+  },
+  {
+    "id": "head-0.875-all",
+    "kind": "head",
+    "fraction": 0.875,
+    "region": "all",
+    "d_keep": 1.0
+  },
+  {
+    "id": "head-0.5-first",
+    "kind": "head",
+    "fraction": 0.5,
+    "region": "first",
+    "d_keep": 1.0
+  },
+  {
+    "id": "head-0.5-middle",
+    "kind": "head",
+    "fraction": 0.5,
+    "region": "middle",
+    "d_keep": 1.0
+  },
+  {
+    "id": "head-0.5-last",
+    "kind": "head",
+    "fraction": 0.5,
+    "region": "last",
+    "d_keep": 1.0
+  },
+  {
+    "id": "stateonly-0.75-all",
+    "kind": "stateonly",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 1.0
+  },
+  {
+    "id": "stateonly-0.875-all",
+    "kind": "stateonly",
+    "fraction": 0.875,
+    "region": "all",
+    "d_keep": 1.0
+  },
+  {
+    "id": "stateonly-0.5-first",
+    "kind": "stateonly",
+    "fraction": 0.5,
+    "region": "first",
+    "d_keep": 1.0
+  },
+  {
+    "id": "stateonly-0.5-middle",
+    "kind": "stateonly",
+    "fraction": 0.5,
+    "region": "middle",
+    "d_keep": 1.0
+  },
+  {
+    "id": "stateonly-0.5-last",
+    "kind": "stateonly",
+    "fraction": 0.5,
+    "region": "last",
+    "d_keep": 1.0
+  },
+  {
+    "id": "stateonly-.75-D0",
+    "kind": "stateonly",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0
+  },
+  {
+    "id": "stateonly-.75-D0.25",
+    "kind": "stateonly",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.25
+  },
+  {
+    "id": "stateonly-.75-D0.5",
+    "kind": "stateonly",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.5
+  },
+  {
+    "id": "stateonly-.75-D0.75",
+    "kind": "stateonly",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.75
+  },
+  {
+    "id": "bass32",
+    "kind": "bass",
+    "rank": 32,
+    "region": "all"
+  },
+  {
+    "id": "bass64",
+    "kind": "bass",
+    "rank": 64,
+    "region": "all"
+  },
+  {
+    "id": "bass96",
+    "kind": "bass",
+    "rank": 96,
+    "region": "all"
+  },
+  {
+    "id": "bass112",
+    "kind": "bass",
+    "rank": 112,
+    "region": "all"
+  },
+  {
+    "id": "coordinate32",
+    "kind": "coordinate",
+    "rank": 32,
+    "region": "all"
+  },
+  {
+    "id": "coordinate64",
+    "kind": "coordinate",
+    "rank": 64,
+    "region": "all"
+  },
+  {
+    "id": "coordinate96",
+    "kind": "coordinate",
+    "rank": 96,
+    "region": "all"
+  },
+  {
+    "id": "coordinate112",
+    "kind": "coordinate",
+    "rank": 112,
+    "region": "all"
+  },
+  {
+    "id": "D-0.5",
+    "kind": "D",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.5
+  },
+  {
+    "id": "D-0.75",
+    "kind": "D",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.75
+  },
+  {
+    "id": "D-0.875",
+    "kind": "D",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.875
+  },
+  {
+    "id": "D-0.9375",
+    "kind": "D",
+    "fraction": 0.75,
+    "region": "all",
+    "d_keep": 0.9375
+  },
+  {
+    "id": "gain-0.75",
+    "kind": "gain",
+    "gain": 0.75,
+    "region": "all"
+  },
+  {
+    "id": "gain-0.875",
+    "kind": "gain",
+    "gain": 0.875,
+    "region": "all"
+  },
+  {
+    "id": "gain-0.9375",
+    "kind": "gain",
+    "gain": 0.9375,
+    "region": "all"
+  },
+  {
+    "id": "gain-0.96875",
+    "kind": "gain",
+    "gain": 0.96875,
+    "region": "all"
+  },
+  {
+    "id": "norm-selected18",
+    "kind": "norm",
+    "fraction": 0.75,
+    "region": "all"
+  },
+  {
+    "id": "protected112",
+    "kind": "protected",
+    "region": "all"
+  }
+]

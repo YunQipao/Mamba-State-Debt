@@ -49,3 +49,6 @@ results/phase3g/
 # Phase 3H private evidence and immutable execution checkouts
 results/phase3h/
 .runs/
+
+# Phase 3I private inputs, predictions, provenance and failed attempts
+results/phase3i/
