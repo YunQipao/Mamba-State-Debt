@@ -1,0 +1,38 @@
+{
+  "status": "PASS_WITH_ONE_RETAINED_UNUSED_CPU_DERIVATION",
+  "derivations": [
+    {
+      "file": "primary-analysis-v1.json",
+      "status": "PASS_COMMITTED_SOURCE",
+      "sha256": "4488580006c44094f1c68de6c585ee2f4a2f66b763d237efe6fb3d09cb3bbc74"
+    },
+    {
+      "file": "primary-analysis-linux-v1.json",
+      "status": "PASS_COMMITTED_SOURCE",
+      "sha256": "1843ea7e4b0b3294d3510b09619f193ffba6ee73cae42c63bd23efab5f12306b"
+    },
+    {
+      "file": "memory-pilot-analysis-v2.json",
+      "status": "PASS_COMMITTED_SOURCE",
+      "sha256": "318737258113b015b2994191c753381596be145f11612b67e7b4a46200c28059"
+    },
+    {
+      "file": "generation-analysis-v1.json",
+      "status": "PASS_COMMITTED_SOURCE",
+      "sha256": "60b093bd0a37ccda1e65f0491a135b1440a0898cb2dbacd29a13cc73fc5116d4"
+    },
+    {
+      "file": "memory-pilot-analysis-v1.json",
+      "status": "UNCOMMITTED_DERIVATION_RETAINED_UNUSED",
+      "sha256": "cfb001a93440f914eb2d9baa2caf700cbe72db7347fa8d1899a4f658182150dd",
+      "replacement": "memory-pilot-analysis-v2.json",
+      "reason": "CPU analysis ran before its denominator/seal-check corrections were committed. Predictions untouched, original retained; selected derivation rerun after source commit, same values."
+    }
+  ],
+  "primary_mac_linux_max_abs_difference": 1.6653345369377348e-16,
+  "official_snapshot_files_checked": 53,
+  "matching_receipt_and_locks": "PASS",
+  "source_git": "fab5001130148cf3f2ed048009716b73e8b051cd",
+  "source_sha256": "d05828234dbd35ebe10857c803d0795547d62786fd64ff48013d19e5588b293f",
+  "scope": "Integrity/source only. Does not relabel failed practical-effect/prediction/Full-competence gates. OpenReview403/latest revision not certified by snapshots."
+}

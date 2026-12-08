@@ -1,0 +1,251 @@
+{
+  "status": "EXACT_I_SOURCE_EXPORT_WITH_NEGATIVE_RESULTS",
+  "private_final": "c8937c38547c8328666b38a88d0dbd31f602b91b",
+  "public_base": "e952e1c7b033115a14d641d750f3a3240d0de01f",
+  "mapped_revisions": 19,
+  "unique_blob_checks": 60,
+  "revision_tree_checks_sha256": "95c63d8a2b9740daabaefb0f2c075616c82224d5fe10c2cb14dda856cfef5110",
+  "source_blob_sha256_map_sha256": "59038da28b3e68e8fbd07bca73f110ba5e42284cb709cfb90a64035250d922f7",
+  "original_integrity_sha256": "10c1849c2a5a36aafac43f50c37c1b9b5e0de20d8c8ffeb86e8b72f9e5606bd9",
+  "original_integrity_counts": {
+    "PASS": 8
+  },
+  "runs": [
+    {
+      "directory": "results/phase3i/confirmation130-v1",
+      "source_git_private": "151f1439fd95e10334990c80cfbc8319d538afb9",
+      "source_git_public": "1decf1562d8fd483ee3e23e044befdaca20af0b8",
+      "config_sha256": "886e10467a119544a655411ad61e28368414861ef63c6da95d009335cac1dc81",
+      "integrity_status": "PASS",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "b73e69f78b58902b9ebcee4612e8b0daffc4de121767824784ddb9b935561c7f",
+      "original_completion_seal_sha256": "492b1d8fe1645be07bebb77806c80b1ae18ead0f3b6c7a69d73c5df9aada9aad"
+    },
+    {
+      "directory": "results/phase3i/data-audit-v1",
+      "source_git_private": "294caa857dfaf574093594cc890f688033c5caac",
+      "source_git_public": "0839336a98c1100675eb6debccf4005bbc75fd92",
+      "config_sha256": "d88385f0eae59905a74629d133a53856be4107ab3262c464bb5202944bc7ef94",
+      "integrity_status": "PASS",
+      "environment_sha256": "82ada32205b68c159a428b345ea36c2d9d40cc3ad50912e6decf48f33c37c474",
+      "original_provenance_sha256": "a8e274ca82168539b4e06bba287a1199788fc5e55fd5a31c0213d1882fe58ae6",
+      "original_completion_seal_sha256": "7d4e3bfba2225a6c21d3a2b0b4850136e4e6d4b44d7067775ec9b152a9372f0d"
+    },
+    {
+      "directory": "results/phase3i/data-v1",
+      "source_git_private": "294caa857dfaf574093594cc890f688033c5caac",
+      "source_git_public": "0839336a98c1100675eb6debccf4005bbc75fd92",
+      "config_sha256": "58dd3ff8c4b06175a2e6ddddd8e60bfab9603dd3ce78aebae8011332f95a3fe1",
+      "integrity_status": "PASS",
+      "environment_sha256": "82ada32205b68c159a428b345ea36c2d9d40cc3ad50912e6decf48f33c37c474",
+      "original_provenance_sha256": "9d87027fbd56bc58e56b02dc11b91b5bcae156773df0f34927a810139303558c",
+      "original_completion_seal_sha256": "9e5c095f79bcbae6187bdc51903728b09f1803a2b18d3c79c3feef0b83c65b40"
+    },
+    {
+      "directory": "results/phase3i/discovery-v1",
+      "source_git_private": "6e7a78f5f03cd6303d8ecf51443285e83b09a26a",
+      "source_git_public": "a82d97a32bbf24939804a6c727815f2e8dba61a4",
+      "config_sha256": "5cf66b6db8821124ebd1e87886000e3c8a65f5b2911fde957c654ab2df69171a",
+      "integrity_status": "PASS",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "a6cd12c4bcbb27d7f48dc92336bbcc0380e0b631fabc8f3e68ed9952e774d8fe",
+      "original_completion_seal_sha256": "3b2a28efc82bbff137cb609229846335fa3a50f071a81d4696422201347328bb"
+    },
+    {
+      "directory": "results/phase3i/gap-audit-v1",
+      "source_git_private": "bc50d55dfcee2db53f04643fa67c01257bbc458d",
+      "source_git_public": "12956cc31030aa289158267fa850a4f72b895434",
+      "config_sha256": "ae3ed3d5e216d7c4c7120c2fcbdaf56dd696219bd9afe5a2270bb66004d07b37",
+      "integrity_status": "PASS",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "1a38037dec1394f741568f7e3914c4b1fc22d8ab4b537d92255057dd03309ea9",
+      "original_completion_seal_sha256": "8b8351b5bd1a3176b9488fb70e7cc6673b75739a30a7415f0e16878ab8973284"
+    },
+    {
+      "directory": "results/phase3i/generation-v1",
+      "source_git_private": "03dfc95c910be9365fda4a2bbf91e5ebe9f406c2",
+      "source_git_public": "b1e3fe7b62e0436fc3a784adf917f1b7827442d3",
+      "config_sha256": "d56edc901839735ade1106d05d8d98aed06796324a0ba7b643f1f24c77d0839f",
+      "integrity_status": "PASS",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "734fc15355c061fd57616f446bca3c6236a74535e634fe00bd1204b613fbe927",
+      "original_completion_seal_sha256": "a68f5cdda0500108687cea066719f178431e38c4044e209d3fee9208ad52fc4d"
+    },
+    {
+      "directory": "results/phase3i/memory-pilot-v1",
+      "source_git_private": "599267a96f1af69eed70f76739c7ea31862cce7e",
+      "source_git_public": "cde6638ff1508aad1cce75a2f50813b7c63d30bf",
+      "config_sha256": "8ef66bb22715c5da3b59793f84c28cec1ac47cd2bc7705c02691a3bfd3c12080",
+      "integrity_status": "PASS",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "7b67baa66eb889199a39c3745a34cc1bbe9e0a47a31eb6082373726aa1927ca5",
+      "original_completion_seal_sha256": "94e077fe94a6827b4ae48e1683e5f3ae98cd53aa5c41662ce3b0e5aaa7efb495"
+    },
+    {
+      "directory": "results/phase3i/validation-v1",
+      "source_git_private": "6e7a78f5f03cd6303d8ecf51443285e83b09a26a",
+      "source_git_public": "a82d97a32bbf24939804a6c727815f2e8dba61a4",
+      "config_sha256": "8df3a6fd7d328c7127b50268f5fcaad728d18a75a89e079f88ecbcf8a650c72f",
+      "integrity_status": "PASS",
+      "environment_sha256": "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c",
+      "original_provenance_sha256": "0080d68ba00d806503a8022eddcd792aba8f020fc161b02d5cadbb1396b8aef8",
+      "original_completion_seal_sha256": "2fc4181fa60766506b16e1eba68db7394f723c93bcdd4cc776917f63d3217fdc"
+    }
+  ],
+  "environments": {
+    "149a086f335740c690ca2327595eef6b20f086a7bf2014df0ea14b377938650c": {
+      "distribution_versions": {
+        "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+        "mamba-ssm": "2.3.2.post1",
+        "causal-conv1d": "1.6.0",
+        "triton": "3.3.1",
+        "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "1.26.4",
+        "einops": "0.8.1",
+        "huggingface-hub": "0.36.0"
+      },
+      "executing_modules": {
+        "torch": {
+          "file_name": "__init__.py",
+          "sha256": "7b96ecdde5debf92152ca008f3981d97bfe5bd5ae08160c96c81bf771c64d172",
+          "loaded_version": "2.7.0a0+7c8ec84dab.nv25.03"
+        },
+        "triton": {
+          "file_name": "__init__.py",
+          "sha256": "dd2410cadfa8cb04016107ee6dab2cdcdba3d3ca3c46a3ea9a58ba20f62d870c",
+          "loaded_version": "3.3.1"
+        },
+        "causal_conv1d_cuda": {
+          "file_name": "causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "544f0c66dd6dabde1760e1851f862ce4a04ad5d60c5313f16ff961cd57fdb3da",
+          "loaded_version": null
+        },
+        "causal_conv1d.causal_conv1d_interface": {
+          "file_name": "causal_conv1d_interface.py",
+          "sha256": "221f41aa963a8f84683d9c6b2b4bf448692feb963fefcd778fa1b4ed2688c859",
+          "loaded_version": null
+        },
+        "mamba_ssm.modules.mamba2": {
+          "file_name": "mamba2.py",
+          "sha256": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_combined": {
+          "file_name": "ssd_combined.py",
+          "sha256": "39c19c1e4c8e36982847079bc12b4f07ed3af03ac68f6a6653200ef80df5515d",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_chunk_state": {
+          "file_name": "ssd_chunk_state.py",
+          "sha256": "6d82771b2f62a7bf84c381c8ef8e4b579a95e0352021d117507a1072e4d71dcd",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_chunk_scan": {
+          "file_name": "ssd_chunk_scan.py",
+          "sha256": "055b5ce4cb0f30c84c3e031d775f218227fa0b793359254a2465777097b224f9",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.ssd_state_passing": {
+          "file_name": "ssd_state_passing.py",
+          "sha256": "ae1fab6c680cb5312ef746862a2cf8e74157033c80878490cc64fa1f24f88b70",
+          "loaded_version": null
+        },
+        "mamba_ssm.ops.triton.layernorm_gated": {
+          "file_name": "layernorm_gated.py",
+          "sha256": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f",
+          "loaded_version": null
+        }
+      },
+      "active_combined_forward_bindings": {
+        "_chunk_cumsum_fwd": {
+          "module": "ssd_precision_cuda",
+          "name": "_chunk_cumsum_fwd"
+        },
+        "_chunk_state_fwd": {
+          "module": "ssd_precision_cuda",
+          "name": "_chunk_state_fwd"
+        },
+        "_chunk_scan_fwd": {
+          "module": "ssd_precision_cuda",
+          "name": "_chunk_scan_fwd"
+        }
+      },
+      "torch_loaded_version": "2.7.0a0+7c8ec84dab.nv25.03",
+      "triton_loaded_version": "3.3.1",
+      "cuda_runtime": "12.8",
+      "cuda_device": "NVIDIA A100-SXM4-40GB",
+      "precision_profile": "fp64_cumsum",
+      "triton_f32_default": "ieee",
+      "declared_precision_environment": "fp64_cumsum"
+    },
+    "82ada32205b68c159a428b345ea36c2d9d40cc3ad50912e6decf48f33c37c474": {
+      "distribution_versions": {
+        "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+        "mamba-ssm": "2.3.2.post1",
+        "causal-conv1d": "1.6.0",
+        "triton": "3.3.1",
+        "pytorch-triton": "3.2.0+gitb2684bf3b.nvinternal",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "1.26.4",
+        "einops": "0.8.1",
+        "huggingface-hub": "0.36.0"
+      },
+      "executing_modules": {
+        "numpy": {
+          "file_name": "__init__.py",
+          "sha256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+          "loaded_version": "1.26.4"
+        },
+        "transformers": {
+          "file_name": "__init__.py",
+          "sha256": "7eb0743ed843f24c1d4e8b8daf4b18249cb81403b4571a70c00be0a4c0a67bd4",
+          "loaded_version": "4.57.3"
+        },
+        "tokenizers": {
+          "file_name": "__init__.py",
+          "sha256": "148ecb122f3fee03be9abb1fe213dd85fbc691bf2ad2b437ff531533781a6a3a",
+          "loaded_version": "0.22.2"
+        },
+        "tokenizers.tokenizers": {
+          "file_name": "tokenizers.abi3.so",
+          "sha256": "c116fcf1e80d461ce0a35c332974f25949e8359416f50b3d53371810d2ce1ccc",
+          "loaded_version": "0.22.2"
+        }
+      },
+      "active_combined_forward_bindings": {},
+      "torch_loaded_version": null,
+      "triton_loaded_version": null,
+      "cuda_runtime": null,
+      "cuda_device": null,
+      "precision_profile": "CPU_ONLY_OR_CONTROLLED_BINDINGS",
+      "triton_f32_default": "ieee",
+      "declared_precision_environment": "fp64_cumsum"
+    }
+  },
+  "model_file_fingerprints": {
+    "assets/models/mamba2-130m/pytorch_model.bin": {
+      "sha256": "f786aff903d8b6f2cef67ff2b1db06a9f44e7780340e6ea6d3dead16b52fc501",
+      "bytes": 258059314
+    },
+    "assets/models/mamba2-130m/config.json": {
+      "sha256": "b4ff95783684446fdaa9633244f7d2f8f9b3809a29f70f24ddb0803f344bc561",
+      "bytes": 330
+    },
+    "assets/models/gpt-neox-20b/tokenizer_config.json": {
+      "sha256": "6c50f7b37042a059c71a347be27bc53cc4fcb0f6c8166b00712f3937c91e6bc7",
+      "bytes": 156
+    },
+    "assets/models/gpt-neox-20b/special_tokens_map.json": {
+      "sha256": "c0b3c279b6ecdb71996a86ffb4d4ab94dfdb5df95f00bac9515688faef2ff5dd",
+      "bytes": 90
+    },
+    "assets/models/gpt-neox-20b/tokenizer.json": {
+      "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "bytes": 2113710
+    }
+  },
+  "scope": "Exact I source tree and bytes at every mapped revision, including failed versions. Whitelisted identities only. Original private provenance/seals/inputs/predictions/logs remain private and unchanged. A mapped public commit is not retroactively substituted for the actual execution commit. Public-only audit additions are not original experiment evidence."
+}

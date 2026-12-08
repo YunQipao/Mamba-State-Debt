@@ -1,0 +1,1489 @@
+{
+  "run": "results/phase3i/generation-v1",
+  "scope": "Secondary structured tasks. Family-level paired bootstrap;95% descriptive intervals, no new corrected primary hypothesis or task-quality-matched causal claim. Native rejects retained without replacement.",
+  "full_ability": {
+    "color": {
+      "correct": 27,
+      "inputs": 32,
+      "accuracy": 0.84375,
+      "competence_pass": true,
+      "free_first_accuracy": 0.84375,
+      "free_second_accuracy": 0.875
+    },
+    "digit": {
+      "correct": 30,
+      "inputs": 32,
+      "accuracy": 0.9375,
+      "competence_pass": true,
+      "free_first_accuracy": 0.9375,
+      "free_second_accuracy": 0.875
+    },
+    "shipping": {
+      "correct": 18,
+      "inputs": 32,
+      "accuracy": 0.5625,
+      "competence_pass": true,
+      "free_first_accuracy": 0.5625,
+      "free_second_accuracy": 0.875
+    }
+  },
+  "cells": [
+    {
+      "task": "color",
+      "case": "bass96",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.84375,
+        "ci": [
+          0.65625,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.71875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.625,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "bass96",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.75,
+        "ci": [
+          0.5625,
+          0.90625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.90625,
+        "ci": [
+          0.8125,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.71875,
+        "ci": [
+          0.53125,
+          0.90625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "bass96",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.75,
+        "ci": [
+          0.5625,
+          0.90625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.71875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.71875,
+        "ci": [
+          0.53125,
+          0.90625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "bass96",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.75,
+        "ci": [
+          0.5625,
+          0.90625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.6875,
+          0.9375
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.625,
+        "ci": [
+          0.40625,
+          0.8125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "head-0.75-all",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.84375,
+        "ci": [
+          0.65625,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.71875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.625,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "head-0.75-all",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.625,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0625,
+        "ci": [
+          0.0,
+          0.15625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "head-0.75-all",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.6875,
+          0.9375
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "head-0.75-all",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.125,
+        "ci": [
+          0.03125,
+          0.25
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "stateonly-.75-D0",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.84375,
+        "ci": [
+          0.65625,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.71875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.625,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "stateonly-.75-D0",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.625,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0625,
+        "ci": [
+          0.0,
+          0.15625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "stateonly-.75-D0",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.84375,
+        "ci": [
+          0.71875,
+          0.9375
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "color",
+      "case": "stateonly-.75-D0",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "bass96",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "bass96",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.90625,
+        "ci": [
+          0.75,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "bass96",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "bass96",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "head-0.75-all",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "head-0.75-all",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.21875,
+        "ci": [
+          0.0625,
+          0.40625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "head-0.75-all",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "head-0.75-all",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "stateonly-.75-D0",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.9375,
+        "ci": [
+          0.84375,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.6875,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "stateonly-.75-D0",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.21875,
+        "ci": [
+          0.0625,
+          0.40625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "stateonly-.75-D0",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "digit",
+      "case": "stateonly-.75-D0",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "bass96",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.5625,
+        "ci": [
+          0.34375,
+          0.78125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.75,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.46875,
+        "ci": [
+          0.25,
+          0.6875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "bass96",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.59375,
+        "ci": [
+          0.375,
+          0.8125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.75,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.5,
+        "ci": [
+          0.28125,
+          0.71875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "bass96",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.59375,
+        "ci": [
+          0.375,
+          0.8125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.8125,
+        "ci": [
+          0.6875,
+          0.9375
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.40625,
+        "ci": [
+          0.1875,
+          0.625
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "bass96",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.59375,
+        "ci": [
+          0.375,
+          0.8125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.6875,
+        "ci": [
+          0.5625,
+          0.8125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.34375,
+        "ci": [
+          0.15625,
+          0.53125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "head-0.75-all",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.5625,
+        "ci": [
+          0.34375,
+          0.78125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.75,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.46875,
+        "ci": [
+          0.25,
+          0.6875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "head-0.75-all",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.34375,
+        "ci": [
+          0.1875,
+          0.5
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "head-0.75-all",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.1875,
+        "ci": [
+          0.0625,
+          0.34375
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "head-0.75-all",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "stateonly-.75-D0",
+      "strategy": "always_full_own_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.5625,
+        "ci": [
+          0.34375,
+          0.78125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.875,
+        "ci": [
+          0.75,
+          0.96875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.46875,
+        "ci": [
+          0.25,
+          0.6875
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "stateonly-.75-D0",
+      "strategy": "full_gap_actual_history",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.34375,
+        "ci": [
+          0.1875,
+          0.5
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "stateonly-.75-D0",
+      "strategy": "local_exact",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.15625,
+        "ci": [
+          0.03125,
+          0.3125
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    },
+    {
+      "task": "shipping",
+      "case": "stateonly-.75-D0",
+      "strategy": "zero_natural",
+      "families": 16,
+      "requested_families": 16,
+      "numeric_coverage": 1.0,
+      "rows": 32,
+      "first_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "second_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "joint_correct": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "units": 16,
+        "alpha": 0.05,
+        "one_sided": false
+      },
+      "status": "VALID_SECONDARY"
+    }
+  ],
+  "gates": {
+    "native_full_noop": {
+      "pass": 96,
+      "fail": 0
+    },
+    "same_local_input": {
+      "pass": 288,
+      "fail": 0
+    },
+    "generated_actual_history_native_noop": {
+      "pass": 288,
+      "fail": 0
+    }
+  },
+  "source_git": "fab5001130148cf3f2ed048009716b73e8b051cd",
+  "source_sha256": "e990c61b6acab25ebc87c140d5209a80ed2da75b22cb4ad6eb1a130648597c9d",
+  "source_seal_sha256": "a68f5cdda0500108687cea066719f178431e38c4044e209d3fee9208ad52fc4d"
+}

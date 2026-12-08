@@ -1,0 +1,11 @@
+{
+  "exclusive_worker_wall_seconds": 2391.426940578036,
+  "attempts": 6,
+  "failed_attempts": 0,
+  "contention_exits": 0,
+  "wait_seconds": 233.92852553445846,
+  "sampled_peak_mib": 13167.0,
+  "telemetry_samples": 1110,
+  "raw_bytes_at_collection": 59717017,
+  "scope": "Exclusive worker process wall includes loading/compilation/diagnostic Python/IO, not pure CUDA active time or energy. Wait is guard wait incl5s idle safety. NVML sample peak includes diagnostic copies, not deployment benchmark. CPU preparation/audits excluded."
+}

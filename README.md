@@ -163,3 +163,7 @@ Phase3H publication follow-up: the owner subsequently authorized this public exp
 ## Phase 3I — quality-matched mechanism and publication decision
 
 Read [the evidence guide](research/phase3i/README.md), [quality-matched results](research/phase3i/QUALITY_MATCHED_TRAJECTORY_RESULTS.md), [error/prediction boundary](research/phase3i/ERROR_PROPAGATION_ANALYSIS.md), [functional limits](research/phase3i/FUNCTIONAL_VALIDATION.md) and [paper decision](research/phase3i/PAPER_FEASIBILITY.md).160 new documents passed numerical gates, but neither primary pair met the frozen practical future-effect standard, and mechanistic features failed the strongest-reference increment. The current strong independent-paper/new-algorithm route is **NO-GO**; earlier historical dependence remains a valid bounded observation.370M and the larger memory Confirmation bank were not executed under the stop rule. No push or subsequent full-paper experiments are authorized. Private raw evidence, unused banks, all seals and Mac/server synchronization receipts remain excluded from Git.
+
+### Phase 3I publication
+
+The [authorized public release](docs/phase3i/PUBLICATION.md) follows the closed private stage. It includes exact mapped source history, reports, figures, aggregate-only evidence and source/environment fingerprints. Earlier no-push statements remain historical execution constraints. Raw inputs, predictions, model assets and private operational/synchronization records stay private. Publication does not start a subsequent experiment phase.

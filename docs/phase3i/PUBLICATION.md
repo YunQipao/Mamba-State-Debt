@@ -1,0 +1,15 @@
+# Phase 3I public release
+
+This release follows explicit publication authorization after Phase3I closed. Earlier no-push statements in frozen protocols/reports/private-public maps describe the original experiment stage and remain unchanged. This subsequent release does not authorize another scientific stage or alter original provenance.
+
+The public export maps19 private source revisions, including the baseline, to public commits and verifies60 unique Phase3I source blobs byte-for-byte. Eight original runs retain their private execution commits, config hashes, environment/model fingerprints and provenance/seal SHA256 pointers. Public commit mappings are not retroactively substituted into original records. Original-source integrity is distinct from scientific support.
+
+The release contains code, protocols, frozen matching/prediction rules, reports, figures and aggregate-only quality, prediction, memory, generation and resource results. Original operational LOG, raw document text/Token arrays, entity banks, per-input outputs, model/checkpoint tensors, environment caches, machine logs, access information and private synchronization receipts are not published. Exact original confirmation cohorts and inherited exclusion banks remain controlled; code/seeds support new independently recorded cohorts, which must not be represented as the original sealed tests.
+
+The primary result remains NO-GO for the current strong independent-mechanism-paper/new-algorithm claim.160 fresh documents pass numerical gates, but neither selected pair meets the frozen practical future-effect interval criterion; mechanistic prediction does not beat all strong references.370M and the384-input memory confirmation bank were not executed under the stop rule. Bounded functional/generation results do not rescue that primary claim. Existing history-dependent behavior is not disproved universally. Read the Phase3I reports and retained limitations before interpreting the aggregates.
+
+The internal127 gap-window companion corrected selection before Confirmation without overwriting initial Discovery outputs. The unused CPU-only memory-pilot-analysis-v1 derivation remains explicitly classified in derivation-audit.json; selected v2 has committed-source provenance and unchanged values. The source-auditor's inherited top-level label was corrected in v2 without changing the8 per-run PASS results. Scientific non-support and the4-fact shipping competence failure remain failures.2-fact generation was separately frozen, not a replacement task.
+
+Worker wall2391.427s includes loading, compilation and diagnostic Python/IO, not pure GPU-active time. Sampled device peak13167MiB includes Oracle/reference work and is not deployment model memory. No speed, serving-capacity or universal memory-preservation claim follows from these aggregates. Latest inaccessible OpenReview revision remains a documented novelty limitation.
+
+Publication checks are CPU-only source/statistic/safety checks. No GPU experiment, training, wider-model confirmation or complete-paper matrix is started by publication. Private history and the old elasticMamba repository remain unchanged.
