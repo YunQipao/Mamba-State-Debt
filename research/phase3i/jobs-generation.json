@@ -1,0 +1,12 @@
+[
+  {
+    "output": "results/phase3i/generation-v1",
+    "command": [
+      "research/phase3i/functional.py",
+      "--mode",
+      "generation",
+      "--output",
+      "results/phase3i/generation-v1"
+    ]
+  }
+]
