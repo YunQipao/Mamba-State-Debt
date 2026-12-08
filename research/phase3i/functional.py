@@ -17,7 +17,10 @@ def second_question_gate(tok,r):
  matches=re.findall(pattern,text);assert len(matches)==1 and matches[0]==r['second_target_text'];assert tok.encode(' '+matches[0],add_special_tokens=False)==[r['second_target_token']]
 def main():
  p=argparse.ArgumentParser();p.add_argument('--mode',choices=['memory','generation'],required=True);p.add_argument('--role',choices=['discovery','confirmation'],default='confirmation');p.add_argument('--output',required=True);a=p.parse_args();lock=json.loads((ROOT/'research/phase3i/FUNCTIONAL_LOCK.json').read_text());data=CFG['data']+('/memory-'+a.role+'.jsonl' if a.mode=='memory' else '/memory-generation.jsonl');cfg,out=init(a.output,[data,'research/phase3i/FUNCTIONAL_LOCK.json','results/phase3g/calibration-v1/bases.pt','results/phase3g/spar-weighted112-v1/summary.json'],spec=vars(a));tok=AutoTokenizer.from_pretrained(ROOT/'assets/models/gpt-neox-20b',local_files_only=True);cases={c['id']:c for c in json.loads((ROOT/'research/phase3i/candidates.json').read_text())};master=load_model(cfg['model']).requires_grad_(False);model=attach_state(master);full=make_tiers(model);records=[];gates=[];ability=[];guard=Guard();contracts={}
- for r in rows(data):
+ source=rows(data)
+ if a.mode=='generation':
+  for r in source:second_question_gate(tok,r)
+ for r in source:
   guard.check();ids=torch.tensor(r['tokens'],device='cuda')[None];start,end=r['prefix_end'],r['query_start'];native=InferenceParams(4096,1);truth=master(ids,inference_params=native).logits;fm=answer(truth,r);ability.append({'id':r['id'],'family_id':r['family_id'],'task':r['task'],'placement':r['placement'],**fm});write(out/'full-ability.json',ability);prefix=StateSession(full);prefix.feed(model,ids[:,:start]);fend,clone_seconds=measured(prefix.branch);_,full_gap_seconds=measured(lambda:fend.feed(model,ids[:,start:end]));fp=fend.branch();fy=fp.feed(model,ids[:,end:]);nf=StateSession(full);nf.params.key_value_memory_dict=native.key_value_memory_dict;cc=[compare(fy,truth[:,end:],TOL),*check_pairs(fp,nf)];gates.append({'id':r['id'],'family_id':r['family_id'],'task':r['task'],'kind':'native_full_noop','pass':all(x['pass'] for x in cc),'checks':cc});write(out/'gates.json',gates)
   if not gates[-1]['pass']:continue
   if a.mode=='generation':second_question_gate(tok,r)
@@ -55,6 +58,8 @@ def main():
     hist=ids[:,start:].tolist()[0]+first;recompute=prefix.branch();_,recompute_seconds=measured(lambda:recompute.feed(model,torch.tensor([hist],device='cuda')));full_own=prefix.branch();y=full_own.feed(model,ids[:,start:]);own_first=[]
     for k in range(lock['generated_tokens_per_answer']):
      token=int(y[0,-1].argmax());own_first.append(token);y=full_own.feed(model,torch.tensor([[token]],device='cuda'))
+    second_ids=torch.tensor([r['second_query']],device='cuda');ng=InferenceParams(4096,1);native_actual=master(torch.cat((ids[:,:start],torch.tensor([hist],device='cuda'),second_ids),1),inference_params=ng).logits[:,-second_ids.shape[1]:];rg=recompute.branch();yr=rg.feed(model,second_ids);gn=StateSession(full);gn.params.key_value_memory_dict=ng.key_value_memory_dict;cc=[compare(yr,native_actual,TOL),*check_pairs(rg,gn)];gates.append({'id':r['id'],'family_id':r['family_id'],'task':r['task'],'case':name,'kind':'generated_actual_history_native_noop','pass':all(c['pass'] for c in cc),'checks':cc});write(out/'gates.json',gates)
+    if not gates[-1]['pass']:continue
     for method,state,f in [('zero_natural',lift,first),('local_exact',local,first),('full_gap_actual_history',recompute,first),('always_full_own_history',full_own,own_first)]:
      b=state.branch();y=b.feed(model,torch.tensor([r['second_query']],device='cuda'));logits=answer(y,{**r,'target_token':r['second_target_token'],'counterfactual_token':r['target_token']});second=[]
      for k in range(lock['generated_tokens_per_answer']):
