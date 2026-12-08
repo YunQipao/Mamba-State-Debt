@@ -1,0 +1,7 @@
+# Gap boundary correction before selection/Confirmation
+
+Code review identified that the inherited128-logit gap CE (positions128..255 predicting129..256) includes the first restoration-input Token256. This is a conventional segment CE, and none of its targets is the W8 prediction target (which starts257), but it violates I's stricter declared feature boundary of using no post-gap Token. No Confirmation outputs or matched-pair decisions have been viewed.
+
+Use **127 fully internal gap predictions**, positions128..254 targeting129..255, for matching and gap-NLL predictor features. Label-free gap KL/entropy may still use all128 gap logits. The fixed actual128-Token gap, post windows, numerical tolerances, candidate grid and statistical thresholds do not change.
+
+Original Discovery future outputs, state metrics, source and seals remain valid records and are not overwritten. A separate gap-only companion replays prefix/gap to obtain the missing internal CE and checks the inherited128-logit CE against the original record. It does not rerun post-gap predictions or local replay/feature extraction. Matching/model fitting require that companion's completion seal; original CE128 is not substituted. Confirmation runner applies the internal127 definition directly, and metadata records the count. All extra worker time is charged. This is an implementation/boundary correction, not a data-selected change to make an effect pass.
