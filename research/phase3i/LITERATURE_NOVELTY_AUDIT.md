@@ -25,3 +25,7 @@ Residual的arXiv官方页面只列v1；搜索发现其[OpenReview页面](https:/
 已知机制：递归线性分解、输出/状态通路区分、cross-layer输入变化、不同方向的干预效应、固定子空间压缩、精确重放。新候选证据只有：在预注册质量/缓存支持区间内，恢复相同当前路径后仍有实际未来损失；并且可用受控状态/写入/读出指标在独立文档上超越gap损失、KL、状态L2、层位置与配置平均值，且功能/模型可迁移。
 
 即便这组证据成立，也只是有限机制发现，须逐项比较上述近邻贡献；单个显著差异不足以形成新理论或顶会论文。若匹配失败、增量不能独立确认或已有工作覆盖，应停止新算法并整理边界/负面成果。当前不预判实验正负，不因为原始H显著而降低I门槛。
+
+## 官方实现读取范围
+
+Knockout已具体核查Mamba2 minimal_mamba2.py的跨Token/特征mask接口和Mamba1 knockout_scan/ssm_interfere；ROMBA核查src/hooking/mamba.py的Conv、SiLU、SSM及down-projection hook；Migration核查audit/mamba2_prune.py、mamba2_check.py、mamba2_mechanism.py的冻结局部选择性参数及机制审计。最初下载还包含非Mamba模型的通用文件，它们不作为Mamba技术结论依据；补充Mamba特定文件已单独锁SHA。GHOST/Replay快照与H版本一致，无新增复现声明。
