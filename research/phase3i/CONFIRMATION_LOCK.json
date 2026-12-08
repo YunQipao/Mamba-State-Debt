@@ -1,0 +1,79 @@
+{
+  "frozen_before_confirmation": true,
+  "model": "mamba2-130m",
+  "pairs": [
+    {
+      "family": "same_cache_head_stateonly",
+      "a": "head-0.75-all",
+      "b": "stateonly-.75-D0",
+      "eligible": true,
+      "documents": 24,
+      "gap_delta_a": 1.3064094729190103,
+      "gap_delta_b": 1.309654929929925,
+      "gap_difference": -0.003245457010914383,
+      "gap_paired_sd": 0.007892650444472394,
+      "fraction_abs_difference_le_.15": 1.0,
+      "gap_KL_difference": 0.003987991983388876,
+      "same_actual_cache": true
+    },
+    {
+      "family": "same_cache_D_gain",
+      "status": "NOT_MATCHED",
+      "reason": "No pair satisfies all predeclared gap-only support/tolerance/cache rules; no extra grid or Confirmation filtering."
+    },
+    {
+      "family": "quality_only_cross_axis",
+      "a": "stateonly-0.875-all",
+      "b": "bass32",
+      "eligible": true,
+      "documents": 24,
+      "gap_delta_a": 0.2151283307521649,
+      "gap_delta_b": 0.20006935420553176,
+      "gap_difference": 0.015058976546633141,
+      "gap_paired_sd": 0.09831344124876382,
+      "fraction_abs_difference_le_.15": 0.875,
+      "gap_KL_difference": 0.011723477168167906,
+      "same_actual_cache": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "head-0.75-all",
+      "kind": "head",
+      "fraction": 0.75,
+      "region": "all",
+      "d_keep": 1.0
+    },
+    {
+      "id": "stateonly-0.875-all",
+      "kind": "stateonly",
+      "fraction": 0.875,
+      "region": "all",
+      "d_keep": 1.0
+    },
+    {
+      "id": "stateonly-.75-D0",
+      "kind": "stateonly",
+      "fraction": 0.75,
+      "region": "all",
+      "d_keep": 0
+    },
+    {
+      "id": "bass32",
+      "kind": "bass",
+      "rank": 32,
+      "region": "all"
+    }
+  ],
+  "data": "results/phase3i/data-v1/language-confirmation.jsonl",
+  "data_sha256": "1e024f14870fc3dba7b0e7c2c507055e4b6f6198975fcfd5bff1a4cee1905d4f",
+  "requested_documents": 160,
+  "discovery_seal_sha256": "3b2a28efc82bbff137cb609229846335fa3a50f071a81d4696422201347328bb",
+  "internal_gap_companion_seal_sha256": "8b8351b5bd1a3176b9488fb70e7cc6673b75739a30a7415f0e16878ab8973284",
+  "gap_predictions": 127,
+  "prediction_family": 4,
+  "quality_match_margin": 0.05,
+  "future_practical_margin": 0.02,
+  "main_alpha": 0.016666666666666666,
+  "scope": "No confirmation outcomes used. Retain unmatched slots and all requested inputs; Full capacity and Head/cache claims separate."
+}

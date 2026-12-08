@@ -1,0 +1,15 @@
+[
+  {
+    "output": "results/phase3i/confirmation130-v1",
+    "command": [
+      "research/phase3i/run.py",
+      "--output",
+      "results/phase3i/confirmation130-v1",
+      "--role",
+      "confirmation",
+      "--lock",
+      "research/phase3i/CONFIRMATION_LOCK.json",
+      "--feature-reference"
+    ]
+  }
+]
